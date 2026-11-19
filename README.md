@@ -3,11 +3,10 @@
 ## Projektitiedostot
 - `index.html` — nykyinen mobiiliprototyyppi: neljä välilehteä, haku, poistettavat suodatinchipit, Lista/Kartta-toggle, vedettävä alapaneeli, tiedot sheetinä (reitti ja liput kolmantena tasona) sekä Profiilin alasivut.
 - `NAVIGATION.md` — navigaatiokaavio, perustelut, vaatimusten toteutus ja kolme käyttäjätestitehtävää.
-- `index-v3.html`, `index-v2.html`, `index-v1.html` — aiemmat versiot vertailua varten.
 - `BRIEF.md` — tavoite, käyttäjätarve ja prototyyppipolku.
-- `DESIGN.md` — nykyinen visuaalinen suunta; `DESIGN-v1.md` on ensimmäinen suunta.
+- `DESIGN.md` — nykyinen visuaalinen suunta.
 - `wireframes.html` — kolme vaihtoehtoista rautalankapolkua.
-- `hello.html` — aiempi erillinen HTML-esimerkki.
+- `archive/` — aiemmat versiot vertailua varten: `index-v1.html`–`index-v3.html`, ensimmäinen visuaalinen suunta `DESIGN-v1.md` sekä erillinen HTML-esimerkki `hello.html`.
 
 ## Avaaminen
 Avaa `index.html` suoraan selaimessa (esimerkiksi kaksoisnapsauttamalla tiedostoa). Paketteja tai verkkopalvelinta ei tarvita. Mobiilinäkymä on suunniteltu 390 px:n leveydelle; työpöydällä se näkyy puhelinkehyksessä.
