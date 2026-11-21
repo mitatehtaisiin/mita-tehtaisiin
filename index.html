@@ -158,7 +158,14 @@
     .filter-btn .i { width: 1.15rem; height: 1.15rem; }
     .filter-btn:active { transform: scale(.96); }
     .filter-btn .fcount { min-width: 1.35rem; height: 1.35rem; padding: 0 .35rem; display: inline-grid; place-items: center; border-radius: 999px; background: var(--ink); color: #fff; font-size: .75rem; font-weight: 800; }
-    .age-prompt { flex: none; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; border: 1.5px dashed var(--line-strong, rgba(23, 21, 31, .22)); color: var(--muted); font-size: .9rem; font-weight: 700; white-space: nowrap; }
+    .age-badge { flex: none; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); font-size: .9rem; font-weight: 700; white-space: nowrap; }
+    .age-badge.is-empty { box-shadow: inset 0 0 0 1.5px rgba(23, 21, 31, .22); color: var(--muted); }
+    .age-badge:active { transform: scale(.96); }
+    .onboard { margin: 0 1.25rem 1rem; padding: 1.1rem 1.1rem 1.15rem; border-radius: 1.4rem; background: var(--surface); box-shadow: var(--shadow-m); }
+    .onboard h2 { font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em; }
+    .onboard .ages { margin-top: .8rem; padding: 0; flex-wrap: wrap; overflow: visible; }
+    .onboard-actions { display: flex; gap: .5rem; margin-top: .9rem; }
+    .onboard-actions .btn { flex: 1; min-height: var(--touch); }
     .wx-hint { display: flex; align-items: center; gap: .5rem; margin: -.6rem 0 0; padding: 0 1.25rem; font-size: .8125rem; font-weight: 600; color: var(--muted); }
     .wx-hint span { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .wx-hint button { flex: none; min-height: var(--touch); font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
@@ -551,6 +558,14 @@
           </div>
           <div id="idea-guide"></div>
           <p class="context-note" id="context-note" hidden></p>
+          <section class="onboard" id="onboard" aria-labelledby="onboard-title" hidden>
+            <h2 id="onboard-title">Minkä ikäisiä lapsia on mukana?</h2>
+            <div data-render="ages" data-variant="profile"></div>
+            <div class="onboard-actions">
+              <button class="btn primary" type="button" data-action="onboard" data-v="done">Valmis</button>
+              <button class="btn ghost" type="button" data-action="onboard" data-v="skip">Ohita</button>
+            </div>
+          </section>
           <div class="cards" id="find-list"></div>
         </div>
       </section>
@@ -1400,7 +1415,7 @@
     const S = {
       tab: "find", time: "now", cat: "all", quick: new Set(), ages: new Set(), sort: "fit", city: "helsinki", origin: "tori", radius: 3000,
       query: "", saved: new Set(), selected: null, lang: "Suomi", pref: { notify: true, geo: true },
-      idea: null, poolKind: null, car: false, more: new Set(),
+      idea: null, poolKind: null, car: false, more: new Set(), onboarded: false,
       // Perhe ja budjetti: määrää koko perheen hinnan. on = käyttäjä on asettanut perheen.
       family: { adults: 2, kids: [], budget: 0, on: false }
     };
@@ -1490,6 +1505,7 @@
       const savedCity = localStorage.getItem("pp-city");
       if (CITIES[savedCity]) { S.city = savedCity; S.origin = Object.keys(CITIES[savedCity].origins)[0]; }
       S.car = localStorage.getItem("pp-car") === "1";
+      S.onboarded = localStorage.getItem("pp-onboarded") === "1";
       if (localStorage.getItem("pp-lang") === "English") S.lang = "English";
       S.radius = S.car ? REACH.car : REACH.nocar;
       const fam = JSON.parse(localStorage.getItem("pp-family") || "null");
@@ -2246,7 +2262,7 @@
       $("#loc-chip").setAttribute("aria-label", `Vaihda lähtöpaikkaa ja etäisyyttä. Nyt: ${origin().label}, ${city().label}, ${radiusLabel(S.radius)}`);
       $("#stroller-switch").setAttribute("aria-checked", String(S.quick.has("stroller")));
       $("#car-switch").setAttribute("aria-checked", String(S.car));
-      const filterCount = S.quick.size + S.ages.size + (S.cat !== "all" ? 1 : 0) + (S.query.trim() ? 1 : 0) + (S.idea ? 1 : 0) + (S.poolKind ? 1 : 0);
+      const filterCount = S.quick.size + (S.cat !== "all" ? 1 : 0) + (S.query.trim() ? 1 : 0) + (S.idea ? 1 : 0) + (S.poolKind ? 1 : 0);
       const badge = $("#filter-count");
       badge.hidden = !filterCount;
       badge.textContent = filterCount;
@@ -2254,6 +2270,7 @@
       $("#lang-chip").textContent = isEN() ? "FI" : "EN";
       $("#fam-value").textContent = famSummary();
       $("#hol-value").textContent = holidaySummary();
+      $("#onboard").hidden = S.onboarded;
       renderActive();
     }
 
@@ -2263,17 +2280,20 @@
       if (subKind(S.poolKind)) list.push({ k: "pool", v: "", label: `${subKind(S.poolKind).emoji} ${subKind(S.poolKind).label}` });
       if (S.idea) list.push({ k: "idea", v: "", label: `${ideaOf(S.idea).emoji} ${ideaOf(S.idea).label}` });
       S.quick.forEach(id => list.push({ k: "quick", v: id, label: id === "budget" ? `Budjettiin (${S.family.budget} €)` : QUICK.find(q => q.id === id).label }));
-      S.ages.forEach(id => list.push({ k: "age", v: id, label: AGES.find(a => a.id === id).label }));
       if (S.query.trim()) list.push({ k: "q", v: "", label: `“${S.query.trim()}”` });
       return list;
     }
     function renderActive() {
       const row = $("#active-row");
       const list = activeFilters();
-      const n = S.quick.size + S.ages.size;
+      const n = S.quick.size;
       const button = `<button class="filter-btn" type="button" data-action="open-filters" aria-label="Suodattimet${n ? `, ${n} käytössä` : ""}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Suodattimet${n ? `<span class="fcount" aria-hidden="true">${n}</span>` : ""}</button>`;
-      const agePrompt = S.ages.size ? "" : `<button class="age-prompt" type="button" data-action="open-filters">👶 Lapsen ikä?</button>`;
-      row.innerHTML = button + agePrompt + list.map(f => `<button class="achip" type="button" data-action="remove-filter" data-k="${f.k}" data-v="${f.v}" aria-label="Poista suodatin ${f.label}">${f.label}${IC.close}</button>`).join("")
+      // Lasten iät ovat pysyvä profiilitieto: yksi merkki, joka avaa suodattimet (ei poistoruksia).
+      const ages = AGES.filter(a => S.ages.has(a.id)).map(a => a.label).join(", ");
+      const ageBadge = ages
+        ? `<button class="age-badge" type="button" data-action="open-filters" id="age-badge" aria-label="Lasten iät: ${ages}. Muuta suodattimista">👶 ${ages}</button>`
+        : `<button class="age-badge is-empty" type="button" data-action="open-filters" id="age-badge">👶 Lisää lapsen ikä</button>`;
+      row.innerHTML = button + ageBadge + list.map(f => `<button class="achip" type="button" data-action="remove-filter" data-k="${f.k}" data-v="${f.v}" aria-label="Poista suodatin ${f.label}">${f.label}${IC.close}</button>`).join("")
         + (list.length > 1 ? `<button class="clear-all" type="button" data-action="reset-filters">Poista kaikki</button>` : "");
     }
 
@@ -2863,6 +2883,12 @@
           if (v === "indoor") S.quick.delete("outdoor");
           if (v === "outdoor") S.quick.delete("indoor");
           refresh(); break;
+        case "onboard":
+          S.onboarded = true;
+          try { localStorage.setItem("pp-onboarded", "1"); } catch (error) { /* ei haittaa */ }
+          $("#onboard").hidden = true;
+          $("#age-badge")?.focus();
+          break;
         case "show-outdoor": S.quick.add("outdoor"); S.quick.delete("indoor"); refresh(); break;
         case "toggle-age":
           if (S.ages.has(v)) S.ages.delete(v); else S.ages.add(v);
@@ -2871,14 +2897,13 @@
           const { k } = el.dataset;
           if (k === "cat") { S.cat = "all"; S.poolKind = null; }
           if (k === "quick") S.quick.delete(v);
-          if (k === "age") { S.ages.delete(v); persist(); }
           if (k === "q") { S.query = ""; $("#q").value = ""; $("#q-clear").hidden = true; }
           if (k === "idea") S.idea = null;
           if (k === "pool") S.poolKind = null;
           refresh(); break;
         }
         case "reset-filters": case "reset":
-          S.quick.clear(); S.ages.clear(); S.cat = "all"; S.query = ""; S.idea = null; S.poolKind = null; $("#q").value = ""; $("#q-clear").hidden = true;
+          S.quick.clear(); S.cat = "all"; S.query = ""; S.idea = null; S.poolKind = null; $("#q").value = ""; $("#q-clear").hidden = true;
           if (action === "reset") { S.time = "today"; S.radius = Math.max(reach(), 20000); }
           persist(); refresh(); break;
         case "cycle-sort": S.sort = SORTS[(SORTS.indexOf(S.sort) + 1) % SORTS.length]; refresh(); break;
@@ -3000,7 +3025,7 @@
       "Sisäterassi auki, ulkoterassi kiinni talvella": "Indoor terrace open, outdoor terrace closed in winter",
       "Ei nyt kausi": "Out of season", "Ei auki nyt": "Not open now", "Kesällä": "In summer", "Talvella": "In winter", "Syksyllä": "In autumn", "Myöhemmin": "Later",
       "Eivät ole nyt ajankohtaisia": "Not in season now", "Piilota": "Hide", "− Vähemmän": "− Less", "Vähemmän": "Less",
-      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "👶 Lapsen ikä?": "👶 Child's age?", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
+      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
       "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "★ Parhaat arviot": "★ Top rated", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
@@ -3055,6 +3080,8 @@
       [/^(.+) · kuntotieto ulkoliikunta\.fi$/, "$1 · conditions from ulkoliikunta.fi"],
       [/^Luistelupaikkoja auki (.+) · ⛷️ latuja auki (.+) hakualueella \(ulkoliikunta\.fi\)$/, "Skating rinks open $1 · ⛷️ ski tracks open $2 in the search area (ulkoliikunta.fi)"],
       [/^(\d+(?:,\d+)?) € \/ suunta$/, "$1 € one way"], [/^(.+) meno-paluu$/, "$1 return"],
+      [/^👶 ((?:\d+(?:–\d+|\+) v(?:, )?)+)$/, (m, l) => `👶 ${l.split(", ").map(trEN).join(", ")}`],
+      [/^Lasten iät: (.+)\. Muuta suodattimista$/, (m, l) => `Children's ages: ${l.split(", ").map(trEN).join(", ")}. Change in filters`],
       [/^Vaihda lähtöpaikkaa ja etäisyyttä\. Nyt: (.+)$/, "Change starting point and distance. Now: $1"],
       [/^(Nyt|Tänään|Huomenna|Viikonloppu): (-?\d+) astetta, (.+) \((ennuste|esimerkki)\)$/, (m, d, t, w, k) => `${trEN(d)}: ${t} degrees, ${w.split(/(,? )/).map(tok => ({ la: "Sat", su: "Sun" })[tok] || EN[tok] || tok).join("")} (${k === "ennuste" ? "forecast" : "example"})`]
     ];
