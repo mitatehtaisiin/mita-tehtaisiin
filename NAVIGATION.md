@@ -14,7 +14,7 @@ flowchart TD
 
   FIND -- "Lista / Kartta -toggle" --> MAP
   MAP -- "Lista / Kartta -toggle" --> FIND
-  FIND -. "sheet" .-> LOC["Sijainti ja säde"]
+  FIND -. "sheet" .-> LOC["Kaupunki, lähtöpaikka ja säde"]
   MAP -. "sheet" .-> FLT["Suodattimet ja aika"]
 
   FIND --> DETAIL["Kohteen tiedot (sheet, taso 2)"]
@@ -25,6 +25,9 @@ flowchart TD
   DETAIL --> ROUTE["Reitti (taso 3)"]
   DETAIL --> TICKETS["Liput ja hinnat (taso 3)"]
 
+  PROFILE --> FAMILY["Perhe ja budjetti (taso 2)"]
+  PROFILE --> HOLIDAYS["Lomat ja juhlapyhät (taso 2)"]
+  PROFILE --> CULTURE["Juhlat ja perinteet (taso 2)"]
   PROFILE --> SETTINGS["Asetukset (taso 2)"]
   PROFILE --> LANG["Kieli (taso 2)"]
   PROFILE --> PRIV["Tietosuoja (taso 2)"]
@@ -35,11 +38,14 @@ Tekstinä:
 
 ```
 Löydä
-├─ haku · aika (Nyt/Tänään/Viikonloppuna) · kategoriat
+├─ haku · aika (Nyt/Tänään/Viikonloppuna) · kategoriat (ajankohtaiset ensin, muut "＋ Lisää" -painikkeen takana)
+├─ Uimahallit ja kylpylät: tyyppirivi (Lastenallas · Liukumäet · Kylpylät · Maauimalat)
+├─ Kategoriat sisältävät myös Luonto ja retket sekä Saaret ja veneily
+├─ Kaikki / Luonto ja retket: Ideoita tekemiseen -rivi (idea = poistettava suodatin + vinkki)
 ├─ suodatinrivi: [sheet] Suodattimet (pikasuodattimet, ikä) + aktiiviset suodattimet (poistettavat chipit)
 ├─ tulokset ryhmissä: Alkaa pian · Auki nyt lähellä
 ├─ Lista ⇄ Kartta (samat suodattimet)
-├─ [sheet] Sijainti ja säde
+├─ [sheet] Kaupunki, lähtöpaikka ja säde
 └─ Kohteen tiedot [sheet]
     ├─ Reitti            (taso 3, liukuu oikealta)
     └─ Liput ja hinnat   (taso 3, vain maksulliset)
@@ -51,7 +57,9 @@ Tallennetut
 ├─ lista tallennetuista (tyhjä tila: ohjaus takaisin Löydä-näkymään)
 └─ Kohteen tiedot [sheet]
 Profiili
-├─ lasten iät · rattaat · lähtöpaikka
+├─ lasten iät · rattaat · kaupunki ja lähtöpaikka
+├─ Perhe ja budjetti (aikuiset, lasten iät, budjetti kerralla)
+├─ Koululomat (kaupungin lomat kahdelta lukuvuodelta ja lomaohjelmien järjestäjät; vihje Löydä-listan lopussa, kun loma lähestyy)
 ├─ Asetukset (tyhjennä tallennetut, ilmoitukset, sijainti)
 ├─ Kieli
 ├─ Tietosuoja
@@ -113,3 +121,8 @@ Testi: 5 vanhempaa, mobiili, ääneen ajattelu. Mittarit: onnistuiko, napautuste
    "Vaihda sovelluksen kieli ruotsiksi ja tyhjennä kaikki tallennetut."
    Odotettu polku: Profiili → Kieli → Svenska → takaisin → Asetukset → Tyhjennä tallennetut → vahvista.
    Onnistuu, kun käyttäjä löytää molemmat Profiilista ilman hampurilaisvalikkoa ja ymmärtää vahvistusvaiheen. Seurataan: löytyykö Kieli ensimmäisellä yrityksellä ja palaako käyttäjä varmasti alasivulta juureen.
+
+4. **Uusi kaupunki.**
+   "Olette viikonloppuna Tampereella. Etsi jotain tekemistä sisällä 5-vuotiaalle lauantaille ja tallenna se."
+   Odotettu polku: sijaintichippi → Tampere → Valmis → Viikonloppuna → (Suodattimet: Sisällä, 3–5 v) → kohde → Tallenna.
+   Onnistuu, kun käyttäjä löytää kaupungin vaihdon ilman ohjeita ja tallentaa tamperelaisen kohteen. Seurataan: etsiikö käyttäjä kaupunkia hausta, sijaintichipistä vai Profiilista; huomaako hän, että tulokset ja kartta vaihtuivat; ja kokeileeko "Muu kaupunki…" -vaihtoehtoa (mitä kaupunkia hän olisi halunnut).
