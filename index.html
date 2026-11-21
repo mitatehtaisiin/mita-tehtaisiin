@@ -159,6 +159,9 @@
     .filter-btn:active { transform: scale(.96); }
     .filter-btn .fcount { min-width: 1.35rem; height: 1.35rem; padding: 0 .35rem; display: inline-grid; place-items: center; border-radius: 999px; background: var(--ink); color: #fff; font-size: .75rem; font-weight: 800; }
     .age-prompt { flex: none; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; border: 1.5px dashed var(--line-strong, rgba(23, 21, 31, .22)); color: var(--muted); font-size: .9rem; font-weight: 700; white-space: nowrap; }
+    .wx-hint { display: flex; align-items: center; gap: .5rem; margin: -.6rem 0 0; padding: 0 1.25rem; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+    .wx-hint span { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wx-hint button { flex: none; min-height: var(--touch); font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
     .context-note { margin: 0 1.25rem .75rem; padding: .55rem .85rem; display: grid; gap: .15rem; border-radius: 1rem; background: rgba(23, 21, 31, .045); font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--muted); }
     .context-note button { display: inline; margin-left: .4rem; min-height: 1.75rem; font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
     .group-title { margin-top: .6rem; display: flex; align-items: baseline; gap: .45rem; font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em; }
@@ -534,6 +537,7 @@
             </div>
           </header>
           <div class="time-bar" data-render="time"></div>
+          <p class="wx-hint" id="wx-hint" hidden></p>
           <div class="cats" data-render="cats" data-variant="big" role="group" aria-label="Kategoriat"></div>
           <div data-render="poolkinds"></div>
           <div data-render="ideas"></div>
@@ -2301,7 +2305,11 @@
 
     function renderContext() {
       const parts = [];
-      if (S.sort === "fit" && (isCold() || isWet()) && !S.quick.has("outdoor")) parts.push(`<div>${S.time === "now" ? "" : `${WHEN_WORD[S.time]} `}${weather().icon} ${weather().temp}° ja ${weather().label}: sisäpaikat ensin</div>`);
+      // Sään vaikutus järjestykseen näkyy heti aikavälilehtien alla.
+      const wxHint = $("#wx-hint");
+      const wxOn = S.sort === "fit" && (isCold() || isWet()) && !S.quick.has("outdoor");
+      wxHint.hidden = !wxOn;
+      wxHint.innerHTML = wxOn ? `<span>${S.time === "now" ? "" : `${WHEN_WORD[S.time]} `}${weather().icon} ${weather().temp}° ja ${weather().label}: sisäpaikat ensin</span><button type="button" data-action="show-outdoor">Näytä ulkopaikat</button>` : "";
       // Kauden ulkopuoliset kohteet löytyvät kategorioiden ja ideoiden "Lisää"-painikkeen takaa, joten niistä ei muistuteta tässä.
       if (S.time === "now" && (S.cat === "pool" || S.cat === "boat" || S.idea === "boat")) {
         const boats = S.cat === "boat" || S.idea === "boat";
@@ -2855,6 +2863,7 @@
           if (v === "indoor") S.quick.delete("outdoor");
           if (v === "outdoor") S.quick.delete("indoor");
           refresh(); break;
+        case "show-outdoor": S.quick.add("outdoor"); S.quick.delete("indoor"); refresh(); break;
         case "toggle-age":
           if (S.ages.has(v)) S.ages.delete(v); else S.ages.add(v);
           persist(); refresh(); break;
@@ -2991,7 +3000,7 @@
       "Sisäterassi auki, ulkoterassi kiinni talvella": "Indoor terrace open, outdoor terrace closed in winter",
       "Ei nyt kausi": "Out of season", "Ei auki nyt": "Not open now", "Kesällä": "In summer", "Talvella": "In winter", "Syksyllä": "In autumn", "Myöhemmin": "Later",
       "Eivät ole nyt ajankohtaisia": "Not in season now", "Piilota": "Hide", "− Vähemmän": "− Less", "Vähemmän": "Less",
-      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "👶 Lapsen ikä?": "👶 Child's age?", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Pikasuodattimet": "Quick filters",
+      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "👶 Lapsen ikä?": "👶 Child's age?", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
       "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "★ Parhaat arviot": "★ Top rated", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
