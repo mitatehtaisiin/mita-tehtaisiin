@@ -296,6 +296,13 @@
     }
     .pin:active { transform: scale(.9); }
     .pin.is-sel { z-index: 3; transform: scale(1.3); box-shadow: 0 0 0 3px var(--ink), 0 8px 18px rgba(23, 21, 31, .3); }
+    /* Valitun nastan nimilappu: kankaan sisällä, kääntyy reunoilla alle tai sivulle. */
+    .pin-label {
+      position: absolute; z-index: 4; max-width: 11rem; padding: .3rem .6rem; border-radius: .7rem; background: #fff; box-shadow: var(--shadow-s);
+      display: flex; gap: .3rem; font-size: .75rem; font-weight: 800; line-height: 1.25; white-space: nowrap; pointer-events: none;
+    }
+    .pin-label > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .pin-label small { flex: none; font-size: inherit; font-weight: 700; color: var(--muted); }
     .me { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; animation: ping 2s infinite; }
     @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(91, 75, 245, .5); } 70% { box-shadow: 0 0 0 18px rgba(91, 75, 245, 0); } 100% { box-shadow: 0 0 0 0 rgba(91, 75, 245, 0); } }
 
@@ -324,6 +331,21 @@
     .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: 0 1.25rem .5rem; }
     .sheet-head h2 { font-size: 1.1875rem; font-weight: 800; letter-spacing: -.015em; }
     .sheet-list { flex: 1; min-height: 0; overflow-y: auto; padding: .25rem 1rem 1.75rem; overscroll-behavior: contain; }
+    /* peek: sama lista vaakasuuntaisena karusellina, yksi kortti kerrallaan ja seuraavan reuna näkyvissä. */
+    #sheet[data-state="peek"] .sheet-list { overflow-x: auto; overflow-y: hidden; padding: .1rem 1rem .9rem; scroll-snap-type: x mandatory; scroll-padding: 0 1rem; scrollbar-width: none; }
+    #sheet[data-state="peek"] .sheet-list::-webkit-scrollbar { display: none; }
+    #sheet[data-state="peek"] .sheet-list > .cards { display: flex; gap: .6rem; }
+    #sheet[data-state="peek"] .group-title { display: none; }
+    #sheet[data-state="peek"] .card { flex: 0 0 calc(100% - 2.25rem); scroll-snap-align: start; border-radius: 1.25rem; }
+    #sheet[data-state="peek"] .card-main { display: flex; align-items: stretch; }
+    #sheet[data-state="peek"] .art { flex: 0 0 5.5rem; height: auto; min-height: 5.5rem; }
+    #sheet[data-state="peek"] .art::before, #sheet[data-state="peek"] .art-d1, #sheet[data-state="peek"] .art .price, #sheet[data-state="peek"] .art .stat { display: none; }
+    #sheet[data-state="peek"] .art-main { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); font-size: 46px; }
+    #sheet[data-state="peek"] .body { flex: 1; min-width: 0; padding: .7rem 2.9rem .7rem .85rem; }
+    #sheet[data-state="peek"] .title-row .title { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    #sheet[data-state="peek"] .rating, #sheet[data-state="peek"] .tagline, #sheet[data-state="peek"] .meta.water { display: none; }
+    #sheet[data-state="peek"] .meta { margin-top: .25rem; font-size: .875rem; }
+    #sheet[data-state="peek"] .heart { top: .4rem; right: .4rem; }
 
     /* ---------- Sivut ---------- */
     .page-head { padding: 1.5rem 1.25rem .4rem; }
@@ -583,7 +605,7 @@
             </div>
             <div class="mini-cats" data-render="cats" data-variant="mini" role="group" aria-label="Kategoriat"></div>
           </div>
-          <div class="sheet" id="sheet" data-state="half">
+          <div class="sheet" id="sheet" data-state="peek">
             <button class="grip" type="button" id="grip" aria-label="Lista. Vedä ylös tai alas, tai napauta vaihtaaksesi korkeutta"><span></span></button>
             <div class="sheet-head">
               <h2 id="sheet-title" aria-live="polite"></h2>
@@ -2340,7 +2362,9 @@
       note.innerHTML = parts.join("");
     }
 
+    let mapList = [];
     function renderMap(list) {
+      mapList = list;
       const start = project(origin());
       const radiusPx = S.radius / (111200 / 7800);
       const placed = [];
@@ -2361,6 +2385,29 @@
           <circle cx="${start.x}" cy="${start.y}" r="${radiusPx}" fill="rgba(91,75,245,.06)" stroke="#5b4bf5" stroke-width="2" stroke-dasharray="7 7"/>
         </svg>
         <span class="me" style="left:${start.x}px;top:${start.y}px" role="img" aria-label="Sinä olet tässä"></span>${pins}`;
+      placePinLabel();
+    }
+    // Nimilappu valitun nastan yläpuolelle; jos se menisi kankaan (390 × 780) reunan yli, alle tai sivulle.
+    function placePinLabel() {
+      $("#canvas .pin-label")?.remove();
+      const pin = S.selected && $(`#canvas .pin[data-id="${CSS.escape(S.selected)}"]`);
+      const item = pin && mapList.find(entry => entry.id === S.selected);
+      if (!item) return;
+      const label = document.createElement("span");
+      label.className = "pin-label";
+      label.setAttribute("aria-hidden", "true");
+      label.innerHTML = `<span data-notr>${item.name}</span><small>${travel(item.dist)}</small>`;
+      $("#canvas").appendChild(label);
+      const x = parseFloat(pin.style.left), y = parseFloat(pin.style.top), w = label.offsetWidth, h = label.offsetHeight;
+      const r = 28, gap = 6, W = 390, H = 780, edge = 4;
+      let left = x - w / 2, top = y - r - gap - h;
+      if (top < edge) top = y + r + gap;
+      if (left < edge || left + w > W - edge) {
+        top = y - h / 2;
+        left = x - w / 2 < edge ? x + r + gap : x - r - gap - w;
+      }
+      label.style.left = `${Math.max(edge, Math.min(W - edge - w, left))}px`;
+      label.style.top = `${Math.max(edge, Math.min(H - edge - h, top))}px`;
     }
 
     function renderSaved() {
@@ -2720,11 +2767,11 @@
 
     /* ---------- Kartta ja vedettävä paneeli ---------- */
     const sheet = $("#sheet");
-    let sheetState = "half";
+    let sheetState = "peek";
     function mapH() { return $("#mapwrap").clientHeight; }
     function snapTop(state) {
       const H = mapH();
-      return state === "full" ? Math.min(150, H * 0.22) : state === "half" ? Math.round(H * 0.5) : H - 150;
+      return state === "full" ? Math.min(150, H * 0.22) : state === "half" ? Math.round(H * 0.5) : H - 205;
     }
     function applySheet(state, animate = true) {
       sheetState = state;
@@ -2784,6 +2831,30 @@
       S.selected = id;
       $$(".card").forEach(card => card.classList.toggle("is-sel", card.dataset.card === id));
       $$(".pin").forEach(pin => pin.classList.toggle("is-sel", pin.dataset.id === id));
+      placePinLabel();
+    }
+
+    /* ---------- peek-karuselli: kortti ja nasta seuraavat toisiaan ---------- */
+    const sheetList = $("#sheet-list");
+    function carouselCard(id) { return $(`#sheet-list [data-card="${CSS.escape(id)}"]`); }
+    function scrollCarouselTo(id) {
+      const card = carouselCard(id);
+      if (!card) return;
+      const left = sheetList.scrollLeft + card.getBoundingClientRect().left - sheetList.getBoundingClientRect().left - parseFloat(getComputedStyle(sheetList).scrollPaddingLeft || 0);
+      sheetList.scrollTo({ left, behavior: reduceMotion() ? "auto" : "smooth" });
+    }
+    function carouselSettled() {
+      if (sheetState !== "peek" || S.tab !== "map") return;
+      const x = sheetList.getBoundingClientRect().left + parseFloat(getComputedStyle(sheetList).scrollPaddingLeft || 0);
+      const cards = $$(".card", sheetList);
+      if (!cards.length) return;
+      const nearest = cards.reduce((a, b) => Math.abs(b.getBoundingClientRect().left - x) < Math.abs(a.getBoundingClientRect().left - x) ? b : a);
+      if (nearest.dataset.card !== S.selected) select(nearest.dataset.card);
+    }
+    sheetList.addEventListener("scrollend", carouselSettled);
+    if (!("onscrollend" in window)) {
+      let settleTimer;
+      sheetList.addEventListener("scroll", () => { clearTimeout(settleTimer); settleTimer = setTimeout(carouselSettled, 140); }, { passive: true });
     }
 
     /* ---------- Pyyhkäisy alas sulkee modaalit ---------- */
@@ -2942,7 +3013,7 @@
         case "open-item": openItem(id); break;
         case "pin":
           select(id);
-          if (sheetState === "peek") applySheet("half");
+          if (sheetState === "peek") { scrollCarouselTo(id); break; }
           $(`#sheet-list [data-card="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
           break;
         case "toggle-save": setSaved(id); break;
