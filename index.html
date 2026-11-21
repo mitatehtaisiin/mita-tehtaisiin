@@ -77,30 +77,35 @@
     .scroll { height: 100%; overflow-y: auto; padding-bottom: 7.5rem; overscroll-behavior: contain; scroll-behavior: smooth; }
 
     /* ---------- Löydä: yläosa ---------- */
-    .hello { padding: 1.1rem 1.25rem 0; }
-    .hello-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
-    .loc-chip, .wx {
-      display: inline-flex; align-items: center; gap: .4rem; min-height: var(--touch); padding: 0 .9rem; border-radius: 999px;
-      background: var(--surface); box-shadow: var(--shadow-s); font-size: .875rem; font-weight: 700;
-    }
-    .loc-chip:active { transform: scale(.96); }
-    .hello h1 {
-      margin-top: 1rem; font-size: 1.875rem; line-height: 1.06; font-weight: 800; letter-spacing: -.04em; color: var(--ink);
-      background: linear-gradient(95deg, var(--ink) 45%, var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    }
+    .hello { padding: .9rem 1.25rem 0; }
+    .hello-row { display: flex; align-items: center; gap: .5rem; }
 
-    .search { position: relative; margin-top: 1rem; }
-    .search .i { position: absolute; left: .95rem; top: 50%; width: 1.25rem; height: 1.25rem; margin-top: -.625rem; color: var(--muted); pointer-events: none; }
+    /* Hakukenttä: suurennuslasi, syöte, tyhjennys ja lähtöpaikka samassa kentässä. */
+    .search {
+      position: relative; flex: 1; min-width: 0; display: flex; align-items: center; min-height: 3rem; padding-left: 2.8rem; border-radius: 1rem;
+      background: var(--surface); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+    }
+    .search:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .search > .i { position: absolute; left: .95rem; top: 50%; width: 1.25rem; height: 1.25rem; margin-top: -.625rem; color: var(--muted); pointer-events: none; }
     .search input {
-      width: 100%; min-height: 3rem; padding: 0 3rem 0 2.8rem; border: 0; border-radius: 1rem; background: var(--surface);
-      box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line); font: inherit; font-size: 1rem; font-weight: 600; color: var(--ink);
+      flex: 1; min-width: 3rem; height: 3rem; padding: 0; border: 0; background: transparent; font: inherit; font-size: 1rem; font-weight: 600; color: var(--ink);
       -webkit-appearance: none; appearance: none;
     }
+    .search input:focus-visible { outline: none; }
     .search input::-webkit-search-cancel-button { display: none; }
     .search input::placeholder { color: var(--muted); font-weight: 600; }
-    .search .clear { position: absolute; right: 0; top: 50%; width: var(--touch); height: var(--touch); margin-top: calc(var(--touch) / -2); display: grid; place-items: center; color: var(--muted); }
+    .search .clear { flex: none; width: var(--touch); height: var(--touch); display: grid; place-items: center; color: var(--muted); }
+    .search .clear .i { width: 1.15rem; height: 1.15rem; }
+    .loc-chip {
+      position: relative; flex: 0 1 auto; max-width: calc((100% + 2.8rem) * .45); min-height: var(--touch); display: inline-flex; align-items: center; gap: .2rem;
+      padding: 0 .55rem 0 .5rem; border-radius: 0 1rem 1rem 0; font-size: .8125rem; font-weight: 700; white-space: nowrap;
+    }
+    .loc-chip::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 1px; background: var(--line); }
+    .loc-chip:active { transform: scale(.96); }
+    .loc-chip .loc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .loc-chip .loc-caret { flex: none; opacity: .55; }
 
-    .time-bar { position: sticky; top: 0; z-index: 5; padding: 1rem 1.25rem .75rem; background: linear-gradient(var(--bg) 72%, rgba(250, 247, 242, 0)); }
+    .time-bar { position: sticky; top: 0; z-index: 5; padding: .6rem 1.25rem .75rem; background: linear-gradient(var(--bg) 72%, rgba(250, 247, 242, 0)); }
     .seg { display: grid; grid-template-columns: repeat(4, auto); justify-content: stretch; padding: .25rem; border-radius: 1.1rem; background: rgba(23, 21, 31, .06); }
     .seg-btn {
       min-height: var(--touch); padding: 0 .25rem; border-radius: .85rem; font-size: .9375rem; font-weight: 700; color: var(--muted); line-height: 1.1;
@@ -114,14 +119,14 @@
     /* ---------- Kategoriat ja suodattimet ---------- */
     .cats, .chips, .mini-cats, .ages, .active { display: flex; gap: .6rem; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 1.25rem; }
     .cats::-webkit-scrollbar, .chips::-webkit-scrollbar, .mini-cats::-webkit-scrollbar, .ages::-webkit-scrollbar, .active::-webkit-scrollbar { display: none; }
-    .cats { gap: .75rem; padding: .5rem 1.25rem 1.1rem; }
+    .cats { gap: .75rem; padding: .5rem 1.25rem .6rem; }
 
     .cat-tile {
-      flex: 0 0 4.75rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; color: var(--muted);
-      font-size: .78rem; font-weight: 700; line-height: 1.15; text-align: center; hyphens: auto; scroll-snap-align: start;
+      flex: 0 0 4rem; display: flex; flex-direction: column; align-items: center; gap: .4rem; color: var(--muted);
+      font-size: .72rem; font-weight: 700; line-height: 1.15; text-align: center; hyphens: manual; scroll-snap-align: start;
     }
     .cat-tile .tile {
-      display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.4rem; font-size: 1.9rem;
+      display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1.05rem; font-size: 1.425rem;
       background: linear-gradient(145deg, var(--p), var(--a)); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7);
       transition: transform .2s var(--spring), box-shadow .2s;
     }
@@ -168,7 +173,7 @@
     .clear-all { flex: none; min-height: var(--touch); padding: 0 .75rem; color: var(--muted); font-size: .875rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
     .list-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; padding: 1rem 1.25rem .25rem; }
-    .list-head h2 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+    .list-head h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
     .sort-chip { min-height: var(--touch); padding: 0; font-size: .875rem; font-weight: 700; color: var(--muted); }
     .sort-chip::after { content: "⌄"; margin-left: .4rem; opacity: .6; }
 
@@ -432,12 +437,12 @@
     .idea[aria-pressed="true"] small { color: rgba(255, 255, 255, .78); }
     .cat-tile .when { display: block; margin-top: .1rem; font-size: .68rem; font-weight: 700; color: var(--muted); }
     .cat-tile.is-later .tile { filter: saturate(.55); opacity: .8; }
-    .cat-tile.more .tile { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 1.6rem; font-weight: 800; color: var(--muted); }
+    .cat-tile.more .tile { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 1.2rem; font-weight: 800; color: var(--muted); }
     .chip.more, .mini-cat.more, .idea.more { border: 1.5px dashed rgba(23, 21, 31, .22); box-shadow: none; background: transparent; color: var(--muted); font-weight: 700; }
     .idea.more { padding: .45rem 1rem; }
     .idea.is-later, .chip.is-later, .mini-cat.is-later { opacity: .72; }
     .lang-chip { min-height: 2.5rem; padding: 0 .9rem; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-s); font-size: .875rem; font-weight: 800; }
-    .hello-top .lang-chip { margin-left: auto; margin-right: .5rem; }
+    .hello-row .lang-chip { flex: none; width: var(--touch); height: var(--touch); padding: 0; display: grid; place-items: center; border-radius: 50%; }
     .hol-list li.is-past { opacity: .5; }
     .hol-list li button { flex: none; color: var(--accent); font-size: .84rem; font-weight: 700; }
     .cult { margin-top: .75rem; padding: .9rem 1rem; border-radius: 1.1rem; background: var(--surface); box-shadow: var(--shadow-s); scroll-margin-top: 1rem; }
@@ -517,17 +522,16 @@
       <section class="view" id="view-find" data-view="find" role="tabpanel" aria-labelledby="tab-find">
         <div class="scroll">
           <header class="hello">
-            <div class="hello-top">
-              <button class="loc-chip" type="button" data-action="open-location" aria-label="Vaihda lähtöpaikkaa ja etäisyyttä"><span aria-hidden="true">📍</span><span id="loc-label"></span><span aria-hidden="true" style="opacity:.55">⌄</span></button>
+            <h1 class="sr-only">Mitä tehtäisiin?</h1>
+            <div class="hello-row">
+              <form class="search" id="search-form" role="search">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Mitä tehtäisiin?" aria-label="Hae paikkaa tai tapahtumaa">
+                <button class="clear" id="q-clear" type="button" aria-label="Tyhjennä haku" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                <button class="loc-chip" id="loc-chip" type="button" data-action="open-location" aria-label="Vaihda lähtöpaikkaa ja etäisyyttä"><span aria-hidden="true">📍</span><span class="loc-name" id="loc-label"></span><span aria-hidden="true" class="loc-caret">⌄</span></button>
+              </form>
               <button class="lang-chip" type="button" data-action="quick-lang" id="lang-chip" data-notr aria-label="Vaihda kieli / Change language">EN</button>
-              <span class="wx" id="wx" role="img" aria-label="Sää"></span>
             </div>
-            <h1>Mitä tehtäisiin?</h1>
-            <form class="search" id="search-form" role="search">
-              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-              <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Mitä etsit?" aria-label="Hae paikkaa tai tapahtumaa">
-              <button class="clear" id="q-clear" type="button" aria-label="Tyhjennä haku" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-            </form>
           </header>
           <div class="time-bar" data-render="time"></div>
           <div class="cats" data-render="cats" data-variant="big" role="group" aria-label="Kategoriat"></div>
@@ -2137,7 +2141,11 @@
     const R = {
       time(el) {
         el.innerHTML = `<div class="seg" role="group" aria-label="Milloin">${[["now", "Nyt"], ["today", "Tänään"], ["tomorrow", "Huomenna"], ["weekend", "Viikonloppu"]]
-          .map(([v, label]) => { const w = weatherFor(S.city, v); return `<button class="seg-btn" type="button" data-action="set-time" data-v="${v}" aria-pressed="${S.time === v}">${label}<small class="seg-wx">${w.both ? w.both.map(d => d.icon).join("") : w.icon} ${w.temp}°</small></button>`; }).join("")}</div>`;
+          .map(([v, label]) => {
+            const w = weatherFor(S.city, v);
+            const aria = S.time === v ? ` aria-label="${label}: ${w.temp} astetta, ${w.label} (${w.demo ? "esimerkki" : "ennuste"})"` : "";
+            return `<button class="seg-btn" type="button" data-action="set-time" data-v="${v}" aria-pressed="${S.time === v}"${aria}>${label}<small class="seg-wx">${w.both ? w.both.map(d => d.icon).join("") : w.icon} ${w.temp}°</small></button>`;
+          }).join("")}</div>`;
       },
       viewtoggle(el) {
         el.innerHTML = [["find", "Lista", IC.list], ["map", "Kartta", IC.map]]
@@ -2230,9 +2238,8 @@
         const after = scrollerOf(el);
         if (after) after.scrollLeft = left;
       });
-      $("#loc-label").textContent = `${S.city === "helsinki" ? "" : `${city().label} · `}${origin().label} · ${radiusLabel(S.radius)}`;
-      $("#wx").textContent = `${weather().icon} ${weather().temp}°`;
-      $("#wx").setAttribute("aria-label", `Sää ${city().in} (${WHEN_WORD[S.time].toLocaleLowerCase("fi")}): ${weather().temp} astetta, ${weather().label}${weather().demo ? " (esimerkki)" : " (ennuste)"}`);
+      $("#loc-label").textContent = origin().label;
+      $("#loc-chip").setAttribute("aria-label", `Vaihda lähtöpaikkaa ja etäisyyttä. Nyt: ${origin().label}, ${city().label}, ${radiusLabel(S.radius)}`);
       $("#stroller-switch").setAttribute("aria-checked", String(S.quick.has("stroller")));
       $("#car-switch").setAttribute("aria-checked", String(S.car));
       const filterCount = S.quick.size + S.ages.size + (S.cat !== "all" ? 1 : 0) + (S.query.trim() ? 1 : 0) + (S.idea ? 1 : 0) + (S.poolKind ? 1 : 0);
@@ -2967,7 +2974,7 @@
        Suomenkieliset tekstit pysyvät lähdekoodissa. Englanniksi käyttöliittymän tekstit käännetään sanaston avulla,
        kun ne ilmestyvät näytölle. Kohteiden kuvaukset (data-notr) jäävät suomeksi. */
     const EN = {
-      "Mitä tehtäisiin?": "What shall we do?", "Mitä etsit?": "What are you looking for?", "Hae paikkaa tai tapahtumaa": "Search places or events",
+      "Mitä tehtäisiin?": "What shall we do?", "Mitä etsit?": "What are you looking for?", "Hae paikkaa tai tapahtumaa": "Search places or events", "Vaihda lähtöpaikkaa ja etäisyyttä": "Change starting point and distance", "Tyhjennä haku": "Clear search",
       "Löydä": "Discover", "Kartta": "Map", "Tallennetut": "Saved", "Profiili": "Profile", "Lista": "List", "Päävalikko": "Main menu", "Näkymä": "View",
       "Nyt": "Now", "Tänään": "Today", "Huomenna": "Tomorrow", "Viikonloppuna": "Weekend", "Viikonloppu": "Weekend", "Milloin": "When", "Kategoriat": "Categories",
       "Kaikki": "All", "Tapahtumat": "Events", "Leikkipuistot": "Playgrounds", "Luonto ja retket": "Nature & outings", "Liikunta": "Sports",
@@ -3038,7 +3045,9 @@
       [/^(\d+) aik\. \+ (\d+) (lapsi|lasta)(.*)$/, (m, a, k, w, rest) => `${a} adults + ${k} ${k === "1" ? "child" : "children"}${rest}`],
       [/^(.+) · kuntotieto ulkoliikunta\.fi$/, "$1 · conditions from ulkoliikunta.fi"],
       [/^Luistelupaikkoja auki (.+) · ⛷️ latuja auki (.+) hakualueella \(ulkoliikunta\.fi\)$/, "Skating rinks open $1 · ⛷️ ski tracks open $2 in the search area (ulkoliikunta.fi)"],
-      [/^(\d+(?:,\d+)?) € \/ suunta$/, "$1 € one way"], [/^(.+) meno-paluu$/, "$1 return"]
+      [/^(\d+(?:,\d+)?) € \/ suunta$/, "$1 € one way"], [/^(.+) meno-paluu$/, "$1 return"],
+      [/^Vaihda lähtöpaikkaa ja etäisyyttä\. Nyt: (.+)$/, "Change starting point and distance. Now: $1"],
+      [/^(Nyt|Tänään|Huomenna|Viikonloppu): (-?\d+) astetta, (.+) \((ennuste|esimerkki)\)$/, (m, d, t, w, k) => `${trEN(d)}: ${t} degrees, ${w.split(/(,? )/).map(tok => ({ la: "Sat", su: "Sun" })[tok] || EN[tok] || tok).join("")} (${k === "ennuste" ? "forecast" : "example"})`]
     ];
     function trPhrase(s) {
       if (EN[s] !== undefined) return EN[s];
