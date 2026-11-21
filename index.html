@@ -542,6 +542,36 @@
       background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; line-height: 1.4; box-shadow: 0 12px 34px rgba(0, 0, 0, .3); animation: rise .25s var(--ease);
     }
 
+    /* ---------- Leveä näyttö: navigaatio vasemmalla, näkymä keskellä, kartta oikealla ---------- */
+    @media (min-width: 1024px) {
+      .phone {
+        display: grid; grid-template-columns: 6rem 1fr; grid-template-rows: minmax(0, 1fr);
+        width: 100%; max-width: none; height: 100dvh; margin: 0; padding-top: 0; border-radius: 0; box-shadow: none;
+      }
+      .views { grid-column: 2; grid-row: 1; }
+      #view-find, #view-saved, #view-profile { right: auto; width: 440px; z-index: 2; box-shadow: 1px 0 0 var(--line), 12px 0 32px rgba(23, 21, 31, .06); }
+      #view-map { left: 440px; z-index: 1; }
+      #sheet, .view-pill { display: none !important; }
+      .tabbar {
+        grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: .5rem; min-height: 0;
+        padding: 1.25rem .25rem; border-top: 0; border-right: 1px solid var(--line);
+      }
+      .tab { padding: .4rem 0; }
+      .toast { left: calc(6rem + 1rem); right: auto; width: calc(440px - 2rem); bottom: 1.5rem; }
+      /* Modaalit keskitettyinä ikkunoina, ei alareunasta nousevina paneeleina. */
+      .modal {
+        left: 50%; right: auto; top: 50%; bottom: auto; width: min(480px, calc(100% - 2rem)); max-height: 85%;
+        border-radius: 1.5rem; transform: translate(-50%, -50%); animation: fade .2s; transition: opacity .2s;
+        padding-bottom: 1.5rem; box-shadow: 0 30px 80px rgba(23, 21, 31, .3);
+      }
+      .modal.leaving { transform: translate(-50%, -50%) !important; opacity: 0; }
+      .modal .grab { display: none; }
+      .modal .modal-head { margin-top: .75rem; }
+      .detail { top: 50%; height: min(52rem, calc(100% - 3rem)); max-height: none; padding: 0; }
+      .detail .art { border-radius: 1.5rem 1.5rem 0 0; }
+      .detail .grabber { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
@@ -1516,6 +1546,8 @@
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
     const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const WIDE = window.matchMedia("(min-width: 1024px)");
+    const isWide = () => WIDE.matches;
     const norm = text => text.toLocaleLowerCase("fi");
 
     try {
@@ -2427,18 +2459,20 @@
       renderResults();
       renderSaved();
       if (S.tab === "map") applySheet(sheetState, false);
+      if (isWide()) layoutMap();
     }
 
 
     /* ---------- Välilehdet ---------- */
     const scrollTops = {};
     function go(tab) {
+      if (tab === "map" && isWide()) tab = "find";
       const leaving = S.tab;
       const leavingScroll = $(".scroll", $(`#view-${leaving}`));
       if (leavingScroll) scrollTops[leaving] = leavingScroll.scrollTop;
       if (tab !== "profile" && layers.includes("sub")) dismiss();
       S.tab = tab;
-      TABS.forEach(name => { $(`#view-${name}`).hidden = name !== tab; });
+      TABS.forEach(name => { $(`#view-${name}`).hidden = name !== tab && !(name === "map" && isWide()); });
       $$(".tab").forEach(btn => {
         const on = btn.dataset.v === navTab(tab);
         btn.setAttribute("aria-selected", String(on));
@@ -2449,13 +2483,14 @@
         const next = $(".scroll", $(`#view-${tab}`));
         if (next) { next.style.scrollBehavior = "auto"; next.scrollTop = scrollTops[tab] || 0; next.style.scrollBehavior = ""; }
         if (tab === "map") { layoutMap(); applySheet(sheetState, false); }
+        else if (isWide()) layoutMap();
       });
     }
     // Pilleri näkyy Löydä- ja karttanäkymässä, kun mikään kerros ei ole auki. Kartassa se on alapaneelin yläpuolella.
     function renderPill(animate = true) {
       const pill = $("#view-pill");
       const onMap = S.tab === "map";
-      pill.hidden = !(S.tab === "find" || onMap) || layers.length > 0 || (onMap && sheetState === "full");
+      pill.hidden = isWide() || !(S.tab === "find" || onMap) || layers.length > 0 || (onMap && sheetState === "full");
       pill.dataset.v = onMap ? "find" : "map";
       pill.innerHTML = onMap ? `<span aria-hidden="true">☰</span>Lista` : `<span aria-hidden="true">🗺</span>Kartta`;
       applyLang(pill);
@@ -2785,8 +2820,13 @@
       if (S.tab === "map") renderPill(animate);
     }
     function layoutMap() {
-      const scale = $("#mapwrap").clientWidth / 390;
-      $("#canvas").style.transform = `scale(${scale})`;
+      const W = $("#mapwrap").clientWidth, H = $("#mapwrap").clientHeight;
+      if (!isWide()) { $("#canvas").style.transform = `scale(${W / 390})`; return; }
+      // Kangas peittää koko kartta-alueen, ja lähtöpaikka on keskellä niin pitkälle kuin reunat sallivat.
+      const scale = Math.max(W / 390, H / 780), at = project(origin());
+      const tx = Math.min(0, Math.max(W - 390 * scale, W / 2 - at.x * scale));
+      const ty = Math.min(0, Math.max(H - 780 * scale, H / 2 - at.y * scale));
+      $("#canvas").style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
     }
     let drag = null;
     const grip = $("#grip");
@@ -2834,6 +2874,16 @@
       placePinLabel();
     }
 
+    /* ---------- Leveä näyttö: keskisarakkeen kortti korostaa nastan ---------- */
+    const findList = $("#find-list");
+    findList.addEventListener("mouseenter", event => {
+      if (isWide() && event.target.matches?.(".card")) select(event.target.dataset.card);
+    }, true);
+    findList.addEventListener("focusin", event => {
+      const card = event.target.closest(".card");
+      if (isWide() && card) select(card.dataset.card);
+    });
+
     /* ---------- peek-karuselli: kortti ja nasta seuraavat toisiaan ---------- */
     const sheetList = $("#sheet-list");
     function carouselCard(id) { return $(`#sheet-list [data-card="${CSS.escape(id)}"]`); }
@@ -2861,7 +2911,7 @@
     let dismissDrag = null;
     document.addEventListener("pointerdown", event => {
       const zone = event.target.closest("[data-dismiss]");
-      if (!zone || event.target.closest("button, a")) return;
+      if (!zone || isWide() || event.target.closest("button, a")) return;
       const modal = zone.closest(".modal");
       if (!modal) return;
       dismissDrag = { modal, y: event.clientY, time: performance.now(), dy: 0 };
@@ -3013,6 +3063,11 @@
         case "open-item": openItem(id); break;
         case "pin":
           select(id);
+          if (isWide()) {
+            const reveal = () => $(`#find-list [data-card="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
+            if (S.tab === "find") reveal(); else { go("find"); requestAnimationFrame(reveal); }
+            break;
+          }
           if (sheetState === "peek") { scrollCarouselTo(id); break; }
           $(`#sheet-list [data-card="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
           break;
@@ -3077,13 +3132,18 @@
     $("#tabbar").addEventListener("keydown", event => {
       const index = NAV_TABS.indexOf(navTab(S.tab));
       let next = null;
-      if (event.key === "ArrowRight") next = NAV_TABS[(index + 1) % NAV_TABS.length];
-      if (event.key === "ArrowLeft") next = NAV_TABS[(index + NAV_TABS.length - 1) % NAV_TABS.length];
+      if (event.key === "ArrowRight" || (isWide() && event.key === "ArrowDown")) next = NAV_TABS[(index + 1) % NAV_TABS.length];
+      if (event.key === "ArrowLeft" || (isWide() && event.key === "ArrowUp")) next = NAV_TABS[(index + NAV_TABS.length - 1) % NAV_TABS.length];
       if (event.key === "Home") next = NAV_TABS[0];
       if (event.key === "End") next = NAV_TABS[NAV_TABS.length - 1];
       if (next) { event.preventDefault(); go(next); $(`#tab-${next}`).focus(); }
     });
-    window.addEventListener("resize", () => { if (S.tab === "map") { layoutMap(); applySheet(sheetState, false); } });
+    window.addEventListener("resize", () => { if (S.tab === "map" || isWide()) { layoutMap(); if (S.tab === "map") applySheet(sheetState, false); } });
+    WIDE.addEventListener("change", () => {
+      go(S.tab);
+      $("#tabbar").setAttribute("aria-orientation", isWide() ? "vertical" : "horizontal");
+      requestAnimationFrame(() => { layoutMap(); renderPill(false); });
+    });
 
     /* ---------- Kieli: englanninkielinen käyttöliittymä ----------
        Suomenkieliset tekstit pysyvät lähdekoodissa. Englanniksi käyttöliittymän tekstit käännetään sanaston avulla,
@@ -3356,6 +3416,7 @@
     history.replaceState({ d: 0 }, "");
     refresh();
     renderPill(false);
+    if (isWide()) { $("#tabbar").setAttribute("aria-orientation", "vertical"); go("find"); }
     if (isEN()) { document.documentElement.lang = "en"; applyLang(); }
     loadWater();
     loadSports();
