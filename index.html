@@ -56,22 +56,11 @@
       display: flex;
       flex-direction: column;
       width: 100%;
-      max-width: 430px;
+      height: 100vh;
       height: 100dvh;
-      margin: 0 auto;
       padding-top: env(safe-area-inset-top);
       overflow: hidden;
       background: var(--bg);
-    }
-
-    @media (min-width: 520px) {
-      .phone {
-        width: 390px;
-        height: min(844px, calc(100dvh - 32px));
-        margin: 16px auto;
-        border-radius: 42px;
-        box-shadow: 0 0 0 9px #17151f, 0 30px 80px rgba(40, 30, 70, .3);
-      }
     }
 
     .views { position: relative; flex: 1; min-height: 0; }
@@ -568,11 +557,20 @@
       background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; line-height: 1.4; box-shadow: 0 12px 34px rgba(0, 0, 0, .3); animation: rise .25s var(--ease);
     }
 
+    /* ---------- Tabletti ja kapea läppäri (640–1023 px): mobiiliasettelu koko leveydellä ---------- */
+    @media (min-width: 640px) and (max-width: 1023.98px) {
+      /* Tuloskortit kahdessa sarakkeessa; otsikot, vinkkikortit ja tyhjä tila koko leveydellä. */
+      #find-list, #saved-list, #sheet:not([data-state="peek"]) .sheet-list > .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+      #find-list > :not(.card), #saved-list > :not(.card), .sheet-list > .cards > :not(.card) { grid-column: 1 / -1; }
+      #sheet[data-state="peek"] .card { flex-basis: min(26rem, calc(100% - 2.25rem)); }
+      /* Modaalit enintään 480 px leveinä keskellä. */
+      .modal { left: 0; right: 0; max-width: 480px; margin: 0 auto; }
+    }
+
     /* ---------- Leveä näyttö: navigaatio vasemmalla, näkymä keskellä, kartta oikealla ---------- */
     @media (min-width: 1024px) {
       .phone {
-        display: grid; grid-template-columns: 6rem 1fr; grid-template-rows: minmax(0, 1fr);
-        width: 100%; max-width: none; height: 100dvh; margin: 0; padding-top: 0; border-radius: 0; box-shadow: none;
+        display: grid; grid-template-columns: 6rem 1fr; grid-template-rows: minmax(0, 1fr); padding-top: 0;
       }
       .views { grid-column: 2; grid-row: 1; }
       #view-find, #view-saved, #view-profile { right: auto; width: 440px; z-index: 2; box-shadow: 1px 0 0 var(--line), 12px 0 32px rgba(23, 21, 31, .06); }
