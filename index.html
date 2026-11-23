@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf7f2">
   <title>Mitä tehtäisiin?</title>
+  <!-- Kartta: MapLibre GL JS (unpkg) ja OpenFreeMap-karttapohja. Tyylitiedosto ladataan estämättä sivun piirtoa;
+       itse kirjasto (ES-moduuli, n. 1 Mt) tuodaan vasta, kun kartta näytetään ensimmäisen kerran (ks. ensureMap). -->
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css" media="print" onload="this.media='all'">
   <style>
     :root {
       color-scheme: light;
@@ -288,14 +292,28 @@
 
     /* ---------- Kartta ---------- */
     .mapwrap { position: absolute; inset: 0; overflow: hidden; background: #d6e8f5; }
+    #mlmap { position: absolute; inset: 0; background: #f4f0e8; }
     .canvas { position: absolute; left: 0; top: 0; width: 390px; height: 780px; transform-origin: 0 0; }
     .canvas svg { display: block; }
     .pin {
-      position: absolute; width: 42px; height: 42px; margin: -21px 0 0 -21px; display: grid; place-items: center; border-radius: 50%;
-      background: var(--c); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(23, 21, 31, .28); font-size: 19px; line-height: 1; transition: transform .2s var(--spring);
+      display: grid; place-items: center; border-radius: 50%;
+      background: var(--c); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(23, 21, 31, .28); line-height: 1;
     }
-    .pin:active { transform: scale(.9); }
-    .pin.is-sel { z-index: 3; transform: scale(1.3); box-shadow: 0 0 0 3px var(--ink), 0 8px 18px rgba(23, 21, 31, .3); }
+    .pin:focus-visible { border-radius: 50%; }
+    .pin.is-sel { z-index: 3; box-shadow: 0 0 0 3px var(--ink), 0 8px 18px rgba(23, 21, 31, .3); }
+    /* SVG-varakartta: nastat kankaan koordinaateissa kuten ennen. */
+    .canvas .pin { position: absolute; width: 42px; height: 42px; margin: -21px 0 0 -21px; font-size: 19px; transition: transform .2s var(--spring); }
+    .canvas .pin:active { transform: scale(.9); }
+    .canvas .pin.is-sel { transform: scale(1.3); }
+    /* MapLibre-nastat: kiinteä koko kaikilla zoomtasoilla. Kartta sijoittaa merkin transformilla,
+       joten korostus tehdään erillisellä scale-ominaisuudella. Näkymätön reunus kasvattaa kosketusalueen var(--touch) kokoiseksi. */
+    #mlmap .pin { width: 2.5rem; height: 2.5rem; font-size: 1.15rem; cursor: pointer; transition: scale .2s var(--spring); }
+    #mlmap .pin::before { content: ""; position: absolute; inset: calc((2.5rem - var(--touch)) / 2 - 3px); border-radius: 50%; }
+    #mlmap .pin:active { scale: .9; }
+    #mlmap .pin.is-sel { scale: 1.3; }
+    #mlmap .pin-label { z-index: 5; }
+    #mlmap .me { margin: 0; }
+    #mlmap .maplibregl-marker { position: absolute; top: 0; left: 0; }
     /* Valitun nastan nimilappu: kankaan sisällä, kääntyy reunoilla alle tai sivulle. */
     .pin-label {
       position: absolute; z-index: 4; max-width: 11rem; padding: .3rem .6rem; border-radius: .7rem; background: #fff; box-shadow: var(--shadow-s);
@@ -624,7 +642,8 @@
       <!-- Kartta -->
       <section class="view" id="view-map" data-view="map" role="tabpanel" aria-labelledby="tab-find" hidden>
         <div class="mapwrap" id="mapwrap">
-          <div class="canvas" id="canvas"></div>
+          <div id="mlmap" hidden></div>
+          <div class="canvas" id="canvas" hidden></div>
           <div class="map-top">
             <div class="map-top-row">
               <h1 class="map-title glass">Kartta</h1>
@@ -1827,10 +1846,6 @@
     function results() {
       return withDist(ITEMS).filter(item => matches(item) && seasonOk(item)).sort(SORT_FN[S.sort]);
     }
-    function project(item) {
-      const c = city().center;
-      return { x: 195 + (item.lon - c.lon) * 3900, y: 390 - (item.lat - c.lat) * 7800 };
-    }
 
     /* ---------- Latujen ja jäiden kunto (ulkoliikunta.fi) ---------- */
     // Tapahtumat päivittyvät itsestään kaupunkien avoimesta Linked Events -rajapinnasta (yso:p4354 = lapset).
@@ -2394,9 +2409,181 @@
       note.innerHTML = parts.join("");
     }
 
+    /* ---------- Kartta: MapLibre ja OpenFreeMap-pohja; varalla piirretty SVG-kartta ---------- */
+    const ML_URL = "https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs";
+    const MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
+    // state: idle → loading → ready, tai failed (ei WebGL:ää, kirjasto tai karttapohja ei latautunut → SVG-kartta).
+    const ML = { state: "idle", lib: null, map: null, pins: new Map(), me: null, label: null, fitKey: "" };
     let mapList = [];
+    const mapAnim = ms => (reduceMotion() ? 0 : ms);
+    const mapVisible = () => isWide() || S.tab === "map";
+    const fitKeyNow = () => `${S.city}|${S.origin}|${S.radius}`;
+
     function renderMap(list) {
       mapList = list;
+      if (ML.state === "ready") syncMap(list);
+      else if (ML.state === "failed") { renderSvgMap(list); layoutSvgMap(); }
+    }
+    // Kutsutaan aina, kun kartta tulee näkyviin tai sen koko voi muuttua (näkymän vaihto, ikkunan koko, leveä/kapea).
+    function mapShown() {
+      if (!mapVisible()) return;
+      if (ML.state === "idle") { ensureMap(); return; }
+      if (ML.state === "failed") { layoutSvgMap(); return; }
+      if (ML.state !== "ready") return;
+      ML.map.resize();
+      if (ML.fitKey !== fitKeyNow()) fitRadius(!ML.fitKey);
+    }
+    function hasWebGL() {
+      try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (error) { return false; }
+    }
+    function mapFailed() {
+      if (ML.state === "failed") return;
+      ML.state = "failed";
+      if (ML.map) { try { ML.map.remove(); } catch (error) { /* ei haittaa */ } }
+      ML.map = null; ML.me = null; ML.label = null; ML.pins.clear();
+      $("#mlmap").hidden = true;
+      $("#canvas").hidden = false;
+      renderSvgMap(mapList);
+      layoutSvgMap();
+    }
+    // Kartta luodaan vasta, kun karttanäkymä näytetään ensimmäisen kerran, joten kirjasto ei hidasta listan ensilatausta.
+    async function ensureMap() {
+      if (ML.state !== "idle") return;
+      if (!hasWebGL()) { mapFailed(); return; }
+      ML.state = "loading";
+      try { ML.lib = await import(ML_URL); } catch (error) { mapFailed(); return; }
+      if (ML.state !== "loading") return;
+      const lib = ML.lib, o = origin();
+      $("#mlmap").hidden = false;
+      let map;
+      try {
+        map = new lib.Map({ container: "mlmap", style: MAP_STYLE, center: [o.lon, o.lat], zoom: 13, attributionControl: false, fadeDuration: reduceMotion() ? 0 : 300 });
+      } catch (error) { mapFailed(); return; }
+      ML.map = map;
+      map.addControl(new lib.AttributionControl({ compact: true }), "bottom-left");
+      // Virhe ennen tyylin latautumista (esim. tiles.openfreemap.org estetty) tai liian pitkä odotus: SVG-kartta.
+      const timer = setTimeout(() => { if (ML.state === "loading") mapFailed(); }, 12000);
+      map.on("error", () => { if (ML.state === "loading") { clearTimeout(timer); mapFailed(); } });
+      map.on("load", () => {
+        clearTimeout(timer);
+        if (ML.state !== "loading") return;
+        ML.state = "ready";
+        $("#canvas").hidden = true;
+        tintBaseMap();
+        mapLabels();
+        addRadiusLayers();
+        syncMap(mapList);
+        mapShown();
+      });
+    }
+    // Pohjakartta sivun palettiin. Tasot tunnistetaan tyypin ja lähdetason perusteella, ei id:n.
+    function tintBaseMap() {
+      const map = ML.map;
+      map.getStyle().layers.forEach(layer => {
+        const src = layer["source-layer"], filter = JSON.stringify(layer.filter || "");
+        if (layer.type === "background") map.setPaintProperty(layer.id, "background-color", "#f4f0e8");
+        else if (layer.type === "fill" && src === "water") map.setPaintProperty(layer.id, "fill-color", "#d6e8f5");
+        else if (layer.type === "line" && src === "waterway") map.setPaintProperty(layer.id, "line-color", "#d6e8f5");
+        else if (layer.type === "fill" && (src === "park" || (src === "landcover" && /"(wood|forest|grass)"/.test(filter)))) map.setPaintProperty(layer.id, "fill-color", "#dcebd3");
+      });
+    }
+    // Paikannimet käyttöliittymän kielellä: nimitasot tunnistetaan siitä, että text-field lukee name-kenttää.
+    function mapLabels() {
+      if (ML.state !== "ready") return;
+      const field = ["coalesce", ["get", isEN() ? "name:en" : "name:fi"], ["get", "name"]];
+      ML.map.getStyle().layers.forEach(layer => {
+        const tf = layer.type === "symbol" && layer.layout && layer.layout["text-field"];
+        if (tf && /"name/.test(JSON.stringify(tf))) ML.map.setLayoutProperty(layer.id, "text-field", field);
+      });
+    }
+    // Hakusäde 64 pisteen monikulmiona lähtöpaikan ympärillä.
+    function radiusRing() {
+      const o = origin(), r = S.radius, ring = [];
+      const kx = 111320 * Math.cos(o.lat * Math.PI / 180), ky = 110574;
+      for (let i = 0; i <= 64; i++) { const a = (i / 64) * 2 * Math.PI; ring.push([o.lon + r * Math.cos(a) / kx, o.lat + r * Math.sin(a) / ky]); }
+      return ring;
+    }
+    const radiusData = () => ({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [radiusRing()] } });
+    function addRadiusLayers() {
+      const map = ML.map;
+      const firstSymbol = map.getStyle().layers.find(layer => layer.type === "symbol")?.id;
+      map.addSource("radius", { type: "geojson", data: radiusData() });
+      map.addLayer({ id: "radius-fill", type: "fill", source: "radius", paint: { "fill-color": "#5b4bf5", "fill-opacity": 0.06 } }, firstSymbol);
+      map.addLayer({ id: "radius-line", type: "line", source: "radius", paint: { "line-color": "#5b4bf5", "line-width": 2, "line-dasharray": [3.5, 3.5] } }, firstSymbol);
+    }
+    // Rajaus hakusäteeseen. Tehdään vain kaupungin, lähtöpaikan tai säteen muuttuessa, ei muiden suodattimien.
+    function fitRadius(instant) {
+      if (ML.state !== "ready" || !mapVisible()) return;
+      ML.fitKey = fitKeyNow();
+      const ring = radiusRing(), lons = ring.map(p => p[0]), lats = ring.map(p => p[1]);
+      const top = isWide() ? 16 : ($(".map-top").offsetHeight || 0) + 8;
+      ML.map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]],
+        { padding: { top, bottom: 16, left: 16, right: 16 }, duration: instant ? 0 : mapAnim(700) });
+    }
+    const pinLabel = item => `${item.name}, ${plain(CAT[item.cat].label)}, ${fmtDist(item.dist)}`;
+    // Nastat vertailemalla: uudet lisätään, poistuneet poistetaan, olemassa olevat päivitetään paikallaan.
+    function syncMap(list) {
+      const { map, lib } = ML;
+      const keep = new Set(list.map(item => item.id));
+      ML.pins.forEach((marker, id) => { if (!keep.has(id)) { marker.remove(); ML.pins.delete(id); } });
+      list.forEach(item => {
+        let marker = ML.pins.get(item.id);
+        if (!marker) {
+          const el = document.createElement("button");
+          el.type = "button"; el.className = "pin"; el.dataset.action = "pin"; el.dataset.id = item.id;
+          el.innerHTML = `<span aria-hidden="true">${item.emoji[0]}</span>`;
+          el.setAttribute("aria-label", pinLabel(item)); el.dataset.label = pinLabel(item);
+          marker = new lib.Marker({ element: el }).setLngLat([item.lon, item.lat]).addTo(map);
+          ML.pins.set(item.id, marker);
+        }
+        const el = marker.getElement();
+        el.style.setProperty("--c", CAT[item.cat].s);
+        el.classList.toggle("is-sel", S.selected === item.id);
+        if (el.dataset.label !== pinLabel(item)) { el.dataset.label = pinLabel(item); el.setAttribute("aria-label", pinLabel(item)); }
+      });
+      const o = origin();
+      if (!ML.me) {
+        const me = document.createElement("span");
+        me.className = "me"; me.setAttribute("role", "img"); me.setAttribute("aria-label", "Sinä olet tässä");
+        ML.me = new lib.Marker({ element: me });
+      }
+      ML.me.setLngLat([o.lon, o.lat]).addTo(map);
+      map.getSource("radius")?.setData(radiusData());
+      placePinLabel();
+      if (ML.fitKey !== fitKeyNow()) fitRadius(!ML.fitKey);
+    }
+    // Valittu kohde siirretään näkyviin vain, jos se on näkyvän alueen ulkopuolella. Zoom ei muutu.
+    function revealOnMap(id) {
+      if (ML.state !== "ready" || !mapVisible()) return;
+      const item = mapList.find(entry => entry.id === id);
+      if (!item) return;
+      const map = ML.map, p = map.project([item.lon, item.lat]), pad = map.getPadding(), box = map.getContainer();
+      const top = Math.max(pad.top, isWide() ? 0 : $(".map-top").offsetHeight || 0), m = 28;
+      if (p.x < pad.left + m || p.x > box.clientWidth - pad.right - m || p.y < top + m || p.y > box.clientHeight - pad.bottom - m) {
+        map.easeTo({ center: [item.lon, item.lat], duration: mapAnim(450) });
+      }
+    }
+    // Valitun nastan nimilappu omana merkkinään nastan yläpuolella.
+    function placePinLabel() {
+      if (ML.state === "failed") { placeSvgPinLabel(); return; }
+      if (ML.state !== "ready") return;
+      const item = S.selected && mapList.find(entry => entry.id === S.selected);
+      if (!item) { ML.label?.remove(); return; }
+      if (!ML.label) {
+        const el = document.createElement("span");
+        el.className = "pin-label"; el.setAttribute("aria-hidden", "true");
+        ML.label = new ML.lib.Marker({ element: el, anchor: "bottom", offset: [0, -32] });
+      }
+      ML.label.getElement().innerHTML = `<span data-notr>${item.name}</span><small>${travel(item.dist)}</small>`;
+      ML.label.setLngLat([item.lon, item.lat]).addTo(ML.map);
+    }
+
+    /* SVG-varakartta (ei WebGL:ää tai karttapohja ei latautunut): kaupungin piirretty kartta 390 × 780 -kankaalla. */
+    function project(item) {
+      const c = city().center;
+      return { x: 195 + (item.lon - c.lon) * 3900, y: 390 - (item.lat - c.lat) * 7800 };
+    }
+    function renderSvgMap(list) {
       const start = project(origin());
       const radiusPx = S.radius / (111200 / 7800);
       const placed = [];
@@ -2410,17 +2597,17 @@
       };
       const pins = list.map(item => {
         const p = spread(project(item));
-        return `<button class="pin ${S.selected === item.id ? "is-sel" : ""}" type="button" style="left:${p.x}px;top:${p.y}px;--c:${CAT[item.cat].s}" data-action="pin" data-id="${item.id}" aria-label="${item.name}, ${plain(CAT[item.cat].label)}, ${fmtDist(item.dist)}"><span aria-hidden="true">${item.emoji[0]}</span></button>`;
+        return `<button class="pin ${S.selected === item.id ? "is-sel" : ""}" type="button" style="left:${p.x}px;top:${p.y}px;--c:${CAT[item.cat].s}" data-action="pin" data-id="${item.id}" aria-label="${pinLabel(item)}"><span aria-hidden="true">${item.emoji[0]}</span></button>`;
       }).join("");
       $("#canvas").innerHTML = `${MAPS[S.city]}
         <svg viewBox="0 0 390 780" width="390" height="780" style="position:absolute;left:0;top:0;pointer-events:none" aria-hidden="true">
           <circle cx="${start.x}" cy="${start.y}" r="${radiusPx}" fill="rgba(91,75,245,.06)" stroke="#5b4bf5" stroke-width="2" stroke-dasharray="7 7"/>
         </svg>
         <span class="me" style="left:${start.x}px;top:${start.y}px" role="img" aria-label="Sinä olet tässä"></span>${pins}`;
-      placePinLabel();
+      placeSvgPinLabel();
     }
     // Nimilappu valitun nastan yläpuolelle; jos se menisi kankaan (390 × 780) reunan yli, alle tai sivulle.
-    function placePinLabel() {
+    function placeSvgPinLabel() {
       $("#canvas .pin-label")?.remove();
       const pin = S.selected && $(`#canvas .pin[data-id="${CSS.escape(S.selected)}"]`);
       const item = pin && mapList.find(entry => entry.id === S.selected);
@@ -2441,6 +2628,15 @@
       label.style.left = `${Math.max(edge, Math.min(W - edge - w, left))}px`;
       label.style.top = `${Math.max(edge, Math.min(H - edge - h, top))}px`;
     }
+    function layoutSvgMap() {
+      const W = $("#mapwrap").clientWidth, H = $("#mapwrap").clientHeight;
+      if (!isWide()) { $("#canvas").style.transform = `scale(${W / 390})`; return; }
+      // Kangas peittää koko kartta-alueen, ja lähtöpaikka on keskellä niin pitkälle kuin reunat sallivat.
+      const scale = Math.max(W / 390, H / 780), at = project(origin());
+      const tx = Math.min(0, Math.max(W - 390 * scale, W / 2 - at.x * scale));
+      const ty = Math.min(0, Math.max(H - 780 * scale, H / 2 - at.y * scale));
+      $("#canvas").style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    }
 
     function renderSaved() {
       const saved = withDist(ITEMS).filter(item => S.saved.has(item.id)).sort((a, b) => (a.city !== S.city) - (b.city !== S.city));
@@ -2459,7 +2655,6 @@
       renderResults();
       renderSaved();
       if (S.tab === "map") applySheet(sheetState, false);
-      if (isWide()) layoutMap();
     }
 
 
@@ -2482,8 +2677,8 @@
       requestAnimationFrame(() => {
         const next = $(".scroll", $(`#view-${tab}`));
         if (next) { next.style.scrollBehavior = "auto"; next.scrollTop = scrollTops[tab] || 0; next.style.scrollBehavior = ""; }
-        if (tab === "map") { layoutMap(); applySheet(sheetState, false); }
-        else if (isWide()) layoutMap();
+        if (tab === "map") applySheet(sheetState, false);
+        mapShown();
       });
     }
     // Pilleri näkyy Löydä- ja karttanäkymässä, kun mikään kerros ei ole auki. Kartassa se on alapaneelin yläpuolella.
@@ -2767,13 +2962,13 @@
         return { title: lx("Kieli", "Language"), html: LANGS.map(l => `<button class="radio" type="button" role="radio" data-action="set-lang" data-v="${l}" aria-checked="${S.lang === l}" data-notr><span>${l}</span><span aria-hidden="true">${S.lang === l ? "✓" : ""}</span></button>`).join("") + `<p class="fine" style="padding-left:.25rem" data-notr>${lx("English kääntää käyttöliittymän, ideaohjeet sekä juhlat ja perinteet. Kohteiden kuvaukset ovat prototyypissä suomeksi. Svenska ei ole vielä käytössä.", "English translates the interface, idea guides and Finnish traditions. Place descriptions are in Finnish in this prototype. Svenska is not available yet.")}</p>` };
       }
       if (name === "privacy") {
-        return { title: "Tietosuoja", html: `<p>Tämä prototyyppi ei kerää eikä lähetä tietoja mihinkään.</p><p>Tallennetut kohteet, lasten iät sekä perheen koko ja budjetti säilyvät vain tässä selaimessa, ja voit poistaa ne Asetuksista.</p><p>Sijainti on valitun kaupungin esimerkkipiste, eikä oikeaa sijaintia käytetä.</p>` };
+        return { title: "Tietosuoja", html: `<p>Tämä prototyyppi ei kerää eikä lähetä tietoja mihinkään.</p><p>Tallennetut kohteet, lasten iät sekä perheen koko ja budjetti säilyvät vain tässä selaimessa, ja voit poistaa ne Asetuksista.</p><p>Sijainti on valitun kaupungin esimerkkipiste, eikä oikeaa sijaintia käytetä.</p><p data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta (OpenStreetMap-aineisto), kun avaat kartan. Kartta ei käytä evästeitä.", "The base map is loaded from OpenFreeMap's server (OpenStreetMap data) when you open the map. The map does not use cookies.")}</p>` };
       }
       if (name === "sources") {
         const list = entries => `<ul class="sources">${entries.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join("")}</ul>`;
         const orgLinks = id => HOLIDAY_ORGS[id].flatMap(([, , ...links]) => links).filter((entry, i, all) => all.findIndex(other => other[1] === entry[1]) === i);
         const perCity = Object.entries(CITIES).map(([id, c]) => `<h3 style="margin-top:1.1rem">${c.label}</h3>${list(c.sources.map(key => SOURCES[key]))}<p class="fine" style="padding:0;margin-top:.6rem">Lomaohjelmat aiempina vuosina</p>${list(orgLinks(id))}`).join("");
-        return { title: "Lähteet", html: `<p>Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Prototyypin tiedot ovat esimerkkejä, joten tarkista ajankohdat ja aukioloajat aina lähteestä.</p>${perCity}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(Object.values(HOLIDAYS).flatMap(h => h.src).filter((entry, i, all) => all.findIndex(other => other[1] === entry[1]) === i))}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list([["UiRaS (Helsingin rannat)", "https://uiras.fvh.io/"]])}` };
+        return { title: "Lähteet", html: `<p>Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Prototyypin tiedot ovat esimerkkejä, joten tarkista ajankohdat ja aukioloajat aina lähteestä.</p>${perCity}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(Object.values(HOLIDAYS).flatMap(h => h.src).filter((entry, i, all) => all.findIndex(other => other[1] === entry[1]) === i))}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list([["UiRaS (Helsingin rannat)", "https://uiras.fvh.io/"]])}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list([["OpenFreeMap", "https://openfreemap.org/"], ["OpenStreetMap", "https://www.openstreetmap.org/copyright"], ["MapLibre GL JS", "https://maplibre.org/"]])}` };
       }
       return { title: "Anna palautetta", html: `<label for="fb" style="font-weight:800">Mitä ajattelet sovelluksesta?</label><textarea id="fb" placeholder="Kirjoita tähän…"></textarea><button class="btn primary" type="button" data-action="send-feedback">Lähetä (demo)</button>` };
     }
@@ -2819,15 +3014,6 @@
       $("#grip").setAttribute("aria-label", `Lista, ${names[state]}. Napauta vaihtaaksesi korkeutta tai vedä`);
       if (S.tab === "map") renderPill(animate);
     }
-    function layoutMap() {
-      const W = $("#mapwrap").clientWidth, H = $("#mapwrap").clientHeight;
-      if (!isWide()) { $("#canvas").style.transform = `scale(${W / 390})`; return; }
-      // Kangas peittää koko kartta-alueen, ja lähtöpaikka on keskellä niin pitkälle kuin reunat sallivat.
-      const scale = Math.max(W / 390, H / 780), at = project(origin());
-      const tx = Math.min(0, Math.max(W - 390 * scale, W / 2 - at.x * scale));
-      const ty = Math.min(0, Math.max(H - 780 * scale, H / 2 - at.y * scale));
-      $("#canvas").style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-    }
     let drag = null;
     const grip = $("#grip");
     grip.addEventListener("pointerdown", event => {
@@ -2867,11 +3053,13 @@
       if (event.key === "ArrowDown") applySheet(sheetState === "full" ? "half" : "peek");
     });
 
-    function select(id) {
+    // pan = false: vain korostus (leveän näytön kortin hiiri tai fokus), karttaa ei siirretä.
+    function select(id, pan = true) {
       S.selected = id;
       $$(".card").forEach(card => card.classList.toggle("is-sel", card.dataset.card === id));
       $$(".pin").forEach(pin => pin.classList.toggle("is-sel", pin.dataset.id === id));
       placePinLabel();
+      if (pan) revealOnMap(id);
     }
 
     /* ---------- Leveä näyttö: keskisarakkeen kortti korostaa nastan ---------- */
@@ -3138,11 +3326,11 @@
       if (event.key === "End") next = NAV_TABS[NAV_TABS.length - 1];
       if (next) { event.preventDefault(); go(next); $(`#tab-${next}`).focus(); }
     });
-    window.addEventListener("resize", () => { if (S.tab === "map" || isWide()) { layoutMap(); if (S.tab === "map") applySheet(sheetState, false); } });
+    window.addEventListener("resize", () => { if (mapVisible()) { if (S.tab === "map") applySheet(sheetState, false); mapShown(); } });
     WIDE.addEventListener("change", () => {
       go(S.tab);
       $("#tabbar").setAttribute("aria-orientation", isWide() ? "vertical" : "horizontal");
-      requestAnimationFrame(() => { layoutMap(); renderPill(false); });
+      requestAnimationFrame(() => { mapShown(); renderPill(false); });
     });
 
     /* ---------- Kieli: englanninkielinen käyttöliittymä ----------
@@ -3287,6 +3475,9 @@
       try { localStorage.setItem("pp-lang", lang); } catch (error) { /* ei haittaa */ }
       document.documentElement.lang = lang === "English" ? "en" : "fi";
       if (lang === "English") applyLang(); else restoreFinnish();
+      // Nastojen aria-labelit kirjoitetaan uudelleen ja kartan paikannimet vaihdetaan kielen mukaan.
+      ML.pins.forEach(marker => { delete marker.getElement().dataset.label; });
+      mapLabels();
       refresh();
     }
 
