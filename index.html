@@ -324,7 +324,15 @@
     .me { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; animation: ping 2s infinite; }
     @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(91, 75, 245, .5); } 70% { box-shadow: 0 0 0 18px rgba(91, 75, 245, 0); } 100% { box-shadow: 0 0 0 0 rgba(91, 75, 245, 0); } }
 
-    .map-top { position: absolute; z-index: 6; top: 0; left: 0; right: 0; padding: .75rem .75rem .5rem; }
+    /* Yläosan tyhjät kohdat eivät estä kartan vetämistä; vain painikkeet ja kategoriarivi ottavat kosketuksen. */
+    .map-top { position: absolute; z-index: 6; top: 0; left: 0; right: 0; padding: .75rem .75rem .5rem; pointer-events: none; }
+    .map-top-row > *, .map-top .mini-cats { pointer-events: auto; }
+    /* Oma sijainti oikeassa reunassa ja lähdemerkintä vasemmassa, molemmat alapaneelin yläpuolella (--sheet-h). */
+    .round-btn.map-gps { position: absolute; z-index: 6; right: .75rem; bottom: calc(var(--sheet-h, 0px) + .9rem); transition: bottom .28s var(--ease); }
+    .round-btn.map-gps.no-anim, #mapwrap.no-anim .maplibregl-ctrl-bottom-left { transition: none; }
+    /* Puhelimella merkintä on Lista-pillerin ja Oma sijainti -painikkeen rivin yläpuolella, jotta auki oleva teksti ei jää niiden alle. */
+    #mapwrap .maplibregl-ctrl-bottom-left { bottom: calc(var(--sheet-h, 0px) + 4.2rem); transition: bottom .28s var(--ease); }
+    @media (min-width: 1024px) { #mapwrap .maplibregl-ctrl-bottom-left { bottom: 0; } }
     .map-top-row { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
     .map-title { display: flex; align-items: center; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; font-size: 1.1rem; font-weight: 800; box-shadow: var(--shadow-s); }
     .map-top-row .round-btn { margin-left: auto; }
@@ -654,6 +662,9 @@
             </div>
             <div class="mini-cats" data-render="cats" data-variant="mini" role="group" aria-label="Kategoriat"></div>
           </div>
+          <button class="round-btn map-gps" id="map-gps" type="button" data-action="gps" aria-label="Oma sijainti">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+          </button>
           <div class="sheet" id="sheet" data-state="peek">
             <button class="grip" type="button" id="grip" aria-label="Lista. Vedä ylös tai alas, tai napauta vaihtaaksesi korkeutta"><span></span></button>
             <div class="sheet-head">
@@ -2431,6 +2442,8 @@
       if (ML.state === "failed") { layoutSvgMap(); return; }
       if (ML.state !== "ready") return;
       ML.map.resize();
+      if (isWide()) { $("#mapwrap").style.removeProperty("--sheet-h"); $("#map-gps").hidden = false; }
+      updateMapPadding();
       if (ML.fitKey !== fitKeyNow()) fitRadius(!ML.fitKey);
     }
     function hasWebGL() {
@@ -2457,9 +2470,15 @@
       $("#mlmap").hidden = false;
       let map;
       try {
-        map = new lib.Map({ container: "mlmap", style: MAP_STYLE, center: [o.lon, o.lat], zoom: 13, attributionControl: false, fadeDuration: reduceMotion() ? 0 : 300 });
+        // Yhden sormen veto siirtää, nipistys zoomaa; kierto ja kallistus pois.
+        map = new lib.Map({
+          container: "mlmap", style: MAP_STYLE, center: [o.lon, o.lat], zoom: 13, attributionControl: false, fadeDuration: reduceMotion() ? 0 : 300,
+          dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0
+        });
       } catch (error) { mapFailed(); return; }
       ML.map = map;
+      map.touchZoomRotate.disableRotation();
+      map.keyboard.disableRotation();
       map.addControl(new lib.AttributionControl({ compact: true }), "bottom-left");
       // Virhe ennen tyylin latautumista (esim. tiles.openfreemap.org estetty) tai liian pitkä odotus: SVG-kartta.
       const timer = setTimeout(() => { if (ML.state === "loading") mapFailed(); }, 12000);
@@ -2472,9 +2491,23 @@
         tintBaseMap();
         mapLabels();
         addRadiusLayers();
+        // Kun käyttäjä alkaa siirtää karttaa, puolikorkea paneeli laskeutuu pieneksi.
+        map.on("dragstart", () => { if (!isWide() && S.tab === "map" && sheetState === "half") applySheet("peek"); });
+        updateMapPadding();
         syncMap(mapList);
         mapShown();
       });
+    }
+    // Kartan alareunan täyte = alapaneelin korkeus, jotta valinta ja rajaus osuvat näkyvään osaan.
+    // Täyte vaihdetaan niin, että näkymä ei hyppää: uusi keskipiste on se kohta, joka nyt näkyy uuden täytteen keskellä.
+    function updateMapPadding() {
+      if (ML.state !== "ready") return;
+      const map = ML.map;
+      const bottom = isWide() ? 0 : sheetState === "full" ? null : Math.max(0, mapH() - snapTop(sheetState));
+      if (bottom === null || map.getPadding().bottom === bottom) return;
+      const box = map.getContainer();
+      const center = map.unproject([box.clientWidth / 2, Math.max(0, box.clientHeight - bottom) / 2]);
+      map.jumpTo({ center, padding: { top: 0, left: 0, right: 0, bottom } });
     }
     // Pohjakartta sivun palettiin. Tasot tunnistetaan tyypin ja lähdetason perusteella, ei id:n.
     function tintBaseMap() {
@@ -3010,6 +3043,12 @@
       sheet.style.top = `${top}px`;
       sheet.style.height = `${Math.max(0, H - top)}px`;
       sheet.dataset.state = state;
+      const wrap = $("#mapwrap");
+      wrap.classList.toggle("no-anim", !animate);
+      $("#map-gps").classList.toggle("no-anim", !animate);
+      wrap.style.setProperty("--sheet-h", `${Math.max(0, H - top)}px`);
+      $("#map-gps").hidden = state === "full";
+      updateMapPadding();
       const names = { peek: "pieni", half: "keskikorkea", full: "täysi" };
       $("#grip").setAttribute("aria-label", `Lista, ${names[state]}. Napauta vaihtaaksesi korkeutta tai vedä`);
       if (S.tab === "map") renderPill(animate);
@@ -3031,6 +3070,9 @@
       const pill = $("#view-pill");
       pill.classList.add("no-anim");
       pill.style.bottom = `calc(${mapH() - top}px + .9rem)`;
+      $("#mapwrap").classList.add("no-anim");
+      $("#map-gps").classList.add("no-anim");
+      $("#mapwrap").style.setProperty("--sheet-h", `${mapH() - top}px`);
     });
     function endDrag(event) {
       if (!drag) return;
@@ -3247,7 +3289,11 @@
         case "open-location": showModal("location"); break;
         case "open-filters": showModal("filters"); break;
         case "dismiss": dismiss(); break;
-        case "gps": toast("Demo: sijainti pysyy valitussa lähtöpaikassa."); break;
+        case "gps":
+          toast("Demo: sijainti pysyy valitussa lähtöpaikassa.");
+          // Kartalla painike tuo lähtöpaikan näkyvän alueen keskelle zoomia muuttamatta.
+          if (ML.state === "ready" && mapVisible()) ML.map.easeTo({ center: [origin().lon, origin().lat], duration: mapAnim(450) });
+          break;
         case "open-item": openItem(id); break;
         case "pin":
           select(id);
@@ -3354,7 +3400,7 @@
       "Sisäterassi auki, ulkoterassi kiinni talvella": "Indoor terrace open, outdoor terrace closed in winter",
       "Ei nyt kausi": "Out of season", "Ei auki nyt": "Not open now", "Kesällä": "In summer", "Talvella": "In winter", "Syksyllä": "In autumn", "Myöhemmin": "Later",
       "Eivät ole nyt ajankohtaisia": "Not in season now", "Piilota": "Hide", "− Vähemmän": "− Less", "Vähemmän": "Less",
-      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
+      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
       "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "★ Parhaat arviot": "★ Top rated", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
