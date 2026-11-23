@@ -576,6 +576,8 @@
       #view-find, #view-saved, #view-profile { right: auto; width: 440px; z-index: 2; box-shadow: 1px 0 0 var(--line), 12px 0 32px rgba(23, 21, 31, .06); }
       #view-map { left: 440px; z-index: 1; }
       #sheet, .view-pill { display: none !important; }
+      /* Otsikko, kategoriarivi ja suodatinpainike ovat jo vasemmassa sarakkeessa. */
+      .map-top { display: none; }
       .tabbar {
         grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: .5rem; min-height: 0;
         padding: 1.25rem .25rem; border-top: 0; border-right: 1px solid var(--line);
@@ -2422,7 +2424,7 @@
     const ML_URL = "https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs";
     const MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
     // state: idle → loading → ready, tai failed (ei WebGL:ää, kirjasto tai karttapohja ei latautunut → SVG-kartta).
-    const ML = { state: "idle", lib: null, map: null, pins: new Map(), me: null, label: null, fitKey: "" };
+    const ML = { state: "idle", lib: null, map: null, pins: new Map(), me: null, label: null, fitKey: "", nav: null };
     let mapList = [];
     const mapAnim = ms => (reduceMotion() ? 0 : ms);
     const mapVisible = () => isWide() || S.tab === "map";
@@ -2441,6 +2443,9 @@
       if (ML.state !== "ready") return;
       ML.map.resize();
       if (isWide()) { $("#mapwrap").style.removeProperty("--sheet-h"); $("#map-gps").hidden = false; }
+      // Zoomauspainikkeet (ilman kompassia) vain leveällä näytöllä; puhelimella nipistys.
+      if (isWide() && !ML.nav) { ML.nav = new ML.lib.NavigationControl({ showCompass: false }); ML.map.addControl(ML.nav, "top-right"); }
+      else if (!isWide() && ML.nav) { ML.map.removeControl(ML.nav); ML.nav = null; }
       updateMapPadding();
       if (ML.fitKey !== fitKeyNow()) fitRadius(!ML.fitKey);
     }
@@ -2471,7 +2476,9 @@
         // Yhden sormen veto siirtää, nipistys zoomaa; kierto ja kallistus pois.
         map = new lib.Map({
           container: "mlmap", style: MAP_STYLE, center: [o.lon, o.lat], zoom: 13, attributionControl: false, fadeDuration: reduceMotion() ? 0 : 300,
-          dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0
+          dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0,
+          // Ohjainten tekstit suomeksi; englanniksi ne vaihtuvat EN-sanaston kautta kuten muukin käyttöliittymä.
+          locale: { "NavigationControl.ZoomIn": "Lähennä", "NavigationControl.ZoomOut": "Loitonna", "AttributionControl.ToggleAttribution": "Näytä tai piilota lähdemerkintä", "Map.Title": "Kartta" }
         });
       } catch (error) { mapFailed(); return; }
       ML.map = map;
@@ -3105,11 +3112,11 @@
     /* ---------- Leveä näyttö: keskisarakkeen kortti korostaa nastan ---------- */
     const findList = $("#find-list");
     findList.addEventListener("mouseenter", event => {
-      if (isWide() && event.target.matches?.(".card")) select(event.target.dataset.card);
+      if (isWide() && event.target.matches?.(".card")) select(event.target.dataset.card, false);
     }, true);
     findList.addEventListener("focusin", event => {
       const card = event.target.closest(".card");
-      if (isWide() && card) select(card.dataset.card);
+      if (isWide() && card) select(card.dataset.card, false);
     });
 
     /* ---------- peek-karuselli: kortti ja nasta seuraavat toisiaan ---------- */
@@ -3398,7 +3405,7 @@
       "Sisäterassi auki, ulkoterassi kiinni talvella": "Indoor terrace open, outdoor terrace closed in winter",
       "Ei nyt kausi": "Out of season", "Ei auki nyt": "Not open now", "Kesällä": "In summer", "Talvella": "In winter", "Syksyllä": "In autumn", "Myöhemmin": "Later",
       "Eivät ole nyt ajankohtaisia": "Not in season now", "Piilota": "Hide", "− Vähemmän": "− Less", "Vähemmän": "Less",
-      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
+      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Lähennä": "Zoom in", "Loitonna": "Zoom out", "Näytä tai piilota lähdemerkintä": "Toggle attribution", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
       "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "★ Parhaat arviot": "★ Top rated", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
