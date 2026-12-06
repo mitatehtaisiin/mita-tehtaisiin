@@ -1,0 +1,1307 @@
+{
+ "skipped": [
+  [
+   "hm1",
+   "Jollaksen luonto",
+   "Ei yksiselitteistä kohdetta: Jollaksessa on mm. Jollaksen rämeen suojelualue ja valmisteilla oleva Furuvikin suojelualue, mutta 'Jollaksen luonto' -nimistä virallista kohdetta tai luontopolkua ei löytynyt."
+  ],
+  [
+   "hm1",
+   "Lasten liikennekaupunki",
+   "Pitkäaikaisesti poissa käytöstä Laakson yhteissairaalan laajennuksen takia. nuorten.hel.fi kertoo, että toiminnan on tarkoitus palata Laaksoon vuoden 2028 aikana. Sivujen mukaan alue on toistaiseksi vapaassa käytössä omilla välineillä, mutta lähellä on raskasta työmaaliikennettä, eikä aukiolo- tai osoitetietoja ole."
+  ],
+  [
+   "hm1",
+   "Liuku",
+   "Todennäköisesti Messukeskuksen 100-vuotisjuhlan liukumäki-installaatio (Berry Creative, Pasila). Messukeskuksen oma sivu kertoo vain, että mäki oli käytössä messutapahtumissa juhlavuonna 2019. Nykyistä sijaintia ja vapaata käyttöä ei voitu varmistaa."
+  ],
+  [
+   "hm2",
+   "Paloheinän juoksuhaudat",
+   "Ei löytynyt virallista lähdettä, josta kohteen sijainti ja kuvaus voisi varmistaa: hel.fi:n Paloheinän ulkoilualueen sivu ei mainitse juoksuhautoja, palvelukartassa ei ole yksikköä, ja ainoa löytynyt maininta (Nuotiopuiston 1. maailmansodan linnoite, Helsingin kaupunginmuseo) ei ollut enää saatavilla. Ei tunnistettu riittävällä varmuudella."
+  ],
+  [
+   "hm2",
+   "Pii Poo Helsinki",
+   "Pii Poon oman sivuston (piipoo.com) mukaan Pii Poo Helsinki on LEGO-kauppa, ei lasten toimintapaikka. Pii Poo -lastenkulttuurikeskus on Lempäälässä (Ideapark), ei Helsingissä."
+  ],
+  [
+   "hm3",
+   "Suomen kansallismuseo",
+   "Suljettu peruskorjauksen vuoksi; museon oma sivu sanoo 'avataan keväällä 2027' (ravintola- ja myymäläuutisissa huhtikuu 2027), mutta tarkkaa avauspäivää ei ole ilmoitettu, joten closedUntil-arvoa ei voi antaa."
+  ],
+  [
+   "hm3",
+   "Slåttmossenin luontopolku",
+   "Virallista luontopolkusivua ei löytynyt: Slåttmossenin kohosuo on palvelukartassa vain luonnonsuojelualueena (ei toimipistettä/koordinaattia), eikä hel.fi:n luontopolkulistassa ole sitä. Pitkospuista on vain epäsuoria mainintoja, joten reittiä, pituutta tai lähtöpaikkaa ei voi varmentaa."
+  ],
+  [
+   "hm3",
+   "Viikarien Viikki - Lasten luontopolku",
+   "Ainoa lähde on hel.fi:n vuoden 2008 PDF-ohjaajan opas (5–10-vuotiaille, noin 3 km, alkaa Gardenian pihalta). Polku ei ole hel.fi:n nykyisessä luontopolkulistassa eikä palvelukartassa, eikä sen ylläpitoa tai lähtöpaikkaa voi varmentaa."
+  ],
+  [
+   "hp1",
+   "Leikkipaikka Tervapääsky",
+   "Ei löydy leikkipaikkaa: palvelukartalla Tervapääskynpuistossa on vain kahluuallas, hiekkakenttä, lähiliikuntapaikka ja pieni luistelukenttä, ja hel.fi:n 'Leikkipuisto Tervapääsky' -sivu (Immolantie 9) koskee vain koululaisten iltapäivätoimintaa eikä ole hel.fi:n leikkipuistolistalla."
+  ],
+  [
+   "hp1",
+   "Leikkipuisto Jalopeura",
+   "Ei hel.fi:n leikkipuistolistalla, hel.fi-sivu ei ole julkinen (403). Palvelukartalla on vain 'Kahluuallas, Leikkipuisto Jalopeura' (Jalopeurantie 8) ilman tietoja leikkivälineistä; toiminta ilmeisesti päättynyt."
+  ],
+  [
+   "hp1",
+   "Leikkipuisto Kaunokki",
+   "Ei hel.fi:n leikkipuistolistalla, hel.fi-sivu ei ole julkinen (403). Palvelukartalla on vain 'Kahluuallas, Leikkipuisto Kaunokki' (Tuohipolku 10) ilman tietoja leikkivälineistä; toiminta ilmeisesti päättynyt."
+  ],
+  [
+   "hp2",
+   "Leikkipuisto Puuskakulma",
+   "hel.fi: 'Leikkipuisto Puuskakulma on suljettu toistaiseksi'; aukioloajat ma–su suljettu."
+  ],
+  [
+   "hp2",
+   "Leikkipuisto Piika",
+   "Peruskorjauksessa 2/2026–6/2027, aukeaa hel.fin mukaan 8/2027 (piha vain osittain käytössä). Pitkäaikaisesti suljettu."
+  ],
+  [
+   "hp2",
+   "Leikkipuisto Lorun kiipeilyteline",
+   "Yhdistetty kohteeseen Leikkipuisto Loru (hp2-19); erillistä kiipeilytelinettä ei löytynyt palvelukartasta eikä hel.fistä."
+  ],
+  [
+   "hp3",
+   "Leikkipuisto Traktori",
+   "Suljettu pitkäaikaisesti: hel.fi ja palvelukartta 'Leikkipuisto on suljettuna 1.6.2525 - 31.7.2027' (alkuvuosi kirjoitusvirhe, todennäköisesti 2025)."
+  ],
+  [
+   "hp3",
+   "Leikkipuisto Unikko",
+   "Leikkipuiston toiminta päättynyt toistaiseksi (hel.fi: 'Lekparken Unikkos verksamhet har avslutats tills vidare'); rakennuksessa toimii MLL:n Perhetalo Unikko. Palvelukartassa vain kahluuallas-yksikkö."
+  ],
+  [
+   "hp3",
+   "Leikkipuisto Vallila",
+   "Toiminta päättyi 31.7.2023 (palvelukartta)."
+  ],
+  [
+   "hp3",
+   "Loviseholminpuiston leikkipaikka",
+   "Ei palvelukartan yksikköä eikä hel.fi-sivua valmiista leikkipaikasta; vain vuoden 2017 puistosuunnitelma ja blogilähteitä, joten koordinaatteja ja varusteita ei voi varmentaa virallisesta lähteestä."
+  ],
+  [
+   "hp3",
+   "Tallinnanaukion leikkipaikka",
+   "Ei löydy palvelukartasta (vain Tallinnanaukion tori) eikä hel.fi:stä; ei voitu tunnistaa varmasti."
+  ],
+  [
+   "hp3",
+   "Leikkipuisto Soihtu",
+   "Ohjattu leikkipuistotoiminta päättynyt (hel.fi-sivu ei enää saatavilla, hakutuloksen mukaan 'Leikkipuisto Soihtu on suljettu', lähin leikkipuisto Torpparinmäki); palvelukartassa ei enää leikkipuistoyksikköä. Luistelukenttä on sovelluksessa jo ulkoliikunta.fi:n kautta."
+  ],
+  [
+   "pk1",
+   "Aurinkotallit",
+   "Aurinkotalli (Vanha Aurinkomäentie 4, Puistola) on ratsutalli, jonka sivusto (©2015) kertoo vain tallipaikoista ja maneesista; ei mainintaa lasten ratsastuksesta tai perhevierailuista, eikä toiminnan ajantasaisuutta voi varmistaa."
+  ],
+  [
+   "pk1",
+   "Finnkino Tennispalatsi",
+   "Kaupallinen elokuvateatteri, ei sovi sovelluksen kategorioihin (ohjelmisto ja hinnat vaihtelevat). Integraattori voi lisätä itse indoor-kohteeksi, jos halutaan."
+  ],
+  [
+   "pk1",
+   "Haagan hyppyrimäki",
+   "Ei tunnistettavissa luotettavasti: palvelukartasta ja hel.fi:stä ei löydy Haagan hyppyrimäkeä tai pulkkamäkeä. Haagan vanha hyppyrimäki purettiin 1960-luvulla (vain harrastajasivu skisprungschanzen.com), ja MyHelsinki toteaa, että vain Paloheinän pulkkamäki on kaupungin ylläpitämä."
+  ],
+  [
+   "pk1",
+   "Kivikon metsä",
+   "Ei virallista kävijäsivua: kaupungin asiakirjoissa Kivikon metsä (45,7 ha) on suojeluesityksen kohde, ja sen pohjoisosan Kivikon linnoituskallioiden luonnonsuojelualueella ei ole virkistyskäyttöä palvelevia rakenteita. Ei selkeää osoitetta tai sisäänkäyntiä."
+  ],
+  [
+   "pk2",
+   "Matinkylän jätemäki",
+   "Ei tunnistettavissa luotettavasti: virallisista lähteistä (espoo.fi, palvelukartta) ei löydy tämän nimistä pulkkamäkeä tai mäkeä Matinkylässä."
+  ],
+  [
+   "pk2",
+   "Rekolan täyttömäki",
+   "Ei tunnistettavissa luotettavasti: vantaa.fi ja palvelukartta eivät tunne Rekolan täyttömäkeä tai pulkkamäkeä (Vantaan ainoa palvelukartan täyttömäki on Petikonhuippu)."
+  ],
+  [
+   "pk2",
+   "Ruduksenmäki",
+   "Ei tunnistettavissa: nimellä ei löydy mitään virallista tai muutakaan lähdettä, kuntaa ei voitu selvittää."
+  ],
+  [
+   "pk2",
+   "Ponun Perinnepostia-luontopolku",
+   "Ei tunnistettavissa: nimellä ei löydy virallisia lähteitä (luontoon.fi, kuntien sivut, palvelukartta), kuntaa ei voitu selvittää."
+  ],
+  [
+   "pk2",
+   "Pukinmäenkaaren peruskoulu",
+   "Koulun piha (Kenttäkuja 12, Pukinmäki); virallisista lähteistä ei löydy tietoa pihan vaijeriliu'usta eikä yleisökäytöstä, joten jätetty pois sääntöjen mukaan (koulupiha)."
+  ],
+  [
+   "pk3",
+   "Suutarinnuppi",
+   "Ei virallista lähdettä pulkkamäestä. Ainoa löydetty maininta on OmaStadi-ehdotus kuntoportaista Suutarilan täyttömäelle ('Suutarilan nuppi'); palvelukartassa ei ole kohdetta, ja hel.fi:n tai MyHelsingin pulkkamäkilistoissa sitä ei ole."
+  ],
+  [
+   "pk3",
+   "Weisteen mäki",
+   "Kohdetta ei voitu tunnistaa varmasti: ei osumia palvelukartasta, kaupunkien sivuilta tai haulla. Kunta ja sijainti jäivät tuntemattomiksi."
+  ],
+  [
+   "pk3",
+   "Villa Sarfvik",
+   "FitPit Oy:n yksityisesti vuokrattava allas (Sarfvikinpolku 21, Kirkkonummi), ei yleisövuoroja. Sivu ei ole enää fitpit.fi:ssä (osoite ohjautuu yleissivulle), ja tiedot löytyivät vain Squarespace-peilisivulta."
+  ],
+  [
+   "tku",
+   "Kauppakeskus Skanssi",
+   "Kauppakeskus, ei lapsikohde briefin mukaan."
+  ],
+  [
+   "tku",
+   "Turun Tuomiokirkko",
+   "Suljettu peruskorjauksen vuoksi 9.2.2026–2.12.2028 (turunseurakunnat.fi); myös tuomiokirkkomuseo ja kahvila kiinni."
+  ],
+  [
+   "tku",
+   "Posankka",
+   "Julkinen veistos (Alvar Gullichsen). Mikään virallinen lähde ei kerro sijaintia tai tietoja (turku.fi/posankka on vain arvontasivu). Ei varsinainen lapsikohde."
+  ],
+  [
+   "tku",
+   "Kirskulinnun leikkipaikka",
+   "Paikka on OSM:ssä (Luolastonpolku, Pääskyvuori, 60.4522, 22.3379), mutta virallista lähdettä, jossa olisi välineet tai muut tiedot, ei löytynyt turku.fi:stä eikä muualta."
+  ],
+  [
+   "tre",
+   "Suomen pelimuseo",
+   "Näyttely Museokeskus Vapriikin 2. kerroksessa samoilla aukioloajoilla ja Vapriikin pääsylipulla (vapriikki.fi); sovelluksessa on jo Vapriikki, joten tämä olisi kaksoiskappale. Pelimuseon voi mainita Vapriikin tekstissä (110 suomalaista peliä, suurinta osaa voi pelata)."
+  ],
+  [
+   "tre",
+   "Pispalan uittotunneli",
+   "Virallista kävijätietoa ei löytynyt. tampere.fi mainitsee tunnelin vain veneiden trailerikuljetusten reittinä; tieto siitä, että jalankulkijat voivat kulkea tunnelin läpi, on vain uutislähteistä (MTV), joten kohdetta ei voitu kuvata virallisten lähteiden pohjalta."
+  ]
+ ],
+ "notes": [
+  [
+   "hm1",
+   "Amos Rex ja 'Amos Rexin kumpareet' ovat kaksi erillistä kohdetta: maksullinen museo (hm1-4) ja ulkona oleva Lasipalatsin aukio kumpuineen (hm1-5). Kumpujen always:true perustuu siihen, että ne ovat julkisella aukiolla. Kiipeilyä tukee vain amosrex.fi-sivun kuvateksti 'Lapsia kiipeilemässä Amos Rexin betonikummuilla'. Mitään virallista kiipeilylupaa tai sääntöä ei löytynyt."
+  ],
+  [
+   "hm1",
+   "Amos Rex on suljettu tänään 6.12.2026 (itsenäisyyspäivä). Sivuilla ei ole aukioloaikoja 26.–30.12."
+  ],
+  [
+   "hm1",
+   "'Kasinonranta' on Lauttasaaren uimaranta (Kuikkarinne 1a). Kasinonranta Lauttasaari Paviljonki on rannan kahvila. Kohde on kirjattu nimellä 'Lauttasaaren uimaranta (Kasinonranta)'."
+  ],
+  [
+   "hm1",
+   "Alakivenpuisto ja Alppikylänhuippu olivat Sandiksen pulkkamäkilistalla, mutta virallista lähdettä pulkkamäestä ei löytynyt. MyHelsinki kertoo, että kaupunki ylläpitää vain Paloheinän pulkkamäkeä. Siksi sled-kenttää ei ole lisätty, ja kohteet on kuvattu palvelukartan kuntoporrastietojen perusteella. Kun kohteista tulee lisää tietoa, kannattaa harkita, ovatko ne riittävän lapsiystävällisiä."
+  ],
+  [
+   "hm1",
+   "Harakka: hel.fi:n mukaan saaren eteläkärki on suljettu 1.4.–15.8., palvelukartan mukaan 1.4.–10.8. Yhteysveneen hintaa ei tarkistettu (merenkavijat.fi). Merenkävijöiden sivun mukaan vene liikennöi huhti–lokakuussa."
+  ],
+  [
+   "hm1",
+   "Annantalon hinta: Linked Events -rajapinnan (api.hel.fi/linkedevents) mukaan Spektri-näyttely on maksuton, ja osa esityksistä maksaa 6–8 €."
+  ],
+  [
+   "hm1",
+   "Kauppakeskus Kaaren leikkihuoneen hintaa ei mainita lähteessä, joten hinnaksi on merkitty 'Tarkista hinta'. Kiipeilytelinettä ei mainita kauppakeskuksen sivulla, vain 'leikkivälineitä' 2. kerroksen aukiolla ja Lindexin vieressä."
+  ],
+  [
+   "hm1",
+   "Albertin olohuone ei löydy palvelukartan toimipistehausta. Koordinaatit on haettu palvelukartan osoiterajapinnasta (Albertinkatu 33). Pääsymaksua ei mainita, mutta kahvi on ilmaista ja toiminta ilman ilmoittautumista. Siksi price on 0."
+  ],
+  [
+   "hm1",
+   "Kalkkikallio sijaitsee Vantaalla (city: helsinki)."
+  ],
+  [
+   "hm1",
+   "Kanneltalo on luokiteltu kategoriaan library, koska samassa talossa on Kannelmäen kirjasto. Kohde on ensisijaisesti kulttuurikeskus."
+  ],
+  [
+   "hm2",
+   "Mustasaari: palvelukartan saariyksikkö (20735) sanoo 'Mustasaari on suljettu vuonna 2020' ja aukiolo 'ma–su suljettu', mutta operaattorin oma sivu mustasaarentoimintakeskus.fi kertoo, että kausi 2026 on päättynyt ja saari avautuu yleisölle jälleen ti 8.6.2027. Käytin operaattorin tietoa. Lautan hintaa ei löytynyt (price 'Tarkista hinta')."
+  ],
+  [
+   "hm2",
+   "MiG-21 -hävittäjä: kone on Verkkokauppa.comin Jätkäsaaren myymälän 7. kerroksen näköalatasanteella (palvelukartta 21196 mainitsee MiG-21BIS:n). Verkkokauppa.comin mukaan tasanne on auki myymälän aukioloaikoina lokakuun loppuun ja suljettu talven; avautumispäivää ei kerrota, joten season/open/hours jätetty pois. Hintaa ei mainita virallisissa lähteissä (price 'Tarkista hinta'). Palvelukartan myymälän aukioloajat: ma–pe 10–20, la 10–19, su 11–19."
+  ],
+  [
+   "hm2",
+   "Malmitalo: aukioloajat ristiriidassa. Malmitalo.fi: ma–to 8–20, pe 8–18, la 10–16, su suljettu. Palvelukartta: ma–to 8–20, pe 8–16, la–su 10–16. Käytin operaattorin sivua. Kategoria 'library', koska talossa toimii kirjasto (kulttuurikeskukselle ei ole omaa kategoriaa)."
+  ],
+  [
+   "hm2",
+   "Maunula-talo: kategoria 'library' (talossa Maunulan kirjasto). Aukioloajat palvelukartasta (talo auki kirjaston aukioloaikoina); hel.fi-sivulla ei aukioloaikoja, joulupoikkeuksia ei löytynyt. Talon kahvila Månsas Deli on suljettu remontin ajan."
+  ],
+  [
+   "hm2",
+   "Maunulan maja: hours on kahvilan aukiolo (maunulanulkoilumaja.fi, ma–su 11–18, joulupoikkeuksia ei listattu). Palvelukartan postinumero 00620, kahvilan sivulla 00680."
+  ],
+  [
+   "hm2",
+   "Nukketeatteri Sampo: aukioloajat ristiriidassa (palvelukartta: ti–pe 9.30–16.30 + esitysten yhteydessä; nukketeatterisampo.fi/yhteystiedot: lipunmyynti ti, to, pe 10–16, ke 12–18 ja tunti ennen esityksiä), joten hours jätetty pois. Näyttelyihin vapaa pääsy teatterin aukioloaikoina. Esityslippujen hinnat 9–20 € joulukuun 2026 ohjelmistosta. Kategoriaksi valittu 'museum' (nukkenäyttely); vaihtoehtoisesti 'sights'."
+  ],
+  [
+   "hm2",
+   "Mini-Tripla: hintaa ei mainita Mall of Triplan sivulla (price 'Tarkista hinta'), ikärajaa ei mainita (ages arvioitu leikkihuoneen sisällön mukaan). Koordinaatit palvelukartan Mall of Tripla -yksiköstä (60309)."
+  ],
+  [
+   "hm2",
+   "Malminkartanonhuippu: pulkkamäki- ja portaatieto MyHelsinkistä (ei hel.fi:n omaa pulkkamäkisivua). MyHelsinki-sivuilla ristiriitainen porrasmäärä (347 vs. 426), joten porrasmäärä jätetty pois. Uudistuksen rakentaminen alkaa vasta 2028. Koordinaatit ulkoilureitin yksiköstä (50936)."
+  ],
+  [
+   "hm2",
+   "Pirkkolan Plotti: hel.fi ei kerro kauden päivämääriä eikä hintaa (price 'Tarkista hinta'); kausi [6,8] perustuu mainintaan 'uimavalvonta kesäkaudella'. Kategoria 'beach' (hiekkapohjainen uimaplotti), vaihtoehtoisesti 'pool'."
+  ],
+  [
+   "hm2",
+   "Puotilan uimaranta: palvelukartan kuvaus sanoo rantapelastajien valvovan rantaa, mutta Lipas-lisätieto sanoo 'Ei uinninvalvontaa'; valvonta jätetty mainitsematta."
+  ],
+  [
+   "hm2",
+   "Patterimäki: koordinaatit ja osoite palvelukartan yksiköstä Leikkipaikka Patterimäki (26003); luonnonsuojelualueella ei ole omaa yksikköä. vihreatsylit.fi on Helsingin kaupungin sivusto (alatunniste '© 2026 Helsingin kaupunki')."
+  ],
+  [
+   "hm3",
+   "Seurasaari: yksi kohde (cat nature, ilmainen saari ympäri vuoden); ulkomuseo (14 €, alle 18 v. ilmaiseksi, auki 15.5.–15.9., seuraavaksi 15.5.2027) on mainittu blurbissa. Palvelukartassa on myös oma Seurasaaren ulkomuseo -yksikkö (54579), jos integraattori haluaa siitä erillisen kausikohteen."
+  ],
+  [
+   "hm3",
+   "Syötävä puisto: hel.fi:n mukaan toiminta on suunnattu pääasiassa 12–25-vuotiaille, ja puistoon voi tutustua 'aukioloaikoina', mutta aukioloaikoja ei ole julkaistu. Siksi kohteella ei ole hours- eikä always-kenttää. Kausi [6,8] perustuu siihen, että toiminta on kesäistä. Kohde on rajatapaus lapsisovellukseen."
+  ],
+  [
+   "hm3",
+   "TAHTO: palvelukartan nimi on 'Urheilun ja liikunnan kulttuurikeskus TAHTO'; nimeksi on käytetty museon omaa nimeä 'TAHTO-urheilumuseo'. Liikuntaseikkailu on suljettu 14.12.2026 huoltotöiden vuoksi."
+  ],
+  [
+   "hm3",
+   "Tekniikan museo: palvelukartan aukioloajat vastaavat museon sivua. Torstaisin on Maksa mitä haluat -päivä. Museo on suljettu 21.12.2026–1.1.2027. Kummituksen keksintökoje -näyttelyn ikäsuositusta ei ole ilmoitettu."
+  ],
+  [
+   "hm3",
+   "Taivaskallio: pulkkamäkitieto perustuu palvelukartan kuvaukseen (mäenlasku etenkin laskiaisena lumitilanteen salliessa, Käpylän Lions-klubin laskiaistapahtuma). Kaupungin pulkkamäkisivulta (hel.fi) ei löytynyt vahvistusta."
+  ],
+  [
+   "hm3",
+   "Talin perhepolku: palvelukartassa on kolme yksikköä (50992, 57372, 50022); kohde on yhdistetty yhdeksi, ja koordinaatit ovat yksiköstä 50992 (Ulvilantie 23)."
+  ],
+  [
+   "hm3",
+   "Tervasaari: kohteesta ei löytynyt omaa hel.fi-sivua (MyHelsinki estää automaattisen haun), joten tiedot ovat palvelukartan yksiköistä (leikkipaikka, yleisövessa, amfiteatteri, ulkokuntoilupaikka, koira-aitaus)."
+  ],
+  [
+   "hm3",
+   "Tuomarinkylän kartano: Sandis-listassa mainittu 'Hiihtoladut' ei löytynyt Tuomarinkartanon ulkoilualueen sivulta, joten latuja ei ole mainittu. animals: true perustuu alueen ratsastuskeskukseen ja talleihin."
+  ],
+  [
+   "hm3",
+   "Vanhankaupunginkoski: palvelukartan yksiköllä ei ole kuvausta. Tiedot ovat hel.fi:n Kuninkaankartanonsaaren kunnostusuutisesta (valmistumisarvio oli vuoden 2025 loppu) ja Tekniikan museon sivulta, jonka mukaan puistoremontti on yhä käynnissä."
+  ],
+  [
+   "hm3",
+   "Vuosaarenhuippu: palvelukartassa ei ole koko alueen yksikköä, joten koordinaatit ovat Pirjon polun yksiköstä (77919) Niinisaarentien pääsisäänkäynnin lähellä."
+  ],
+  [
+   "hm3",
+   "Villa Elfvik: kaupunki on espoo (Espoon puolella, vaikka se oli Helsinki-listassa). Kohde on luontopolku, ei luontotalo, kuten pyydettiin. Luontotalo on suljettu 12.10.2026–6.1.2027; polku on silti avoinna. Polun wc:tä ei ole mainittu."
+  ],
+  [
+   "hm3",
+   "Töölön kirjasto: wc ja lasten osasto eivät mainittu lähteissä, joten wc on false."
+  ],
+  [
+   "hp1",
+   "Etupelto, Hilleri ja Ida: listan huomautus 'vain talvinen luistelukenttä' ei pidä paikkaansa: kaikki kolme ovat toiminnassa olevia ohjattuja leikkipuistoja hel.fi:ssä, joten ne on kirjattu leikkipuistoiksi ja luistelukenttä on mainittu extras-kentässä. Hillerin ja Idan luistinrata tulee palvelukartan alayksiköistä."
+  ],
+  [
+   "hp1",
+   "Haruspuisto (hp1-8): ohjattu toiminta on määräaikaisesti suljettu 1.11.2023–31.12.2028, mutta hel.fi:n mukaan piha on asukkaiden käytössä. Siksi kohde on mukana ulkoleikkipaikkana. Varusteet ovat palvelukartan alayksiköistä. Jos pitkään suljetut kohteet halutaan pois kokonaan, poista tämä."
+  ],
+  [
+   "hp1",
+   "Isonneva: hel.fi:n sivun otsikko ja polku ovat muodossa 'Isoneva' (leikkipuisto-isoneva), mutta sähköposti ja palvelukartta käyttävät muotoa Isonneva. Nimeksi on kirjattu 'Leikkipuisto Isonneva'. Palvelukartalla ei ole leikkipuistoyksikköä, joten koordinaatit ovat yksiköstä 'Leikkipaikka Isonneva' (33469). Hel.fi:n aukioloaika on 'ma–pe 9–17, la suljettu' (sunnuntai puuttuu)."
+  ],
+  [
+   "hp1",
+   "Iso-Antti: Sandis-listan vaijeriliukua ei mainita hel.fi:ssä eikä palvelukartalla, joten sitä ei ole kirjattu."
+  ],
+  [
+   "hp1",
+   "Leikkipuistojen ohjatun toiminnan ajat (ma–pe 9–17) ja joululoman poikkeukset ovat blurbissa, ei hours-kentässä, koska kohteet on merkitty always: true. Etupelto, Hilleri, Intia ja Iso-Antti eivät ilmoita joululoman aikoja. Kesannon sivulla sulku 21.12.2026–6.1.2027 on ilmoitettu ilman tarkennusta."
+  ],
+  [
+   "hp1",
+   "Leikkipaikat (Eugen Schaumanin puisto, Sähköttäjänpuisto, Telakanpuistikko) ovat ohjaamattomia leikkipaikkoja, joilla ei ole kuvausta millään virallisella sivulla, joten blurbit ovat lyhyitä eikä varusteita ole lueteltu. Web-linkki on palvelukartan yksikkösivu."
+  ],
+  [
+   "hp1",
+   "Stroller on false kaikissa kohteissa, koska lähteet eivät mainitse esteettömyyttä lastenvaunuille. wc on true vain Kankarepuistossa, jonka sivu mainitsee wc-tilat."
+  ],
+  [
+   "hp2",
+   "Monessa erässä oli huomautus 'vain leikkipuiston talvinen luistelukenttä, ei leikkipuistoa' (Kurkimäki, Kurranummi, Lahnalahti, Lampi, Linnunrata, Munkki, Mustakivi, Mäkitorppa, Nuoli, Orava). Tein silti jokaisesta leikkipuistokohteen (cat playground), koska kyseessä on sama paikka. Luistelukenttä on lisätty extras-kenttään vain, jos palvelukartassa on oma luistelukenttäyksikkö tai hel.fi mainitsee sen: Kurranummi, Lampi, Linnunrata, Munkki, Mustakivi, Mäkitorppa, Nuoli ja Orava. Lahnalahdelle ja Kurkimäelle ei löytynyt luistelukenttää mistään lähteestä."
+  ],
+  [
+   "hp2",
+   "Leikkipuisto Kurkimäki ei ole enää ohjattu leikkipuisto: palvelukartassa se on 'Leikkipaikka Kurkimäki' (yksikkö 75959), eikä sillä ole omaa hel.fi-sivua (osoite palauttaa 403). Siksi web osoittaa palvelukartan yksikkösivulle. Ainoa varmistettu varuste on kahluuallas (yksikkö 23360)."
+  ],
+  [
+   "hp2",
+   "Leikkipuisto Loru on sisätila Oodin 3. kerroksessa, ei ulkoleikkipuisto, joten se on luokassa cat indoor, sillä on hours-kenttä eikä always-kenttää. 'Lorun kiipeilyteline' on yhdistetty Loruun."
+  ],
+  [
+   "hp2",
+   "Leikkipuistoissa sisätilojen ja ohjatun toiminnan aukiolot on kirjoitettu blurbiin, ei hours-kenttään, ja niillä on always: true. Joululoman poikkeukset ovat hel.fin puistokohtaisilta sivuilta. Mustakivelle, Mäkitorpalle ja Roihuvuorelle ei ollut joululomatietoa."
+  ],
+  [
+   "hp2",
+   "Lohikäärmepuiston aukioloksi palvelukartassa ja hel.fissä on merkitty 'ma–su 9–17', mikä poikkeaa muista puistoista (ma–pe). Se on kirjattu lähteen mukaan."
+  ],
+  [
+   "hp2",
+   "Nuolelle ja Maatullille ei ole palvelukartassa aukiolokenttää. Nuolen arkiaukiolo 9–17 on hel.fin tekstistä, Maatullin sisätilojen aika 9–12 samoin."
+  ],
+  [
+   "hp2",
+   "Sandis-lista mainitsee vaijeriliu'un Lohikäärmepuistossa ja Myllynsiivessä. Kumpikaan virallinen lähde ei mainitse sitä, joten tieto on jätetty pois. Maatullin hel.fi-sivu mainitsee vaijerikeinun."
+  ],
+  [
+   "hp2",
+   "Myllynsiipi toimii väistötiloissa (Yläkivenrinne 6), koska vanhan rakennuksen purku alkaa arviolta syksyllä 2026 ja piha peruskorjataan. On epäselvää, mikä osa vanhasta pihasta on käytössä. Koordinaatit ovat palvelukartan pääyksiköstä."
+  ],
+  [
+   "hp2",
+   "Lammen koordinaatit ovat piha-alueen (Lampipolku, luistelukenttäyksikkö 40396) ja Lehdokin leikkipihan yksiköstä 80964, eivät sisätilojen osoitteesta."
+  ],
+  [
+   "hp2",
+   "stroller: true on merkitty, kun hel.fi kertoo leikkipuiston olevan esteetön tai liukumäen lähelle pääsevän pyörätuolilla. wc: true on merkitty, kun hel.fin esteettömyystiedot mainitsevat wc:n leikkipuistorakennuksessa."
+  ],
+  [
+   "hp3",
+   "Leikkipuisto Salpausselkä: palvelukartassa ei ole tämännimistä leikkipuistoa, vain 'Kahluuallas, Leikkipuisto Salpausselkä' osoitteessa Salpausseläntie 1. Samassa osoitteessa on Leikkipuisto Pihlajisto (unit 290, Salpausseläntie 1 A), joten kohde kirjattiin nimellä Leikkipuisto Pihlajisto (hp3-2). Tarkista ettei Pihlajisto ole jo toisessa erässä."
+  ],
+  [
+   "hp3",
+   "Leikkipuistojen pihat ovat aina käytössä (always: true); ohjatun toiminnan ajat ma–pe 9–17 ovat blurbissa. wc ja stroller false, koska lähteet eivät mainitse niitä (palvelukartan esteettömyystiedot pääosin punaisia)."
+  ],
+  [
+   "hp3",
+   "Leikkipuisto Viirillä oli kesäsulku 1.6.–11.8.2026, joka on jo ohi."
+  ],
+  [
+   "hp3",
+   "hp3-11–hp3-16 ovat leikkipuistoja (ei luistelukenttiä). '⛸️ Luistelukenttä talvella' lisätty vain, kun palvelukartan luistelukenttäyksikön kuvaus mainitsee talviluistinradan (Rusthollari 47848, Trumpetti 42054, Tullinpuomi 40839, Ulvila 42191, Viiri 39986); Tuorinniemen yksikön kuvaus ei mainitse luistinrataa, joten se jätettiin pois. Trumpetin ja Tullinpuomin hel.fi-kuvauksissa ei ole varusteluetteloa, joten niiden blurbit ovat yleisiä."
+  ],
+  [
+   "pk1",
+   "Glims: lähdelistan huomautuksen mukaisesti kohde on vain 4H-kotieläinpiha, ei talomuseo. Koordinaatit Talomuseo Glimsin palvelukarttayksiköstä (Glimsintie 1), koska pks4h.fi sijoittaa pihan museon alueelle. Hinta 0: Espoon tiedotteen mukaan eläimiä sai katsoa aidan takaa 'kuten ennenkin' ilman mainittua maksua; ilmoittautumisen vaativat eläinpäivät maksoivat 0–12 €. Kesän 2027 aukioloa ei ole vielä julkaistu."
+  ],
+  [
+   "pk1",
+   "Glims ja Kormuniitty: eläimet ovat paikalla vain kesällä, joten näille asetettiin season ja open.tone 'closed' (Kormuniitty [6,10], laidunkausi 'alkukesästä lokakuun alkupuolelle')."
+  ],
+  [
+   "pk1",
+   "Kuusiluoto: saareen pääsee ympäri vuoden pitkospuita pitkin, joten seasonia ei asetettu; lampaat ovat siellä vain kesäisin (mainittu blurbissa). Koordinaatit palvelukarttayksiköstä 68795."
+  ],
+  [
+   "pk1",
+   "Kirkkonummi on espoo-ryhmässä (city: espoo). Hinnat Kirkkonummen kunnan hinnastosta: aikuinen 7,10 €, 5–16-v. 3,60 €, 0–4-v. 0 €, perhelippu 2+2 18,40 €. Liukumäkeä ei mainita. Kunta mainitsee myös tunnelmauinnit 8.12.2026–3.1.2027, mutta kellonaikoja ei kerrota."
+  ],
+  [
+   "pk1",
+   "Kumpulan maauimala: hinnat (6 € / 3,30 €, alle 7 v. ilmaiseksi) ovat palvelukartan hintatiedosta, jonka kausikorttirivit viittaavat vielä kauteen 2025. liikunta.hel.fi-hinnasto ei latautunut (JS-sivu). Aukiolo 2026: 25.5.–21.8.2026 palvelukartan mukaan."
+  ],
+  [
+   "pk1",
+   "Arabianrannan kirjasto: kuvaus kirjastot.fi-hakemistosta (Helmet-kirjastojen oma tieto) ja palvelukartasta. Joulun ja loppiaisen 21.12.2026–10.1.2027 aukiolo vaihtelee kolmen viikon kierrossa, joten hours-kenttään merkittiin vain normaalit ajat ja maininta poikkeusjaksosta. Wc:tä ei mainita."
+  ],
+  [
+   "pk1",
+   "Ateneum on suljettu tänään 6.12. (itsenäisyyspäivä)."
+  ],
+  [
+   "pk1",
+   "Kruunuvuorenlampi: palvelukartassa vain hallinnollinen alue (luonnonsuojelualue 250698), ei yksikköä. Koordinaatit 60.1726, 25.0149 ovat alueen rajan pisteiden keskiarvo. Osoite (Hopeakaivoksentie 34) hel.fi:n Saapuminen-osiosta."
+  ],
+  [
+   "pk1",
+   "Uimarannat (Iso Kallahti, Kallahdenniemi, Kivinokka, Laajasalo): kauden kuukausia ei kerrota palvelukartassa; [6,8] asetettiin sovelluksen uimarantakäytännön mukaan. Valvonta rantapelastajien kautta uimakaudella."
+  ],
+  [
+   "pk1",
+   "Kivinokan uimaranta on erillinen kohde; erää ei tarvinnut yhdistää (muita Kivinokan kohteita ei ollut tässä erässä)."
+  ],
+  [
+   "pk2",
+   "Kunnat: Porthaninpuistikko, Rikun puisto, Leo's Roihupelto, Marjaniemi, Pikkukoski, Pirkkola = Helsinki; Leppävaaran Angry Birds -puisto ja Punaisen sulan salaisuus (Haltia) = Espoo; Meiko = Kirkkonummi (city espoo); Leppäkorpi = Vantaa; Myllykoski = Nurmijärvi; Pilvijärvi = Sipoo (ei Kirkkonummen Pilvijärventie); Sarvikallio = Tuusula."
+  ],
+  [
+   "pk2",
+   "Lemmenlaakso on Järvenpäässä ja Salmen ulkoilualue Vihdissä (Helsingin kaupungin ulkoilualue). Kumpikaan kunta ei ole briefin city-listalla; asetettu city 'helsinki' lähialueena. Poista, jos Järvenpää/Vihti eivät kuulu sovellukseen."
+  ],
+  [
+   "pk2",
+   "'Leppäkorven maauimala' ei ole maauimala: kyseessä on Vantaan Leppäkorven uimaranta hiekkakuopalla (Kontiotie 1). Kirjattu uimarannaksi."
+  ],
+  [
+   "pk2",
+   "Pilvijärvi: luontopolku ja uimaranta ovat samassa lähtöpisteessä (Pilvijärventie 70), mutta ne ovat erillisiä kohteita (eri listat), joten ne ovat kaksi itemiä samoilla koordinaateilla (palvelukartan osoitehaku)."
+  ],
+  [
+   "pk2",
+   "Leppävaaran Angry Birds -puisto: palvelukartassa kaksi yksikköä (aktiviteettipuisto 46348 ja leikkipaikka 57265) samassa osoitteessa; yhdistetty yhdeksi itemiksi."
+  ],
+  [
+   "pk2",
+   "Leo's Roihupelto: hintoja ei ole sivulla (vain varauspalvelussa) -> 'Tarkista hinta'. Aukioloajat näkyvät sivulla vain päiväkohtaisina (esim. 6.12. 9–20, 7.–11.12. 10–20, 12.–13.12. 9–20), ja sama sivu näytti samalla 'Suljettu, avautuu 10:00', joten hours jätetty pois. Ikäsuositusta, wc:tä ja vauvanhoitotiloja ei sivulla mainittu."
+  ],
+  [
+   "pk2",
+   "Pirkkolan uimahalli: hinnat ja aukioloajat palvelukartan Helsingin liikuntapalveluiden tiedoista (yksikkö 40774). Halli on suljettu tänään 6.12.2026 (itsenäisyyspäivä)."
+  ],
+  [
+   "pk2",
+   "Myllykoski: Nurmijärven PDF-dokumentteja ei saatu luettua tekstinä; faktat (paikallisesti merkittävä virkistysalue, n. 2 km Koskikara-luontopolku, nuotiopaikat, Siippoontie 771, pysäköinti Siippoontien pohjoispuolella) ovat hakutulosten otteista näistä nurmijarvi.fi-dokumenteista. Vanhempi esite mainitsee polun pituudeksi n. 1,5 km. Tarkista ennen julkaisua."
+  ],
+  [
+   "pk2",
+   "Koordinaatit: Nominatim palautti estovastauksen (HTTP 629), joten Järvenpää-, Nurmijärvi-, Sipoo- ja Tuusula-kohteiden koordinaatit ovat palvelukartan osoitehausta (api.hel.fi servicemap, type=address): Skogsterintie 1, Siippoontie 771, Pilvijärventie 70, Sarvikalliontie 35. Punaisen sulan salaisuus käyttää Haltian palvelukarttakoordinaatteja (polku alkaa Haltian tapahtumakentältä). Salmi = palvelukartan yksikkö 50897."
+  ],
+  [
+   "pk2",
+   "Porthaninpuistikon ja Rikun puiston leikkipaikoista palvelukartassa ei ole kuvausta eikä varustelistaa; Sandis-listan vaijeriliukua ei voitu varmistaa, joten sitä ei mainita."
+  ],
+  [
+   "pk2",
+   "Pikkukosken ja Marjaniemen uimarannoilla ei ole palvelukartassa omaa hel.fi-sivua; web osoittaa palvelukarttaan."
+  ],
+  [
+   "pk3",
+   "Kunnat: Zippy, Siimespolku, Skata, Strömberginpuisto, Särkkäniemi, Tapaninvainio ja Vuosaari ovat Helsingissä; Soltorp, Vantaankoski ja Vetokannas Vantaalla; Sääksi Nurmijärvellä; Storträsk Sipoonkorvessa (luontoon.fi: kunnat 91/92 eli Helsinki/Vantaa) → city 'helsinki'. Siikajärvi, Westendin alpit ja Westendin uimaranta ovat Espoossa; Tampaja Kirkkonummella → 'espoo'."
+  ],
+  [
+   "pk3",
+   "Storträsk on monitulkintainen. Kirkkonummen Evitskogissa on myös Storträskin uimaranta (Storträskintie 30, palvelukartta 65034, 60.1918/24.3404). Koska kohde oli Luontokohteet-listalla, valitsin Sipoonkorven kansallispuiston Storträskin. Palvelukartassa sille ei ole yksikköä, joten koordinaatit (järven pää) ja reitin pituus 2,2 km ovat luontoon.fi:n reittidatasta. stroller=true perustuu luontoon.fi:n luokitukseen 'vaativa esteetön reitti' (leveä sorapintainen, pyörätuolille suositellaan avustajaa); lastenrattaita ei mainita erikseen."
+  ],
+  [
+   "pk3",
+   "Soltorp: luonnonsuojelualue (palvelukartta 74351) ja lasten luontopolku (74353) on yhdistetty yhdeksi kohteeksi (lasten luontopolku)."
+  ],
+  [
+   "pk3",
+   "Vaakkoi: hel.fi sijoittaa ulkoilualueen Espooseen (Saarijärventie 1, 02980 Espoo), mutta palvelukartassa Saarijärven uimapaikka (40936) on merkitty Vihtiin. Kohde on yksi yhdistetty nature-kohde, city 'espoo'. Koordinaatit ovat Espoon yksiköstä 45569."
+  ],
+  [
+   "pk3",
+   "Vuosaaren uimahallia ylläpitää Helsingin kaupungin omistama Urheiluhallit Oy. Hinnat ovat Urheiluhallien uinnin hinnastosta (Vuosaaren hinnat: aikuinen 6,50 €, lapsi 3,70 €), ei hel.fi:stä. Talo on remontissa 4.5.2026–24.1.2027: allasalue 1 lasten altaineen avautuu 25.1.2027, jolloin aukioloajat muuttuvat. Wc:tä ja vauvanhoitotilaa ei mainita lähteessä, joten wc=false."
+  ],
+  [
+   "pk3",
+   "Seikkailupuisto Zippy: kausi 2026 on päättynyt ja avautuu 'huhti-/toukokuun vaihteessa 2027'. Päättymiskuukautta ei ilmoiteta; season [5,10] perustuu siihen, että ryhmille ollaan auki touko–lokakuussa. Yleisiä aukioloaikoja ei ole julkaistu, joten hours puuttuu. Palvelukartan nimi on 'Seikkailupuisto Zippy / Köysikiipeilyrata'."
+  ],
+  [
+   "pk3",
+   "Skata: pks4h.fi:ssä ei ole hintoja eikä aukioloja. Kesäkauden aukiolo (ti, to 17–18) on palvelukartasta; pks4h.fi:n mukaan kausi 2026 on päättynyt ja eläimet ovat talvikodeissaan."
+  ],
+  [
+   "pk3",
+   "Vantaankosken luontopolku: faktat ovat vantaa.fi-artikkelista 28.5.2024, joka on merkitty yli 2 vuotta vanhaksi. Koordinaatit ovat Vantaankosken opastuspisteestä (palvelukartta 56456, sama osoite Kuninkaantie 28)."
+  ],
+  [
+   "pk3",
+   "Westendin alpit: palvelukartassa ei ole pulkkamäkeä, joten koordinaatteina on Westendin kuntoportaat (57092), joiden Visit Espoo kertoo ympäröivän mäkeä. Visit Espoo sanoo sijainnin olevan 'Westendinkatu'-kadulla; alueen nimenä on käytetty palvelukartan 'Westendin linnake -puisto'."
+  ],
+  [
+   "pk3",
+   "Särkkäniemen luonnonsuojelualue: koordinaatit ovat Uutelan kodasta (palvelukartta 69100). Skatan kotieläinpiha on samalla niemellä, mutta se on oma kohteensa."
+  ],
+  [
+   "pk3",
+   "Sääksin uimaranta: palvelukartassa ei ole Nurmijärven kohteita, joten koordinaatit ovat Nominatimista (OSM beach, Sääksjärventie 30)."
+  ],
+  [
+   "pk3",
+   "Strömberginpuisto: palvelukartan www-linkki osoittaa vihreatsylit.fi-sivulle, joka ei ole virallinen, joten web on palvelukartan yksikkösivu. Leikkipuisto Strömberg (palvelukartta 332) mainitaan blurbissa eikä sitä ole tehty omaksi kohteeksi."
+  ],
+  [
+   "tku",
+   "Aurajokiranta on laaja alue ilman omaa virallista sivua. Tein siitä yhden kohteen Förin ympärille (maksuton kaupunkilautta, turku.fi/fori); koordinaatit ovat Förin laiturilta. Laiturin osoitteet: Tervahovinkatu ja Wechterinkuja."
+  ],
+  [
+   "tku",
+   "Funi on listattu nimellä Kakolan funikulaari (Funi); turku.fi käyttää nimeä Rinnehissi Funikulaari."
+  ],
+  [
+   "tku",
+   "Luolavuoren ulkoilualue koottiin kolmesta turku.fi/suomi.fi-toimipaikasta: pulkkamäki, Luolavuori–Ispoinen-kuntorata ja kuntoportaat. Koordinaatit ovat Luolavuorenpolulta (pulkkamäen osoite). Erillistä luontopolkua ei löytynyt."
+  ],
+  [
+   "tku",
+   "Luostarinmäki on auki vain osan vuotta; seuraava kausi alkaa 8.12.2026. Vuoden 2027 aukioloaikoja ei ole julkaistu, joten closedUntil koskee vain joulukauden alkua."
+  ],
+  [
+   "tku",
+   "JukuParkin aukioloaikasivu (jukupark.fi/turku/aukioloajat/) näytti kesätyösivun, joten hours puuttuu. Kausi 10.6.–10.8.2027 on etusivulta. Lapsilla ei ole erillistä hintaa (päivälippu 29 €, alle 4-vuotiaat ilmaiseksi). Perhelipun kokoonpanoksi kerrotaan vain '4 henkilöä', joten fam-kenttä jäi pois."
+  ],
+  [
+   "tku",
+   "Kupittaan ja Samppalinnan maauimalat: vuoden 2027 kausipäiviä ei ole julkaistu, joten hours kertoo kesän 2026 pääkauden ajat. Samppalinnan kausi 2026 oli 13.5.–1.11. (uutisessa alun perin 18.10. asti, jatkettiin 1.11. asti lyhennetyin ajoin). Kupittaan kausi oli 5.6.–13.9.2026. Hinnat ovat yhteisestä liikuntapalveluiden hinnastosta; 4–16-vuotiaat maksavat alennushinnan."
+  ],
+  [
+   "tku",
+   "Biologisen museon perhelippu on 16 €, mutta sivu ei kerro sen kokoonpanoa, joten fam-kenttä jäi pois."
+  ],
+  [
+   "tku",
+   "Mannerheiminpuistolla ja Naulatehtaanpuistolla ei ole omaa turku.fi-sivua. Mannerheiminpuiston tiedot ovat Turun kaupungin suomi.fi-palvelupistekuvauksesta (Mannerheimin kenttä). Naulatehtaanpuiston leikkivälineistä ei löytynyt virallista tietoa; ainoa lähde on ulkoleikkikerhon sivu."
+  ],
+  [
+   "tku",
+   "Nominatim esti hetkeksi kyselyt (virhe 629), mutta kaikki koordinaatit saatiin lopulta Nominatimista."
+  ],
+  [
+   "tre",
+   "Emil Aaltosen puisto: yhdistetty puisto ja sen leikkipaikka yhdeksi kohteeksi (tre-1). Leikkipaikka peruskorjattiin syksyllä 2026 ja valmistui 4.12.2026; keväällä tehdään vielä pieniä viimeistelytöitä."
+  ],
+  [
+   "tre",
+   "Ransupuisto on Pirkkalassa (Suupankuja 3–5), ei Tampereella. Käytetty city: \"tampere\" lähialueena. Lähde Visit Tampere (DataHub, yrityksen/kunnan itse syöttämä tieto); pirkkala.fi-sivua ei tarkistettu."
+  ],
+  [
+   "tre",
+   "Työväenmuseo Werstas: werstas.fi ei vastannut (aikakatkaisu curlilla ja WebFetchillä), joten aukioloajat puuttuvat. Tiedot Visit Tampereen DataHub-kuvauksesta (maksuton, Vekara-leikkikauppa, esteetön). Aukioloajat kannattaa lisätä werstas.fi:stä."
+  ],
+  [
+   "tre",
+   "Irti Maasta ja Luolaseikkailu ovat samassa kauppakeskuksessa (Tullintori) ja saman konsernin kohteita; aukioloajat ovat sivuilla identtiset. Koordinaatit Tullintorin mukaan (Nominatim), joten molemmilla on sama piste."
+  ],
+  [
+   "tre",
+   "Flowpark Varala: kausi 2026 oli 2.5.–27.9.; kauden 2027 yleisöaukioloa ei ole vielä julkaistu (ryhmille 1.4.2027 alkaen). Kesä-elokuun tarkat ajat: 1.6.–21.6. ti–pe 12–19, la 11–19, su 12–18; 22.6.–9.8. ma–la 11–19, su 12–18. Lasten matalasta radasta (alle 120 cm) ei ole Varala-kohtaista mainintaa, ikähaarukka [4,10] on arvio pituusrajattomien ratojen perusteella. wc: true perustuu opiston pukutiloihin ja suihkuihin."
+  ],
+  [
+   "tre",
+   "Poliisimuseo on nykyään Hervannassa (Vaajakatu 2), ei Vapriikissa. Museo on joulutauolla 14.12.2026–17.1.2027, eli se on auki enää viikon tästä päivästä; closedUntil voisi olla 2027-01-17 tauon ajan."
+  ],
+  [
+   "tre",
+   "Liikennepuisto: ohjattu toiminta vain kesällä (2026: 2.6.–1.8. ti–la 10–17), mutta liikennevalot ovat päällä päivittäin 7–22 ja puistossa voi harjoitella muulloinkin, siksi always: true ilman seasonia."
+  ],
+  [
+   "tre",
+   "Pikku Kakkosen leikkipuisto peruskorjataan vuonna 2027; aikataulua tai sulkemisaikaa ei ole vielä kerrottu."
+  ],
+  [
+   "tre",
+   "Vakoilumuseo: alle 6-vuotiaiden hintaa ei kerrota, joten fee.free puuttuu."
+  ],
+  [
+   "tre",
+   "Luonnontieteellistä museota ei ollut tässä erässä, joten sitä ei tarvinnut ohittaa."
+  ]
+ ],
+ "problems": [],
+ "added": [
+  [
+   "hm1-1",
+   "Alakivenpuisto"
+  ],
+  [
+   "hm1-2",
+   "Albertin olohuone"
+  ],
+  [
+   "hm1-3",
+   "Alppikylänhuippu"
+  ],
+  [
+   "hm1-4",
+   "Amos Rex"
+  ],
+  [
+   "hm1-5",
+   "Amos Rexin kummut, Lasipalatsin aukio"
+  ],
+  [
+   "hm1-6",
+   "Annalan huvila ja puisto"
+  ],
+  [
+   "hm1-7",
+   "Annantalo"
+  ],
+  [
+   "hm1-8",
+   "Aurinkolahden uimaranta"
+  ],
+  [
+   "hm1-9",
+   "Fastholman lintutorni"
+  ],
+  [
+   "hm1-10",
+   "Haagan Alppiruusupuisto"
+  ],
+  [
+   "hm1-11",
+   "Harakan luontokeskus"
+  ],
+  [
+   "hm1-12",
+   "Kalkkikallion luonnonsuojelualue"
+  ],
+  [
+   "hm1-13",
+   "Kanneltalo"
+  ],
+  [
+   "hm1-14",
+   "Lauttasaaren uimaranta (Kasinonranta)"
+  ],
+  [
+   "hm1-15",
+   "Kauppakeskus Kaari, lastenhoito- ja leikkihuone"
+  ],
+  [
+   "hm1-16",
+   "Linnunlaulun silta"
+  ],
+  [
+   "hm2-1",
+   "Longinojan luontopolku"
+  ],
+  [
+   "hm2-2",
+   "Malminkartanonhuippu"
+  ],
+  [
+   "hm2-3",
+   "Malmitalo"
+  ],
+  [
+   "hm2-4",
+   "Maunulan maja (Maunulan ulkoilumaja)"
+  ],
+  [
+   "hm2-5",
+   "Maunula-talo"
+  ],
+  [
+   "hm2-6",
+   "MiG-21BIS-hävittäjä Verkkokauppa.comin näköalatasanteella"
+  ],
+  [
+   "hm2-7",
+   "Mini-Tripla"
+  ],
+  [
+   "hm2-8",
+   "Munkkiniemen uimaranta"
+  ],
+  [
+   "hm2-9",
+   "Mustasaari"
+  ],
+  [
+   "hm2-10",
+   "Mustikkamaan uimaranta"
+  ],
+  [
+   "hm2-11",
+   "Nukketeatteri Sampo"
+  ],
+  [
+   "hm2-12",
+   "Nykytaiteen museo Kiasma"
+  ],
+  [
+   "hm2-13",
+   "Patterimäki"
+  ],
+  [
+   "hm2-14",
+   "Pihlajamäen hiidenkirnut"
+  ],
+  [
+   "hm2-15",
+   "Pirkkolan Plotti"
+  ],
+  [
+   "hm2-16",
+   "Puotilan uimaranta"
+  ],
+  [
+   "hm2-17",
+   "Roihuvuoren kirsikkapuisto"
+  ],
+  [
+   "hm3-1",
+   "Seurasaari"
+  ],
+  [
+   "hm3-2",
+   "Syötävä puisto"
+  ],
+  [
+   "hm3-3",
+   "TAHTO-urheilumuseo"
+  ],
+  [
+   "hm3-4",
+   "Taivaskallio"
+  ],
+  [
+   "hm3-5",
+   "Talin esteetön perhepolku"
+  ],
+  [
+   "hm3-6",
+   "Tekniikan museo"
+  ],
+  [
+   "hm3-7",
+   "Tervasaari"
+  ],
+  [
+   "hm3-8",
+   "Tuomarinkylän kartano ja Tuomarinkartanon ulkoilualue"
+  ],
+  [
+   "hm3-9",
+   "Tuorinniemen uimaranta"
+  ],
+  [
+   "hm3-10",
+   "Töölön kirjasto"
+  ],
+  [
+   "hm3-11",
+   "Vanhankaupunginkoski"
+  ],
+  [
+   "hm3-12",
+   "Veijarivuoren uimaranta"
+  ],
+  [
+   "hm3-13",
+   "Vuosaarenhuippu"
+  ],
+  [
+   "hp1-1",
+   "Leikkipuisto Etupelto"
+  ],
+  [
+   "hp1-2",
+   "Leikkipaikka Eugen Schaumanin puisto"
+  ],
+  [
+   "hp1-3",
+   "Leikkipaikka Sähköttäjänpuisto"
+  ],
+  [
+   "hp1-4",
+   "Leikkipaikka Telakanpuistikko"
+  ],
+  [
+   "hp1-5",
+   "Leikkipuisto Arabia"
+  ],
+  [
+   "hp1-6",
+   "Leikkipuisto Brahe"
+  ],
+  [
+   "hp1-7",
+   "Leikkipuisto Filpus"
+  ],
+  [
+   "hp1-8",
+   "Leikkipuisto Haruspuisto"
+  ],
+  [
+   "hp1-9",
+   "Leikkipuisto Hilleri"
+  ],
+  [
+   "hp1-10",
+   "Leikkipuisto Ida"
+  ],
+  [
+   "hp1-11",
+   "Leikkipuisto Intia"
+  ],
+  [
+   "hp1-12",
+   "Leikkipuisto Iso-Antti"
+  ],
+  [
+   "hp1-13",
+   "Leikkipuisto Isonneva"
+  ],
+  [
+   "hp1-14",
+   "Leikkipuisto Kankarepuisto"
+  ],
+  [
+   "hp1-15",
+   "Leikkipuisto Kannelmäki"
+  ],
+  [
+   "hp1-16",
+   "Leikkipuisto Kesanto"
+  ],
+  [
+   "hp1-17",
+   "Leikkipuisto Kiikku"
+  ],
+  [
+   "hp1-18",
+   "Leikkipuisto Kiiltotähti"
+  ],
+  [
+   "hp1-19",
+   "Leikkipuisto Kimmo"
+  ],
+  [
+   "hp1-20",
+   "Leikkipuisto Kipinäpuisto"
+  ],
+  [
+   "hp2-1",
+   "Leikkipuisto Kotinummi"
+  ],
+  [
+   "hp2-2",
+   "Leikkipuisto Kurranummi"
+  ],
+  [
+   "hp2-3",
+   "Leikkipuisto Lahnalahti"
+  ],
+  [
+   "hp2-4",
+   "Leikkipuisto Lampi"
+  ],
+  [
+   "hp2-5",
+   "Leikkipuisto Laurinniitty"
+  ],
+  [
+   "hp2-6",
+   "Leikkipuisto Lehdokki"
+  ],
+  [
+   "hp2-7",
+   "Leikkipuisto Linnunrata"
+  ],
+  [
+   "hp2-8",
+   "Leikkipuisto Lohikäärmepuisto"
+  ],
+  [
+   "hp2-9",
+   "Leikkipuisto Maasälpä"
+  ],
+  [
+   "hp2-10",
+   "Leikkipuisto Maatulli"
+  ],
+  [
+   "hp2-11",
+   "Leikkipuisto Munkki"
+  ],
+  [
+   "hp2-12",
+   "Leikkipuisto Mustakivi"
+  ],
+  [
+   "hp2-13",
+   "Leikkipuisto Myllynsiipi"
+  ],
+  [
+   "hp2-14",
+   "Leikkipuisto Mäkitorppa"
+  ],
+  [
+   "hp2-15",
+   "Leikkipuisto Nuoli"
+  ],
+  [
+   "hp2-16",
+   "Leikkipuisto Nurkka"
+  ],
+  [
+   "hp2-17",
+   "Leikkipuisto Orava"
+  ],
+  [
+   "hp2-18",
+   "Leikkipuisto Roihuvuori"
+  ],
+  [
+   "hp2-19",
+   "Leikkipuisto Loru"
+  ],
+  [
+   "hp2-20",
+   "Leikkipaikka Kurkimäki"
+  ],
+  [
+   "hp3-1",
+   "Leikkipuisto Rudolf"
+  ],
+  [
+   "hp3-2",
+   "Leikkipuisto Pihlajisto"
+  ],
+  [
+   "hp3-3",
+   "Leikkipuisto Santahamina"
+  ],
+  [
+   "hp3-4",
+   "Leikkipuisto Seppä"
+  ],
+  [
+   "hp3-5",
+   "Leikkipuisto Strömberg"
+  ],
+  [
+   "hp3-6",
+   "Leikkipuisto Taivallahti"
+  ],
+  [
+   "hp3-7",
+   "Leikkipuisto Viikkari"
+  ],
+  [
+   "hp3-8",
+   "Leikkipuisto Vähätupa"
+  ],
+  [
+   "hp3-9",
+   "Leikkipuisto Torpparinmäki"
+  ],
+  [
+   "hp3-10",
+   "Perhetalo Kajuutta"
+  ],
+  [
+   "hp3-11",
+   "Leikkipuisto Rusthollari"
+  ],
+  [
+   "hp3-12",
+   "Leikkipuisto Trumpetti"
+  ],
+  [
+   "hp3-13",
+   "Leikkipuisto Tullinpuomi"
+  ],
+  [
+   "hp3-14",
+   "Leikkipuisto Tuorinniemi"
+  ],
+  [
+   "hp3-15",
+   "Leikkipuisto Ulvila"
+  ],
+  [
+   "hp3-16",
+   "Leikkipuisto Viiri"
+  ],
+  [
+   "pk1-2",
+   "Leikkipaikka Bäckbynpuisto"
+  ],
+  [
+   "pk1-3",
+   "Leikkipaikka Sinirikonpuisto"
+  ],
+  [
+   "pk1-4",
+   "Leikkipaikka Varistonniitty"
+  ],
+  [
+   "pk1-5",
+   "Leikkipaikka Viertolanranta"
+  ],
+  [
+   "pk1-6",
+   "Arabianrannan kirjasto"
+  ],
+  [
+   "pk1-7",
+   "Ateneumin taidemuseo"
+  ],
+  [
+   "pk1-8",
+   "Ison Kallahden uimaranta"
+  ],
+  [
+   "pk1-9",
+   "Kallahdenniemen uimaranta"
+  ],
+  [
+   "pk1-11",
+   "Kivinokan uimaranta"
+  ],
+  [
+   "pk1-12",
+   "Kontulan kelkkapuisto"
+  ],
+  [
+   "pk1-13",
+   "Kormuniityn lammasaitaus"
+  ],
+  [
+   "pk1-15",
+   "Kumpulan maauimala"
+  ],
+  [
+   "pk1-16",
+   "Kuusiluoto"
+  ],
+  [
+   "pk1-17",
+   "Laajasalon uimaranta"
+  ],
+  [
+   "pk2-1",
+   "Leikkipaikka Porthaninpuistikko"
+  ],
+  [
+   "pk2-2",
+   "Leikkipaikka Rikun puisto"
+  ],
+  [
+   "pk2-3",
+   "Lemmenlaakson lehdon luonnonsuojelualue"
+  ],
+  [
+   "pk2-4",
+   "Leo's Helsinki, Roihupelto"
+  ],
+  [
+   "pk2-5",
+   "Leppäkorven uimaranta"
+  ],
+  [
+   "pk2-6",
+   "Leppävaaran urheilupuiston Angry Birds -puisto"
+  ],
+  [
+   "pk2-7",
+   "Marjaniemen uimaranta"
+  ],
+  [
+   "pk2-9",
+   "Myllykoski ja Koskikaran luontopolku"
+  ],
+  [
+   "pk2-10",
+   "Pikkukosken uimaranta"
+  ],
+  [
+   "pk2-11",
+   "Pilvijärven luontopolku"
+  ],
+  [
+   "pk2-12",
+   "Pilvijärven uimaranta"
+  ],
+  [
+   "pk2-14",
+   "Punaisen sulan salaisuus -lasten luontopolku"
+  ],
+  [
+   "pk2-15",
+   "Salmen ulkoilualue"
+  ],
+  [
+   "pk2-16",
+   "Sarvikallion ulkoilualue"
+  ],
+  [
+   "pk3-1",
+   "Seikkailupuisto Zippy"
+  ],
+  [
+   "pk3-2",
+   "Siikajärven uimaranta"
+  ],
+  [
+   "pk3-3",
+   "Haltialan Siimespolku"
+  ],
+  [
+   "pk3-4",
+   "Skatan 4H-kotieläinpiha"
+  ],
+  [
+   "pk3-5",
+   "Soltorpin lasten luontopolku"
+  ],
+  [
+   "pk3-6",
+   "Storträsk, Sipoonkorven kansallispuisto"
+  ],
+  [
+   "pk3-7",
+   "Strömberginpuisto"
+  ],
+  [
+   "pk3-8",
+   "Särkkäniemen luonnonsuojelualue"
+  ],
+  [
+   "pk3-9",
+   "Sääksin uimaranta"
+  ],
+  [
+   "pk3-11",
+   "Tapaninvainion uimaranta"
+  ],
+  [
+   "pk3-13",
+   "Vaakkoin ulkoilualue ja Saarijärven uimapaikka"
+  ],
+  [
+   "pk3-14",
+   "Vantaankosken luontopolku"
+  ],
+  [
+   "pk3-15",
+   "Vetokannaksen uimaranta"
+  ],
+  [
+   "pk3-16",
+   "Westendin alpit"
+  ],
+  [
+   "pk3-17",
+   "Westendin uimaranta"
+  ],
+  [
+   "tku-1",
+   "Apteekkimuseo ja Qwenselin talo"
+  ],
+  [
+   "tku-2",
+   "Biologinen museo"
+  ],
+  [
+   "tku-3",
+   "Luostarinmäen museokortteli"
+  ],
+  [
+   "tku-4",
+   "Kakolan funikulaari (Funi)"
+  ],
+  [
+   "tku-5",
+   "Aurajokiranta ja Föri"
+  ],
+  [
+   "tku-6",
+   "Vesipuisto JukuPark Turku"
+  ],
+  [
+   "tku-7",
+   "Kupittaan maauimala"
+  ],
+  [
+   "tku-8",
+   "Samppalinnan maauimala"
+  ],
+  [
+   "tku-9",
+   "Luolavuoren ulkoilualue"
+  ],
+  [
+   "tku-10",
+   "Mannerheiminpuisto"
+  ],
+  [
+   "tku-11",
+   "Naulatehtaanpuiston leikkipuisto"
+  ],
+  [
+   "tre-1",
+   "Emil Aaltosen puiston leikkipaikka"
+  ],
+  [
+   "tre-2",
+   "Flowpark Varala"
+  ],
+  [
+   "tre-3",
+   "Hatanpään arboretum"
+  ],
+  [
+   "tre-4",
+   "Irti Maasta Tampere"
+  ],
+  [
+   "tre-5",
+   "Iso-Vilusen skeittipuisto"
+  ],
+  [
+   "tre-6",
+   "Liikennepuisto"
+  ],
+  [
+   "tre-7",
+   "Lastenkulttuurikeskus Rulla"
+  ],
+  [
+   "tre-8",
+   "Luolaseikkailu Tampere"
+  ],
+  [
+   "tre-9",
+   "Näyttämönpuisto"
+  ],
+  [
+   "tre-10",
+   "Pikku Kakkosen leikkipuisto"
+  ],
+  [
+   "tre-11",
+   "Poliisimuseo"
+  ],
+  [
+   "tre-12",
+   "Ransupuisto"
+  ],
+  [
+   "tre-13",
+   "Tiitiäisen satupuisto"
+  ],
+  [
+   "tre-14",
+   "Työväenmuseo Werstas"
+  ],
+  [
+   "tre-15",
+   "Vakoilumuseo"
+  ]
+ ]
+}

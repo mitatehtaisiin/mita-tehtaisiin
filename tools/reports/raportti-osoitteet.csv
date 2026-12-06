@@ -1,0 +1,30 @@
+id,kohde,lähde,nykyinen osoite,lähteen osoite,etäisyys m,syy
+p4,Lasten kaupunki,palvelukartta,"Helsingin kaupunginmuseo, Aleksanterinkatu 16",Aleksanterinkatu 16-18,81,osoite
+p5,Korkeasaari,OpenStreetMap,"Korkeasaari, Mustikkamaa",,243,koordinaatit > 150 m
+p6,Luonnontieteellinen museo,palvelukartta,Pohjoinen Rautatiekatu 13,Pohjoinen Rautatiekatu 13,191,koordinaatit > 150 m
+x2,Tiedekeskus Heureka,OpenStreetMap,"Tiedepuisto 1, Vantaa",Kuninkaalantie 7,48,osoite
+x10,Seikkailupuisto Korkee Mustikkamaa,palvelukartta,"Mustikkamaanpolku 8, Mustikkamaa",Mustikkamaanpolku 2,4,osoite
+x23,Sisä-Hattu,palvelukartta,Lauttasaaren ulkoilupuiston edusta,Sisä-Hattu,3,osoite
+x27,Leikkiluola,palvelukartta,"Arena Center Hakaniemi, Sörnäisten rantatie 2","Sörnäisten rantatie 2, Arena Center Hakaniemi",4,osoite
+b1,Suomenlinna,OpenStreetMap,Lautta Kauppatorilta,,187,koordinaatit > 150 m
+b2,Vallisaari,palvelukartta,Vesibussi Kauppatorilta,Vallisaari,180,"osoite, koordinaatit > 150 m"
+b3,Pihlajasaari,palvelukartta,Vesibussi Merisatamasta,Pihlajasaaret,240,"osoite, koordinaatit > 150 m"
+n7,Paloheinän pulkkamäki,palvelukartta,Paloheinän ulkoilualue,Pakilantie,5,osoite
+es-k6,Pähkinäpolku,palvelukartta,"Eerikinkartano, Kirkkonummi",Eerikinkartanontie 150,85,osoite
+hm1-5,"Amos Rexin kummut, Lasipalatsin aukio",palvelukartta,"Mannerheimintie 22–24, Kamppi","Lasipalatsi, Mannerheimintie 22",35,osoite
+hm1-9,Fastholman lintutorni,palvelukartta,"Viikin luontoalue, Vanhankaupunginlahti",Fastholman lintutorni,0,osoite
+hm2-13,Patterimäki,OpenStreetMap,"Pajamäentie 1, Pajamäki",,257,koordinaatit > 150 m
+hm2-16,Puotilan uimaranta,palvelukartta,"Puotilantie 7a, Puotila",Meripellontie / Puotilantie 7a,5,osoite
+hm3-6,Tekniikan museo,palvelukartta,"Viikintie 1, Kuninkaankartanonsaari",Viikintie 1d,4,osoite
+hm3-7,Tervasaari,palvelukartta,"Tervasaarenkannas 3, Kruununhaka",Tervasaari,55,osoite
+hp2-5,Leikkipuisto Laurinniitty,palvelukartta,"Laurinniityntie 14, Lassila",Laurinniityntie 14 P,5,osoite
+hp2-6,Leikkipuisto Lehdokki,palvelukartta,"Pakkamestarinkatu 4, Itä-Pasila (sisätilat Kasöörinkatu 3)",Kasöörinkatu 3,139,osoite
+pk1-16,Kuusiluoto,palvelukartta,"Vanhankaupunginselkä, pitkospuut Pornaistenniemestä",Kuusiluoto,5,osoite
+pk3-8,Särkkäniemen luonnonsuojelualue,OpenStreetMap,"Särkkäniemi, Uutela",,253,koordinaatit > 150 m
+tre-10,Pikku Kakkosen leikkipuisto,OpenStreetMap,"Pellavatehtaankatu 6a, Koskipuisto",Rongankatu 1,4,osoite
+es-p1,Tapiolan kirjasto,palvelukartta,"Kulttuuriaukio 2, Tapiola","Espoon kulttuurikeskus, Kulttuuriaukio 2",3,osoite
+es-n3,Hanikan luontopolku,palvelukartta,"Suinonsalmi, Matasaarentie 1",Suvisaarentie 9,1,osoite
+es-b2,Saaristomuseo Pentala,palvelukartta,"Pentalan saari, vene Suomenojalta",Pentala 44,5,osoite
+es-b1,Iso Vasikkasaari,palvelukartta,Vesibussi Haukilahdesta,Iso-Vasikkasaari,140,osoite
+ta-p4,Särkänniemi,OpenStreetMap,Laiturikatu 1,Särkänniemenraitti 3,95,osoite
+tu-p1,Turun pääkirjasto,OpenStreetMap,Linnankatu 2,Linnankatu 2-4,48,osoite

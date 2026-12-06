@@ -1,0 +1,93 @@
+id,kaupunki,kohde
+p9,helsinki,Uunisaaren ranta
+p10,helsinki,Sinebrychoffin puiston leikkipaikka
+p12,helsinki,Kaivopuiston leikkipuisto
+p13,helsinki,Leo's Helsinki Tripla
+p14,helsinki,Pomppulinnapark REDI
+a2,helsinki,Katrinebergin 4H-kotieläinpiha
+o1,helsinki,Kuusijärven ulkoilualue
+sp1,helsinki,Liikuntahulinat
+sp2,helsinki,Yleisöluistelu Helsingin jäähallissa
+x1,helsinki,Helsinki-Vantaan näköalaterassi
+x6,helsinki,Merkki – median museo
+x12,helsinki,Laguunin vesipuisto Mustikkamaa
+x17,helsinki,Palomuseo
+x19,helsinki,Pohjoismaisen kulttuuripisteen kirjasto
+x22,helsinki,Brygan kattopuisto REDI
+x24,helsinki,Horisontti-näköalatasanne
+x25,helsinki,Uutelan ulkoilualue
+x29,helsinki,Sibeliuksen puiston leikkipaikka
+x30,helsinki,Vennynpuiston leikkipaikka
+x31,helsinki,Kruunuvuorenrannan liikuntapuiston leikkipaikka
+x33,helsinki,Tuhkimonpuiston leikkipaikka
+x38,helsinki,Töölönlahden puiston leikkipaikka
+n1,helsinki,Mustikkamaan grillipaikat
+n2,helsinki,Lammassaaren pitkospuut ja lintutorni
+n3,helsinki,Kivinokan esteetön luontopolku
+n4,helsinki,Paloheinän grillikota
+n5,helsinki,Haltialan kotieläintila
+n6,helsinki,Kaivopuiston pulkkamäki
+s3,helsinki,Flamingo Spa
+v17,helsinki,Ombra – soiva valvontatorni
+es-k3,espoo,Meikon luonnonsuojelualue
+es-k4,espoo,Linlon saari
+es-k5,espoo,Porkkalanniemen virkistysalue
+es-k10,espoo,Asukaspuisto Veikonvintti
+hm1-2,helsinki,Albertin olohuone
+hm1-15,helsinki,"Kauppakeskus Kaari, lastenhoito- ja leikkihuone"
+hm2-2,helsinki,Malminkartanonhuippu
+hm2-4,helsinki,Maunulan maja (Maunulan ulkoilumaja)
+hm2-6,helsinki,MiG-21BIS-hävittäjä Verkkokauppa.comin näköalatasanteella
+hm2-7,helsinki,Mini-Tripla
+hm2-15,helsinki,Pirkkolan Plotti
+hm3-3,helsinki,TAHTO-urheilumuseo
+pk2-3,helsinki,Lemmenlaakson lehdon luonnonsuojelualue
+pk2-9,helsinki,Myllykoski ja Koskikaran luontopolku
+pk2-11,helsinki,Pilvijärven luontopolku
+pk2-14,espoo,Punaisen sulan salaisuus -lasten luontopolku
+pk2-16,helsinki,Sarvikallion ulkoilualue
+pk3-6,helsinki,"Storträsk, Sipoonkorven kansallispuisto"
+pk3-9,helsinki,Sääksin uimaranta
+pk3-14,helsinki,Vantaankosken luontopolku
+pk3-16,espoo,Westendin alpit
+tku-1,turku,Apteekkimuseo ja Qwenselin talo
+tku-4,turku,Kakolan funikulaari (Funi)
+tku-5,turku,Aurajokiranta ja Föri
+tku-9,turku,Luolavuoren ulkoilualue
+tku-11,turku,Naulatehtaanpuiston leikkipuisto
+tre-3,tampere,Hatanpään arboretum
+tre-4,tampere,Irti Maasta Tampere
+tre-8,tampere,Luolaseikkailu Tampere
+es-k13,espoo,Asukaspuisto Fyyri
+es-k14,espoo,Väransbyn virkistysalue
+es-p7,espoo,Leo's Espoo Laajalahti
+es-x4,espoo,Mauri Kunnas -näyttely
+es-x6,espoo,Leo's Espoo Suomenoja
+es-p8,espoo,"Angry Birds -puisto, Suurpelto"
+es-x8,espoo,LeikkiKylä
+es-n1,espoo,Villa Elfvikin luontopolku
+es-n2,espoo,Nuuksio ja luontokeskus Haltia
+es-sp1,espoo,Yleisöluistelu Espoonlahden jäähallissa
+es-sp2,espoo,Leiki ja liiku 5–6-vuotiaille
+es-x1,espoo,Laguunin vesipuisto Keilaniemi
+es-s4,espoo,Serena-vesipuisto
+es-s3,espoo,Virkistysuimala Neidonkeidas
+ta-p1,tampere,Metso – pääkirjasto
+ta-p5,tampere,Tampereen uintikeskus (Kalevan uimahalli)
+ta-p7,tampere,Sorsapuiston leikkipaikka
+ta-n1,tampere,Kaupin laavut ja polut
+ta-n2,tampere,Pyynikin harju ja näkötorni
+ta-a2,tampere,Doghill Fairytale Farm
+ta-sp1,tampere,Sorsapuiston tekojää
+ta-sp2,tampere,Kaupin urheilupuiston ladut
+ta-sp3,tampere,Perheliikunta Tampereella
+ta-s1,tampere,Holiday Club Tampereen Kehräämön kylpylä
+ta-p8,tampere,Leo's Tampere
+tu-p6,turku,Kupittaan Seikkailupuisto
+tu-n1,turku,Ruissalon luontopolut
+tu-sp1,turku,Impivaara ja Nunnavuoren ladut
+tu-sp2,turku,Kupittaan tekojäät ja Luistelumato
+tu-sp3,turku,Yleisöluistelu Impivaaran ja Varissuon jäähalleissa
+tu-sp4,turku,Liikuntamaa ja Lapset liikkeelle
+tu-s1,turku,Kylpylä Caribia
+tu-p7,turku,SuperPark Turku

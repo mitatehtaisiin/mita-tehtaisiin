@@ -1,0 +1,75 @@
+id,kohde,nykyinen web,lähteen web,lähde
+p4,Lasten kaupunki,https://www.helsinginkaupunginmuseo.fi/aukioloajat/,http://www.helsinginkaupunginmuseo.fi,palvelukartta
+p6,Luonnontieteellinen museo,https://www.helsinki.fi/fi/luomus/yleisokohteet/luonnontieteellinen-museo,https://www.luomus.fi/fi/luonnontieteellinen-museo,palvelukartta
+a1,Fallkullan kotieläintila,https://nuorten.hel.fi/en/youth-centers/fallkulla,https://nuorten.helsinki/nuorisotalot/fallkulla/,palvelukartta
+x4,Linnanmäki,https://www.linnanmaki.fi/aukioloajat/,https://www.linnanmaki.fi/fi/,palvelukartta
+x5,Ratikkamuseo,https://www.helsinginkaupunginmuseo.fi/aukioloajat/#ratikkamuseo,http://www.ratikkamuseo.fi,palvelukartta
+x7,Teatterimuseo,https://teatterimuseo.fi/info/aukioloajat/,https://www.teatterimuseo.fi/,palvelukartta
+x8,Paradox Museum,https://paradoxmuseum.fi/,https://paradoxmuseumhelsinki.com,palvelukartta
+x9,Stadionin torni,https://www.stadion.fi/fi/vieraile-stadionilla/stadionin-torni,https://www.stadion.fi/kohteet/stadionin-torni,palvelukartta
+x10,Seikkailupuisto Korkee Mustikkamaa,https://korkee.fi/aukioloajat/,https://korkee.fi,palvelukartta
+x11,Seikkailupuisto Korkee Paloheinä,https://korkee.fi/aukioloajat/,http://korkee.fi/fi/,palvelukartta
+x16,Kaisaniemen kasvitieteellinen puutarha,https://www.helsinki.fi/fi/luomus/yleisokohteet/kaisaniemen-kasvitieteellinen-puutarha,https://www.luomus.fi/kaisaniemi,palvelukartta
+x21,Teurastamo,https://teurastamo.com/aukioloajat/,http://teurastamo.com/,palvelukartta
+x36,SkyWheel Helsinki,https://skywheel.fi/en/home/,http://skywheel.fi/,palvelukartta
+v1,Vantaan historian museo,https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vantaan-historian-museo,https://kaupunginmuseo.vantaa.fi/fi,palvelukartta
+v2,Artsi – Vantaan taidemuseo,https://www.artsimuseo.com/aukiolo-ja-saapuminen,https://www.artsimuseo.com/,OpenStreetMap
+v4,Suomen Ilmailumuseo,https://ilmailumuseo.fi/info/,https://ilmailumuseo.fi/,palvelukartta
+v7,Leikkipaikka Åvik,https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/leikkipaikka-aviktikkurilanranta,https://www.vantaa.fi/fi/palveluhakemisto/palvelu/puistoleikkipaikat,palvelukartta
+v8,Leikkipaikka Illenpuisto,https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/leikkipaikka-illenpuisto,https://www.vantaa.fi/fi/palveluhakemisto/palvelu/puistoleikkipaikat,palvelukartta
+v12,Kartanonkosken liikuntapuisto,https://www.vantaa.fi/fi/palveluhakemisto/palvelu/kartanonkosken-liikuntapuisto,http://www.vantaa.fi,palvelukartta
+es-k1,Kirkkonummen uimahalli,https://kirkkonummi.fi/uimahalli/,http://www.kirkkonummi.fi/liikuntajaulkoilu/uimahalli,palvelukartta
+es-k6,Pähkinäpolku,https://kirkkonummi.fi/pahkinapolku,http://www.kirkkonummi.fi,palvelukartta
+es-k8,Kaarniaispolku,https://www.muurahaistenpoluilla.fi/lapsiperheen-helpot-retkikohteet-kirkkonummella/,http://www.kirkkonummi.fi,palvelukartta
+es-k9,Syväjärven uimaranta,https://kirkkonummi.fi/liikunta/ulkoilu-ja-virkistys/uimarannat-1/,https://www.kirkkonummi.fi/uimarannat-1,palvelukartta
+es-k11,Veikkolan kirjasto,https://kirkkonummi.fi/kirjasto/veikkolan-kirjasto/,https://www.kirkkonummi.verkkokirjasto.fi/-/veikkolan-kirjasto,OpenStreetMap
+es-k12,Lamminjärven uimaranta,https://kirkkonummi.fi/liikunta/ulkoilu-ja-virkistys/uimarannat-1/,https://www.kirkkonummi.fi/uimarannat-1,palvelukartta
+hm1-5,"Amos Rexin kummut, Lasipalatsin aukio",https://amosrex.fi/,https://lasipalatsikortteli.fi/,palvelukartta
+hm1-10,Haagan Alppiruusupuisto,https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/puistot/alppiruusupuisto,https://vihreatsylit.fi/alppiruusupuisto/,palvelukartta
+hm2-1,Longinojan luontopolku,https://palvelukartta.hel.fi/fi/unit/77921,http://longinoja.fi/luontopolku/,palvelukartta
+hm2-5,Maunula-talo,https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/kulttuuri/maunula-talo,https://maunulatalo.hel.fi/,palvelukartta
+hm2-12,Nykytaiteen museo Kiasma,https://kiasma.fi/liput-aukiolo-ja-saapuminen/,https://kiasma.fi/,palvelukartta
+hm3-1,Seurasaari,https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/seurasaari,https://www.seurasaarisaatio.fi/,palvelukartta
+hm3-5,Talin esteetön perhepolku,https://palvelukartta.hel.fi/fi/unit/50022,https://palvelukartta.hel.fi/unit/50992,palvelukartta
+hm3-6,Tekniikan museo,https://www.tekniikanmuseo.fi/aukioloajat-ja-liput/,https://tekniikanmuseo.fi/,palvelukartta
+hm3-7,Tervasaari,https://palvelukartta.hel.fi/fi/unit/26062,https://vihreatsylit.fi/tervasaari/,palvelukartta
+hm3-8,Tuomarinkylän kartano ja Tuomarinkartanon ulkoilualue,https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/tuomarinkartanon-ulkoilualue,https://vihreatsylit.fi/tuomarinkylan-kartanon-historia/,palvelukartta
+hp1-2,Leikkipaikka Eugen Schaumanin puisto,https://palvelukartta.hel.fi/fi/unit/25828,https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot,palvelukartta
+hp1-3,Leikkipaikka Sähköttäjänpuisto,https://palvelukartta.hel.fi/fi/unit/26054,https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot,palvelukartta
+hp1-4,Leikkipaikka Telakanpuistikko,https://palvelukartta.hel.fi/fi/unit/26060,https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot,palvelukartta
+hp2-20,Leikkipaikka Kurkimäki,https://palvelukartta.hel.fi/fi/unit/75959,https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot,palvelukartta
+pk1-7,Ateneumin taidemuseo,https://ateneum.fi/lasten-kanssa/,https://ateneum.fi/,palvelukartta
+pk2-1,Leikkipaikka Porthaninpuistikko,https://palvelukartta.hel.fi/fi/unit/26012,https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot,palvelukartta
+pk2-2,Leikkipaikka Rikun puisto,https://palvelukartta.hel.fi/fi/unit/26027,https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot,palvelukartta
+pk2-4,"Leo's Helsinki, Roihupelto",https://www.leos.fi/sisaleikkipuistot/helsinki/roihupelto,https://www.leosleikkimaa.fi/sisaleikkipuistot/helsinki/roihupelto,palvelukartta
+pk2-5,Leppäkorven uimaranta,https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/leppakorven-uimaranta,http://www.vantaa.fi,palvelukartta
+pk2-6,Leppävaaran urheilupuiston Angry Birds -puisto,https://palvelukartta.hel.fi/fi/unit/46348,https://espoo.fi/liikunta,palvelukartta
+pk3-2,Siikajärven uimaranta,https://palvelukartta.hel.fi/fi/unit/39412,https://espoo.fi/liikunta,palvelukartta
+pk3-7,Strömberginpuisto,https://palvelukartta.hel.fi/fi/unit/57128,http://vihreatsylit.fi/stromberginpuisto/,palvelukartta
+pk3-15,Vetokannaksen uimaranta,https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vetokannaksen-uimaranta,http://www.vantaa.fi,palvelukartta
+pk3-17,Westendin uimaranta,https://palvelukartta.hel.fi/fi/unit/52959,https://espoo.fi/liikunta,palvelukartta
+tku-2,Biologinen museo,https://biologinenmuseo.fi/,https://www.turku.fi/biologinenmuseo,OpenStreetMap
+tku-7,Kupittaan maauimala,https://www.turku.fi/kupittaan-maauimala,https://www.turku.fi/toimipaikat/kupittaan-maauimala,OpenStreetMap
+tku-8,Samppalinnan maauimala,https://www.turku.fi/samppalinnan-maauimala,https://www.turku.fi/toimipaikat/samppalinnan-maauimala,OpenStreetMap
+tre-7,Lastenkulttuurikeskus Rulla,https://www.tampere.fi/rulla,https://www.laikku.fi/rulla,OpenStreetMap
+tre-10,Pikku Kakkosen leikkipuisto,https://www.tampere.fi/luonto-ja-ymparisto/leikkipaikat/pikku-kakkosen-leikkipuisto,https://www.tampere.fi/vapaa-aika-ja-harrastukset/leikkipaikat/pikku-kakkosen-leikkipuisto,OpenStreetMap
+tre-11,Poliisimuseo,https://poliisimuseo.fi/,https://poliisimuseo.fi/etusivu,OpenStreetMap
+tre-14,Työväenmuseo Werstas,https://visittampere.fi/kayntikohde/tyovaenmuseo-werstas/,https://tyovaenmuseo.fi,OpenStreetMap
+tre-15,Vakoilumuseo,https://www.vakoilumuseo.fi/aukioloajat-tampere-finlayson-nahtavyys-avoinna/,https://www.vakoilumuseo.fi/,OpenStreetMap
+es-p1,Tapiolan kirjasto,https://www.espoo.fi/en/units/15311,https://helmet.finna.fi/OrganisationInfo/Home#84850,palvelukartta
+es-p3,EMMA – Espoon modernin taiteen museo,https://www.espoo.fi/en/exhibition-centre-weegees-tickets-and-opening-hours,https://emmamuseum.fi/,palvelukartta
+es-p4,Matinkylän uimahalli,https://www.espoo.fi/en/units/68426,https://www.espoo.fi/fi/liikunta-ja-luonto/sisaliikuntatilat/uimahallit,palvelukartta
+es-p5,Haukilahden uimaranta,https://www.espoo.fi/en/units/39568,https://espoo.fi/liikunta,palvelukartta
+es-p6,Tapiolan asukaspuisto,https://www.espoo.fi/en/units/20235,https://www.espoo.fi/fi/tapiolan-asukaspuisto,palvelukartta
+es-x7,Duudsonit Activity Park Espoo,https://dap.fi/espoo-iso-omena/,http://www.dap.fi,palvelukartta
+es-p13,Soukan asukaspuisto,https://www.espoo.fi/fi/kasvatus-ja-opetus/varhaiskasvatus/asukaspuistot/soukan-asukaspuisto,https://www.espoo.fi/fi/kasvatus-ja-opetus/varhaiskasvatus/soukan-asukaspuisto,palvelukartta
+es-x9,"Gallen-Kallelan Museo, Tarvaspää",https://gallen-kallela.fi/museovierailu/,http://www.gallen-kallela.fi/,palvelukartta
+es-n3,Hanikan luontopolku,https://www.espoo.fi/fi/toimipisteet/hanikan-luontopolku,https://www.espoo.fi/fi/liikunta-ja-luonto/retkelle-luontoon,palvelukartta
+es-n5,Tremanskärrin luontopolku,https://www.espoo.fi/fi/toimipisteet/tremanskarrin-luontopolku,https://www.espoo.fi/fi/liikunta-ja-luonto/retkelle-luontoon,palvelukartta
+es-o1,Oittaan ulkoilukeskus,https://www.espoo.fi/en/units/39322,https://www.oittaanetti.fi/,OpenStreetMap
+es-x2,Seikkailupuisto Huippu,https://seikkailupuisto.fi/aukioloajat/,http://www.seikkailupuistohuippu.fi/cms/fi/,palvelukartta
+ta-p2,Muumimuseo,https://www.muumimuseo.fi/en/visit-us/tickets-and-opening-hours,https://muumimuseo.fi/,OpenStreetMap
+ta-p3,Museokeskus Vapriikki,https://www.vapriikki.fi/en/visit-us/opening-hours-and-admission-fees,https://www.vapriikki.fi/,OpenStreetMap
+tu-p3,Turun linna,https://turunlinna.fi/en/opening-times-and-prices/,https://www.turunlinna.fi,OpenStreetMap
+tu-p4,Impivaaran uimahalli,https://www.turku.fi/en/places/impivaara-swimming-centre,https://www.turku.fi/impivaaranuimahalli,OpenStreetMap
+tu-b1,Föri,https://www.turku.fi/en/fori,https://www.foli.fi/fi/aikataulut-ja-reitit/f%C3%B6lifillarit,OpenStreetMap
