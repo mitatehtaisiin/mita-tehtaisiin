@@ -2446,7 +2446,7 @@
     const isHoliday = d => (holidayCache[d.getFullYear()] ||= new Set(publicHolidays(d.getFullYear()).map(([h]) => isoDay(h)))).has(isoDay(d));
     // Oikeat aukiolot tiedostosta data/hours.json (tools/update-hours.py, päivitetään kerran vuorokaudessa):
     //   days = { "2026-12-06": [["09:00", "16:00"]], ... } Haukista päiväkohtaisesti ([] = kiinni, null = epäselvä)
-    //   week = { ma: [["09:00", "17:00"]], ... } OpenStreetMapista, ph = "off" (pyhinä kiinni)
+    //   week = { ma: [["09:00", "17:00"]], ... } OpenStreetMapista, ph = "off" (pyhinä kiinni), off = ["12-24", ...] (kiinni joka vuosi)
     // Jos lataus epäonnistuu tai tiedosto on yli 10 päivää vanha, tietoja ei käytetä (tila "Tarkista aukiolo").
     const HOURS = { status: "loading", items: {}, fetched: null };
     const HOURS_MAX_AGE = 10 * 864e5;
@@ -2485,6 +2485,7 @@
       }
       const w = item.week || (h && h.week);
       if (!w) return { unknown: true };
+      if (!item.week && h.off && h.off.includes(key.slice(5))) return { hours: null }; // esim. "Dec 24-25 off"
       if (isHoliday(date)) return !item.week && h.ph === "off" ? { hours: null } : { unknown: true };
       if (w.days) return { hours: w.days.includes(date.getDay()) ? [[w.from, w.to]] : null };
       return { hours: asRanges(w[WEEKDAY[date.getDay()]] || null) };

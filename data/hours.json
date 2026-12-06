@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-06T19:30:07+00:00",
+ "fetched": "2026-12-06T19:45:32+00:00",
  "range": [
   "2026-12-06",
   "2026-12-19"
@@ -8,8 +8,45 @@
   "hauki": "Hauki, Helsingin kaupunki (CC BY 4.0), https://hauki.api.hel.fi/",
   "osm": "OpenStreetMap opening_hours (© OpenStreetMapin tekijät, ODbL), https://www.openstreetmap.org/copyright"
  },
- "note": "days: päivä → lista [alku, loppu] -pareja, [] = kiinni, null = tila epäselvä. week: viikonpäivä → ajat, puuttuva päivä = kiinni. ph: \"off\" = pyhinä kiinni.",
+ "note": "days: päivä → lista [alku, loppu] -pareja, [] = kiinni, null = tila epäselvä. week: viikonpäivä → ajat, puuttuva päivä = kiinni. ph: \"off\" = pyhinä kiinni. off: [\"KK-PP\", ...] = kiinni joka vuosi näinä päivinä.",
  "items": {
+  "es-k11": {
+   "src": "osm",
+   "osmId": "node/13875502735",
+   "raw": "Mo,Tu,Th 14:00-19:00, We,Fr 10:00-14:00",
+   "week": {
+    "ma": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "ti": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "to": [
+     [
+      "14:00",
+      "19:00"
+     ]
+    ],
+    "ke": [
+     [
+      "10:00",
+      "14:00"
+     ]
+    ],
+    "pe": [
+     [
+      "10:00",
+      "14:00"
+     ]
+    ]
+   }
+  },
   "es-k2": {
    "src": "hauki",
    "resource": 2695292,
@@ -6629,6 +6666,55 @@
     ]
    }
   },
+  "tu-p1": {
+   "src": "osm",
+   "osmId": "way/647451314",
+   "raw": "Mo-Fr 09:00-20:00, Sa-Su 11:00-17:00",
+   "week": {
+    "ma": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "ti": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "ke": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "to": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "pe": [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    "la": [
+     [
+      "11:00",
+      "17:00"
+     ]
+    ],
+    "su": [
+     [
+      "11:00",
+      "17:00"
+     ]
+    ]
+   }
+  },
   "tu-p2": {
    "src": "osm",
    "osmId": "relation/7626601",
@@ -7134,6 +7220,59 @@
      ]
     ]
    }
+  },
+  "x14": {
+   "src": "osm",
+   "osmId": "node/3465869220",
+   "raw": "Mo-Su 10:00-19:00; Dec 24-25 off",
+   "week": {
+    "ma": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "ti": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "ke": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "to": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "pe": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "la": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ],
+    "su": [
+     [
+      "10:00",
+      "19:00"
+     ]
+    ]
+   },
+   "off": [
+    "12-24",
+    "12-25"
+   ]
   },
   "x15": {
    "src": "hauki",
@@ -7772,32 +7911,11 @@
  },
  "rejected": [
   {
-   "id": "x14",
-   "name": "Tropicario",
-   "osmId": "node/3465869220",
-   "opening_hours": "Mo-Su 10:00-19:00; Dec 24-25 off",
-   "reason": "sääntöä ei tunnistettu: \"Dec 24-25 off\""
-  },
-  {
-   "id": "es-k11",
-   "name": "Veikkolan kirjasto",
-   "osmId": "node/13875502735",
-   "opening_hours": "Mo,Tu,Th 14:00-19:00, We,Fr 10:00-14:00",
-   "reason": "sääntöä ei tunnistettu: \"Mo,Tu,Th 14:00-19:00, We,Fr 10:00-14:00\""
-  },
-  {
    "id": "tre-6",
    "name": "Liikennepuisto",
    "osmId": "way/208919787",
    "opening_hours": "week 23-32 SH Mo-Fr 10:00-17:00; Sa-Su off; week 1-22, 33-53 off",
    "reason": "sääntöä ei tunnistettu: \"week 23-32 SH Mo-Fr 10:00-17:00\""
-  },
-  {
-   "id": "tu-p1",
-   "name": "Turun pääkirjasto",
-   "osmId": "way/647451314",
-   "opening_hours": "Mo-Fr 09:00-20:00, Sa-Su 11:00-17:00",
-   "reason": "sääntöä ei tunnistettu: \"Mo-Fr 09:00-20:00, Sa-Su 11:00-17:00\""
   },
   {
    "id": "ta-u6",

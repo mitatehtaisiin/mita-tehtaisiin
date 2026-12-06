@@ -45,7 +45,7 @@ python3 tools/update-hours.py --start 2026-12-20 --out /tmp/joulu.json   # muu j
 ```
 
 - **Hauki** (hauki.api.hel.fi, Helsingin kaupunki, CC BY 4.0): päiväkohtaiset ajat seuraaville 14 päivälle kohteille, joilla on `unitId`. Näin pyhät ja poikkeukset tulevat mukaan. Rajapinta hyväksyy usean resurssin kerralla (`resource=tprek:1,tprek:2,…`), joten haku tehdään 50 kohteen erissä.
-- **OpenStreetMap** (`opening_hours`, ODbL): kohteille, joilla on `osmId` ja joille Haukista ei saatu aikoja. Merkintä muunnetaan viikkoaikatauluksi vain, jos se on yksiselitteinen (viikonpäivät ja kellonajat, lisäksi `PH off` = pyhinä kiinni). Muut merkinnät jätetään pois, ja skripti listaa ne raportissa.
+- **OpenStreetMap** (`opening_hours`, ODbL): kohteille, joilla on `osmId` ja joille Haukista ei saatu aikoja. Merkintä muunnetaan viikkoaikatauluksi vain, jos se on yksiselitteinen (viikonpäivät ja kellonajat; säännöt voi erottaa puolipisteellä tai pilkulla; lisäksi `PH off` = pyhinä kiinni ja esim. `Dec 24-25 off` = kiinni näinä päivinä joka vuosi). Muut merkinnät jätetään pois, ja skripti listaa ne raportissa.
 
 Tilan päättely sovelluksessa:
 - Ensin käsin merkityt poikkeuspäivät (`except`), sitten Haukin päiväkohtaiset ajat, sitten käsin merkitty `week` ja lopuksi OpenStreetMapin viikkoaikataulu.

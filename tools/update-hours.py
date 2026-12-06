@@ -106,16 +106,49 @@ def osm_days(spec_):
     return days
 
 
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+OFF_RE = re.compile(r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}(?:-\d{1,2})?(?:,\d{1,2}(?:-\d{1,2})?)*) off$")
+
+
+def off_days(m):
+    """"Dec 24-25 off" -> ["12-24", "12-25"] (joka vuosi toistuvat suljetut päivät)."""
+    month, out = MONTHS.index(m.group(1)) + 1, []
+    for part in m.group(2).split(","):
+        a, _, b = part.partition("-")
+        a, b = int(a), int(b or a)
+        if not 1 <= a <= b <= 31:
+            return None
+        out += [f"{month:02d}-{d:02d}" for d in range(a, b + 1)]
+    return out
+
+
+def split_rules(value):
+    """Säännöt erotetaan puolipisteellä. Pilkku erottaa myös viikkosääntöjä, kun sitä seuraa uusi
+    viikonpäivämerkintä kellonajan jälkeen: "Mo,Tu 14:00-19:00, We,Fr 10:00-14:00"."""
+    out = []
+    for rule in value.split(";"):
+        out += re.split(r"(?<=\d),\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su)\b)", rule)
+    return [r.strip() for r in out if r.strip()]
+
+
 def parse_osm(value):
-    """Palauttaa (week, ph) tai (None, syy). week = {"ma": [["09:00", "17:00"]], ...}; puuttuva päivä = kiinni.
-    ph = "off", jos merkinnässä on "PH off" (pyhinä kiinni), muuten None (pyhinä "Tarkista aukiolo")."""
+    """Palauttaa (tulos, None) tai (None, syy). tulos = {"week": {"ma": [["09:00", "17:00"]], ...}} ja tarvittaessa
+    "ph": "off" (merkintä "PH off": pyhinä kiinni; muuten pyhinä "Tarkista aukiolo") ja
+    "off": ["12-24", ...] (merkintä "Dec 24-25 off": nämä päivät kiinni joka vuosi). Puuttuva viikonpäivä = kiinni."""
     value = value.strip()
     if value == "24/7":
-        return {d: [["00:00", "24:00"]] for d in FI_DAYS}, None
-    week, seen, ph = {}, set(), None
-    for rule in [r.strip() for r in value.split(";") if r.strip()]:
+        return {"week": {d: [["00:00", "24:00"]] for d in FI_DAYS}}, None
+    week, seen, ph, off = {}, set(), None, []
+    for rule in split_rules(value):
         if rule == "PH off":
             ph = "off"
+            continue
+        m = OFF_RE.match(rule)
+        if m:
+            days = off_days(m)
+            if days is None:
+                return None, f"päivämäärä ei kelpaa: \"{rule}\""
+            off += days
             continue
         rule = re.sub(r"\b(Mo|Tu|We|Th|Fr|Sa|Su),\s+(?=(?:Mo|Tu|We|Th|Fr|Sa|Su)\b)", r"\1,", rule)  # "Mo-We, Fr" = "Mo-We,Fr"
         m = re.match(r"^(\S+)\s+(\S+)$", rule)
@@ -139,7 +172,12 @@ def parse_osm(value):
             week[FI_DAYS[d]] = ranges
     if not week:
         return None, "ei yhtään aukiolosääntöä"
-    return week, ph
+    result = {"week": week}
+    if ph:
+        result["ph"] = ph
+    if off:
+        result["off"] = sorted(set(off))
+    return result, None
 
 
 def main():
@@ -169,14 +207,11 @@ def main():
         raw = (osm.get(item["osmId"]) or {}).get("hours")
         if not raw:
             continue
-        week, ph = parse_osm(raw)
-        if week is None:
-            rejected.append({"id": item["id"], "name": item["name"], "osmId": item["osmId"], "opening_hours": raw, "reason": ph})
+        parsed, why = parse_osm(raw)
+        if parsed is None:
+            rejected.append({"id": item["id"], "name": item["name"], "osmId": item["osmId"], "opening_hours": raw, "reason": why})
             continue
-        entry = {"src": "osm", "osmId": item["osmId"], "raw": raw, "week": week}
-        if ph:
-            entry["ph"] = ph
-        result[item["id"]] = entry
+        result[item["id"]] = {"src": "osm", "osmId": item["osmId"], "raw": raw, **parsed}
         report_osm.append(item["id"])
     out = {
         "fetched": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
@@ -186,7 +221,8 @@ def main():
             "osm": "OpenStreetMap opening_hours (© OpenStreetMapin tekijät, ODbL), https://www.openstreetmap.org/copyright",
         },
         "note": "days: päivä → lista [alku, loppu] -pareja, [] = kiinni, null = tila epäselvä. "
-                "week: viikonpäivä → ajat, puuttuva päivä = kiinni. ph: \"off\" = pyhinä kiinni.",
+                "week: viikonpäivä → ajat, puuttuva päivä = kiinni. ph: \"off\" = pyhinä kiinni. "
+                "off: [\"KK-PP\", ...] = kiinni joka vuosi näinä päivinä.",
         "items": dict(sorted(result.items())),
         "rejected": rejected,
     }
