@@ -442,6 +442,11 @@
     .meta.water { margin-top: .2rem; }
     .refcard { display: flex; align-items: center; gap: .85rem; min-height: 3.5rem; padding: .9rem 1.1rem; border-radius: 1.5rem; background: linear-gradient(135deg, #eeeaff, #f9ecf4); color: var(--ink); text-decoration: none; transition: transform .2s var(--spring); }
     .refcard:active { transform: scale(.98); }
+    .ev-note { display: flex; align-items: center; gap: .85rem; padding: .9rem 1.1rem; border-radius: 1.5rem; background: var(--surface); box-shadow: var(--shadow-m); }
+    .ev-note .rc-e { font-size: 1.6rem; }
+    .ev-note .rc-t { flex: 1; display: grid; justify-items: start; gap: .35rem; font-size: 1rem; line-height: 1.25; }
+    .ev-note a, .ev-note button { min-height: var(--touch); display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px; background: var(--soft); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 800; text-decoration: none; }
+    #sheet[data-state="peek"] .ev-note { display: none; }
     .refcard .rc-e { font-size: 1.6rem; }
     .refcard .rc-t { flex: 1; font-size: 1rem; line-height: 1.25; }
     .refcard small { display: block; margin-top: .15rem; font-size: .84rem; font-weight: 600; color: var(--muted); }
@@ -703,7 +708,7 @@
             <button class="row" type="button" data-action="open-sub" data-v="sources"><span class="ri" aria-hidden="true">🔗</span><span class="rt">Lähteet</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="feedback"><span class="ri" aria-hidden="true">💬</span><span class="rt">Anna palautetta</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </section>
-          <p class="fine">Tämä on prototyyppi: arviot, etäisyydet sekä Tampereen ja Turun tapahtumat ovat esimerkkejä. Sääennuste: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.</p>
+          <p class="fine">Tämä on prototyyppi: lähtöpaikat ja etäisyydet ovat esimerkkejä. Tapahtumat: <a href="https://api.hel.fi/linkedevents/v1/" target="_blank" rel="noopener noreferrer">Linked Events</a> (Helsinki ja Espoo, CC BY 4.0). Sääennuste: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.</p>
         </div>
         <div class="subpage" id="subpage" hidden aria-label="Alasivu">
           <header class="subhead">
@@ -1295,13 +1300,6 @@
     const SPORT = { status: "loading", at: 0 };
     // gid = Googlen paikkatunnus (valinnainen). Lisätään käsin Googlen Place ID Finder -työkalusta; ilman sitä Google-linkki hakee nimellä.
     const ITEMS = [
-      { id: "e1", cat: "events", name: "Lorun laineilla – tarinallinen leikkituokio Oodissa", area: "Oodi 3. krs, Töölönlahdenkatu 4", lat: 60.1739, lon: 24.9383, emoji: ["📚", "🐻"], rating: 4.7, price: 0, ages: [2, 6], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "today", in: 15, dur: 45 }, blurb: "Oodin Leikkipuisto Lorun tarinallinen leikkituokio yli 2-vuotiaille perjantaisin klo 10.30. Maksuton, eikä ilmoittautumista tarvita.", src: ["oodiloru", "helmet", "hel"] },
-      { id: "e2", cat: "events", name: "Annantalon taidelauantai", area: "Annantalo, Annankatu 30", lat: 60.1679, lon: 24.9347, emoji: ["🎨", "✂️"], rating: 4.6, price: 0, ages: [4, 10], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "today", in: -20, dur: 90 }, blurb: "Koko perheen avoimet taidetyöpajat lauantaisin klo 11–14. Voi piipahtaa hetkeksi tai viipyä pidempään.", src: ["annantalo", "hel", "lapsihel"] },
-      { id: "e3", cat: "events", name: "Lempeästi Lorussa -vauvatuokio", area: "Oodi 3. krs, Leikkipuisto Loru", lat: 60.1740, lon: 24.9382, emoji: ["🍼", "🎵"], rating: 4.4, price: 0, ages: [0, 2], indoor: true, baby: true, stroller: true, wc: true, ev: { day: "today", in: 50, dur: 30 }, blurb: "Lauluja, loruja ja liikettä vauvoille tiistaisin klo 13 suomeksi ja ruotsiksi. Maksuton, ei ilmoittautumista.", src: ["oodiloru", "helmet"] },
-      { id: "e4", cat: "events", name: "Perhekierros Ateneumissa", area: "Ateneum, Kaivokatu 2", lat: 60.1699, lon: 24.9445, emoji: ["🖼️", "🔍"], rating: 4.6, price: "23 € (alle 18 v. maksutta)", ages: [4, 10], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "today", in: 65, dur: 45 }, blurb: "Opastettu kierros, jossa lapset etsivät taideteoksista salaisuuksia.", src: ["timeout", "myhel"] },
-      { id: "e5", cat: "events", name: "Satutunti Pasilan kirjastossa", area: "Pasilan kirjasto, Kellosilta 9", lat: 60.2008, lon: 24.9359, emoji: ["📖", "🌙"], rating: 4.5, price: 0, ages: [1, 5], indoor: true, baby: true, stroller: true, wc: true, ev: { day: "today", in: 200, dur: 30 }, blurb: "Kaikenikäisille lapsille sopiva satutuokio joka toinen torstai klo 9.30. Maksuton.", src: ["helmet", "hel"] },
-      { id: "e6", cat: "events", name: "Lastenelokuvat Tennispalatsissa", area: "Kino Tennispalatsi", lat: 60.1698, lon: 24.9293, emoji: ["🎬", "🍿"], rating: 4.4, price: "9 €", ages: [3, 8], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "weekend", when: "La 21.11. klo 12.00" }, blurb: "Perhenäytös lauantaina.", src: ["timeout"] },
-      { id: "e7", cat: "events", name: "Perhekonsertti Musiikkitalossa", area: "Musiikkitalo", lat: 60.1747, lon: 24.9330, emoji: ["🎻", "🎶"], rating: 4.8, price: "8–12,50 €", ages: [2, 8], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "weekend", when: "Su 22.11. klo 12.00" }, blurb: "Lyhyt konsertti pienille korville.", src: ["hel"] },
 
       { id: "p1", cat: "library", name: "Oodi", area: "Töölönlahdenkatu 4", lat: 60.1739, lon: 24.9383, emoji: ["📚", "🧸"], rating: 4.7, price: 0, ages: [0, 10], indoor: true, baby: true, stroller: true, wc: true, open: { now: true, text: "Auki 21 asti", tone: "ok" }, blurb: "Tilava kirjasto, jossa on lasten oma osasto – hyvä sadepäivän pelastus.", src: ["helmet", "hel"] },
       { id: "p2", cat: "library", name: "Rikhardinkadun kirjasto", area: "Rikhardinkatu 3", lat: 60.1663, lon: 24.9468, emoji: ["📖", "🧸"], rating: 4.4, price: 0, ages: [0, 8], indoor: true, baby: true, stroller: true, wc: true, open: { now: true, text: "Auki 20 asti", tone: "ok" }, blurb: "Kodikas kirjasto keskustassa.", src: ["helmet"] },
@@ -1382,9 +1380,6 @@
       { id: "s1", cat: "pool", pool: ["kids", "slide"], poolNotes: ["Lastenallas", "Vesiliukumäki", "Kalliouimala"], fee: { a: 6, c: 3.3, free: 7, checked: "hel.fi liikuntapalvelujen hinnasto, kertakäynti, tarkistettu 21.11.2026" }, name: "Itäkeskuksen uimahalli", area: "Olavinlinnantie 6", lat: 60.2128, lon: 25.0763, emoji: ["🌀", "💦"], rating: 4.5, price: "6 €", ages: [0, 10], indoor: true, baby: true, stroller: true, wc: true, open: { now: true, text: "Auki 22 asti", tone: "ok" }, blurb: "Kallion sisään rakennettu uimahalli, jossa on lastenallas ja liukumäki.", src: ["heluinti"] },
       { id: "s2", cat: "pool", pool: ["outdoor", "kids", "slide"], poolNotes: ["Lasten kahluuallas", "Liukumäki", "Ulkoaltaat"], fee: { a: 6, c: 3.3, free: 7, checked: "hel.fi maauimalat 2026, tarkistettu 21.11.2026" }, season: [5, 9], name: "Uimastadion", area: "Hammarskjöldintie 5", lat: 60.1887, lon: 24.9309, emoji: ["☀️", "🏊"], rating: 4.6, price: "6 €", ages: [0, 10], indoor: false, baby: true, stroller: true, wc: true, open: { now: false, text: "Kausi 2026 oli 10.5.–11.9.", tone: "closed" }, blurb: "Iso maauimala, jossa on erilliset altaat lapsille.", src: ["helmaa"] },
       { id: "s3", cat: "pool", pool: ["spa", "slide", "kids"], poolNotes: ["Vesipuisto", "Liukumäkiä", "Lasten seikkailuallas", "Erillinen aikuisten kylpylä"], fee: { a: 26, c: 22, free: 3, cMax: 9, checked: "flamingospa.fi, vesipuisto ma–to paikan päältä (verkossa alk. 17 €/9 €), tarkistettu 21.11.2026" }, name: "Flamingo Spa", area: "Jumbo, Tasku 1, Vantaa", lat: 60.2915, lon: 24.9625, emoji: ["🌴", "🌀"], rating: 4.3, price: "26 €", ages: [0, 10], indoor: true, baby: true, stroller: true, wc: true, open: { now: true, text: "Auki 21 asti", tone: "ok" }, blurb: "Vesipuisto liukumäkineen ja viidakkoaiheinen seikkailuallas. Aikuisten kylpylä on lapsilta rajattu.", web: "https://www.flamingospa.fi/", src: ["flamingo", "visitvantaa"] },
-      { id: "es-e1", city: "espoo", cat: "events", name: "Satutunti Tapiolan kirjastossa", area: "Tapiolan kirjasto, Kulttuuriaukio 2", lat: 60.1781, lon: 24.8046, emoji: ["📚", "🦊"], rating: 4.5, price: 0, ages: [2, 6], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "today", in: 30, dur: 30 }, blurb: "Satuhetki lasten osastolla. Ei ennakkoilmoittautumista.", src: ["helmet", "kulttuuriespoo"] },
-      { id: "es-e2", city: "espoo", cat: "events", name: "Vauvojen värikylpy Aurorassa", area: "Lasten kulttuurikeskus Aurora, Järvenperäntie 1–3", lat: 60.2389, lon: 24.7088, emoji: ["🎨", "🍼"], rating: 4.6, price: "15 € aikuinen + vauva", ages: [0, 1], indoor: true, baby: true, stroller: true, wc: true, ev: { day: "today", in: -15, dur: 45 }, blurb: "Ohjattu värityöpaja 4–10 kuukauden ikäisille vauvoille ja heidän aikuisilleen. Liput ostetaan etukäteen Espoon verkkokaupasta.", src: ["aurora"] },
-      { id: "es-e3", city: "espoo", cat: "events", name: "Perhekonsertti Tapiolassa", area: "Espoon kulttuurikeskus, Tapiola", lat: 60.1762, lon: 24.8050, emoji: ["🎺", "🎶"], rating: 4.7, price: "10 €", ages: [2, 8], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "weekend", when: "Su 22.11. klo 13.00" }, blurb: "Lyhyt konsertti koko perheelle.", src: ["kulttuuriespoo", "visitespoo"] },
       { id: "es-p1", city: "espoo", cat: "library", name: "Tapiolan kirjasto", area: "Kulttuuriaukio 2, Tapiola", lat: 60.1781, lon: 24.8046, emoji: ["📖", "🧸"], rating: 4.5, price: 0, ages: [0, 10], indoor: true, baby: true, stroller: true, wc: true, open: { now: true, text: "Auki 20 asti", tone: "ok" }, blurb: "Valoisa kirjasto Tapiolan keskustassa.", web: "https://www.espoo.fi/en/units/15311", src: ["helmet", "tapiolakirjasto"] },
       { id: "es-p2", city: "espoo", cat: "museum", name: "Lelumuseo Hevosenkenkä", area: "WeeGee, Ahertajantie 5", lat: 60.1786, lon: 24.7962, emoji: ["🧸", "🚂"], rating: 4.5, price: "Lapset ilmaiseksi", ages: [2, 10], indoor: true, baby: false, stroller: true, wc: true, open: { now: true, text: "Auki 17 asti", tone: "ok" }, blurb: "Leluja ja pelejä 1800-luvun lopulta nykypäivään WeeGee-talossa. Alle 18-vuotiaat pääsevät ilmaiseksi.", web: "https://www.espoo.fi/en/exhibition-centre-weegees-tickets-and-opening-hours", src: ["weegee", "visitespoo"] },
       { id: "es-p3", city: "espoo", cat: "museum", name: "EMMA – Espoon modernin taiteen museo", area: "WeeGee, Ahertajantie 5", lat: 60.1786, lon: 24.7962, emoji: ["🖼️", "🌀"], rating: 4.5, price: "Lapset 0 €", ages: [4, 10], indoor: true, baby: false, stroller: true, wc: true, open: { now: true, text: "Auki 17 asti", tone: "ok" }, blurb: "Iso taidemuseo, jossa on usein perhepajoja.", web: "https://www.espoo.fi/en/exhibition-centre-weegees-tickets-and-opening-hours", src: ["weegee", "kulttuuriespoo"] },
@@ -1412,9 +1407,6 @@
       { id: "es-s4", city: "espoo", cat: "pool", pool: ["spa", "slide"], poolNotes: ["Sisävesipuisto", "Liukumäkiä", "Ulkovesipuisto kesällä"], fee: { a: 39, c: 39, free: 4, cMax: 17, fam: [{ p: 142, a: 2, k: 3, label: "Perhelippu 4 hlöä: 1–2 aikuista + 2–3 lasta (4–17 v)" }, { p: 177.5, a: 2, k: 4, label: "Perhelippu 5 hlöä: 1–2 aikuista + 3–4 lasta (4–17 v)" }], checked: "serena.fi, tarkistettu 6.12.2026. Sama hinta kaikille yli 3-vuotiaille, joulukuun nettilippu 32,50 € 20.12. asti, iltalippu klo 16 alkaen 34 €" }, name: "Serena-vesipuisto", area: "Tornimäentie 10, Lahnus", lat: 60.3256, lon: 24.7404, emoji: ["🌀", "💦"], price: "39 €", ages: [0, 10], indoor: true, baby: false, stroller: true, wc: true, open: { now: false, text: "Auki la–su klo 11–19", tone: "info" }, blurb: "Pohjoismaiden suurin ympärivuotinen vesipuisto. Talvella auki viikonloppuisin, joululomalla 26.12.–6.1. joka päivä klo 11–19. Alle 10-vuotiaat ja uimataidottomat vain aikuisen kanssa.", web: "https://serena.fi/vesipuisto/vesipuiston-aukioloajat/", src: ["serena", "serenahinnat"] },
       { id: "es-s3", city: "espoo", cat: "pool", pool: ["slide", "kids"], poolNotes: ["Virkistysuimala", "Vesiliukumäki", "Lastenallas"], fee: { a: 7, c: 4, free: 4 }, name: "Virkistysuimala Neidonkeidas", area: "Runokatu 1, Lohja", lat: 60.2505, lon: 24.0700, emoji: ["🌀", "🏊"], rating: 4.5, price: "7 €", ages: [0, 10], indoor: true, baby: true, stroller: true, wc: true, open: { now: true, text: "Auki 20 asti", tone: "ok" }, blurb: "Lohjan virkistysuimala, jossa on liukumäki ja lasten altaita. Sopii päiväretkeksi.", web: "https://www.neidonkeidas.fi/", src: ["neidonkeidas"] },
 
-      { id: "ta-e1", city: "tampere", cat: "events", name: "Satutunti Metsossa", area: "Metso, Pirkankatu 2", lat: 61.4982, lon: 23.7505, emoji: ["📚", "🐻"], rating: 4.6, price: 0, ages: [3, 6], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "today", in: 40, dur: 30 }, blurb: "Satuhetki pääkirjaston lasten osastolla.", src: ["piki", "tampere"] },
-      { id: "ta-e2", city: "tampere", cat: "events", name: "Vauvapäivä Tampereen taidemuseossa", area: "Tampereen taidemuseo, Puutarhakatu 34", lat: 61.4986, lon: 23.7438, emoji: ["🎨", "🍼"], rating: 4.4, price: "4 €", ages: [0, 2], indoor: true, baby: true, stroller: true, wc: true, ev: { day: "today", in: -10, dur: 45 }, blurb: "Opastus etenee vauvojen ja taaperoiden tahtiin. Aikuinen maksaa koko päivältä 4 €, kun mukana on alle 3-vuotias, ja alle 7-vuotiaat pääsevät aina ilmaiseksi.", src: ["tamvauvapaivat"] },
-      { id: "ta-e3", city: "tampere", cat: "events", name: "Perhepäivä Vapriikissa", area: "Vapriikki, Alaverstaanraitti 5", lat: 61.5030, lon: 23.7585, emoji: ["🏛️", "🔍"], rating: 4.6, price: "16 €", ages: [3, 10], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "weekend", when: "La 21.11. klo 11.00" }, blurb: "Työpajoja ja opastuksia lapsille museokeskuksessa.", src: ["visittampere"] },
       { id: "ta-e4", city: "tampere", cat: "events", stars: true, booking: true, sched: { dates: ["2026-11-22", "2026-12-13"], from: "19:00", dur: 160 },
         obs: { when: "Sunnuntai-iltaisin klo 19–21.40", season: "Syksyn näytökset 22.11. ja 13.12.2026. Teemana 22.11. on tähtitaivaan kohteiden etäisyydet.", notice: "Pilvisellä säällä tornilla on muuta ohjelmaa, joten näytös ei peruunnu.", tips: "Paikka on varattava etukäteen Tampereen Ursan varauskalenterista." },
         name: "Tampereen Ursan tähtinäytös", area: "Kaupinpuistonkatu 28", lat: 61.5122, lon: 23.7939, emoji: ["🔭", "🪐"], rating: 4.7, price: "Tarkista hinta", ages: [5, 10], indoor: false, baby: false, stroller: false, wc: true, extras: ["🔭 Kaukoputket", "📅 Ennakkovaraus"], blurb: "Tähtinäytös Kaupin tähtitornissa. Selkeällä säällä kohteita katsotaan tornin kaukoputkilla, pilvisellä on muuta ohjelmaa.", web: "https://www.tampereenursa.fi/", src: ["tampereenursa"] },
@@ -1442,9 +1434,6 @@
       { id: "ta-s1", city: "tampere", cat: "pool", pool: ["spa", "kids"], poolNotes: ["Kylpylä", "Lastenallas 32 °C"], fee: { a: 19, c: 14, free: 4, cMax: 14, fam: [{ p: 55, a: 2, k: 2, label: "Perhelippu 2 aikuista + 2 lasta (tai 1 + 3)" }], checked: "holidayclubresorts.com, tarkistettu 21.11.2026" }, name: "Holiday Club Tampereen Kehräämön kylpylä", area: "Lapinniemenranta 12", lat: 61.5113, lon: 23.7734, emoji: ["🌴", "💦"], rating: 4.3, price: "19 €", ages: [0, 10], indoor: true, baby: true, stroller: true, wc: true, open: { now: true, text: "Auki 21 asti", tone: "ok" }, blurb: "Kylpylä Näsijärven rannalla vanhassa puuvillatehtaassa. Lastenaltaassa on 32-asteista vettä ja vesileluja.", web: "https://holidayclubresorts.com/en/hotels-resorts/tampereen-kehraamo/Spa-and-Treatments", src: ["holidayclubtre"] },
       { id: "ta-p8", city: "tampere", cat: "indoor", name: "Leo's Tampere", area: "Lielahti, Sellukatu 10", lat: 61.5156, lon: 23.6751, emoji: ["🎪", "🎈"], rating: 4.2, price: "Hinta vaihtelee", ages: [1, 10], indoor: true, baby: true, stroller: true, wc: true, open: { now: true, text: "Auki 20 asti", tone: "ok" }, blurb: "Sisäleikkipuisto Lielahdessa: pallomeri, liukumäkiä, trampoliineja ja oma alue pienimmille. Peliaika kannattaa varata netistä etukäteen.", web: "https://www.leos.fi/en/our-playcenters/tampere", src: ["leostampere"] },
 
-      { id: "tu-e1", city: "turku", cat: "events", name: "Satutunti pääkirjastossa", area: "Turun pääkirjasto, Linnankatu 2", lat: 60.4508, lon: 22.2705, emoji: ["📚", "🐰"], rating: 4.5, price: 0, ages: [3, 6], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "today", in: 25, dur: 30 }, blurb: "Satuhetki lasten osastolla.", src: ["vaski", "turku"] },
-      { id: "tu-e2", city: "turku", cat: "events", name: "Lastenelokuva Kinopalatsissa", area: "Kinopalatsi, Kauppiaskatu 11", lat: 60.4531, lon: 22.2668, emoji: ["🎬", "🍿"], rating: 4.3, price: "Tarkista hinta", ages: [4, 10], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "today", in: 130, dur: 80 }, blurb: "Finnkinon elokuvateatteri keskustassa. Ohjelmistossa on yleensä lasten- ja perhe-elokuvia, myös suomeksi puhuttuina.", src: ["kinopalatsi"] },
-      { id: "tu-e3", city: "turku", cat: "events", name: "Perhetyöpaja Forum Marinumissa", area: "Forum Marinum, Linnankatu 72", lat: 60.4375, lon: 22.2380, emoji: ["⚓", "✂️"], rating: 4.5, price: "10 €", ages: [4, 10], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "weekend", when: "Su 22.11. klo 12.00" }, blurb: "Tehdään omat laivat merikeskuksessa.", src: ["visitturku"] },
       { id: "tu-e4", city: "turku", cat: "events", stars: true, clear: true, sched: { days: [5], seasons: [["10-23", "12-25"]], from: "19:00", dur: 120 },
         obs: { when: "Perjantaisin klo 19–21", season: "Syyskausi 23.10.–25.12.2026, vain kirkkaina iltoina.", notice: "Tarkista Turun Ursan sivuilta, järjestetäänkö näytös.", tips: "Tornissa on ulkoilman lämpötila, joten pukeudu lämpimästi. Pääsymaksuilla katetaan tornin vuokra." },
         name: "Tähtinäytös Iso-Heikkilän tähtitornissa", area: "Pohjantähdentie 7", lat: 60.4521, lon: 22.2299, emoji: ["🔭", "🌌"], rating: 4.6, price: "Pääsymaksu", ages: [5, 10], indoor: false, baby: false, stroller: false, wc: false, extras: ["🔭 15 cm:n linssikaukoputki", "☁️ Vain kirkkaalla säällä"], blurb: "Turun Ursan tähtitorni. Näytöksiä pidetään kirkkaina perjantai-iltoina.", web: "https://turunursa.fi/", src: ["turunursa"] },
@@ -1829,7 +1818,7 @@
       const start = evStart(item);
       return start ? (start - Date.now()) / 6e4 : 5e5 + item.dist;
     }
-    // Tapahtuman alkuaika: livedatassa valmiina, esimerkeissä luetaan tekstistä "La 21.11. klo 12.00".
+    // Tapahtuman alkuaika: livedatassa ja aikataulutetuissa valmiina, muuten luetaan tekstistä "La 21.11. klo 12.00".
     function evStart(item) {
       const e = item.ev;
       if (e.start) return e.start;
@@ -1978,7 +1967,7 @@
     /* ---------- Latujen ja jäiden kunto (ulkoliikunta.fi) ---------- */
     // Tapahtumat päivittyvät itsestään kaupunkien avoimesta Linked Events -rajapinnasta (yso:p4354 = lapset).
     // Helsingin rajapinnassa ovat myös Vantaan ja Helmet-kirjastojen tapahtumat, Espoon omassa Espoon kaupungin tapahtumat.
-    // Tampereelle ja Turulle ei löytynyt avointa tuotantorajapintaa, joten niissä näytetään toistaiseksi esimerkkitapahtumat.
+    // Tampereelle ja Turulle ei löytynyt avointa tuotantorajapintaa: niissä tapahtumaosio ohjaa kaupungin omalle tapahtumasivulle.
     const EVENT_APIS = [
       { base: "https://api.hel.fi/linkedevents/v1", page: id => `https://tapahtumat.hel.fi/fi/events/${id}` },
       { base: "https://api.espoo.fi/events/v1", page: () => "https://www.espoo.fi/fi/tapahtumat" }
@@ -1995,7 +1984,9 @@
       if (/\((16|18)\)/.test(name) || /\bDoc\b|dokumentti/i.test(name) || kw.includes("kulke:734") || kw.includes("kulke:354")) return false; // K16+, dokumentit, nuorille, senioreille
       return /\((S|7|12)\)/.test(name) || /perhe|lapsi|lasten|muskari|joulupuk|lucia|satu|nukke|sirkus/i.test(`${name} ${fiText(e.short_description)}`);
     }
-    const EVENTS = { status: "loading", at: 0, count: 0 };
+    // status: loading → ok / error. failed = rajapinnat (base), joiden lapsihaku epäonnistui viimeksi.
+    const EVENTS = { status: "loading", at: 0, count: 0, failed: new Set() };
+    const EVENT_CITY = { helsinki: EVENT_APIS[0], espoo: EVENT_APIS[1] };
     const LOCALITY = { helsinki: "helsinki", vantaa: "helsinki", espoo: "espoo", kauniainen: "espoo" };
     const EV_EMOJI = [
       [/satu|loru|kirja|lukeminen/, ["📚", "🐻"]], [/vauva|taapero/, ["🍼", "🎵"]], [/musiik|konsert|laul/, ["🎶", "🎵"]],
@@ -2048,7 +2039,7 @@
       const iso = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
       const tomorrow = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + 1);
       const windows = [`start=now&end=today`, `start=${iso(sat)}&end=${iso(sun)}`];
-      if (tomorrow < sat) windows.push(`start=${iso(tomorrow)}&end=${iso(tomorrow)}`);
+      if (tomorrow < sat || tomorrow > sun) windows.push(`start=${iso(tomorrow)}&end=${iso(tomorrow)}`); // sunnuntaina huominen on maanantai
       const query = (api, filter, w) => `${api.base}/event/?${filter}&${w}&super_event_type=none&include=location,keywords&sort=start_time&page_size=100`;
       const urls = [
         ...EVENT_APIS.flatMap(api => windows.map(w => ({ api, url: query(api, "keyword=yso:p4354", w) }))),
@@ -2057,6 +2048,7 @@
       try {
         const results = await Promise.allSettled(urls.map(({ api, place, url }) => fetch(url).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(json => ({ api, place, json }))));
         const ok = results.filter(r => r.status === "fulfilled").map(r => r.value);
+        EVENTS.failed = new Set(urls.filter((u, i) => !u.place && results[i].status === "rejected").map(u => u.api.base));
         if (!ok.length) throw new Error("no events");
         const seen = new Set(), items = [];
         ok.forEach(({ api, place, json }) => (json.data || []).forEach(e => {
@@ -2067,16 +2059,13 @@
           if (seen.has(e.id) || seen.has(dup)) return;
           seen.add(e.id); seen.add(dup); items.push(item);
         }));
-        const liveCities = new Set(items.map(item => item.city));
-        // Korvataan esimerkkitapahtumat oikeilla niissä kaupungeissa, joista dataa tuli. Aikataulutetut (esim. Ursa) jäävät.
-        for (let i = ITEMS.length - 1; i >= 0; i--) {
-          const it = ITEMS[i];
-          if (it.liveEvent || (it.cat === "events" && !it.sched && liveCities.has(it.city))) ITEMS.splice(i, 1);
-        }
+        // Aiemmat rajapintatapahtumat korvataan uusilla. Aikataulutetut (esim. Ursa) eivät ole liveEvent-kohteita.
+        for (let i = ITEMS.length - 1; i >= 0; i--) if (ITEMS[i].liveEvent) ITEMS.splice(i, 1);
         ITEMS.push(...items);
         EVENTS.status = "ok"; EVENTS.at = Date.now(); EVENTS.count = items.length;
       } catch (error) {
-        EVENTS.status = "error"; // esimerkkitapahtumat jäävät näkyviin
+        EVENTS.status = "error";
+        EVENTS.failed = new Set(EVENT_APIS.map(api => api.base));
       }
       renderControls();
       renderResults();
@@ -2364,6 +2353,18 @@
         ${heartButton(item)}
       </article>`;
     }
+    // Tapahtumaosion tila: ei rajapintaa, haku käynnissä, haku epäonnistui tai valitulle ajalle ei ole tapahtumia.
+    function eventNote() {
+      if (!(S.cat === "events" || (S.cat === "all" && !S.idea && !S.query.trim()))) return "";
+      const box = (emoji, title, extra = "") => `<div class="ev-note"><span class="rc-e" aria-hidden="true">${emoji}</span><span class="rc-t"><strong>${title}</strong>${extra}</span></div>`;
+      const api = EVENT_CITY[S.city];
+      if (!api) return box("🗓️", "Tapahtumatietoja ei ole vielä saatavilla", `<a href="${city().ref[1]}" target="_blank" rel="noopener noreferrer" aria-label="${city().ref[0]} (avautuu uuteen välilehteen)">${city().ref[0]} ↗</a>`);
+      if (EVENTS.status === "loading") return box("⏳", "Haetaan tapahtumia…");
+      if (EVENTS.failed.has(api.base)) return box("⚠️", "Tapahtumia ei saatu ladattua", `<button type="button" data-action="retry-events">Yritä uudelleen</button>`);
+      if (cityItems().some(item => item.ev && timeOk(item))) return "";
+      const next = { now: ["tomorrow", "Huomenna"], today: ["tomorrow", "Huomenna"], tomorrow: ["weekend", "Viikonloppu"] }[S.time];
+      return box("🗓️", "Ei tapahtumia tälle ajalle", next ? `<button type="button" data-action="set-time" data-v="${next[0]}">${next[1]}<span aria-hidden="true"> →</span></button>` : "");
+    }
     function emptyHTML() {
       return `<div class="empty"><span class="big" aria-hidden="true">🔍🧸</span><h3>Hmm, ei löytynyt mitään</h3><p>Kokeile ottaa joku suodatin pois tai katso laajemmin.</p><button class="btn primary" type="button" data-action="reset">Nollaa suodattimet</button></div>`;
     }
@@ -2518,7 +2519,9 @@
       const group = (title, items) => `<h3 class="group-title">${title} <span>${items.length}</span></h3>${items.map(cardHTML).join("")}`;
       const eventTitle = { now: "Alkaa pian", today: "Tapahtumat tänään", tomorrow: "Tapahtumat huomenna", weekend: "Viikonlopun tapahtumat" }[S.time];
       const placeTitle = S.time === "now" ? "Auki nyt lähellä" : "Paikat lähellä";
-      const html = !n ? emptyHTML()
+      const note = eventNote();
+      const html = note ? `<h3 class="group-title">${eventTitle}${events.length ? ` <span>${events.length}</span>` : ""}</h3>${note}${events.map(cardHTML).join("")}${places.length ? group(placeTitle, places) : ""}`
+        : !n ? emptyHTML()
         : events.length && places.length ? group(eventTitle, events) + group(placeTitle, places)
         : list.map(cardHTML).join("");
       renderContext();
@@ -3151,7 +3154,7 @@
         const list = entries => `<ul class="sources">${entries.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join("")}</ul>`;
         const orgLinks = id => HOLIDAY_ORGS[id].flatMap(([, , ...links]) => links).filter((entry, i, all) => all.findIndex(other => other[1] === entry[1]) === i);
         const perCity = Object.entries(CITIES).map(([id, c]) => `<h3 style="margin-top:1.1rem">${c.label}</h3>${list(c.sources.map(key => SOURCES[key]))}<p class="fine" style="padding:0;margin-top:.6rem">Lomaohjelmat aiempina vuosina</p>${list(orgLinks(id))}`).join("");
-        return { title: "Lähteet", html: `<p>Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Prototyypin tiedot ovat esimerkkejä, joten tarkista ajankohdat ja aukioloajat aina lähteestä.</p>${perCity}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(Object.values(HOLIDAYS).flatMap(h => h.src).filter((entry, i, all) => all.findIndex(other => other[1] === entry[1]) === i))}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list([["UiRaS (Helsingin rannat)", "https://uiras.fvh.io/"]])}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list([["OpenFreeMap", "https://openfreemap.org/"], ["OpenStreetMap", "https://www.openstreetmap.org/copyright"], ["MapLibre GL JS", "https://maplibre.org/"]])}` };
+        return { title: "Lähteet", html: `<p>Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.</p>${perCity}<h3 style="margin-top:1.1rem">Tapahtumat</h3>${list([["Helsinki: Linked Events", "https://api.hel.fi/linkedevents/v1/"], ["Espoo: Linked Events", "https://api.espoo.fi/events/v1/"]])}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(Object.values(HOLIDAYS).flatMap(h => h.src).filter((entry, i, all) => all.findIndex(other => other[1] === entry[1]) === i))}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list([["UiRaS (Helsingin rannat)", "https://uiras.fvh.io/"]])}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list([["OpenFreeMap", "https://openfreemap.org/"], ["OpenStreetMap", "https://www.openstreetmap.org/copyright"], ["MapLibre GL JS", "https://maplibre.org/"]])}` };
       }
       return { title: "Anna palautetta", html: `<label for="fb" style="font-weight:800">Mitä ajattelet sovelluksesta?</label><textarea id="fb" placeholder="Kirjoita tähän…"></textarea><button class="btn primary" type="button" data-action="send-feedback">Lähetä (demo)</button>` };
     }
@@ -3337,6 +3340,7 @@
         case "tab": if (v === S.tab) reselect(v); else go(v); break;
         case "view": if (v !== S.tab) go(v); break;
         case "set-time": S.time = v; refresh(); break;
+        case "retry-events": EVENTS.status = "loading"; EVENTS.failed.clear(); renderResults(); loadEvents(); break;
         case "set-cat":
           S.cat = v;
           S.poolKind = null;
@@ -3550,6 +3554,13 @@
       "Sisäterassi auki, ulkoterassi kiinni talvella": "Indoor terrace open, outdoor terrace closed in winter",
       "Ei nyt kausi": "Out of season", "Ei auki nyt": "Not open now", "Kesällä": "In summer", "Talvella": "In winter", "Syksyllä": "In autumn", "Myöhemmin": "Later",
       "Eivät ole nyt ajankohtaisia": "Not in season now", "Piilota": "Hide", "− Vähemmän": "− Less", "Vähemmän": "Less",
+      "Visit Turku: lapsiperheille": "Visit Turku: for families",
+      "Tapahtumatietoja ei ole vielä saatavilla": "Event listings are not available yet", "Haetaan tapahtumia…": "Loading events…",
+      "Tapahtumia ei saatu ladattua": "Couldn't load events", "Yritä uudelleen": "Try again", "Ei tapahtumia tälle ajalle": "No events for this time",
+      "Tämä on prototyyppi: lähtöpaikat ja etäisyydet ovat esimerkkejä. Tapahtumat:": "This is a prototype: starting points and distances are examples. Events:",
+      "(Helsinki ja Espoo, CC BY 4.0). Sääennuste:": "(Helsinki and Espoo, CC BY 4.0). Weather forecast:",
+      "(CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.": "(CC BY 4.0). Saved items stay in this browser only.",
+      "Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.": "These sites served as inspiration and reference for this prototype. Events are fetched directly from the Helsinki and Espoo event APIs. Opening hours and prices may change, so always check the source.",
       "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Lämminvesiallas 27 °C": "Warm-water pool 27 °C", "Merivesiallas": "Seawater pool", "Saunat": "Saunas", "🛟 Rantapelastajat kesällä klo 10–18": "🛟 Lifeguards in summer 10–18", "🚿 Pukusuoja ja ulkosuihku": "🚿 Changing shelter and outdoor shower", "Ulkopuutarha auki 20 asti": "Outdoor garden open until 20", "Avoinna ti ja ke klo 12–19": "Open Tue and Wed 12–19", "Avoinna ti–to klo 12–19": "Open Tue–Thu 12–19", "Kahlaten matalan veden aikaan": "Wade across at low water", "🐍 Jättiläiskäärmeitä ja varaaneja": "🐍 Giant snakes and monitor lizards", "Kausi alkaa toukokuussa": "Season starts in May", "Kausi alkaa kesäkuussa": "Season starts in June", "Auki la–su klo 11–19": "Open Sat–Sun 11–19", "Lumikengät vuokrattavissa lumisella kelillä": "Snowshoe rental when there is snow", "Sisävesipuisto": "Indoor water park", "Ulkovesipuisto kesällä": "Outdoor water park in summer", "🛶 Kanootteja ja soutuveneitä vuokralle": "🛶 Canoes and rowing boats for rent", "☕ Cafe Harbö": "☕ Cafe Harbö", "🛶 Kanootteja ja soutuveneitä Haukkalammella": "🛶 Canoes and rowing boats on Haukkalampi", "🥾 Lumikengät omatoimivuokrauksena talvella": "🥾 Self-service snowshoe rental in winter", "Opetusallas": "Teaching pool", "Opetusallas 30 °C": "Teaching pool 30 °C", "Opetusallas 29 °C": "Teaching pool 29 °C", "Opetusallas 0,9 m": "Teaching pool 0.9 m", "Lasten- ja opetusallas 31 °C": "Kids' and teaching pool 31 °C", "Lasten- ja opetusallas 30 °C": "Kids' and teaching pool 30 °C", "Lasten- ja opetusallas 28 °C": "Kids' and teaching pool 28 °C", "Lastenallas 31 °C": "Kids' pool 31 °C", "Lasten- ja kahluuallas 30 °C": "Kids' and paddling pool 30 °C", "Lämmin iso allas 30 °C": "Warm main pool 30 °C", "Kahluuallas": "Paddling pool", "Kahluuallas ulkona": "Outdoor paddling pool", "Lasten kahluuallas": "Kids' paddling pool", "Vesihieronta-allas": "Hydromassage pool", "Terapia-allas": "Therapy pool", "Terapia-allas 31 °C": "Therapy pool 31 °C", "Monitoimiallas": "Multi-purpose pool", "Poreallas": "Hot tub", "Hyppyallas": "Diving pool", "Hyppytorni": "Diving tower", "10 metrin hyppytorni": "10 m diving tower", "50 metrin allas": "50 m pool", "Vain iso allas": "Main pool only", "Iso allas 2 m syvä": "Main pool 2 m deep", "Liukumäki ja lastenaltaat auki 25.1.2027 alkaen": "Slide and kids' pools open from 25 Jan 2027", "Vesiliukumäki": "Water slide", "Kalliouimala": "Pool inside the bedrock", "Ulkoaltaat": "Outdoor pools", "Vesipuisto": "Water park", "Liukumäkiä": "Water slides", "Lasten seikkailuallas": "Kids' adventure pool", "Erillinen aikuisten kylpylä": "Separate adults' spa", "Lämmitetty vesi": "Heated water", "Virkistysuimala": "Leisure pool", "Lastenallas 32 °C": "Kids' pool 32 °C", "Lasten allasmaailma": "Kids' pool world", "Perusaltaat – lastenaltaasta ei tietoa": "Basic pools – no info on a kids' pool", "Lähennä": "Zoom in", "Loitonna": "Zoom out", "Näytä tai piilota lähdemerkintä": "Toggle attribution", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
@@ -3576,7 +3587,6 @@
       "🚗 Minulla on auto": "🚗 I have a car", "Ehdotukset painottuvat 20 km:n säteelle, ilman autoa 10 km:n.": "Suggestions focus on a 20 km radius (10 km without a car).",
       "🚸 Liikun rattaiden kanssa": "🚸 I'm using a stroller", "Kaupunki": "City", "Lähtöpaikka": "Starting point", "Perhe ja budjetti": "Family & budget",
       "Lomat ja juhlapyhät": "Holidays & public holidays", "Juhlat ja perinteet": "Finnish traditions", "Asetukset": "Settings", "Kieli": "Language", "Tietosuoja": "Privacy", "Anna palautetta": "Give feedback",
-      "Tämä on prototyyppi: tapahtumat, sää, arviot ja etäisyydet ovat esimerkkejä. Tallennetut pysyvät vain tässä selaimessa.": "This is a prototype: events, weather, ratings and distances are examples. Saved items stay in this browser only.",
       "Ei asetettu": "Not set", "Muu kaupunki…": "Other city…", "Missä liikutaan?": "Where are you?", "Kuinka kauas?": "How far?", "Miten liikutte?": "How do you travel?",
       "📍 Käytä sijaintiani": "📍 Use my location", "Valmis": "Done", "🚌 Ilman autoa · 10 km": "🚌 No car · 10 km", "🚗 Autolla · 20 km": "🚗 By car · 20 km",
       "Täällä on vielä tyhjää": "Nothing here yet", "Napauta sydäntä kortissa, niin paikka tallentuu tänne.": "Tap the heart on a card to save a place here.", "Etsi tekemistä": "Find something to do",
@@ -3607,7 +3617,8 @@
       [/^👶 ((?:\d+(?:–\d+|\+) v(?:, )?)+)$/, (m, l) => `👶 ${l.split(", ").map(trEN).join(", ")}`],
       [/^Lasten iät: (.+)\. Muuta suodattimista$/, (m, l) => `Children's ages: ${l.split(", ").map(trEN).join(", ")}. Change in filters`],
       [/^Vaihda lähtöpaikkaa ja etäisyyttä\. Nyt: (.+)$/, "Change starting point and distance. Now: $1"],
-      [/^(Nyt|Tänään|Huomenna|Viikonloppu): (-?\d+) astetta, (.+) \((ennuste|esimerkki)\)$/, (m, d, t, w, k) => `${trEN(d)}: ${t} degrees, ${w.split(/(,? )/).map(tok => ({ la: "Sat", su: "Sun" })[tok] || EN[tok] || tok).join("")} (${k === "ennuste" ? "forecast" : "example"})`]
+      [/^(Nyt|Tänään|Huomenna|Viikonloppu): (-?\d+) astetta, (.+) \((ennuste|esimerkki)\)$/, (m, d, t, w, k) => `${trEN(d)}: ${t} degrees, ${w.split(/(,? )/).map(tok => ({ la: "Sat", su: "Sun" })[tok] || EN[tok] || tok).join("")} (${k === "ennuste" ? "forecast" : "example"})`],
+      [/^(.+) \(avautuu uuteen välilehteen\)$/, (m, a) => `${trEN(a)} (opens in a new tab)`], [/^(.+) ↗$/, (m, a) => `${trEN(a)} ↗`]
     ];
     function trPhrase(s) {
       if (EN[s] !== undefined) return EN[s];
