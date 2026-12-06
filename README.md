@@ -15,4 +15,24 @@ Prototyyppi alkaa oletuksena haulla "lähellä minua" ja ajalla "Nyt". Kohteen t
 
 **Luonto ja retket, ideat, uimapaikkojen tyypit ja perheen hinta.** Löydä-näkymän Ideoita tekemiseen -rivi (esim. 🌭 Makkaranpaisto) suodattaa sopivat kohteet. Uimahallit ja kylpylät -kategoriassa voi rajata lastenaltaisiin, liukumäkiin, kylpylöihin tai maauimaloihin. Profiili → Perhe ja budjetti laskee koko perheen hinnan (perheliput huomioiden) ja lisää budjettisuodattimen. ⛴️ Saaret ja veneily -kategoria kertoo lautoista ja vesibusseista (lähtösatama, kausi ja liput). 🚗 Profiilin "Minulla on auto" -valinta painottaa ehdotukset 20 km:n säteelle (ilman autoa 10 km). 🌦️ Aikavalinnat ovat Nyt, Tänään, Huomenna ja Viikonloppu. Jokaisessa näkyy Open-Meteon sääennuste, ja sade tai kylmä nostaa sisäpaikat järjestyksessä ylemmäs. 📅 Helsingin, Vantaan ja Espoon tapahtumat haetaan livenä kaupunkien Linked Events -rajapinnoista (tämä päivä ja viikonloppu); Tampereella ja Turussa tapahtumat ovat vielä esimerkkejä. ⛸️ Liikunta-kategorian luistelukenttien ja latujen kunto haetaan livenä ulkoliikunta.fi:n lähteestä (Helsinki, Espoo, Vantaa). 🌐 EN/FI-painike vaihtaa käyttöliittymän englanniksi. 🇫🇮 Profiili → Juhlat ja perinteet kertoo suomalaisista juhlista. 🎒 Profiili → Lomat ja juhlapyhät näyttää kaupungin koululomat kahdelta lukuvuodelta ja lomaohjelmien järjestäjät. 🔭 Tähtien katselu näyttää Ursan tähtinäytökset, ja seuraava näytös lasketaan laitteen kellosta. Kohteiden hinnat, osoitteet, sijainnit ja aukiolot tarkistettiin verkkolähteistä 21.11.2026, ja aiemmat keksityt esimerkkikohteet korvattiin oikeilla paikoilla. Hinnat, joiden lähde on tarkistettu, näkyvät perheen hintalaskurissa tarkistuspäivän kanssa. Osa tiedoista on yhä varmistamatta, ja kohteiden "Auki X asti" -tekstit ovat staattisia.
 
+## Kohdetietojen tarkistus avoimista lähteistä
+
+Kohteilla on tunniste, jolla niiden tiedot voi tarkistaa lähteestä:
+- `unitId`: pääkaupunkiseudun palvelukartan yksikkö (api.hel.fi/servicemap, CC BY 4.0).
+- `osmId`: OpenStreetMap-kohde, esim. `"way/158757914"` (© OpenStreetMapin tekijät, ODbL). Käytössä Tampereella, Turussa ja kohteissa, joille palvelukartasta ei löytynyt varmaa vastinetta.
+- `checked`: päivä, jolloin osoite ja sijainti täsmäsivät lähteeseen. Tietonäkymässä näkyy "Tiedot tarkistettu" ja linkki lähteeseen.
+
+Tunnisteet haettiin 6.12.2026: vastine hyväksyttiin vain, jos nimi täsmäsi ja etäisyys nykyisiin koordinaatteihin oli alle 300 m. Kohteet ilman varmaa vastinetta jäivät ilman tunnistetta.
+
+Tuoreet tiedot haetaan skriptillä, joka tulostaa erot raporttina eikä muokkaa `index.html`:ää:
+
+```sh
+python3 tools/update-sources.py                    # Markdown-raportti näytölle
+python3 tools/update-sources.py > raportti.md      # raportti tiedostoon (edistyminen näkyy näytöllä)
+python3 tools/update-sources.py --json erot.json   # lisäksi koneluettava raportti
+python3 tools/update-sources.py --only p1,es-k1    # vain valitut kohteet
+```
+
+Skripti tarvitsee vain Python 3:n (ei paketteja) ja verkkoyhteyden. Se vertaa osoitetta, sijaintia (raja 150 m) ja nettisivua sekä näyttää lähteen aukiolotiedon käsin verrattavaksi. OpenStreetMap-haut tehdään Nominatimin käyttöehtojen mukaisesti enintään kerran sekunnissa, joten koko ajo kestää muutaman minuutin. Muutokset viedään `index.html`:ään käsin, ja `checked`-päivä päivitetään samalla.
+
 **Uimarantojen veden lämpötila** haetaan livenä UiRaS-avoimesta datasta (Forum Virium Helsinki, CC BY 4.0), kun verkkoyhteys on käytössä. Mukana ovat Hietaranta (anturi Hietaniemi) ja Uunisaaren ranta (anturi Uunisaari); jos anturi ei raportoi tai haku epäonnistuu, sovellus kertoo sen. **Sinilevätilanteelle** ei ole käytössä avointa rajapintaa, joten sovellus ei väitä mitään tilanteesta vaan linkittää viralliseen lähteeseen (Helsingin uimaveden laatu ja sinilevät, Ulkoliikunta.fi).
