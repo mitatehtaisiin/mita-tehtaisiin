@@ -2940,13 +2940,9 @@
       if (min != null && min > 12) return null; // K12 asti mukaan, ikäraja näkyy kortissa
       const offer = (e.offers || [])[0];
       const free = !offer || offer.is_free;
-      // Hintateksti näytetään vain, jos siinä on euromäärä ja se mahtuu kortin merkkiin (PRICE_MAX). Muuten kortissa
-      // "Katso hinta" ja tietonäkymässä linkki tapahtuman sivulle; katkaistua tekstiä ei näytetä.
+      // Kortissa tiivis hinta rajapinnan tekstistä (compactPrice); tietonäkymässä alkuperäinen teksti kokonaan.
       const rawPrice = free ? "" : (fiText(offer.price) || "").replace(/\s+/g, " ").trim();
-      const bareNum = /^\d+(?:[,.]\d+)?(?:\s*[-–]\s*\d+(?:[,.]\d+)?)?$/.test(rawPrice);
-      const hasEur = bareNum || (/\d/.test(rawPrice) && /€|\beur|euro/i.test(rawPrice));
-      const shownPrice = bareNum ? `${rawPrice} €` : rawPrice;
-      const priceText = free ? 0 : hasEur && shownPrice.length <= PRICE_MAX ? shownPrice : "Katso hinta";
+      const priceText = free ? 0 : compactPrice(rawPrice);
       const fmt = d => `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}. klo ${pad2(d.getHours())}.${pad2(d.getMinutes())}`;
       const tomorrowEnd = new Date(todayEnd.getTime() + 864e5);
       const noEnd = !e.end_time; // kesto on silloin arvio (60 min), joten päättymisaikaa ei näytetä
@@ -2963,7 +2959,28 @@
         blurb: blurb || "Tapahtuma kaupungin tapahtumakalenterista.", web: SOURCES[key][1], src: [key]
       };
     }
-    const PRICE_MAX = 18; // merkkiä: pidempi hintateksti ei mahdu kortin merkkiin
+    // Tapahtuman hinta kortissa: euromäärät poimitaan tekstistä. Summa = luku tai luvut ("23/14/6/3", "250 - 430"), joita
+    // seuraa €, eur tai euroa. Vuosiluvut, kellonajat, päivämäärät ja ikärajat eivät ole summia, koska niiden perässä ei ole
+    // valuuttaa. Lisämaksut (tilaus-, palvelu- ja jäsenmaksu) jätetään pois. Yksi summa "6 €", useita "pienin–suurin €";
+    // ei summia mutta "ilmainen" tai "vapaa pääsy" → 0 (Ilmainen); muuten "Katso hinta".
+    const EUR_GROUP = /(\d+(?:[,.]\d{1,2})?(?:\s*[\/–-]\s*\d+(?:[,.]\d{1,2})?)*)\s*(?:€|e\b|eur(?:oa|o)?\b)/gi;
+    const fmtAmount = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ","));
+    function priceAmounts(raw) {
+      const text = raw || "", out = [];
+      if (/^\d+(?:[,.]\d{1,2})?(?:\s*[\/–-]\s*\d+(?:[,.]\d{1,2})?)*$/.test(text.trim())) return text.trim().split(/\s*[\/–-]\s*/).map(x => parseFloat(x.replace(",", ".")));
+      for (const m of text.matchAll(EUR_GROUP)) {
+        if (/(tilaus|palvelu|toimitus|käsittely|jäsen)maksu[^;€]{0,25}$/i.test(text.slice(Math.max(0, m.index - 40), m.index))) continue;
+        if (/\d\s*%/.test(text.slice(m.index, m.index + m[0].length + 2))) continue;
+        m[1].split(/\s*[\/–-]\s*/).forEach(x => { const n = parseFloat(x.replace(",", ".")); if (Number.isFinite(n)) out.push(n); });
+      }
+      return out;
+    }
+    function compactPrice(raw) {
+      const nums = priceAmounts(raw);
+      if (!nums.length) return /ilmai|vapaa pääsy|maksuton/i.test(raw || "") ? 0 : "Katso hinta";
+      const lo = Math.min(...nums), hi = Math.max(...nums);
+      return lo === hi ? `${fmtAmount(lo)} €` : `${fmtAmount(lo)}–${fmtAmount(hi)} €`;
+    }
     // Sivutus: meta.next seurataan enintään EVENT_PAGES sivua aikaväliä kohden. capped = haut, joissa raja tuli vastaan.
     const EVENT_PAGES = 5;
     async function fetchPages(url) {
@@ -4107,6 +4124,8 @@
         : cost ? `<span>👪 ${cost.fee.guess ? "n. " : ""}${fmtEur(cost.total)}</span><small>Koko perheelle${S.family.budget ? (cost.total > S.family.budget ? " · yli budjetin" : " · mahtuu budjettiin") : ""}</small>`
         : item.price === "Katso hinta" && item.web ? `<a href="${item.web}" target="_blank" rel="noopener noreferrer" aria-label="Katso hinta tapahtuman sivulta (avautuu uuteen välilehteen)">Katso hinta tapahtuman sivulta ↗</a>`
         : `<span>${item.price}</span>`;
+      // Tapahtuman alkuperäinen hintateksti ehtoineen (esim. "+ jäsenmaksu 20 eur").
+      const priceRaw = item.priceRaw && item.priceRaw !== item.price ? `<small class="price-raw" data-notr>${item.priceRaw}</small>` : "";
       // Kohteen tai tapahtuman oma sivu näkyy painikkeena, joten samaa osoitetta ei toisteta lähteissä.
       const links = item.src.filter(key => SOURCES[key][1] !== item.web).map(key => `<li><a href="${SOURCES[key][1]}" target="_blank" rel="noopener noreferrer">${SOURCES[key][0]} ↗</a></li>`).join("");
       const webLabel = item.ev ? "Tapahtuman sivu" : "Kohteen sivu";
@@ -4137,7 +4156,7 @@
             ${isEN() ? `<p class="en-note" data-notr>ℹ️ In this prototype, place descriptions and details are in Finnish. Key labels are translated.</p>` : ""}
             <div class="info-grid">
               <div class="fact"><b>${inRegion(item) ? "MATKA" : "KAUPUNKI"}</b><span>${inRegion(item) ? `${travel(item.dist)} · ${fmtDist(item.dist)}` : CITIES[item.city].label}</span></div>
-              ${item.price == null ? "" : `<div class="fact"><b>HINTA</b>${priceFact}</div>`}
+              ${item.price == null ? "" : `<div class="fact"><b>HINTA</b>${priceFact}${priceRaw}</div>`}
             </div>
             <div class="tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
             ${item.price != null && item.price !== 0 ? `<button class="linkrow" type="button" data-action="tickets" data-id="${id}"><span>🎟️ Liput ja hinnat</span>${IC.chevron}</button>` : ""}
