@@ -306,6 +306,9 @@
     #mlmap .pin-dot { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; transition: scale .2s var(--spring); }
     #mlmap .pin:active .pin-dot { scale: .9; }
     #mlmap .pin.is-sel .pin-dot { scale: 1.3; }
+    /* Ryhmänasta: hieman yksittäistä suurempi, sisällä kohteiden määrä, väri yleisimmän kategorian mukaan. */
+    #mlmap .pin.cluster { width: 2.9rem; height: 2.9rem; }
+    #mlmap .pin.cluster .pin-dot { font-size: .95rem; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(23, 21, 31, .45); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent), 0 4px 12px rgba(23, 21, 31, .28); }
     #mlmap .pin-label { z-index: 5; left: 50%; bottom: calc(100% + 8px + .375rem); transform: translateX(-50%); color: var(--ink); }
     #mlmap .me { margin: 0; }
     #mlmap .maplibregl-marker { position: absolute; top: 0; left: 0; }
@@ -2590,7 +2593,14 @@
     function baseOk(item, idea = S.idea, anyTime = false) {
       return inRegion(item) && liveOk(item, idea) && (anyTime || timeOk(item)) && (S.cat === "all" || item.cat === S.cat) && quickOk(item) && ageOk(item) && queryOk(item) && ideaOk(item, idea) && poolOk(item);
     }
-    function matches(item) { return item.dist <= S.radius && baseOk(item); }
+    // Kartan ryhmä, jonka kohteet ovat samassa pisteessä: lista rajataan niihin, kunnes suodattimet, aika tai lähtöpaikka vaihtuvat.
+    const spotKeyNow = () => `${fitKeyNow()}|${S.cat}|${S.time}|${S.query}|${[...S.quick].join()}|${S.idea}|${S.poolKind}`;
+    function spotOk(item) {
+      if (!S.spot) return true;
+      if (S.spot.key !== spotKeyNow()) { S.spot = null; return true; }
+      return S.spot.ids.has(item.id);
+    }
+    function matches(item) { return item.dist <= S.radius && baseOk(item) && spotOk(item); }
     // Idean kohteet nykyisillä suodattimilla säteestä riippumatta, lähin ensin.
     function ideaPlaces(id, anyTime = false) {
       return withDist(ITEMS).filter(item => baseOk(item, id, anyTime) && !(item.ev && item.ev.day === "later")).sort((a, b) => a.dist - b.dist);
@@ -3312,6 +3322,7 @@
 
     function renderContext() {
       const parts = [];
+      if (S.spot && S.spot.key === spotKeyNow()) parts.push(`<div>📍 ${S.spot.ids.size} kohdetta samassa paikassa<button type="button" data-action="clear-spot">Näytä kaikki</button></div>`);
       // Sään vaikutus järjestykseen näkyy heti aikavälilehtien alla.
       const wxHint = $("#wx-hint");
       const wxOn = S.sort === "fit" && (isCold() || isWet()) && !S.quick.has("outdoor");
@@ -3338,7 +3349,7 @@
     const ML_URL = "https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs";
     const MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
     // state: idle → loading → ready, tai failed (ei WebGL:ää, kirjasto tai karttapohja ei latautunut → SVG-kartta).
-    const ML = { state: "idle", lib: null, map: null, pins: new Map(), me: null, label: null, fitKey: "", nav: null };
+    const ML = { state: "idle", lib: null, map: null, pins: new Map(), clusters: new Map(), byId: new Map(), pinKey: "", pinVersion: 0, me: null, label: null, fitKey: "", nav: null };
     let mapList = [];
     const mapAnim = ms => (reduceMotion() ? 0 : ms);
     const mapVisible = () => isWide() || S.tab === "map";
@@ -3389,7 +3400,7 @@
       try {
         // Yhden sormen veto siirtää, nipistys zoomaa; kierto ja kallistus pois.
         map = new lib.Map({
-          container: "mlmap", style: MAP_STYLE, center: [o.lon, o.lat], zoom: 13, attributionControl: false, fadeDuration: reduceMotion() ? 0 : 300,
+          container: "mlmap", style: MAP_STYLE, center: [o.lon, o.lat], zoom: 13, maxZoom: CLUSTER.maxZoom, attributionControl: false, fadeDuration: reduceMotion() ? 0 : 300,
           dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0,
           // Ohjainten tekstit suomeksi; englanniksi ne vaihtuvat EN-sanaston kautta kuten muukin käyttöliittymä.
           locale: { "NavigationControl.ZoomIn": "Lähennä", "NavigationControl.ZoomOut": "Loitonna", "AttributionControl.ToggleAttribution": "Näytä tai piilota lähdemerkintä", "Map.Title": "Kartta" }
@@ -3410,6 +3421,7 @@
         tintBaseMap();
         mapLabels();
         addRadiusLayers();
+        addPinLayers();
         // Kun käyttäjä alkaa siirtää karttaa, puolikorkea paneeli laskeutuu pieneksi.
         map.on("dragstart", () => { if (!isWide() && S.tab === "map" && sheetState === "half") applySheet("peek"); });
         map.on("click", event => { if (colMode() && !event.originalEvent.target.closest(".pin, .maplibregl-ctrl")) dismiss(); });
@@ -3474,26 +3486,93 @@
         { padding: { top, bottom: 16, left: 16, right: 16 }, duration: instant ? 0 : mapAnim(700) });
     }
     const pinLabel = item => `${item.name}, ${plain(CAT[item.cat].label)}, ${fmtDist(item.dist)}`;
-    // Nastat vertailemalla: uudet lisätään, poistuneet poistetaan, olemassa olevat päivitetään paikallaan.
+    // Ryhmittely: kohteet ovat GeoJSON-lähteessä "pins" (cluster: true), mutta sekä ryhmät että yksittäiset kohteet
+    // piirretään HTML-nastoina (MapLibren esimerkki "Display HTML clusters with custom properties"). Valittu kohde on aina
+    // oma nastansa: se jätetään lähteen ulkopuolelle. Kartan liikkuessa nastat vertaillaan: vain muuttuneet luodaan tai poistetaan.
+    const CLUSTER = { radius: 56, maxZoom: 19 };
+    const clusterKey = cat => `n_${cat}`;
+    function pinSourceOptions() {
+      const props = {};
+      CATS.forEach(c => { props[clusterKey(c.id)] = ["+", ["case", ["==", ["get", "cat"], c.id], 1, 0]]; });
+      // maxzoom yli clusterMaxZoomin: ryhmät lasketaan jokaisella sallitulla zoomilla, joten samassa pisteessä olevat pysyvät ryhmänä.
+      return { type: "geojson", data: { type: "FeatureCollection", features: [] }, cluster: true, clusterRadius: CLUSTER.radius, clusterMaxZoom: CLUSTER.maxZoom, maxzoom: CLUSTER.maxZoom + 1, clusterProperties: props };
+    }
+    function addPinLayers() {
+      const map = ML.map;
+      map.addSource("pins", pinSourceOptions());
+      // Näkymätön taso: lähde ladataan vain, jos jokin taso käyttää sitä. Nastat luetaan tämän tason piirretyistä kohteista
+      // (queryRenderedFeatures): vain nykyisen zoomin tiilet ja näkyvä alue. querySourceFeatures palauttaisi myös edellisen
+      // zoomin tiilien ryhmät, jolloin samoja kohteita näkyisi kahdesti.
+      map.addLayer({ id: "pins-load", type: "circle", source: "pins", paint: { "circle-radius": 1, "circle-opacity": 0, "circle-stroke-width": 0 } });
+      let queued = false, timer = 0;
+      const frame = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; updatePins(); }); };
+      const soon = () => { clearTimeout(timer); timer = setTimeout(updatePins, 40); };
+      map.on("data", event => { if (event.sourceId === "pins") soon(); });
+      map.on("move", frame);
+      map.on("moveend", soon);
+      map.on("idle", updatePins);
+    }
+    function pinMarker(item) {
+      let marker = ML.pins.get(item.id);
+      if (!marker) {
+        const el = document.createElement("button");
+        el.type = "button"; el.className = "pin"; el.dataset.action = "pin"; el.dataset.id = item.id;
+        el.innerHTML = `<span class="pin-dot" aria-hidden="true">${item.emoji[0]}</span>`;
+        marker = new ML.lib.Marker({ element: el }).setLngLat([item.lon, item.lat]);
+        ML.pins.set(item.id, marker);
+      }
+      const el = marker.getElement();
+      el.style.setProperty("--c", CAT[item.cat].s);
+      el.classList.toggle("is-sel", S.selected === item.id);
+      if (el.dataset.label !== pinLabel(item)) { el.dataset.label = pinLabel(item); el.setAttribute("aria-label", pinLabel(item)); }
+      return marker;
+    }
+    function clusterMarker(props, coords) {
+      const key = `${ML.pinVersion}:${props.cluster_id}`;
+      let marker = ML.clusters.get(key);
+      if (!marker) {
+        const top = CATS.reduce((best, c) => (props[clusterKey(c.id)] > (props[clusterKey(best.id)] || 0) ? c : best), CATS[0]);
+        const el = document.createElement("button");
+        el.type = "button"; el.className = "pin cluster"; el.dataset.action = "cluster"; el.dataset.cid = props.cluster_id; el.dataset.count = props.point_count;
+        el.style.setProperty("--c", top.s);
+        el.setAttribute("aria-label", `${props.point_count} kohdetta, lähennä`);
+        el.innerHTML = `<span class="pin-dot" aria-hidden="true">${props.point_count}</span>`;
+        marker = new ML.lib.Marker({ element: el }).setLngLat(coords);
+        ML.clusters.set(key, marker);
+      }
+      return [key, marker];
+    }
+    function updatePins() {
+      if (ML.state !== "ready") return;
+      const map = ML.map, want = new Set(), wantC = new Map();
+      // Tiilten vaihtuessa MapLibre pitää edellisen zoomin tiilet näkyvissä, kunnes uudet ovat valmiit. Jos nykyisen zoomin
+      // tiiliä on jo piirretty, käytetään vain niitä (GeoJSONFeature._z = tiilen zoom), muuten kaikkia.
+      let feats = map.queryRenderedFeatures({ layers: ["pins-load"] });
+      const ideal = Math.min(Math.floor(map.getZoom()), CLUSTER.maxZoom + 1);
+      if (feats.some(f => f._z === ideal)) feats = feats.filter(f => f._z === ideal);
+      feats.forEach(f => {
+        const p = f.properties;
+        if (p.cluster) { if (!wantC.has(p.cluster_id)) wantC.set(p.cluster_id, clusterMarker(p, f.geometry.coordinates)); }
+        else want.add(p.id);
+      });
+      if (S.selected && ML.byId.has(S.selected)) want.add(S.selected);
+      ML.pins.forEach((marker, id) => { if (!want.has(id) || !ML.byId.has(id)) { marker.remove(); if (!ML.byId.has(id)) ML.pins.delete(id); } });
+      want.forEach(id => { const item = ML.byId.get(id); if (item) { const m = pinMarker(item); if (!m._map) m.addTo(map); } });
+      const keep = new Set([...wantC.values()].map(([key]) => key));
+      ML.clusters.forEach((marker, key) => { if (!keep.has(key)) { marker.remove(); ML.clusters.delete(key); } });
+      wantC.forEach(([, marker]) => { if (!marker._map) marker.addTo(map); });
+      placePinLabel();
+    }
     function syncMap(list) {
       const { map, lib } = ML;
-      const keep = new Set(list.map(item => item.id));
-      ML.pins.forEach((marker, id) => { if (!keep.has(id)) { marker.remove(); ML.pins.delete(id); } });
-      list.forEach(item => {
-        let marker = ML.pins.get(item.id);
-        if (!marker) {
-          const el = document.createElement("button");
-          el.type = "button"; el.className = "pin"; el.dataset.action = "pin"; el.dataset.id = item.id;
-          el.innerHTML = `<span class="pin-dot" aria-hidden="true">${item.emoji[0]}</span>`;
-          el.setAttribute("aria-label", pinLabel(item)); el.dataset.label = pinLabel(item);
-          marker = new lib.Marker({ element: el }).setLngLat([item.lon, item.lat]).addTo(map);
-          ML.pins.set(item.id, marker);
-        }
-        const el = marker.getElement();
-        el.style.setProperty("--c", CAT[item.cat].s);
-        el.classList.toggle("is-sel", S.selected === item.id);
-        if (el.dataset.label !== pinLabel(item)) { el.dataset.label = pinLabel(item); el.setAttribute("aria-label", pinLabel(item)); }
-      });
+      ML.byId = new Map(list.map(item => [item.id, item]));
+      const key = `${list.map(item => item.id).join(",")}|${S.selected || ""}`;
+      if (key !== ML.pinKey) {
+        ML.pinKey = key; ML.pinVersion++;
+        map.getSource("pins").setData({ type: "FeatureCollection", features: list.filter(item => item.id !== S.selected).map(item => ({ type: "Feature", geometry: { type: "Point", coordinates: [item.lon, item.lat] }, properties: { id: item.id, cat: item.cat } })) });
+      }
+      ML.byId.forEach(item => { if (ML.pins.has(item.id)) pinMarker(item); }); // etäisyys ja valinta päivittyvät näkyviin nastoihin
+      updatePins();
       const o = origin();
       if (!ML.me) {
         const me = document.createElement("span");
@@ -3504,6 +3583,21 @@
       map.getSource("radius")?.setData(radiusData());
       placePinLabel();
       if (ML.fitKey !== fitKeyNow()) fitRadius(!ML.fitKey);
+    }
+    // Ryhmän napautus: lähennetään, kunnes ryhmä hajoaa. Jos kohteet ovat samassa pisteessä (ei hajoa suurimmallakaan
+    // zoomilla), ne näytetään listana: leveässä vasemmassa sarakkeessa, kapeassa alapaneelissa.
+    async function openCluster(el) {
+      const src = ML.map.getSource("pins"), id = Number(el.dataset.cid), count = Number(el.dataset.count);
+      const marker = [...ML.clusters.values()].find(m => m.getElement() === el);
+      try {
+        const zoom = await src.getClusterExpansionZoom(id);
+        if (zoom <= ML.map.getMaxZoom()) { ML.map.easeTo({ center: marker.getLngLat(), zoom, duration: mapAnim(450) }); return; }
+        const leaves = await src.getClusterLeaves(id, count, 0);
+        S.spot = { ids: new Set(leaves.map(f => f.properties.id)), key: spotKeyNow() }; S.selected = null;
+        refresh();
+        if (isWide()) { if (layers.includes("detail")) dismiss(); go("find"); }
+        else applySheet("half");
+      } catch (error) { /* ryhmä vanheni (data vaihtui): seuraava päivitys piirtää uudet */ }
     }
     // Valittu kohde siirretään näkyviin vain, jos se on näkyvän alueen ulkopuolella. Zoom ei muutu.
     function revealOnMap(id) {
@@ -4058,6 +4152,7 @@
       S.selected = id;
       $$(".card").forEach(card => card.classList.toggle("is-sel", card.dataset.card === id));
       $$(".pin").forEach(pin => pin.classList.toggle("is-sel", pin.dataset.id === id));
+      if (ML.state === "ready") syncMap(mapList); // valittu kohde omaksi nastakseen, vaikka se olisi ryhmässä
       placePinLabel();
       if (pan) revealOnMap(id);
     }
@@ -4262,6 +4357,8 @@
         case "open-item": openItem(id); break;
         // Leveässä näkymässä nasta avaa kohdetiedot vasempaan sarakkeeseen (lista ei vierity alla).
         // Kapeassa nasta valitsee kohteen ja näyttää sen kortin alapaneelissa.
+        case "cluster": openCluster(el); break;
+        case "clear-spot": S.spot = null; refresh(); break;
         case "pin":
           if (isWide()) { if (S.tab !== "find" && !layers.includes("detail")) go("find"); openItem(id); break; }
           select(id);
@@ -4373,7 +4470,7 @@
       "(Helsinki ja Espoo, CC BY 4.0) ja": "(Helsinki and Espoo, CC BY 4.0) and", "Vantaan tapahtumakalenteri": "Vantaa events calendar", "(tilannekuva 6.12.2026). Sääennuste:": "(snapshot from 6 Dec 2026). Weather forecast:", "Vantaa: tapahtumakalenteri (tilannekuva 6.12.2026)": "Vantaa: events calendar (snapshot from 6 Dec 2026)",
       "(CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.": "(CC BY 4.0). Saved items stay in this browser only.",
       "Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Vantaan tapahtumakalenterista on mukana tilannekuva 6.12.2026, joka ei päivity itsestään. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.": "These sites served as inspiration and reference for this prototype. Events are fetched directly from the Helsinki and Espoo event APIs. A snapshot of the Vantaa events calendar from 6 Dec 2026 is included; it does not update automatically. Opening hours and prices may change, so always check the source.",
-      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Aina auki": "Always open", "Kiinni": "Closed", "Luontokeskus avoinna toukokuusta syyskuuhun": "Nature centre open May to September", "Avoinna kesäkaudella": "Open in summer", "Toimintaa kesäkaudella": "Activities in summer", "Mäenlasku lumitilanteen salliessa": "Sledding when there is snow", "Uimakausi alkaa kesällä": "Swimming season starts in summer", "Kausi 2026 päättynyt, avautuu huhti–toukokuun vaihteessa 2027": "2026 season over, opens around late April\u2013May 2027", "Kesäkausi päättynyt, eläimet palaavat ensi kesänä": "Summer season over, the animals return next summer", "Avautuu keväällä 2027": "Opens in spring 2027", "Eläimet kesällä, piha-alue auki ympäri vuoden": "Animals in summer, yard open all year", "Linkki kopioitu": "Link copied", "Remontissa, avautuu kesällä 2027": "Under renovation, reopens in summer 2027", "Avautuu toukokuussa 2027": "Opens in May 2027", "Lampaat laitumella kesäisin": "Sheep grazing in summer", "Talvitauolla, avautuu kesällä": "Closed for winter, opens in summer", "Kiinni kauden ulkopuolella": "Closed out of season", "Tarkista aukiolo": "Check opening hours", "🕒 Tarkista aukiolo ↗": "🕒 Check opening hours ↗", "Lämminvesiallas 27 °C": "Warm-water pool 27 °C", "Merivesiallas": "Seawater pool", "Saunat": "Saunas", "🛟 Rantapelastajat kesällä klo 10–18": "🛟 Lifeguards in summer 10–18", "🚿 Pukusuoja ja ulkosuihku": "🚿 Changing shelter and outdoor shower", "Avoinna ti ja ke klo 12–19": "Open Tue and Wed 12–19", "Avoinna ti–to klo 12–19": "Open Tue–Thu 12–19", "Kahlaten matalan veden aikaan": "Wade across at low water", "🐍 Jättiläiskäärmeitä ja varaaneja": "🐍 Giant snakes and monitor lizards", "Kausi alkaa toukokuussa": "Season starts in May", "Kausi alkaa kesäkuussa": "Season starts in June", "Auki la–su klo 11–19": "Open Sat–Sun 11–19", "Lumikengät vuokrattavissa lumisella kelillä": "Snowshoe rental when there is snow", "Sisävesipuisto": "Indoor water park", "Ulkovesipuisto kesällä": "Outdoor water park in summer", "🛶 Kanootteja ja soutuveneitä vuokralle": "🛶 Canoes and rowing boats for rent", "☕ Cafe Harbö": "☕ Cafe Harbö", "🛶 Kanootteja ja soutuveneitä Haukkalammella": "🛶 Canoes and rowing boats on Haukkalampi", "🥾 Lumikengät omatoimivuokrauksena talvella": "🥾 Self-service snowshoe rental in winter", "Opetusallas": "Teaching pool", "Opetusallas 30 °C": "Teaching pool 30 °C", "Opetusallas 29 °C": "Teaching pool 29 °C", "Opetusallas 0,9 m": "Teaching pool 0.9 m", "Lasten- ja opetusallas 31 °C": "Kids' and teaching pool 31 °C", "Lasten- ja opetusallas 30 °C": "Kids' and teaching pool 30 °C", "Lasten- ja opetusallas 28 °C": "Kids' and teaching pool 28 °C", "Lastenallas 31 °C": "Kids' pool 31 °C", "Lasten- ja kahluuallas 30 °C": "Kids' and paddling pool 30 °C", "Lämmin iso allas 30 °C": "Warm main pool 30 °C", "Kahluuallas": "Paddling pool", "Kahluuallas ulkona": "Outdoor paddling pool", "Lasten kahluuallas": "Kids' paddling pool", "Vesihieronta-allas": "Hydromassage pool", "Terapia-allas": "Therapy pool", "Terapia-allas 31 °C": "Therapy pool 31 °C", "Monitoimiallas": "Multi-purpose pool", "Poreallas": "Hot tub", "Hyppyallas": "Diving pool", "Hyppytorni": "Diving tower", "10 metrin hyppytorni": "10 m diving tower", "50 metrin allas": "50 m pool", "Vain iso allas": "Main pool only", "Iso allas 2 m syvä": "Main pool 2 m deep", "Liukumäki ja lastenaltaat auki 25.1.2027 alkaen": "Slide and kids' pools open from 25 Jan 2027", "Vesiliukumäki": "Water slide", "Kalliouimala": "Pool inside the bedrock", "Ulkoaltaat": "Outdoor pools", "Vesipuisto": "Water park", "Liukumäkiä": "Water slides", "Lasten seikkailuallas": "Kids' adventure pool", "Erillinen aikuisten kylpylä": "Separate adults' spa", "Lämmitetty vesi": "Heated water", "Virkistysuimala": "Leisure pool", "Lastenallas 32 °C": "Kids' pool 32 °C", "Lasten allasmaailma": "Kids' pool world", "Perusaltaat – lastenaltaasta ei tietoa": "Basic pools – no info on a kids' pool", "Lähennä": "Zoom in", "Loitonna": "Zoom out", "Näytä tai piilota lähdemerkintä": "Toggle attribution", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
+      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Aina auki": "Always open", "Näytä kaikki": "Show all", "Kiinni": "Closed", "Luontokeskus avoinna toukokuusta syyskuuhun": "Nature centre open May to September", "Avoinna kesäkaudella": "Open in summer", "Toimintaa kesäkaudella": "Activities in summer", "Mäenlasku lumitilanteen salliessa": "Sledding when there is snow", "Uimakausi alkaa kesällä": "Swimming season starts in summer", "Kausi 2026 päättynyt, avautuu huhti–toukokuun vaihteessa 2027": "2026 season over, opens around late April\u2013May 2027", "Kesäkausi päättynyt, eläimet palaavat ensi kesänä": "Summer season over, the animals return next summer", "Avautuu keväällä 2027": "Opens in spring 2027", "Eläimet kesällä, piha-alue auki ympäri vuoden": "Animals in summer, yard open all year", "Linkki kopioitu": "Link copied", "Remontissa, avautuu kesällä 2027": "Under renovation, reopens in summer 2027", "Avautuu toukokuussa 2027": "Opens in May 2027", "Lampaat laitumella kesäisin": "Sheep grazing in summer", "Talvitauolla, avautuu kesällä": "Closed for winter, opens in summer", "Kiinni kauden ulkopuolella": "Closed out of season", "Tarkista aukiolo": "Check opening hours", "🕒 Tarkista aukiolo ↗": "🕒 Check opening hours ↗", "Lämminvesiallas 27 °C": "Warm-water pool 27 °C", "Merivesiallas": "Seawater pool", "Saunat": "Saunas", "🛟 Rantapelastajat kesällä klo 10–18": "🛟 Lifeguards in summer 10–18", "🚿 Pukusuoja ja ulkosuihku": "🚿 Changing shelter and outdoor shower", "Avoinna ti ja ke klo 12–19": "Open Tue and Wed 12–19", "Avoinna ti–to klo 12–19": "Open Tue–Thu 12–19", "Kahlaten matalan veden aikaan": "Wade across at low water", "🐍 Jättiläiskäärmeitä ja varaaneja": "🐍 Giant snakes and monitor lizards", "Kausi alkaa toukokuussa": "Season starts in May", "Kausi alkaa kesäkuussa": "Season starts in June", "Auki la–su klo 11–19": "Open Sat–Sun 11–19", "Lumikengät vuokrattavissa lumisella kelillä": "Snowshoe rental when there is snow", "Sisävesipuisto": "Indoor water park", "Ulkovesipuisto kesällä": "Outdoor water park in summer", "🛶 Kanootteja ja soutuveneitä vuokralle": "🛶 Canoes and rowing boats for rent", "☕ Cafe Harbö": "☕ Cafe Harbö", "🛶 Kanootteja ja soutuveneitä Haukkalammella": "🛶 Canoes and rowing boats on Haukkalampi", "🥾 Lumikengät omatoimivuokrauksena talvella": "🥾 Self-service snowshoe rental in winter", "Opetusallas": "Teaching pool", "Opetusallas 30 °C": "Teaching pool 30 °C", "Opetusallas 29 °C": "Teaching pool 29 °C", "Opetusallas 0,9 m": "Teaching pool 0.9 m", "Lasten- ja opetusallas 31 °C": "Kids' and teaching pool 31 °C", "Lasten- ja opetusallas 30 °C": "Kids' and teaching pool 30 °C", "Lasten- ja opetusallas 28 °C": "Kids' and teaching pool 28 °C", "Lastenallas 31 °C": "Kids' pool 31 °C", "Lasten- ja kahluuallas 30 °C": "Kids' and paddling pool 30 °C", "Lämmin iso allas 30 °C": "Warm main pool 30 °C", "Kahluuallas": "Paddling pool", "Kahluuallas ulkona": "Outdoor paddling pool", "Lasten kahluuallas": "Kids' paddling pool", "Vesihieronta-allas": "Hydromassage pool", "Terapia-allas": "Therapy pool", "Terapia-allas 31 °C": "Therapy pool 31 °C", "Monitoimiallas": "Multi-purpose pool", "Poreallas": "Hot tub", "Hyppyallas": "Diving pool", "Hyppytorni": "Diving tower", "10 metrin hyppytorni": "10 m diving tower", "50 metrin allas": "50 m pool", "Vain iso allas": "Main pool only", "Iso allas 2 m syvä": "Main pool 2 m deep", "Liukumäki ja lastenaltaat auki 25.1.2027 alkaen": "Slide and kids' pools open from 25 Jan 2027", "Vesiliukumäki": "Water slide", "Kalliouimala": "Pool inside the bedrock", "Ulkoaltaat": "Outdoor pools", "Vesipuisto": "Water park", "Liukumäkiä": "Water slides", "Lasten seikkailuallas": "Kids' adventure pool", "Erillinen aikuisten kylpylä": "Separate adults' spa", "Lämmitetty vesi": "Heated water", "Virkistysuimala": "Leisure pool", "Lastenallas 32 °C": "Kids' pool 32 °C", "Lasten allasmaailma": "Kids' pool world", "Perusaltaat – lastenaltaasta ei tietoa": "Basic pools – no info on a kids' pool", "Lähennä": "Zoom in", "Loitonna": "Zoom out", "Näytä tai piilota lähdemerkintä": "Toggle attribution", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
       "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
@@ -4408,6 +4505,7 @@
     };
     const trEN = s => trPhrase(s);
     const EN_RE = [
+      [/^(\d+) kohdetta, lähennä$/, "$1 places, zoom in"], [/^📍 (\d+) kohdetta samassa paikassa$/, "📍 $1 places at the same spot"],
       [/^Auki klo (.+) asti$/, "Open until $1"], [/^Avautuu klo (\d[\d.]*)$/, "Opens at $1"], [/^Avautuu huomenna klo (.+)$/, "Opens tomorrow at $1"],
       [/^Avautuu (su|ma|ti|ke|to|pe|la) klo (.+)$/, (m, d, t) => `Opens ${{ su: "Sun", ma: "Mon", ti: "Tue", ke: "Wed", to: "Thu", pe: "Fri", la: "Sat" }[d]} at ${t}`],
       [/^Kausi (\d{4}) päättyi (\d+\.\d+\.)$/, "The $1 season ended on $2"], [/^Kausi (\d{4}) oli (\d+\.\d+\.)–(\d+\.\d+\.)$/, "The $1 season ran $2–$3"],
