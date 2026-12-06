@@ -2314,6 +2314,9 @@
       S.onboarded = localStorage.getItem("pp-onboarded") === "1";
       if (localStorage.getItem("pp-lang") === "English") S.lang = "English";
       S.radius = S.car ? REACH.car : REACH.nocar;
+      const savedRadius = Number(localStorage.getItem("pp-radius"));
+      if (RADII.includes(savedRadius)) S.radius = savedRadius; // valittu hakusäde säilyy
+      if (localStorage.getItem("pp-stroller") === "1") S.quick.add("stroller"); // Rattaat-kytkin säilyy
       const fam = JSON.parse(localStorage.getItem("pp-family") || "null");
       if (fam && Array.isArray(fam.kids)) S.family = { ...S.family, ...fam };
     } catch (error) { /* tallennus ei ole käytössä */ }
@@ -2326,6 +2329,8 @@
         if (S.origin !== "gps") localStorage.setItem("pp-fixed", `${S.city}:${S.origin}`);
         localStorage.setItem("pp-family", JSON.stringify(S.family));
         localStorage.setItem("pp-car", S.car ? "1" : "0");
+        localStorage.setItem("pp-radius", String(S.radius));
+        localStorage.setItem("pp-stroller", S.quick.has("stroller") ? "1" : "0");
       } catch (error) { /* ei haittaa */ }
     }
 
@@ -4710,6 +4715,7 @@
           if (S.quick.has(v)) S.quick.delete(v); else S.quick.add(v);
           if (v === "indoor") S.quick.delete("outdoor");
           if (v === "outdoor") S.quick.delete("indoor");
+          if (v === "stroller") persist();
           refresh(); break;
         case "onboard":
           S.onboarded = true;
@@ -4726,7 +4732,7 @@
         case "remove-filter": {
           const { k } = el.dataset;
           if (k === "cat") { S.cat = "all"; S.poolKind = null; }
-          if (k === "quick") S.quick.delete(v);
+          if (k === "quick") { S.quick.delete(v); if (v === "stroller") persist(); }
           if (k === "q") { S.query = ""; $("#q").value = ""; $("#q-clear").hidden = true; }
           if (k === "idea") S.idea = null;
           if (k === "pool") S.poolKind = null;
@@ -4753,7 +4759,7 @@
           toast(`📍 Nyt ${CITIES[v].in}: ${results().length} ideaa lähellä`);
           break;
         case "other-city": toast(FEEDBACK_URL ? "Mukana ovat pääkaupunkiseutu, Tampere ja Turku. Kerro palautteessa, minkä kaupungin haluaisit seuraavaksi." : "Mukana ovat pääkaupunkiseutu, Tampere ja Turku."); break;
-        case "set-radius": S.radius = Number(v); refresh(); break;
+        case "set-radius": S.radius = Number(v); persist(); refresh(); break;
         case "toggle-car": case "set-car": {
           const car = action === "toggle-car" ? !S.car : v === "1";
           if (car === S.car) break;
