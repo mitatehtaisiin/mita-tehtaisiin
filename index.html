@@ -3530,7 +3530,9 @@
         let head = "";
         if (!g.soon.length && !g.fits.length && !g.unknown.length) {
           const c = g.later.map(item => ({ item, next: nextChance(item) })).filter(x => x.next).sort((a, b) => a.next.at - b.next.at)[0];
-          head = `<p class="list-note" data-notr><strong>${lx(`Mikään näistä ei ole auki ${WHEN_LOW[S.time]}.`, `None of these are open ${WHEN_EN[WHEN_LOW[S.time]]}.`)}</strong>${c ? ` ${lx("Seuraavaksi", "Next")}: ${c.item.name}, ${lx(c.next.fi, c.next.en)}.` : ""}</p>`;
+          const evWhen = S.time === "now" ? ["juuri nyt", "right now"] : [WHEN_LOW[S.time], WHEN_EN[WHEN_LOW[S.time]]];
+          const lead = S.cat === "events" ? lx(`Ei tapahtumia ${evWhen[0]}.`, `No events ${evWhen[1]}.`) : lx(`Mikään näistä ei ole auki ${WHEN_LOW[S.time]}.`, `None of these are open ${WHEN_EN[WHEN_LOW[S.time]]}.`);
+          head = `<p class="list-note" data-notr><strong>${lead}</strong>${c ? ` ${lx("Seuraavaksi", "Next")}: ${c.item.name}, ${lx(c.next.fi, c.next.en)}.` : ""}</p>`;
         }
         html = head + cards(list, "all");
       } else {
