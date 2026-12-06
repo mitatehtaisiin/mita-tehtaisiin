@@ -468,6 +468,8 @@
     .cta.ghost[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #e0364f; color: #b3203a; }
     .cta.ghost[aria-pressed="true"] .i { fill: #e0364f; stroke: #e0364f; }
     .cta.primary { background: var(--ink); color: #fff; }
+    .cta-links { grid-column: 1 / -1; display: flex; gap: .5rem; }
+    .cta-links .cta { flex: 1; min-height: var(--touch); font-size: .84rem; text-decoration: none; color: inherit; }
     .cta .i { width: 1.2rem; height: 1.2rem; }
     .pane .cta-bar { grid-template-columns: 1fr; }
 
@@ -1289,6 +1291,7 @@
     // 695 tekojää, 406 luistelukenttä, 407 luistelureitti, 191 latu (samat palvelut kuin ulkoliikunta.fi:ssä).
     const SPORT_URL = "https://api.hel.fi/servicemap/v2/unit/?service=695,406,407,191&include=observations&only=name,location,municipality,observations&page_size=1000";
     const SPORT = { status: "loading", at: 0 };
+    // gid = Googlen paikkatunnus (valinnainen). Lisätään käsin Googlen Place ID Finder -työkalusta; ilman sitä Google-linkki hakee nimellä.
     const ITEMS = [
       { id: "e1", cat: "events", name: "Lorun laineilla – tarinallinen leikkituokio Oodissa", area: "Oodi 3. krs, Töölönlahdenkatu 4", lat: 60.1739, lon: 24.9383, emoji: ["📚", "🐻"], rating: 4.7, price: 0, ages: [2, 6], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "today", in: 15, dur: 45 }, blurb: "Oodin Leikkipuisto Lorun tarinallinen leikkituokio yli 2-vuotiaille perjantaisin klo 10.30. Maksuton, eikä ilmoittautumista tarvita.", src: ["oodiloru", "helmet", "hel"] },
       { id: "e2", cat: "events", name: "Annantalon taidelauantai", area: "Annantalo, Annankatu 30", lat: 60.1679, lon: 24.9347, emoji: ["🎨", "✂️"], rating: 4.6, price: 0, ages: [4, 10], indoor: true, baby: false, stroller: true, wc: true, ev: { day: "today", in: -20, dur: 90 }, blurb: "Koko perheen avoimet taidetyöpajat lauantaisin klo 11–14. Voi piipahtaa hetkeksi tai viipyä pidempään.", src: ["annantalo", "hel", "lapsihel"] },
@@ -2951,6 +2954,10 @@
     }
 
     function openItem(id) { openDetail(id); }
+    function googleUrl(item) {
+      const query = encodeURIComponent(`${item.name}, ${CITIES[item.city].label}`);
+      return `https://www.google.com/maps/search/?api=1&query=${query}${item.gid ? `&query_place_id=${encodeURIComponent(item.gid)}` : ""}`;
+    }
     function openDetail(id) {
       const item = withDist(ITEMS).find(entry => entry.id === id);
       const st = statusOf(item);
@@ -2994,6 +3001,7 @@
           </div>
         </div>
         <div class="cta-bar">
+          ${item.ev ? "" : `<div class="cta-links"><a class="cta ghost" href="${googleUrl(item)}" target="_blank" rel="noopener noreferrer" aria-label="Arviot Google Mapsissa (avautuu uuteen välilehteen)">Arviot Google Mapsissa ↗</a></div>`}
           <button class="cta ghost" type="button" data-action="toggle-save" data-id="${id}" aria-pressed="${saved}">${IC.heart}<span class="lbl">${saved ? "Tallennettu" : "Tallenna"}</span></button>
           <button class="cta primary" type="button" data-action="route" data-id="${id}">${IC.route}Reitti</button>
           <button class="cta ghost" type="button" data-action="share" data-id="${id}">${IC.share}Jaa</button>
@@ -3547,7 +3555,7 @@
       "Toimintaa kesällä": "Activities in summer", "Huvipuisto avautuu keväällä": "Amusement park opens in spring", "Kahvila auki ympäri vuoden": "Café open all year", "Kahvila: tarkista aukiolo": "Café: check hours",
       "Maksullinen": "Paid", "Pääsymaksu": "Admission fee", "Suljettu": "Closed", "Jäädytetty": "Frozen", "Aurattu": "Ploughed", "Jäädytys aloitettu": "Freezing started", "Hyvä": "Good", "Tyydyttävä": "Fair", "Huono": "Poor",
       "MATKA": "TRAVEL", "HINTA": "PRICE", "KAUPUNKI": "CITY", "🎟️ Liput ja hinnat": "🎟️ Tickets and prices", "Liput ja hinnat": "Tickets and prices",
-      "Tallenna": "Save", "Tallennettu": "Saved", "Reitti": "Route", "Jaa": "Share", "Lähteet": "Sources", "Sulje kohteen tiedot": "Close details", "Sulje": "Close", "Takaisin": "Back",
+      "Tallenna": "Save", "Arviot Google Mapsissa ↗": "Reviews on Google Maps ↗", "Arviot Google Mapsissa (avautuu uuteen välilehteen)": "Reviews on Google Maps (opens in a new tab)", "Tallennettu": "Saved", "Reitti": "Route", "Jaa": "Share", "Lähteet": "Sources", "Sulje kohteen tiedot": "Close details", "Sulje": "Close", "Takaisin": "Back",
       "Esimerkkiarvio – oikeat arviot haettaisiin myöhemmin.": "Example rating – real ratings would be fetched later.",
       "🏠 Sisällä": "🏠 Indoors", "🌳 Ulkona": "🌳 Outdoors", "🍼 Sopii vauvalle": "🍼 Good for babies", "🚸 Rattaillakin pääsee": "🚸 Stroller-friendly", "🚼 Vessa / hoitopöytä": "🚼 Toilet / changing table",
       "Uimavesi": "Swimming water", "Tulenteko": "Making a fire", "Tähtinäytös": "Star show", "Venematka": "Boat trip", "Mitä täällä voi tehdä": "What you can do here",
