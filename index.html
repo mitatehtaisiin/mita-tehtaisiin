@@ -2654,12 +2654,12 @@
     const bestOf = item => item.best || item.ages;
     function ageLabel(item) {
       const [lo, hi] = bestOf(item);
-      return lo === 0 && hi >= 15 ? "Kaikenikäisille" : lo === hi ? `${lo} v` : `${lo}–${hi} v`;
+      return lo === 0 && hi >= 15 ? "Kaikenikäisille" : lo === 0 && hi <= 1 ? "Vauvoille (alle 2 v)" : lo === hi ? `${lo} v` : `${lo}–${hi} v`;
     }
     // Tietonäkymä: "Parhaimmillaan 6–15 v · pääsy 4 v alkaen", jos pääsyikä eroaa.
     function ageDetail(item) {
       const [lo, hi] = bestOf(item), [a, b] = item.ages, label = ageLabel(item);
-      const head = label === "Kaikenikäisille" ? label : `Parhaimmillaan ${label}`;
+      const head = label === "Kaikenikäisille" || label.startsWith("Vauvoille") ? label : `Parhaimmillaan ${label}`;
       if (b < 10 && (a !== lo || b !== hi)) return `${head} · pääsy ${a}–${b} v`; // oikea yläraja (esim. 0–4 v)
       if (a > 0 && a !== lo) return `${head} · pääsy ${a} v alkaen`;
       return head;
@@ -2674,7 +2674,8 @@
       if (S.family.on && S.family.kids.length) return S.family.kids.map(age => ({ lo: age, hi: age, flex: AGE_FLEX }));
       return AGES.filter(a => S.ages.has(a.id)).map(a => ({ lo: a.lo, hi: a.hi, flex: 0 }));
     }
-    const kidFits = (item, kid) => { const [lo, hi] = bestOf(item); return kid.lo <= hi + kid.flex && kid.hi >= lo - kid.flex; };
+    // Yläraja 3 tai alle (vauvat ja taaperot): yläpäässä ei joustoa.
+    const kidFits = (item, kid) => { const [lo, hi] = bestOf(item); return kid.lo <= hi + (hi <= 3 ? 0 : kid.flex) && kid.hi >= lo - kid.flex; };
     // "all" = kaikki lapset sopivat, "some" = osa, "none" = ei kukaan, null = ikää ei ole annettu.
     function ageFit(item, kids = ageKids()) {
       if (!kids.length) return null;
@@ -2996,24 +2997,53 @@
     ];
     const strip = html => String(html || "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
     const fiText = obj => obj ? (obj.fi || obj.en || obj.sv || "") : "";
-    // Tapahtuman "parhaimmillaan"-ikä: rajapinnan audience_min_age / audience_max_age (0–0 = ei annettu), muuten nimessä
-    // oleva ikä ("1–2-vuotiaat", "0–12 kk", "4kk-2v", "3.-6.-luokkalaisille" = 9–12 v), muuten pienten lasten sanat
-    // (vauva, taapero, muskari, värikylpy, satutunti, loru, perhekahvila) → 0–6, muuten 3–12.
-    const SMALL_EV = /vauva|taapero|muskari|värikylpy|satutun|satutuoki|loru|perhekahvila/;
-    function eventBest(e, name, text, min, max) {
-      const hasMax = max != null && max > 0;
-      if (min || hasMax) return { best: [Math.max(0, min || 0), Math.min(15, Math.max(min || 0, hasMax ? max : 15))], bestSrc: "api" };
+    // "Parhaimmillaan"-ikä nimestä. Ensin nimeen kirjoitettu ikä, sitten pienten lasten sanat (myös yhdyssanan osana).
+    // Palauttaa { best, rule } tai null. Kuukaudet: alaraja alaspäin, yläraja ylöspäin vuosiksi (0–12 kk → 0–1, 4kk–2v → 0–2).
+    const AGE_WORDS = [
+      [/vauva(teatter|sirkus|muskar|uinti|uinni)/, [0, 1], "vauvateatteri/-sirkus/-muskari/-uinti"],
+      [/(vauva|baby|bebis).*(taapero|toddler)|(taapero|toddler).*(vauva|baby|bebis)/, [0, 3], "vauva ja taapero"],
+      [/vauva|baby|bebis/, [0, 1], "vauva"],
+      [/taapero|toddler/, [1, 3], "taapero"],
+      [/värikylpy/, [0, 3], "värikylpy"],
+      [/loru/, [0, 3], "loru"],
+      [/satutun|satutuoki|satuhetk/, [3, 7], "satutunti/-tuokio/-hetki"],
+      [/muskari/, [0, 5], "muskari"],
+      [/perhekahvila|avoin päiväkoti|avoimen päiväkodin|perhekerho/, [0, 5], "perhekahvila/avoin päiväkoti/perhekerho"]
+    ];
+    function nameBest(name) {
       const n = name.toLowerCase();
-      let m = /(\d{1,2})\s*kk\s*[–-]\s*(\d{1,2})\s*(kk|v\b|vuot)/.exec(n);
-      if (m) return { best: [0, m[3] === "kk" ? Math.floor(Number(m[2]) / 12) : Number(m[2])], bestSrc: "name" };
-      m = /(\d{1,2})\s*[–-]\s*(\d{1,2})\s*-?\s*(v\b|vuot)/.exec(n);
-      if (m) return { best: [Number(m[1]), Math.min(15, Number(m[2]))], bestSrc: "name" };
+      let m = /(\d{1,2})\s*(kk|v)?\s*[–-]\s*(\d{1,2})\s*(kk|-?\s*v\b|-?\s*vuot)/.exec(n);
+      if (m && (m[2] === "kk" || m[4] === "kk")) {
+        const lo = m[2] === "kk" || (!m[2] && m[4] === "kk") ? Math.floor(Number(m[1]) / 12) : Number(m[1]);
+        const hi = m[4] === "kk" ? Math.ceil(Number(m[3]) / 12) : Number(m[3]);
+        return { best: [lo, Math.max(lo, hi)], rule: `nimen ikä (${m[0].trim()})` };
+      }
+      if (m) return { best: [Number(m[1]), Math.min(15, Number(m[3]))], rule: `nimen ikä (${m[0].trim()})` };
+      m = /alle (\d{1,2})\s*-?\s*v/.exec(n);
+      if (m) return { best: [0, Math.max(0, Number(m[1]) - 1)], rule: `nimen ikä (${m[0]})` };
       m = /(\d)\.\s*[–-]\s*(\d)\.\s*-?\s*luokk/.exec(n);
-      if (m) return { best: [Number(m[1]) + 6, Math.min(15, Number(m[2]) + 6)], bestSrc: "name" };
-      m = /(\d{1,2})\s*\+|yli (\d{1,2})[ -]?v|(\d{1,2})\s*-?vuotiaille/.exec(n);
-      if (m) { const age = Number(m[1] || m[2] || m[3]); return { best: m[3] ? [age, age] : [age, 15], bestSrc: "name" }; }
-      if (SMALL_EV.test(text)) return { best: [0, 6], bestSrc: "kw", bestGuess: true };
-      return { best: [3, 12], bestSrc: "default", bestGuess: true };
+      if (m) return { best: [Number(m[1]) + 6, Math.min(15, Number(m[2]) + 6)], rule: `luokka-asteet (${m[0]})` };
+      m = /(\d{1,2})\s*\+|yli (\d{1,2})\s*-?\s*v/.exec(n);
+      if (m) return { best: [Number(m[1] || m[2]), 12], rule: `nimen ikä (${m[0]})` };
+      m = /(\d{1,2})\s*-?vuotiaille/.exec(n);
+      if (m) return { best: [Number(m[1]), Number(m[1])], rule: `nimen ikä (${m[0]})` };
+      if (/kaikenikäisille|kaiken ikäisille/.test(n)) return { best: [0, 15], rule: "nimen ikä (kaikenikäisille)" };
+      const w = AGE_WORDS.find(([re]) => re.test(n));
+      return w ? { best: w[1], rule: `sana: ${w[2]}` } : null;
+    }
+    // Kiinteät kohteet, joiden nimessä on pienten lasten sana tai ikä (esim. Leikkipuisto Loru): best nimestä.
+    ITEMS.forEach(item => { const r = nameBest(item.name); if (r) { item.best = r.best; item.bestWhy = r.rule; delete item.bestGuess; } });
+    // Tapahtuman best: nimi (ikä tai sana), muuten avainsanojen nimet samoilla sanoilla, muuten 3–12. Kuvausta ei käytetä.
+    // Rajapinnan audience_min_age / audience_max_age (0–0 = ei annettu): jos sekä nimi että rajapinta antavat välin,
+    // käytetään kapeampaa.
+    function eventBest(e, name, kwNames, min, max) {
+      const hasMax = max != null && max > 0, api = min || hasMax ? [Math.max(0, min || 0), Math.min(15, Math.max(min || 0, hasMax ? max : 15))] : null;
+      const byName = nameBest(name) || (() => { const k = nameBest(kwNames); return k && !/^nimen|^luokka/.test(k.rule) ? { ...k, rule: `avainsana, ${k.rule}` } : null; })();
+      const width = r => r[1] - r[0];
+      if (byName && api) return width(api) < width(byName.best) ? { best: api, bestWhy: "rajapinta (kapeampi)" } : { best: byName.best, bestWhy: `${byName.rule}${width(api) > width(byName.best) ? " (kapeampi kuin rajapinta)" : ""}` };
+      if (api) return { best: api, bestWhy: "rajapinta" };
+      if (byName) return { best: byName.best, bestWhy: byName.rule };
+      return { best: [3, 12], bestWhy: "oletus", bestGuess: true };
     }
     function eventItem(e, api, now, todayEnd) {
       const loc = e.location || {};
@@ -3048,7 +3078,7 @@
       return {
         id: key, liveEvent: true, city, cat: "events", name, area: fiText(loc.name) || fiText(loc.street_address) || "",
         lat: pos[1], lon: pos[0], topic, emoji: TOPIC_EMOJI[topic] || (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
-        price: priceText, priceRaw: rawPrice, ages: [Math.max(0, min || 0), Math.max(min || 0, max > 0 ? max : 15)], ...eventBest(e, name, text, min, max), indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
+        price: priceText, priceRaw: rawPrice, ages: [Math.max(0, min || 0), Math.max(min || 0, max > 0 ? max : 15)], ...eventBest(e, name, (e.keywords || []).map(k => fiText(k.name)).join(" "), min, max), apiAge: min || max > 0 ? [min || 0, max > 0 ? max : null] : null, kwNames: (e.keywords || []).map(k => fiText(k.name)).join(", "), indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
         ...(/vauva|taapero/.test(text) || min === 0 ? { baby: true } : {}), ev, // rattaat ja wc: ei tiedossa
         blurb: blurb || "Tapahtuma kaupungin tapahtumakalenterista.", web: SOURCES[key][1], src: [key]
       };
@@ -3372,7 +3402,7 @@
       if (item.clear) parts.push("☁️ Vain selkeällä säällä");
       else if (item.booking) parts.push("📅 Varaa ennakkoon");
       else if (item.extras) parts.push(item.extras[0]);
-      else if (item.baby) parts.push("Vauvalle");
+      else if (item.baby && bestOf(item)[1] > 3) parts.push("Vauvalle"); // yläraja ≤ 3: ikä kertoo saman
       else if (item.stroller) parts.push("Rattaille");
       return parts.join(" · ");
     }
@@ -4893,7 +4923,7 @@
       "Nämä sivustot ovat palvelun tietolähteitä ja tarkistuspaikkoja. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Vantaan tapahtumakalenterista on mukana tilannekuva 6.12.2026, joka ei päivity itsestään. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.": "These sites are the service's data sources and references. Events are fetched directly from the Helsinki and Espoo event APIs. A snapshot of the Vantaa events calendar from 6 Dec 2026 is included; it does not update automatically. Opening hours and prices may change, so always check the source.",
       "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Aina auki": "Always open", "Suljettu talveksi": "Closed for the winter", "Katso hinta": "See price", "Katso hinta tapahtuman sivulta ↗": "See price on the event page ↗", "Katso hinta tapahtuman sivulta (avautuu uuteen välilehteen)": "See price on the event page (opens in a new tab)", "vesibussit kulkevat vain kesällä": "water buses run only in summer", "kiinni talvikaudella": "closed in winter", "Näytä silti": "Show anyway", "🌡️ Veden lämpötila: ei mittausta": "🌡️ Water temperature: no measurement", "Ei tietoa tässä sovelluksessa": "No information in this app", "Uimakausi on päättynyt, ja levätilanne ilmoitetaan kesäkaudella. Tarkista viimeisin tilanne ja uintisuositukset virallisesta lähteestä ennen uintia.": "The swimming season has ended, and algae reports are published during the summer season. Check the latest situation and swimming advice from the official source before swimming.", "Sinilevän määrä voi muuttua nopeasti. Tarkista viimeisin tilanne ja uintisuositukset virallisesta lähteestä ennen uintia.": "Blue-green algae levels can change quickly. Check the latest situation and swimming advice from the official source before swimming.", "Tarkista altaat ja perhevuorot uimalan sivuilta ennen lähtöä.": "Check the pools and family sessions on the swimming hall's website before you go.", "Pimeä taivas, ei näytöksiä": "Dark sky, no shows", "On jo ilta. Katso huomisen ideat": "It's already evening. See ideas for tomorrow", "On jo yö. Katso päivän ideat": "It's night. See ideas for today", "Seuraavaksi": "Up next", "Sopii nyt": "Good for now", "Sopii tänään": "Good for today", "Sopii huomenna": "Good for tomorrow", "Sopii viikonloppuna": "Good for the weekend", "Sopii ensi viikonloppuna": "Good for next weekend", "Auki koko päivän": "Open all day", "Aukioloajat": "Opening hours", "Useamman kaupungin lähteet": "Sources for several cities", "Koululomat": "School holidays", "Veden lämpötila": "Water temperature", "Kohteiden tunnisteet ja osoitteet": "Place IDs and addresses", "Lomaohjelmat aiempina vuosina": "Holiday programmes in previous years", "Kohteiden tunnisteet, osoitteet ja nettisivut on tarkistettu 6.12.2026 näistä avoimista lähteistä.": "Place IDs, addresses and websites were checked on 6 Dec 2026 against these open sources.", "Aukiolotiedosto on yli 10 päivää vanha, joten sitä ei käytetä. Tarkista aukiolo kohteen sivulta.": "The opening hours file is more than 10 days old, so it is not used. Check the opening hours on the place's website.", "Aukiolotiedostoa ei saatu ladattua. Tarkista aukiolo kohteen sivulta.": "The opening hours file could not be loaded. Check the opening hours on the place's website.", "Seuraavat näytökset": "Upcoming shows", "Palvelukartta ↗": "Helsinki service map ↗", "Näytä kaikki": "Show all", "Kiinni": "Closed", "Luontokeskus avoinna toukokuusta syyskuuhun": "Nature centre open May to September", "Avoinna kesäkaudella": "Open in summer", "Toimintaa kesäkaudella": "Activities in summer", "Mäenlasku lumitilanteen salliessa": "Sledding when there is snow", "Uimakausi alkaa kesällä": "Swimming season starts in summer", "Kausi 2026 päättynyt, avautuu huhti–toukokuun vaihteessa 2027": "2026 season over, opens around late April\u2013May 2027", "Kesäkausi päättynyt, eläimet palaavat ensi kesänä": "Summer season over, the animals return next summer", "Avautuu keväällä 2027": "Opens in spring 2027", "Eläimet kesällä, piha-alue auki ympäri vuoden": "Animals in summer, yard open all year", "Linkki kopioitu": "Link copied", "Remontissa, avautuu kesällä 2027": "Under renovation, reopens in summer 2027", "Avautuu toukokuussa 2027": "Opens in May 2027", "Lampaat laitumella kesäisin": "Sheep grazing in summer", "Talvitauolla, avautuu kesällä": "Closed for winter, opens in summer", "Kiinni kauden ulkopuolella": "Closed out of season", "Tarkista aukiolo": "Check opening hours", "🕒 Tarkista aukiolo ↗": "🕒 Check opening hours ↗", "Lämminvesiallas 27 °C": "Warm-water pool 27 °C", "Merivesiallas": "Seawater pool", "Saunat": "Saunas", "🛟 Rantapelastajat kesällä klo 10–18": "🛟 Lifeguards in summer 10–18", "🚿 Pukusuoja ja ulkosuihku": "🚿 Changing shelter and outdoor shower", "Avoinna ti ja ke klo 12–19": "Open Tue and Wed 12–19", "Avoinna ti–to klo 12–19": "Open Tue–Thu 12–19", "Kahlaten matalan veden aikaan": "Wade across at low water", "🐍 Jättiläiskäärmeitä ja varaaneja": "🐍 Giant snakes and monitor lizards", "Kausi alkaa toukokuussa": "Season starts in May", "Kausi alkaa kesäkuussa": "Season starts in June", "Auki la–su klo 11–19": "Open Sat–Sun 11–19", "Lumikengät vuokrattavissa lumisella kelillä": "Snowshoe rental when there is snow", "Sisävesipuisto": "Indoor water park", "Ulkovesipuisto kesällä": "Outdoor water park in summer", "🛶 Kanootteja ja soutuveneitä vuokralle": "🛶 Canoes and rowing boats for rent", "☕ Cafe Harbö": "☕ Cafe Harbö", "🛶 Kanootteja ja soutuveneitä Haukkalammella": "🛶 Canoes and rowing boats on Haukkalampi", "🥾 Lumikengät omatoimivuokrauksena talvella": "🥾 Self-service snowshoe rental in winter", "Opetusallas": "Teaching pool", "Opetusallas 30 °C": "Teaching pool 30 °C", "Opetusallas 29 °C": "Teaching pool 29 °C", "Opetusallas 0,9 m": "Teaching pool 0.9 m", "Lasten- ja opetusallas 31 °C": "Kids' and teaching pool 31 °C", "Lasten- ja opetusallas 30 °C": "Kids' and teaching pool 30 °C", "Lasten- ja opetusallas 28 °C": "Kids' and teaching pool 28 °C", "Lastenallas 31 °C": "Kids' pool 31 °C", "Lasten- ja kahluuallas 30 °C": "Kids' and paddling pool 30 °C", "Lämmin iso allas 30 °C": "Warm main pool 30 °C", "Kahluuallas": "Paddling pool", "Kahluuallas ulkona": "Outdoor paddling pool", "Lasten kahluuallas": "Kids' paddling pool", "Vesihieronta-allas": "Hydromassage pool", "Terapia-allas": "Therapy pool", "Terapia-allas 31 °C": "Therapy pool 31 °C", "Monitoimiallas": "Multi-purpose pool", "Poreallas": "Hot tub", "Hyppyallas": "Diving pool", "Hyppytorni": "Diving tower", "10 metrin hyppytorni": "10 m diving tower", "50 metrin allas": "50 m pool", "Vain iso allas": "Main pool only", "Iso allas 2 m syvä": "Main pool 2 m deep", "Liukumäki ja lastenaltaat auki 25.1.2027 alkaen": "Slide and kids' pools open from 25 Jan 2027", "Vesiliukumäki": "Water slide", "Kalliouimala": "Pool inside the bedrock", "Ulkoaltaat": "Outdoor pools", "Vesipuisto": "Water park", "Liukumäkiä": "Water slides", "Lasten seikkailuallas": "Kids' adventure pool", "Erillinen aikuisten kylpylä": "Separate adults' spa", "Lämmitetty vesi": "Heated water", "Virkistysuimala": "Leisure pool", "Lastenallas 32 °C": "Kids' pool 32 °C", "Lasten allasmaailma": "Kids' pool world", "Perusaltaat – lastenaltaasta ei tietoa": "Basic pools – no info on a kids' pool", "Lähennä": "Zoom in", "Loitonna": "Zoom out", "Näytä tai piilota lähdemerkintä": "Toggle attribution", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
-      "Koko perheelle": "Whole family", "Kaikenikäisille": "All ages", "Kaikenikäisten kohteet": "All-age places", "Näytä kaikenikäisten kohteet": "Show places for all ages", "Ei kohteita lasten ikäisille": "No places for your children's ages", "Lasten iät piilottavat kaikki osumat. Muilla suodattimilla löytyy kohteita muun ikäisille.": "Your children's ages hide all matches. With the other filters there are places for other ages.", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
+      "Koko perheelle": "Whole family", "Kaikenikäisille": "All ages", "Vauvoille (alle 2 v)": "Babies (under 2)", "Kaikenikäisten kohteet": "All-age places", "Näytä kaikenikäisten kohteet": "Show places for all ages", "Ei kohteita lasten ikäisille": "No places for your children's ages", "Lasten iät piilottavat kaikki osumat. Muilla suodattimilla löytyy kohteita muun ikäisille.": "Your children's ages hide all matches. With the other filters there are places for other ages.", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
       "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
       "Alkaa pian": "Starting soon", "Tapahtumat tänään": "Events today", "Tapahtumat huomenna": "Events tomorrow", "Viikonlopun tapahtumat": "Weekend events", "Ensi viikonlopun tapahtumat": "Next weekend's events", "Ensi viikonloppu": "Next weekend", "Ensi viikonloppuna": "Next weekend", "Auki nyt lähellä": "Open now nearby", "Paikat lähellä": "Places nearby",
       "Etsitkö lisää ideoita?": "Looking for more ideas?", "Lomat ja lomaohjelmien järjestäjät": "School holidays and holiday programmes",
