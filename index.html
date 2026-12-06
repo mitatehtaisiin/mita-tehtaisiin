@@ -172,6 +172,8 @@
     .later-toggle .i { transition: transform .2s; }
     .later-toggle[aria-expanded="true"] .i { transform: rotate(90deg); }
     .later-list { display: contents; }
+    .card.is-dim { opacity: .55; }
+    .card.is-dim:hover, .card.is-dim.is-sel, .card.is-dim:focus-within { opacity: 1; }
     .idea-note { display: block; margin-top: .2rem; font-size: .8125rem; font-weight: 700; color: var(--muted); }
     .list-note { margin: 0 0 .25rem; padding: .85rem 1.1rem; border-radius: 1.25rem; background: var(--soft); font-size: .95rem; line-height: 1.35; }
     .achip {
@@ -2566,6 +2568,7 @@
     function statusOf(item) {
       if (!item.ev) {
         if (item.live) return item.open;
+        if (longClosed(item)) return { now: false, text: `Suljettu, aukeaa ${reopenPhrase(item)}`, tone: "closed" };
         if (S.time !== "now" && inSeason(item) && hasHours(item)) { const ws = windowStatus(item); if (ws) return ws; }
         const state = openState(item);
         const w = hasHours(item) && inSeason(item) && weekState(item);
@@ -2648,9 +2651,12 @@
     // Myöhemmin-kohteiden järjestysavain: tapahtuman alku tai paikan seuraava aukeaminen (ms), tuntemattomat viimeiseksi.
     function laterKey(item) {
       if (item.ev) { const start = evStart(item); return start ? start.getTime() : 9e15; }
-      if (item.live || !inSeason(item)) return 9.5e15;
+      // Järjestys: seuraava ajankohta tiedossa, ei tiedossa, rajapinnan mukaan suljettu, pitkä sulku viimeisenä.
+      if (item.live) return 6e15;
+      if (longClosed(item)) return 7e15 + reopenDate(item).getTime();
+      if (!inSeason(item)) { const d = reopenDate(item); return d ? d.getTime() : 5e15; }
       const next = nextOpening(item, S.time === "now" ? new Date() : timeWindow(S.time)[0]);
-      return next ? next.at.getTime() : 9e15;
+      return next ? next.at.getTime() : 5e15;
     }
     // Ryhmät valitun ajan mukaan. soon alkamisjärjestyksessä, fits ja unknown valitussa järjestyksessä, later seuraavan ajankohdan mukaan.
     function groupByTime(list) {
@@ -2661,6 +2667,51 @@
       g.later.sort((a, b) => keys.get(a.id) - keys.get(b.id) || a.dist - b.dist);
       return g;
     }
+    // Tiedossa oleva avautuminen kiinni olevalle kohteelle: closedUntil (esim. remontti) tai seuraavan kauden alku.
+    function reopenDate(item) {
+      const now = new Date();
+      if (item.closedUntil && now < new Date(item.closedUntil)) return dateOf(item.closedUntil);
+      if (item.season && !inSeason(item)) {
+        const m = item.season[0];
+        return new Date(now.getFullYear() + (m <= now.getMonth() + 1 ? 1 : 0), m - 1, 1);
+      }
+      return null;
+    }
+    // Pitkä sulku: avautuminen yli 30 päivän päässä. Ilman rajausta kohde ei näy; rajauksella se on listan viimeisenä himmeänä.
+    const LONG_CLOSED_DAYS = 30;
+    const longClosed = item => { const d = reopenDate(item); return !!d && d - Date.now() > LONG_CLOSED_DAYS * 864e5; };
+    const MONTH_IN = ["tammikuussa", "helmikuussa", "maaliskuussa", "huhtikuussa", "toukokuussa", "kesäkuussa", "heinäkuussa", "elokuussa", "syyskuussa", "lokakuussa", "marraskuussa", "joulukuussa"];
+    const MONTH_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    // Avautumisen ajankohta: kohteen oma tieto ("kesällä 2027", "8.6.2027"), muuten kauden alkukuukausi.
+    function reopenPhrase(item) {
+      const d = reopenDate(item), m = item.open && /(?:avautuu|aukeaa)(?: yleisölle)? (.+)$/i.exec(item.open.text);
+      return m && /\d{4}/.test(m[1]) ? m[1] : `${MONTH_IN[d.getMonth()]} ${d.getFullYear()}`;
+    }
+    const SEASON_EN = { "keväällä": "in spring", "kesällä": "in summer", "syksyllä": "in autumn", "talvella": "in winter" };
+    function reopenEN(phrase) {
+      const [word, ...rest] = phrase.split(" ");
+      if (SEASON_EN[word]) return [SEASON_EN[word], ...rest].join(" ");
+      if (MONTH_IN.includes(word)) return [`in ${MONTH_EN[MONTH_IN.indexOf(word)]}`, ...rest].join(" ");
+      return /^\d/.test(phrase) ? `on ${phrase}` : phrase;
+    }
+    // Ajankohta lauseen sisään: "huomenna klo 9" / "tomorrow at 9", "ti 8.12. klo 19" / "Tue 8.12. at 19".
+    function whenPhrase(d) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - today) / 864e5), t = clockTxt(`${d.getHours()}:${d.getMinutes()}`);
+      if (diff <= 0) return [`tänään klo ${t}`, `today at ${t}`];
+      if (diff === 1) return [`huomenna klo ${t}`, `tomorrow at ${t}`];
+      return [`${WD[d.getDay()].toLowerCase()} ${d.getDate()}.${d.getMonth() + 1}. klo ${t}`, `${WD_EN[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}. at ${t}`];
+    }
+    // Seuraava mahdollisuus kohteessa: { at, fi, en } tai null (ei tiedossa).
+    function nextChance(item) {
+      if (item.ev) { const start = evStart(item); return start ? { at: start, ...pair(whenPhrase(start)) } : null; }
+      if (item.live) return null;
+      const reopen = reopenDate(item);
+      if (reopen) { const p = reopenPhrase(item); return { at: reopen, fi: p, en: reopenEN(p) }; }
+      const next = nextOpening(item, S.time === "now" ? new Date() : timeWindow(S.time)[0]);
+      return next ? { at: next.at, ...pair(whenPhrase(next.at)) } : null;
+    }
+    const pair = ([fi, en]) => ({ fi, en });
     const restricted = () => S.cat !== "all" || !!S.idea || !!S.query.trim() || !!S.poolKind;
     function quickOk(item) {
       for (const id of S.quick) {
@@ -2759,7 +2810,8 @@
     }
     // Kaikki osumat ryhmäjärjestyksessä (soon, fits, unknown, later); item.tc = aikaluokka.
     function results() {
-      const list = withDist(ITEMS).filter(item => matches(item) && seasonOk(item)).sort(SORT_FN[S.sort]);
+      const limited = restricted();
+      const list = withDist(ITEMS).filter(item => matches(item) && seasonOk(item) && (limited || !longClosed(item))).sort(SORT_FN[S.sort]);
       list.forEach(item => { item.tc = timeClass(item); });
       const g = groupByTime(list);
       return [...g.soon, ...g.fits, ...g.unknown, ...g.later];
@@ -3265,7 +3317,7 @@
     function cardHTML(item) {
       const st = statusOf(item);
       const badges = `${priceBadge(item)}${st ? `<span class="stat glass ${st.tone}${st.rel ? " has-rel" : ""}" data-st="${item.id}"${item.ev ? " data-ev" : ""}>${statusInner(st)}</span>` : ""}`;
-      return `<article class="card ${S.selected === item.id ? "is-sel" : ""}" data-card="${item.id}">
+      return `<article class="card ${S.selected === item.id ? "is-sel" : ""}${!item.ev && longClosed(item) ? " is-dim" : ""}" data-card="${item.id}">
         <button class="card-main" type="button" data-action="open-item" data-id="${item.id}" aria-label="Avaa ${item.name}">
           ${art(item, badges)}
           <span class="body">
@@ -3469,13 +3521,13 @@
       let html;
       if (!n) html = note + emptyHTML();
       else if (limited) {
-        // Rajauksella yksi lista: soon, fits, unknown, later. Jos mikään ei sovi nyt, alkuun rivi seuraavasta ajankohdasta.
+        // Rajauksella yksi lista: soon, fits, unknown, later. Huomautus vain, jos yksikään osuma ei sovi valittuun aikaan
+        // (ei soon-, fits- eikä unknown-kohteita). Se kertoo koko listasta ja nimeää seuraavan mahdollisuuden;
+        // kohdekohtainen syy (remontti, kausitauko) näkyy vain kohteen omassa kortissa ja tietonäkymässä.
         let head = "";
-        const first = g.later[0];
-        if (!g.soon.length && !g.fits.length && first) {
-          const none = first.ev ? (S.idea === "stars" ? "Ei näytöksiä" : "Ei tapahtumia") : "Ei auki";
-          const st = statusOf(first), next = first.ev ? `Seuraava ${lowerFirst(st.text)}` : st && st.text;
-          head = `<p class="list-note"><strong>${none} ${WHEN_LOW[S.time]}.</strong>${next ? ` <span>${next}.</span>` : ""}</p>`;
+        if (!g.soon.length && !g.fits.length && !g.unknown.length) {
+          const c = g.later.map(item => ({ item, next: nextChance(item) })).filter(x => x.next).sort((a, b) => a.next.at - b.next.at)[0];
+          head = `<p class="list-note" data-notr><strong>${lx(`Mikään näistä ei ole auki ${WHEN_LOW[S.time]}.`, `None of these are open ${WHEN_EN[WHEN_LOW[S.time]]}.`)}</strong>${c ? ` ${lx("Seuraavaksi", "Next")}: ${c.item.name}, ${lx(c.next.fi, c.next.en)}.` : ""}</p>`;
         }
         html = head + cards(list, "all");
       } else {
@@ -4063,6 +4115,7 @@
             ${st ? `<span class="status ${st.tone}" data-st="${item.id}">${statusInner(st)}</span>` : ""}
             ${item.hours ? `<p class="ev-range" data-notr>🕒 ${item.hours}</p>` : ""}
             ${hoursSrcLine(item)}
+            ${longClosed(item) && item.open && item.open.text ? `<p class="ev-range"><span aria-hidden="true">ℹ️ </span>${item.open.text}</p>` : ""}
             ${(!st || st.check) && item.web ? `<a class="hours-link" href="${item.web}" target="_blank" rel="noopener noreferrer" aria-label="Tarkista aukiolo (avautuu uuteen välilehteen)">🕒 Tarkista aukiolo ↗</a>` : ""}
             ${evRange(item) ? `<p class="ev-range">🗓️ ${evRange(item)}</p>` : ""}
             ${newlyOpened(item) ? `<span class="status ok" style="margin-left:.4rem">🆕 ${item.live ? "Avattu" : "Kausi alkoi"} ${fmtDay(newlyOpened(item))}</span>` : ""}
@@ -4735,7 +4788,7 @@
       [/^Vantaan tapahtumakalenterista, tilannekuva (\d+)\.(\d+)\.(\d{4})\.(?: Toistuu, (\d+) kertaa (\d+)\.(\d+)\. asti\.)?$/, (m, d, mo, y, n, d2, m2) => `From the Vantaa events calendar, snapshot from ${d}.${mo}.${y}.${n ? ` Repeats ${n} times until ${d2}.${m2}.` : ""}`],
       [/^(\d+) sopii (nyt|tänään|huomenna|viikonloppuna|ensi viikonloppuna) · (\d+) myöhemmin$/, (m, a, w, b) => `${a} for ${WHEN_EN[w]} · ${b} later`],
       [/^(\d+) osumaa?$/, (m, a) => `${a} ${a === "1" ? "result" : "results"}`],
-      [/^Ei (näytöksiä|tapahtumia|auki) (nyt|tänään|huomenna|viikonloppuna|ensi viikonloppuna)\.?$/, (m, what, w, dot) => `${{ näytöksiä: "No shows", tapahtumia: "No events", auki: "Not open" }[what]} ${WHEN_EN[w]}${m.endsWith(".") ? "." : ""}`],
+      [/^Suljettu, aukeaa (.+)$/, (m, p) => `Closed, reopens ${reopenEN(p)}`],
       [/^(.+)\.$/, (m, a) => { const out = trPhrase(a); return out === a ? m : `${out}.`; }],
       [/^(\d+) ideaa? lähellä$/, "$1 ideas nearby"], [/^(\d+) lähellä$/, "$1 nearby"], [/^Lähin (.+)$/, "Nearest $1"], [/^Seuraava (.+)$/, (m, a) => `Next ${/^(ma|ti|ke|to|pe|la|su) /.test(a) ? trPhrase(a.charAt(0).toUpperCase() + a.slice(1)) : /^(huomenna|tänään)/.test(a) ? lowerFirst(trPhrase(a.charAt(0).toUpperCase() + a.slice(1))) : a.replace(/^(ma|ti|ke|to|pe|la|su)\b/, d => ({ ma: "Mon", ti: "Tue", ke: "Wed", to: "Thu", pe: "Fri", la: "Sat", su: "Sun" })[d])}`],
       [/^Tänään klo (.+)$/, "Today at $1"], [/^Huomenna klo (.+)$/, "Tomorrow at $1"], [/^Alkaa klo (\d{1,2}\.\d{2})$/, "Starts at $1"], [/^· (\d+) min päästä$/, "· in $1 min"],
