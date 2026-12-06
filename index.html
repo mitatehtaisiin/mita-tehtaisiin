@@ -382,6 +382,7 @@
     .pill-row { display: flex; flex-wrap: wrap; gap: .5rem; }
     .og { display: flex; flex-wrap: wrap; gap: .5rem; flex-basis: 100%; }
     .og + .og { margin-top: .35rem; }
+    .more-cards { margin: .25rem 0 .75rem; }
     .og-label { flex-basis: 100%; font-size: .75rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .25rem 1.25rem; min-height: 3.25rem; font-size: 1rem; font-weight: 700; }
     .switch { position: relative; flex: none; width: 3.5rem; height: 2rem; border-radius: 999px; background: rgba(23, 21, 31, .2); transition: background-color .2s; }
@@ -3291,6 +3292,7 @@
         + (list.length > 1 ? `<button class="clear-all" type="button" data-action="reset-filters">Poista kaikki</button>` : "");
     }
 
+    const LIST_STEP = 20;
     function renderResults() {
       const list = results();
       renderedIds = list.map(item => item.id).join();
@@ -3302,14 +3304,24 @@
       $("#filters-cta").textContent = `Näytä ${n} ${n === 1 ? "idea" : "ideaa"}`;
       // Tapahtumat ja paikat omina ryhminään: niistä päätetään eri perustein (kellonaika vs. aukiolo).
       const events = list.filter(item => item.ev), places = list.filter(item => !item.ev);
-      const group = (title, items) => `<h3 class="group-title">${title} <span>${items.length}</span></h3>${items.map(cardHTML).join("")}`;
+      // Listaan piirretään aluksi enintään LIST_STEP korttia ryhmää kohden; "Näytä lisää" lisää LIST_STEP kerrallaan.
+      // Otsikon määrä ja kartta kattavat kaikki tulokset. Suodattimen, ajan tai lähtöpaikan vaihto palauttaa rajan.
+      const listKey = `${spotKeyNow()}|${[...S.ages].join()}|${S.sort}`;
+      if (S.listKey !== listKey) { S.listKey = listKey; S.listMax = { ev: LIST_STEP, pl: LIST_STEP }; }
+      const cards = (items, g) => {
+        const sel = items.findIndex(item => item.id === S.selected);
+        if (sel >= S.listMax[g]) S.listMax[g] = sel + 1; // nastasta valittu kortti tuodaan näkyviin
+        const shown = items.slice(0, S.listMax[g]), rest = items.length - shown.length;
+        return shown.map(cardHTML).join("") + (rest > 0 ? `<button class="btn ghost wide more-cards" type="button" data-action="more-cards" data-v="${g}">Näytä lisää (${rest})</button>` : "");
+      };
+      const group = (title, items, g) => `<h3 class="group-title">${title} <span>${items.length}</span></h3>${cards(items, g)}`;
       const eventTitle = { now: "Alkaa pian", today: "Tapahtumat tänään", tomorrow: "Tapahtumat huomenna", weekend: "Viikonlopun tapahtumat" }[S.time];
       const placeTitle = S.time === "now" && places.every(isOpen) ? "Auki nyt lähellä" : "Paikat lähellä";
       const note = eventNote();
-      const html = note ? `<h3 class="group-title">${eventTitle}${events.length ? ` <span>${events.length}</span>` : ""}</h3>${note}${events.map(cardHTML).join("")}${places.length ? group(placeTitle, places) : ""}`
+      const html = note ? `<h3 class="group-title">${eventTitle}${events.length ? ` <span>${events.length}</span>` : ""}</h3>${note}${cards(events, "ev")}${places.length ? group(placeTitle, places, "pl") : ""}`
         : !n ? emptyHTML()
-        : events.length && places.length ? group(eventTitle, events) + group(placeTitle, places)
-        : list.map(cardHTML).join("");
+        : events.length && places.length ? group(eventTitle, events, "ev") + group(placeTitle, places, "pl")
+        : cards(list, events.length ? "ev" : "pl");
       renderContext();
       const refCard = `<a class="refcard" href="${city().ref[1]}" target="_blank" rel="noopener noreferrer"><span class="rc-e" aria-hidden="true">🗓️</span><span class="rc-t"><strong>Etsitkö lisää ideoita?</strong><small>${city().ref[0]}</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`;
       const hol = nextHoliday();
@@ -4150,6 +4162,7 @@
     // pan = false: vain korostus (leveän näytön kortin hiiri tai fokus), karttaa ei siirretä.
     function select(id, pan = true) {
       S.selected = id;
+      if (id && !$(`#find-list [data-card="${CSS.escape(id)}"]`) && results().some(item => item.id === id)) renderResults(); // kortti ei ollut vielä listassa
       $$(".card").forEach(card => card.classList.toggle("is-sel", card.dataset.card === id));
       $$(".pin").forEach(pin => pin.classList.toggle("is-sel", pin.dataset.id === id));
       if (ML.state === "ready") syncMap(mapList); // valittu kohde omaksi nastakseen, vaikka se olisi ryhmässä
@@ -4359,6 +4372,13 @@
         // Kapeassa nasta valitsee kohteen ja näyttää sen kortin alapaneelissa.
         case "cluster": openCluster(el); break;
         case "clear-spot": S.spot = null; refresh(); break;
+        case "more-cards": {
+          S.listMax[v] += LIST_STEP;
+          const scroller = el.closest(".scroll, #sheet-list"), top = scroller ? scroller.scrollTop : 0;
+          renderResults();
+          if (scroller) scroller.scrollTop = top;
+          break;
+        }
         case "pin":
           if (isWide()) { if (S.tab !== "find" && !layers.includes("detail")) go("find"); openItem(id); break; }
           select(id);
@@ -4505,6 +4525,7 @@
     };
     const trEN = s => trPhrase(s);
     const EN_RE = [
+      [/^Näytä lisää \((\d+)\)$/, "Show more ($1)"],
       [/^(\d+) kohdetta, lähennä$/, "$1 places, zoom in"], [/^📍 (\d+) kohdetta samassa paikassa$/, "📍 $1 places at the same spot"],
       [/^Auki klo (.+) asti$/, "Open until $1"], [/^Avautuu klo (\d[\d.]*)$/, "Opens at $1"], [/^Avautuu huomenna klo (.+)$/, "Opens tomorrow at $1"],
       [/^Avautuu (su|ma|ti|ke|to|pe|la) klo (.+)$/, (m, d, t) => `Opens ${{ su: "Sun", ma: "Mon", ti: "Tue", ke: "Wed", to: "Thu", pe: "Fri", la: "Sat" }[d]} at ${t}`],
