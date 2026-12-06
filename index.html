@@ -289,23 +289,24 @@
     #mlmap { position: absolute; inset: 0; background: #f4f0e8; }
     .canvas { position: absolute; left: 0; top: 0; width: 390px; height: 780px; transform-origin: 0 0; }
     .canvas svg { display: block; }
-    .pin {
-      display: grid; place-items: center; border-radius: 50%;
-      background: var(--c); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(23, 21, 31, .28); line-height: 1;
-    }
+    .pin { display: grid; place-items: center; border-radius: 50%; line-height: 1; }
+    .canvas .pin, #mlmap .pin-dot { background: var(--c); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(23, 21, 31, .28); }
     .pin:focus-visible { border-radius: 50%; }
-    .pin.is-sel { z-index: 3; box-shadow: 0 0 0 3px var(--ink), 0 8px 18px rgba(23, 21, 31, .3); }
+    .pin.is-sel { z-index: 3; }
+    .canvas .pin.is-sel, #mlmap .pin.is-sel .pin-dot { box-shadow: 0 0 0 3px var(--ink), 0 8px 18px rgba(23, 21, 31, .3); }
     /* SVG-varakartta: nastat kankaan koordinaateissa kuten ennen. */
     .canvas .pin { position: absolute; width: 42px; height: 42px; margin: -21px 0 0 -21px; font-size: 19px; transition: transform .2s var(--spring); }
     .canvas .pin:active { transform: scale(.9); }
     .canvas .pin.is-sel { transform: scale(1.3); }
-    /* MapLibre-nastat: kiinteä koko kaikilla zoomtasoilla. Kartta sijoittaa merkin transformilla,
-       joten korostus tehdään erillisellä scale-ominaisuudella. Näkymätön reunus kasvattaa kosketusalueen var(--touch) kokoiseksi. */
-    #mlmap .pin { width: 2.5rem; height: 2.5rem; font-size: 1.15rem; cursor: pointer; transition: scale .2s var(--spring); }
-    #mlmap .pin::before { content: ""; position: absolute; inset: calc((2.5rem - var(--touch)) / 2 - 3px); border-radius: 50%; }
-    #mlmap .pin:active { scale: .9; }
-    #mlmap .pin.is-sel { scale: 1.3; }
-    #mlmap .pin-label { z-index: 5; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); scale: calc(1 / 1.3); transform-origin: 50% 100%; color: var(--ink); }
+    /* MapLibre-nastat: kiinteä koko kaikilla zoomtasoilla. Kartta sijoittaa merkkielementin (.pin) transformilla.
+       Sen transformiin, scaleen tai positioon ei kosketa: scale yhdistyy transformiin ja skaalaisi myös sijainnin.
+       Korostus ja valintakehys ovat siksi sisäelementissä .pin-dot. Näkymätön reunus kasvattaa kosketusalueen var(--touch) kokoiseksi. */
+    #mlmap .pin { width: 2.5rem; height: 2.5rem; padding: 0; border: 0; background: none; font-size: 1.15rem; cursor: pointer; }
+    #mlmap .pin::before { content: ""; position: absolute; inset: calc((2.5rem - var(--touch)) / 2); border-radius: 50%; }
+    #mlmap .pin-dot { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; transition: scale .2s var(--spring); }
+    #mlmap .pin:active .pin-dot { scale: .9; }
+    #mlmap .pin.is-sel .pin-dot { scale: 1.3; }
+    #mlmap .pin-label { z-index: 5; left: 50%; bottom: calc(100% + 8px + .375rem); transform: translateX(-50%); color: var(--ink); }
     #mlmap .me { margin: 0; }
     #mlmap .maplibregl-marker { position: absolute; top: 0; left: 0; }
     /* Valitun nastan nimilappu: kankaan sisällä, kääntyy reunoilla alle tai sivulle. */
@@ -3437,7 +3438,7 @@
         if (!marker) {
           const el = document.createElement("button");
           el.type = "button"; el.className = "pin"; el.dataset.action = "pin"; el.dataset.id = item.id;
-          el.innerHTML = `<span aria-hidden="true">${item.emoji[0]}</span>`;
+          el.innerHTML = `<span class="pin-dot" aria-hidden="true">${item.emoji[0]}</span>`;
           el.setAttribute("aria-label", pinLabel(item)); el.dataset.label = pinLabel(item);
           marker = new lib.Marker({ element: el }).setLngLat([item.lon, item.lat]).addTo(map);
           ML.pins.set(item.id, marker);
