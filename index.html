@@ -2660,14 +2660,16 @@
       return head;
     }
     // Lapset, joihin kohteen best-ikää verrataan: perheen tarkat iät tai valitut ikäryhmät (ryhmä = ikäväli).
+    // Tarkalla iällä vuoden jousto kumpaankin suuntaan. Ikäryhmä on jo itsessään väli, joten sille ei lisätä joustoa:
+    // muuten esim. 0–2 v osuisi kohteisiin, jotka ovat parhaimmillaan 3–12 v.
     // S.ageAll = "Näytä kaikenikäisten kohteet" (istunnon ajan, kunnes iät muuttuvat).
-    const AGE_FLEX = 1; // vuoden jousto kumpaankin suuntaan
+    const AGE_FLEX = 1;
     function ageKids() {
       if (S.ageAll) return [];
-      if (S.family.on && S.family.kids.length) return S.family.kids.map(age => ({ lo: age, hi: age }));
-      return AGES.filter(a => S.ages.has(a.id)).map(a => ({ lo: a.lo, hi: a.hi }));
+      if (S.family.on && S.family.kids.length) return S.family.kids.map(age => ({ lo: age, hi: age, flex: AGE_FLEX }));
+      return AGES.filter(a => S.ages.has(a.id)).map(a => ({ lo: a.lo, hi: a.hi, flex: 0 }));
     }
-    const kidFits = (item, kid) => { const [lo, hi] = bestOf(item); return kid.lo <= hi + AGE_FLEX && kid.hi >= lo - AGE_FLEX; };
+    const kidFits = (item, kid) => { const [lo, hi] = bestOf(item); return kid.lo <= hi + kid.flex && kid.hi >= lo - kid.flex; };
     // "all" = kaikki lapset sopivat, "some" = osa, "none" = ei kukaan, null = ikää ei ole annettu.
     function ageFit(item, kids = ageKids()) {
       if (!kids.length) return null;
