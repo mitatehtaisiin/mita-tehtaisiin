@@ -798,7 +798,7 @@
         <div class="pill-row" data-render="radius"></div>
         <div class="section">Miten liikutte?</div>
         <div class="pill-row" data-render="car"></div>
-        <button class="btn ghost wide" type="button" data-action="gps">📍 Käytä sijaintiani</button>
+        <button class="btn ghost wide" type="button" data-action="gps" id="gps-btn" aria-pressed="false">📍 Käytä sijaintiani</button>
         <button class="btn primary wide" type="button" data-action="dismiss" style="margin-top:.6rem">Valmis</button>
       </div>
       <div class="modal" data-modal="filters" hidden role="dialog" aria-modal="true" aria-labelledby="filters-title">
@@ -2185,7 +2185,8 @@
       query: "", saved: new Set(), selected: null, lang: "Suomi", pref: { notify: true, geo: true },
       idea: null, poolKind: null, car: false, more: new Set(), onboarded: false,
       // Perhe ja budjetti: määrää koko perheen hinnan. on = käyttäjä on asettanut perheen.
-      family: { adults: 2, kids: [], budget: 0, on: false }
+      family: { adults: 2, kids: [], budget: 0, on: false },
+      geo: null, fixed: null
     };
     const reach = () => S.car ? REACH.car : REACH.nocar;
     S.radius = reach();
@@ -2200,7 +2201,9 @@
     const SORTS = ["fit", "distance", "start"];
     const sortLabel = () => ({ fit: S.time === "now" ? "✨ Sopii nyt" : "✨ Sopivimmat", distance: "🚶 Lähimmät", start: "⏱ Alkaa pian" })[S.sort];
     const city = () => CITIES[S.city];
-    const origin = () => city().origins[S.origin];
+    // Oma sijainti: S.origin === "gps" ja koordinaatit vain muistissa (S.geo), niitä ei tallenneta eikä lähetetä minnekään.
+    // S.fixed = viimeisin kiinteä lähtöpaikka "kaupunki:lähtöpaikka", johon palataan, jos sijaintia ei saada.
+    const origin = () => S.origin === "gps" && S.geo ? { label: "Oma sijainti", lat: S.geo.lat, lon: S.geo.lon, gps: true } : city().origins[S.origin] || Object.values(city().origins)[0];
     // Alue: Helsinki ja Espoo (sis. Vantaa, Kauniainen, Kirkkonummi) muodostavat pääkaupunkiseudun (pks).
     // Saman alueen kohteet näytetään etäisyyden perusteella kaupunkikentästä riippumatta. S.city on lähtöpaikan kaupunki
     // (sää, lomat, vinkkilinkki ja varakartta seuraavat sitä).
@@ -2302,6 +2305,11 @@
       if (CITIES[savedCity]) {
         const savedOrigin = localStorage.getItem("pp-origin");
         S.city = savedCity; S.origin = CITIES[savedCity].origins[savedOrigin] ? savedOrigin : Object.keys(CITIES[savedCity].origins)[0];
+        const [fixedCity, fixedOrigin] = (localStorage.getItem("pp-fixed") || "").split(":");
+        if (savedOrigin === "gps") {
+          S.wantGeo = true;
+          if (CITIES[fixedCity]?.origins[fixedOrigin]) { S.city = fixedCity; S.origin = fixedOrigin; }
+        }
       }
       S.car = localStorage.getItem("pp-car") === "1";
       if (!SORTS.includes(S.sort)) S.sort = "fit"; // poistettu "rating"-järjestys palautuu oletukseen
@@ -2317,11 +2325,41 @@
         localStorage.setItem("pp-ages", JSON.stringify([...S.ages]));
         localStorage.setItem("pp-city", S.city);
         localStorage.setItem("pp-origin", S.origin);
+        if (S.origin !== "gps") localStorage.setItem("pp-fixed", `${S.city}:${S.origin}`);
         localStorage.setItem("pp-family", JSON.stringify(S.family));
         localStorage.setItem("pp-car", S.car ? "1" : "0");
       } catch (error) { /* ei haittaa */ }
     }
 
+    // Selaimen paikannus. Kaupunki valitaan lähimmän lähtöpaikan mukaan; yli GEO_MAX kaikista alueista → lähtöpaikka pysyy.
+    // silent = käynnistyksessä tallennetun valinnan palautus: ilmoitus vain, jos sijaintia ei saada.
+    const GEO_MAX = 60000;
+    function locate(silent = false) {
+      const fallback = text => {
+        if (S.origin === "gps") { const [c, o] = (S.fixed || "").split(":"); if (CITIES[c]?.origins[o]) { S.city = c; S.origin = o; } else S.origin = Object.keys(city().origins)[0]; S.geo = null; persist(); refresh(); }
+        toast(text);
+      };
+      if (!("geolocation" in navigator) || !window.isSecureContext) {
+        fallback(location.protocol === "file:" ? "Sijaintia ei voi käyttää tiedostosta avatulla sivulla. Valitse lähtöpaikka listasta." : "Selain ei tue paikannusta. Valitse lähtöpaikka listasta.");
+        return;
+      }
+      if (!silent) toast("📍 Haetaan sijaintia…");
+      navigator.geolocation.getCurrentPosition(pos => {
+        const p = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        let near = null;
+        Object.entries(CITIES).forEach(([id, c]) => Object.values(c.origins).forEach(o => { const d = meters(p, o); if (!near || d < near.d) near = { id, d }; }));
+        if (near.d > GEO_MAX) { (silent ? fallback : toast)("Sijaintisi on yli 60 km pääkaupunkiseudulta, Tampereelta ja Turusta. Lähtöpaikka pysyy ennallaan."); return; }
+        if (S.origin !== "gps") S.fixed = `${S.city}:${S.origin}`;
+        const cityChanged = near.id !== S.city;
+        if (cityChanged) { S.city = near.id; S.selected = null; S.cat = "all"; }
+        S.geo = p; S.origin = "gps"; persist(); refresh();
+        if (cityChanged && SPORT.status === "ok") loadOpenings();
+        if (ML.state === "ready" && mapVisible()) ML.map.easeTo({ center: [p.lon, p.lat], duration: mapAnim(450) });
+        if (!silent) toast(`📍 Oma sijainti käytössä (${CITIES[near.id].label})`);
+      }, err => {
+        fallback(location.protocol === "file:" ? "Sijaintia ei voi käyttää tiedostosta avatulla sivulla. Valitse lähtöpaikka listasta." : err.code === 1 ? "Sijaintilupaa ei annettu. Valitse lähtöpaikka listasta." : "Sijaintia ei saatu. Valitse lähtöpaikka listasta.");
+      }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 6e4 });
+    }
     function meters(a, b) {
       const rad = Math.PI / 180;
       const dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
@@ -3541,6 +3579,8 @@
         if (after) after.scrollLeft = left;
       });
       $("#loc-label").textContent = origin().label;
+      $("#gps-btn").textContent = S.origin === "gps" ? "📍 Oma sijainti käytössä · päivitä" : "📍 Käytä sijaintiani";
+      $("#gps-btn").setAttribute("aria-pressed", String(S.origin === "gps"));
       $("#loc-chip").setAttribute("aria-label", `Vaihda lähtöpaikkaa ja etäisyyttä. Nyt: ${origin().label}, ${city().label}, ${radiusLabel(S.radius)}`);
       $("#stroller-switch").setAttribute("aria-checked", String(S.quick.has("stroller")));
       $("#car-switch").setAttribute("aria-checked", String(S.car));
@@ -3685,7 +3725,7 @@
     let mapList = [];
     const mapAnim = ms => (reduceMotion() ? 0 : ms);
     const mapVisible = () => isWide() || S.tab === "map";
-    const fitKeyNow = () => `${S.city}|${S.origin}|${S.radius}`;
+    const fitKeyNow = () => `${S.city}|${S.origin}|${S.origin === "gps" && S.geo ? `${S.geo.lat},${S.geo.lon}` : ""}|${S.radius}`;
 
     function renderMap(list) {
       mapList = list.filter(item => Number.isFinite(item.lat) && Number.isFinite(item.lon)); // ilman koordinaatteja ei nastaa
@@ -4396,7 +4436,19 @@
         return { title: lx("Kieli", "Language"), html: LANGS.map(l => `<button class="radio" type="button" role="radio" data-action="set-lang" data-v="${l}" aria-checked="${S.lang === l}" data-notr><span>${l}</span><span aria-hidden="true">${S.lang === l ? "✓" : ""}</span></button>`).join("") + `<p class="fine" style="padding-left:.25rem" data-notr>${lx("English kääntää käyttöliittymän, ideaohjeet sekä juhlat ja perinteet. Kohteiden kuvaukset ovat prototyypissä suomeksi. Svenska ei ole vielä käytössä.", "English translates the interface, idea guides and Finnish traditions. Place descriptions are in Finnish in this prototype. Svenska is not available yet.")}</p>` };
       }
       if (name === "privacy") {
-        return { title: "Tietosuoja", html: `<p>Tämä prototyyppi ei kerää eikä lähetä tietoja mihinkään.</p><p>Tallennetut kohteet, lasten iät sekä perheen koko ja budjetti säilyvät vain tässä selaimessa, ja voit poistaa ne Asetuksista.</p><p>Sijainti on valitun kaupungin esimerkkipiste, eikä oikeaa sijaintia käytetä.</p><p data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta (OpenStreetMap-aineisto), kun avaat kartan. Kartta ei käytä evästeitä.", "The base map is loaded from OpenFreeMap's server (OpenStreetMap data) when you open the map. The map does not use cookies.")}</p>` };
+        return { title: "Tietosuoja", html: `<p>Sivu ei kerää käyttäjätietoja, eikä sillä ole kirjautumista, analytiikkaa tai evästeitä.</p>
+          <h3 style="margin-top:1.1rem">Sijainti</h3><p>Jos valitset "Käytä sijaintiani", selain kysyy luvan paikannukseen. Sijaintia käytetään vain selaimessa etäisyyksien laskemiseen ja lähimmän kaupungin valintaan. Sitä ei lähetetä minnekään eikä tallenneta: muistiin jää vain tieto, että valitsit oman sijainnin, ja seuraavalla käynnillä selain kysyy sijainnin uudelleen.</p>
+          <h3 style="margin-top:1.1rem">Tähän selaimeen tallennetut tiedot</h3><p>Tallennetut kohteet, lasten iät, perheen koko ja budjetti, kaupunki ja lähtöpaikka, hakusäde, Rattaat-valinta ja kieli säilyvät vain tämän selaimen muistissa (localStorage). Voit poistaa perheen tiedot Asetuksista ja kaikki tiedot tyhjentämällä sivuston tiedot selaimesta.</p>
+          <h3 style="margin-top:1.1rem">Palvelut, joista sivu hakee tietoa</h3><p>Sivu hakee tietoa suoraan näistä avoimista palveluista. Pyynnöissä ei ole sijaintiasi eikä muita tietojasi, mutta palvelin näkee tavalliseen tapaan IP-osoitteesi.</p>
+          <ul class="sources">
+            <li>Tapahtumat: Helsingin ja Espoon Linked Events -rajapinnat (api.hel.fi, api.espoo.fi)</li>
+            <li>Sää: Open-Meteo (api.open-meteo.com), kaupunkien keskipisteille</li>
+            <li>Latujen ja luistelupaikkojen kunto: Helsingin palvelukartan rajapinta (api.hel.fi/servicemap)</li>
+            <li>Veden lämpötila: UiRaS (iot.fvh.fi)</li>
+            <li>Karttapohja: OpenFreeMap (tiles.openfreemap.org), kun avaat kartan</li>
+            <li>Karttakirjasto: MapLibre GL JS (unpkg.com)</li>
+          </ul>
+          <p>Aukioloajat luetaan sivun omasta tiedostosta (data/hours.json).</p>` };
       }
       if (name === "sources") {
         // Lähteet-sivu kootaan datasta: kaupungin lista = CITIES[id].sources + kaupungin kohteiden src-avaimet. Jokainen osoite
@@ -4703,12 +4755,12 @@
           const [cityId, originId] = v.split(":");
           if (!CITIES[cityId]?.origins[originId]) break;
           if (cityId !== S.city) { S.city = cityId; S.selected = null; }
-          S.origin = originId; persist(); refresh();
+          S.origin = originId; S.geo = null; S.fixed = `${cityId}:${originId}`; persist(); refresh();
           break;
         }
         case "set-city":
           if (v === S.city) break;
-          S.city = v; S.origin = Object.keys(CITIES[v].origins)[0]; S.cat = "all"; S.selected = null;
+          S.city = v; S.origin = Object.keys(CITIES[v].origins)[0]; S.geo = null; S.cat = "all"; S.selected = null;
           persist(); refresh();
           if (SPORT.status === "ok") loadOpenings();
           toast(`📍 Nyt ${CITIES[v].in}: ${results().length} ideaa lähellä`);
@@ -4726,11 +4778,7 @@
         case "open-location": showModal("location"); break;
         case "open-filters": showModal("filters"); break;
         case "dismiss": dismiss(); break;
-        case "gps":
-          toast("Demo: sijainti pysyy valitussa lähtöpaikassa.");
-          // Kartalla painike tuo lähtöpaikan näkyvän alueen keskelle zoomia muuttamatta.
-          if (ML.state === "ready" && mapVisible()) ML.map.easeTo({ center: [origin().lon, origin().lat], duration: mapAnim(450) });
-          break;
+        case "gps": locate(); break;
         case "open-item": openItem(id); break;
         // Leveässä näkymässä nasta avaa kohdetiedot vasempaan sarakkeeseen (lista ei vierity alla).
         // Kapeassa nasta valitsee kohteen ja näyttää sen kortin alapaneelissa.
@@ -4881,7 +4929,7 @@
       "🚸 Liikun rattaiden kanssa": "🚸 I'm using a stroller", "Kaupunki": "City", "Lähtöpaikka": "Starting point", "Perhe ja budjetti": "Family & budget",
       "Lomat ja juhlapyhät": "Holidays & public holidays", "Juhlat ja perinteet": "Finnish traditions", "Asetukset": "Settings", "Kieli": "Language", "Tietosuoja": "Privacy", "Anna palautetta": "Give feedback",
       "Ei asetettu": "Not set", "Muu kaupunki…": "Other city…", "Missä liikutaan?": "Where are you?", "Kuinka kauas?": "How far?", "Miten liikutte?": "How do you travel?",
-      "📍 Käytä sijaintiani": "📍 Use my location", "Valmis": "Done", "🚌 Ilman autoa · 10 km": "🚌 No car · 10 km", "🚗 Autolla · 20 km": "🚗 By car · 20 km",
+      "📍 Käytä sijaintiani": "📍 Use my location", "Sivu ei kerää käyttäjätietoja, eikä sillä ole kirjautumista, analytiikkaa tai evästeitä.": "The site does not collect user data and has no login, analytics or cookies.", "Sijainti": "Location", "Jos valitset \"Käytä sijaintiani\", selain kysyy luvan paikannukseen. Sijaintia käytetään vain selaimessa etäisyyksien laskemiseen ja lähimmän kaupungin valintaan. Sitä ei lähetetä minnekään eikä tallenneta: muistiin jää vain tieto, että valitsit oman sijainnin, ja seuraavalla käynnillä selain kysyy sijainnin uudelleen.": "If you choose \"Use my location\", your browser asks for permission. Your location is used only in the browser to calculate distances and pick the nearest city. It is not sent anywhere or stored: only the fact that you chose your own location is remembered, and on your next visit the browser asks for your location again.", "Tähän selaimeen tallennetut tiedot": "Data stored in this browser", "Tallennetut kohteet, lasten iät, perheen koko ja budjetti, kaupunki ja lähtöpaikka, hakusäde, Rattaat-valinta ja kieli säilyvät vain tämän selaimen muistissa (localStorage). Voit poistaa perheen tiedot Asetuksista ja kaikki tiedot tyhjentämällä sivuston tiedot selaimesta.": "Saved places, children's ages, family size and budget, city and starting point, search radius, the stroller setting and language are kept only in this browser's storage (localStorage). You can delete the family details in Settings, and everything by clearing the site data in your browser.", "Palvelut, joista sivu hakee tietoa": "Services the site loads data from", "Sivu hakee tietoa suoraan näistä avoimista palveluista. Pyynnöissä ei ole sijaintiasi eikä muita tietojasi, mutta palvelin näkee tavalliseen tapaan IP-osoitteesi.": "The site loads data directly from these open services. The requests do not include your location or other details, but as usual the server sees your IP address.", "Tapahtumat: Helsingin ja Espoon Linked Events -rajapinnat (api.hel.fi, api.espoo.fi)": "Events: Helsinki and Espoo Linked Events APIs (api.hel.fi, api.espoo.fi)", "Sää: Open-Meteo (api.open-meteo.com), kaupunkien keskipisteille": "Weather: Open-Meteo (api.open-meteo.com), for city centres", "Latujen ja luistelupaikkojen kunto: Helsingin palvelukartan rajapinta (api.hel.fi/servicemap)": "Ski track and skating rink conditions: Helsinki Service Map API (api.hel.fi/servicemap)", "Veden lämpötila: UiRaS (iot.fvh.fi)": "Water temperature: UiRaS (iot.fvh.fi)", "Karttapohja: OpenFreeMap (tiles.openfreemap.org), kun avaat kartan": "Base map: OpenFreeMap (tiles.openfreemap.org), when you open the map", "Karttakirjasto: MapLibre GL JS (unpkg.com)": "Map library: MapLibre GL JS (unpkg.com)", "Aukioloajat luetaan sivun omasta tiedostosta (data/hours.json).": "Opening hours are read from the site's own file (data/hours.json).", "📍 Oma sijainti käytössä · päivitä": "📍 My location in use · refresh", "📍 Haetaan sijaintia…": "📍 Finding your location…", "Sijaintia ei voi käyttää tiedostosta avatulla sivulla. Valitse lähtöpaikka listasta.": "Location can't be used on a page opened from a file. Choose a starting point from the list.", "Selain ei tue paikannusta. Valitse lähtöpaikka listasta.": "Your browser doesn't support location. Choose a starting point from the list.", "Sijaintisi on yli 60 km pääkaupunkiseudulta, Tampereelta ja Turusta. Lähtöpaikka pysyy ennallaan.": "You are more than 60 km from the Helsinki region, Tampere and Turku. Your starting point stays the same.", "Sijaintilupaa ei annettu. Valitse lähtöpaikka listasta.": "Location permission was not given. Choose a starting point from the list.", "Sijaintia ei saatu. Valitse lähtöpaikka listasta.": "Couldn't get your location. Choose a starting point from the list.", "Valmis": "Done", "🚌 Ilman autoa · 10 km": "🚌 No car · 10 km", "🚗 Autolla · 20 km": "🚗 By car · 20 km",
       "Täällä on vielä tyhjää": "Nothing here yet", "Napauta sydäntä kortissa, niin paikka tallentuu tänne.": "Tap the heart on a card to save a place here.", "Etsi tekemistä": "Find something to do",
       "Tallennettu ♥": "Saved ♥", "Poistettu tallennetuista": "Removed from saved", "Sinä olet tässä": "You are here",
       "Joululoma": "Christmas holiday", "Syysloma": "Autumn holiday", "Talviloma": "Winter holiday", "Kesäloma": "Summer holiday", "Pääsiäisloma": "Easter holiday",
@@ -4890,6 +4938,7 @@
     const trEN = s => trPhrase(s);
     const WHEN_EN = { nyt: "now", "tänään": "today", huomenna: "tomorrow", viikonloppuna: "the weekend", "ensi viikonloppuna": "next weekend" };
     const EN_RE = [
+      [/^📍 Oma sijainti käytössä \((.+)\)$/, "📍 My location in use ($1)"],
       [/^Mitattu tänään klo (.+)$/, "Measured today at $1"], [/^anturi: (.+)$/, "sensor: $1"],
       [/^🕒 (?:Aukiolo (Haukissa|OpenStreetMapissa)|Ohjattu toiminta \((Hauki|OpenStreetMap)\))(?: tänään (?:klo (.+)|(kiinni)))? · haettu (\d+\.\d+\.\d{4})$/, (m, src, staff, t, closed, d) => `🕒 ${staff ? `Staffed hours (${staff})` : `${src === "Haukissa" ? "Hauki" : "OpenStreetMap"} opening hours`}${t ? `: today ${t}` : closed ? ": closed today" : ""} · fetched ${d}`],
       [/^Aukiolot haettu (\d+\.\d+\.\d{4}): Haukista päiväkohtaisesti kahdeksi viikoksi ja OpenStreetMapista, jos merkintä on yksiselitteinen viikkoaikataulu\.$/, "Opening hours fetched $1: day by day for two weeks from Hauki, and from OpenStreetMap when the entry is an unambiguous weekly schedule."],
@@ -5143,6 +5192,7 @@
       }
     }
     loadHours();
+    if (S.wantGeo) { S.fixed = localStorage.getItem("pp-fixed"); locate(true); }
     loadWater();
     loadSports();
     loadEvents();
