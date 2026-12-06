@@ -3445,15 +3445,15 @@
           if (ML.state === "ready" && mapVisible()) ML.map.easeTo({ center: [origin().lon, origin().lat], duration: mapAnim(450) });
           break;
         case "open-item": openItem(id); break;
+        // Nastan napautus valitsee kohteen, vie listan kortin näkyviin ja avaa kohdekortin.
         case "pin":
           select(id);
           if (isWide()) {
             const reveal = () => $(`#find-list [data-card="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
             if (S.tab === "find") reveal(); else { go("find"); requestAnimationFrame(reveal); }
-            break;
-          }
-          if (sheetState === "peek") { scrollCarouselTo(id); break; }
-          $(`#sheet-list [data-card="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
+          } else if (sheetState === "peek") scrollCarouselTo(id);
+          else $(`#sheet-list [data-card="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
+          openItem(id);
           break;
         case "toggle-save": setSaved(id); break;
         case "route": openRoute(id); break;
