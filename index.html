@@ -2146,7 +2146,8 @@
         e.in = Math.round((e.start - now) / 6e4);
         if (ITEMS[i].liveEvent && e.start.getTime() + (e.dur || 60) * 6e4 <= now) ITEMS.splice(i, 1);
       }
-      if (results().map(item => item.id).join() !== renderedIds) { renderResults(); renderSaved(); return; }
+      // Käännös heti (ei vasta MutationObserverin seuraavassa ruudussa), jotta suomenkielinen teksti ei välähdä.
+      if (results().map(item => item.id).join() !== renderedIds) { renderResults(); renderSaved(); applyLang(); return; }
       $$("[data-st]").forEach(el => {
         const item = ITEMS.find(entry => entry.id === el.dataset.st);
         if (!item || !item.ev) return;
