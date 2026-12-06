@@ -4211,7 +4211,9 @@
 
     function openItem(id) { openDetail(id); }
     function googleUrl(item) {
-      const query = encodeURIComponent(`${item.name}, ${CITIES[item.city].label}`);
+      // Hakusana: nimi ja area-kentän osoite (ei kaupunkikentän nimeä, joka on esim. Kirkkonummella "Espoo").
+      // Ulkoliikunta.fi-kohteiden lisätieto " · kuntotieto ulkoliikunta.fi" jätetään pois.
+      const query = encodeURIComponent(`${item.name}, ${item.area.split(" · ")[0]}`);
       return `https://www.google.com/maps/search/?api=1&query=${query}${item.gid ? `&query_place_id=${encodeURIComponent(item.gid)}` : ""}`;
     }
     function openDetail(id) {
