@@ -1,0 +1,46 @@
+# Päivittää data/hours.json kerran vuorokaudessa (tools/update-hours.py) ja commitoi sen, jos se muuttui.
+# Työ ei koske index.html:ään. Käsin ajo: Actions → Päivitä aukiolot → Run workflow.
+name: Päivitä aukiolot
+
+on:
+  schedule:
+    - cron: "15 3 * * *" # joka yö klo 3.15 UTC (5.15 tai 6.15 Suomen aikaa)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-hours
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Hae aukiolot
+        run: python3 tools/update-hours.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commitoi vain data/hours.json, jos aukiolot muuttuivat
+        run: |
+          # Hakuaika (fetched) ja jakso (range) muuttuvat joka ajossa, joten niitä ei lasketa muutokseksi.
+          strip() { python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); [d.pop(k,None) for k in ("fetched","range")]; print(json.dumps(d,sort_keys=True))' "$1"; }
+          git show HEAD:data/hours.json > /tmp/old-hours.json 2>/dev/null || echo '{}' > /tmp/old-hours.json
+          if [ "$(strip /tmp/old-hours.json)" = "$(strip data/hours.json)" ] && [ -n "$(git ls-files data/hours.json)" ]; then
+            # Tiedosto pitää silti päivittää ennen kuin se vanhenee (sovellus hylkää yli 10 päivää vanhan).
+            age=$(python3 -c 'import json,datetime as t; f=t.datetime.fromisoformat(json.load(open("/tmp/old-hours.json"))["fetched"]); print((t.datetime.now(t.timezone.utc)-f).days)' 2>/dev/null || echo 99)
+            if [ "$age" -lt 5 ]; then echo "Aukiolot eivät muuttuneet."; exit 0; fi
+          fi
+          if ! git diff --quiet -- index.html; then echo "index.html muuttui, keskeytetään."; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hours.json
+          git commit -m "Aukiolot päivitetty $(date -u +%Y-%m-%d)"
+          git push

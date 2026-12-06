@@ -53,6 +53,16 @@ Tilan päättely sovelluksessa:
 - Leikkipuistoissa ja muissa aina auki olevissa kohteissa tila on "Aina auki". Haukin aika näytetään tietonäkymässä ohjatun toiminnan aikana.
 - Jos tiedostoa ei saada ladattua tai se on yli 10 päivää vanha, sitä ei käytetä, ja kohteet näyttävät "Tarkista aukiolo".
 
+### Päivittäinen ajo (GitHub Actions)
+
+Työ `.github/workflows/update-hours.yml` ajaa skriptin joka yö klo 3.15 UTC ja commitoi `data/hours.json`:n vain, jos aukiolot muuttuivat. Hakuaikaa ei lasketa muutokseksi. Tiedosto päivitetään kuitenkin viimeistään viiden päivän välein, jotta se ei vanhene (sovellus hylkää yli 10 päivää vanhan). Työ ei muokkaa `index.html`:ää; jos se muuttuisi, työ keskeytyy. Ajon raportti, myös OpenStreetMap-merkinnät, joita ei muunnettu, näkyy ajon yhteenvedossa (Summary).
+
+GitHub ajaa ajastetut työt vain oletushaarassa (`main`), joten työ alkaa toimia, kun tiedosto on yhdistetty mainiin.
+
+- **Käsin ajo:** GitHubissa Actions → Päivitä aukiolot → Run workflow. Komentorivillä: `gh workflow run update-hours.yml`.
+- **Pois kytkentä:** Actions → Päivitä aukiolot → ⋯ → Disable workflow, tai `gh workflow disable update-hours.yml` (takaisin: `gh workflow enable update-hours.yml`). Pysyvästi: poista tiedosto `.github/workflows/update-hours.yml`.
+- Työ tarvitsee kirjoitusoikeuden repositorioon (`permissions: contents: write`). Jos organisaatio rajoittaa Actionsin oikeuksia, salli se kohdasta Settings → Actions → General → Workflow permissions.
+
 Selaimet eivät salli tiedoston lataamista, kun `index.html` avataan suoraan levyltä (`file://`). Aukiolot näkyvät, kun sivu avataan verkkopalvelimelta, esimerkiksi `python3 -m http.server` projektikansiossa ja osoite http://localhost:8000/. Ilman palvelinta sovellus toimii muuten normaalisti.
 
 **Uimarantojen veden lämpötila** haetaan livenä UiRaS-avoimesta datasta (Forum Virium Helsinki, CC BY 4.0), kun verkkoyhteys on käytössä. Mukana ovat Hietaranta (anturi Hietaniemi) ja Uunisaaren ranta (anturi Uunisaari); jos anturi ei raportoi tai haku epäonnistuu, sovellus kertoo sen. **Sinilevätilanteelle** ei ole käytössä avointa rajapintaa, joten sovellus ei väitä mitään tilanteesta vaan linkittää viralliseen lähteeseen (Helsingin uimaveden laatu ja sinilevät, Ulkoliikunta.fi).
