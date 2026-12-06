@@ -2029,7 +2029,7 @@
       return /\((S|7|12)\)/.test(name) || /perhe|lapsi|lasten|muskari|joulupuk|lucia|satu|nukke|sirkus/i.test(`${name} ${fiText(e.short_description)}`);
     }
     // status: loading → ok / error. failed = rajapinnat (base), joiden lapsihaku epäonnistui viimeksi.
-    const EVENTS = { status: "loading", at: 0, count: 0, failed: new Set() };
+    const EVENTS = { status: "loading", at: 0, count: 0, failed: new Set(), capped: [] };
     const EVENT_CITY = { helsinki: EVENT_APIS[0], espoo: EVENT_APIS[1] };
     const LOCALITY = { helsinki: "helsinki", vantaa: "helsinki", espoo: "espoo", kauniainen: "espoo" };
     const EV_EMOJI = [
@@ -2076,7 +2076,23 @@
         blurb: blurb || "Tapahtuma kaupungin tapahtumakalenterista.", web: SOURCES[key][1], src: [key]
       };
     }
+    // Sivutus: meta.next seurataan enintään EVENT_PAGES sivua aikaväliä kohden. capped = haut, joissa raja tuli vastaan.
+    const EVENT_PAGES = 5;
+    async function fetchPages(url) {
+      const data = [];
+      let next = url;
+      for (let page = 0; next && page < EVENT_PAGES; page++) {
+        const r = await fetch(next);
+        if (!r.ok) throw new Error(String(r.status));
+        const json = await r.json();
+        data.push(...(json.data || []));
+        next = json.meta && json.meta.next;
+      }
+      if (next) EVENTS.capped.push(url);
+      return { data };
+    }
     async function loadEvents() {
+      EVENTS.capped = [];
       const now = new Date();
       const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const todayEnd = new Date(day0.getTime() + 864e5 - 1);
@@ -2093,7 +2109,7 @@
         ...EVENT_PLACES.flatMap(p => windows.map(w => ({ api: p.api, place: true, url: query(p.api, `location=${p.location}${p.publisher ? `&publisher=${p.publisher}` : ""}`, w) })))
       ];
       try {
-        const results = await Promise.allSettled(urls.map(({ api, place, url }) => fetch(url).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(json => ({ api, place, json }))));
+        const results = await Promise.allSettled(urls.map(({ api, place, url }) => fetchPages(url).then(json => ({ api, place, json }))));
         const ok = results.filter(r => r.status === "fulfilled").map(r => r.value);
         EVENTS.failed = new Set(urls.filter((u, i) => !u.place && results[i].status === "rejected").map(u => u.api.base));
         if (!ok.length) throw new Error("no events");
