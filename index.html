@@ -2077,7 +2077,7 @@
         const next = nextShow(item.sched, now);
         if (!next) item.ev = { day: "later", when: "Ei näytöksiä lähiaikoina" };
         else if (next.offset === 0) item.ev = { day: "today", in: Math.round((next.start - now) / 6e4), dur: item.sched.dur, when: fmt(next.start), start: next.start };
-        else if (next.offset <= 6 && (next.start.getDay() === 0 || next.start.getDay() === 6)) item.ev = { day: "weekend", when: fmt(next.start), dur: item.sched.dur, start: next.start };
+        else if (next.offset <= 7 && (next.start.getDay() === 0 || next.start.getDay() === 6)) item.ev = { day: "weekend", when: fmt(next.start), dur: item.sched.dur, start: next.start };
         else if (next.offset === 1) item.ev = { day: "tomorrow", when: fmt(next.start), dur: item.sched.dur, start: next.start };
         else item.ev = { day: "later", when: fmt(next.start), start: next.start };
       });
@@ -2197,12 +2197,22 @@
     const wmo = code => { const w = WMO.find(([codes]) => codes.includes(code)) || WMO[2]; return { icon: w[1], label: w[2] }; };
     const dayOffset = n => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
     const isoDay = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    // Ajan ikkuna [alku, loppu): viikonloppu on tuleva la–su (sunnuntaina vain tämä päivä).
+    // Kuluva viikonloppu on ohi sunnuntaina klo 20 jälkeen tai päivän viimeisen tapahtuman jälkeen (WEEKEND.lastEnd:
+    // tänään ladattujen tapahtumien myöhäisin päättymisaika). Silloin "Viikonloppu" tarkoittaa seuraavaa la–su.
+    const WEEKEND = { lastEnd: 0 };
+    function weekendOver(now = new Date()) {
+      if (now.getDay() !== 0) return false;
+      if (now.getHours() >= 20) return true;
+      const last = WEEKEND.lastEnd;
+      return !!last && isoDay(new Date(last)) === isoDay(now) && last <= now.getTime();
+    }
+    const weekendLabel = () => (weekendOver() ? "Ensi viikonloppu" : "Viikonloppu");
+    // Ajan ikkuna [alku, loppu): viikonloppu on tuleva la–su (sunnuntaina vain tämä päivä, illalla ensi viikonloppu).
     function timeWindow(t) {
       const now = new Date();
       if (t === "tomorrow") return [dayOffset(1), dayOffset(2)];
       if (t === "weekend") {
-        const dow = now.getDay(), sat = dayOffset(dow === 0 ? -1 : (6 - dow + 7) % 7);
+        const dow = now.getDay(), sat = dayOffset(weekendOver(now) ? 6 : dow === 0 ? -1 : (6 - dow + 7) % 7);
         return [sat < now ? now : sat, new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + 2)];
       }
       return [now, dayOffset(1)];
@@ -2227,7 +2237,7 @@
     const isWet = () => { const w = weather(); return w.code !== undefined ? isRain(w.code) : /sat|tihku|ukko/.test(w.label); };
     const CLEAR = /selkeä|aurinkoista|puolipilvistä/;
     const isClear = () => { const w = weather(); return w.both ? w.both.every(d => CLEAR.test(d.label)) : CLEAR.test(w.label); };
-    const WHEN_WORD = { now: "Nyt", today: "Tänään", tomorrow: "Huomenna", weekend: "Viikonloppuna" };
+    const WHEN_WORD = { now: "Nyt", today: "Tänään", tomorrow: "Huomenna", get weekend() { return weekendOver() ? "Ensi viikonloppuna" : "Viikonloppuna"; } };
     async function loadWeather() {
       const keys = Object.keys(CITIES);
       const pts = keys.map(k => CITIES[k].center || Object.values(CITIES[k].origins)[0]);
@@ -2776,7 +2786,8 @@
       const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const todayEnd = new Date(day0.getTime() + 864e5 - 1);
       const toSat = (6 - now.getDay() + 7) % 7; // la tai su: tämä viikonloppu
-      const sat = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + (now.getDay() === 0 ? -1 : toSat));
+      const nextWeekend = weekendOver(now);
+      const sat = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + (nextWeekend ? 6 : now.getDay() === 0 ? -1 : toSat));
       const sun = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + 1);
       const iso = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
       const tomorrow = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + 1);
@@ -2810,7 +2821,9 @@
         // Aiemmat rajapintatapahtumat korvataan uusilla. Aikataulutetut (esim. Ursa) eivät ole liveEvent-kohteita.
         for (let i = ITEMS.length - 1; i >= 0; i--) if (ITEMS[i].liveEvent) ITEMS.splice(i, 1);
         ITEMS.push(...items);
-        EVENTS.status = "ok"; EVENTS.at = Date.now(); EVENTS.count = items.length;
+        EVENTS.status = "ok"; EVENTS.at = Date.now(); EVENTS.count = items.length; EVENTS.weekendNext = nextWeekend;
+        const ends = items.filter(item => item.ev.day === "today").map(item => item.ev.start.getTime() + (item.ev.dur || 60) * 6e4);
+        if (ends.length) WEEKEND.lastEnd = Math.max(WEEKEND.lastEnd, ...ends);
       } catch (error) {
         EVENTS.status = "error";
         EVENTS.failed = new Set(EVENT_APIS.map(api => api.base));
@@ -2824,6 +2837,7 @@
     let renderedIds = "";
     function tickEvents() {
       const now = Date.now();
+      if (EVENTS.status === "ok" && weekendOver() !== !!EVENTS.weekendNext) { EVENTS.status = "loading"; loadEvents(); }
       applySchedules();
       for (let i = ITEMS.length - 1; i >= 0; i--) {
         const e = ITEMS[i].ev;
@@ -3137,7 +3151,7 @@
       if (EVENTS.status === "loading") return box("⏳", "Haetaan tapahtumia…");
       if (apis.some(api => EVENTS.failed.has(api.base))) return box("⚠️", "Tapahtumia ei saatu ladattua", `<button type="button" data-action="retry-events">Yritä uudelleen</button>`);
       if (regionItems().some(item => item.ev && timeOk(item))) return "";
-      const next = { now: ["tomorrow", "Huomenna"], today: ["tomorrow", "Huomenna"], tomorrow: ["weekend", "Viikonloppu"] }[S.time];
+      const next = { now: ["tomorrow", "Huomenna"], today: ["tomorrow", "Huomenna"], tomorrow: ["weekend", weekendLabel()] }[S.time];
       return box("🗓️", "Ei tapahtumia tälle ajalle", next ? `<button type="button" data-action="set-time" data-v="${next[0]}">${next[1]}<span aria-hidden="true"> →</span></button>` : "");
     }
     function emptyHTML() {
@@ -3148,7 +3162,7 @@
     const SCROLLERS = ["cats", "chips", "mini-cats"];
     const R = {
       time(el) {
-        el.innerHTML = `<div class="seg" role="group" aria-label="Milloin">${[["now", "Nyt"], ["today", "Tänään"], ["tomorrow", "Huomenna"], ["weekend", "Viikonloppu"]]
+        el.innerHTML = `<div class="seg" role="group" aria-label="Milloin">${[["now", "Nyt"], ["today", "Tänään"], ["tomorrow", "Huomenna"], ["weekend", weekendLabel()]]
           .map(([v, label]) => {
             const w = weatherFor(S.city, v);
             const aria = S.time === v ? ` aria-label="${label}: ${w.temp} astetta, ${w.label} (${w.demo ? "esimerkki" : "ennuste"})"` : "";
@@ -3315,7 +3329,7 @@
         return shown.map(cardHTML).join("") + (rest > 0 ? `<button class="btn ghost wide more-cards" type="button" data-action="more-cards" data-v="${g}">Näytä lisää (${rest})</button>` : "");
       };
       const group = (title, items, g) => `<h3 class="group-title">${title} <span>${items.length}</span></h3>${cards(items, g)}`;
-      const eventTitle = { now: "Alkaa pian", today: "Tapahtumat tänään", tomorrow: "Tapahtumat huomenna", weekend: "Viikonlopun tapahtumat" }[S.time];
+      const eventTitle = { now: "Alkaa pian", today: "Tapahtumat tänään", tomorrow: "Tapahtumat huomenna", weekend: weekendOver() ? "Ensi viikonlopun tapahtumat" : "Viikonlopun tapahtumat" }[S.time];
       const placeTitle = S.time === "now" && places.every(isOpen) ? "Auki nyt lähellä" : "Paikat lähellä";
       const note = eventNote();
       const html = note ? `<h3 class="group-title">${eventTitle}${events.length ? ` <span>${events.length}</span>` : ""}</h3>${note}${cards(events, "ev")}${places.length ? group(placeTitle, places, "pl") : ""}`
@@ -4494,7 +4508,7 @@
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
       "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
-      "Alkaa pian": "Starting soon", "Tapahtumat tänään": "Events today", "Tapahtumat huomenna": "Events tomorrow", "Viikonlopun tapahtumat": "Weekend events", "Auki nyt lähellä": "Open now nearby", "Paikat lähellä": "Places nearby",
+      "Alkaa pian": "Starting soon", "Tapahtumat tänään": "Events today", "Tapahtumat huomenna": "Events tomorrow", "Viikonlopun tapahtumat": "Weekend events", "Ensi viikonlopun tapahtumat": "Next weekend's events", "Ensi viikonloppu": "Next weekend", "Ensi viikonloppuna": "Next weekend", "Auki nyt lähellä": "Open now nearby", "Paikat lähellä": "Places nearby",
       "Etsitkö lisää ideoita?": "Looking for more ideas?", "Lomat ja lomaohjelmien järjestäjät": "School holidays and holiday programmes",
       "Hmm, ei löytynyt mitään": "Hmm, nothing found", "Kokeile ottaa joku suodatin pois tai katso laajemmin.": "Try removing a filter or widening the area.", "Nollaa suodattimet": "Reset filters",
       "Käynnissä": "On now", 
