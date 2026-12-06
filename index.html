@@ -407,6 +407,7 @@
     .rows { padding: .35rem 0; }
     .row { display: flex; align-items: center; gap: .85rem; width: 100%; min-height: 3.5rem; padding: .35rem 1.25rem; text-align: left; font-size: 1rem; font-weight: 700; }
     .row:active { background: var(--soft); }
+    a.row { color: inherit; text-decoration: none; }
     .row .rt { flex: 1; }
     .row .rv { color: var(--muted); font-weight: 600; font-size: .9rem; }
     .row .ri { font-size: 1.25rem; width: 1.6rem; text-align: center; }
@@ -421,7 +422,6 @@
     .back:active { background: var(--soft); }
     .subbody { flex: 1; min-height: 0; overflow-y: auto; padding: .5rem 1.25rem 2rem; font-size: .9375rem; line-height: 1.55; font-weight: 500; }
     .subbody p + p { margin-top: .75rem; }
-    .subbody textarea { width: 100%; min-height: 8rem; margin: .5rem 0 1rem; padding: .85rem 1rem; border: 0; border-radius: 1.1rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 1rem; color: var(--ink); resize: vertical; }
     .subbody .btn { width: 100%; }
     .radio { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3.5rem; padding: 0 1rem; margin-bottom: .5rem; border-radius: 1.1rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 1rem; font-weight: 700; text-align: left; }
     .radio[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
@@ -749,7 +749,7 @@
             <button class="row" type="button" data-action="open-sub" data-v="language"><span class="ri" aria-hidden="true">🌐</span><span class="rt">Kieli</span><span class="rv" id="lang-value">Suomi</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="privacy"><span class="ri" aria-hidden="true">🔒</span><span class="rt">Tietosuoja</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="sources"><span class="ri" aria-hidden="true">🔗</span><span class="rt">Lähteet</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button class="row" type="button" data-action="open-sub" data-v="feedback"><span class="ri" aria-hidden="true">💬</span><span class="rt">Anna palautetta</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <a class="row" id="feedback-row" href="#" target="_blank" rel="noopener noreferrer" aria-label="Anna palautetta (avautuu uuteen välilehteen)" hidden><span class="ri" aria-hidden="true">💬</span><span class="rt">Anna palautetta</span><span aria-hidden="true">↗</span></a>
           </section>
           <p class="fine">Tämä on prototyyppi: lähtöpaikat ja etäisyydet ovat esimerkkejä. Tapahtumat: <a href="https://api.hel.fi/linkedevents/v1/" target="_blank" rel="noopener noreferrer">Linked Events</a> (Helsinki ja Espoo, CC BY 4.0) ja <a href="https://tapahtumat.vantaa.fi/" target="_blank" rel="noopener noreferrer" aria-label="Vantaan tapahtumakalenteri (avautuu uuteen välilehteen)">Vantaan tapahtumakalenteri</a> (tilannekuva 6.12.2026). Sääennuste: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.</p>
         </div>
@@ -816,6 +816,8 @@
   </div>
 
   <script>
+    // Palautelomakkeen osoite (esim. Google Forms, Microsoft Forms tai sähköposti mailto:). Tyhjä = Anna palautetta -rivi piilossa.
+    const FEEDBACK_URL = "";
     const CATS = [
       { id: "all", label: "Kaikki", emoji: "🌈", p: "#efeafd", a: "#dcd3fa", s: "#c3b5f8" },
       { id: "events", label: "Tapahtumat", emoji: "🎈", p: "#ffe3dc", a: "#ffbcad", s: "#ff917c" },
@@ -4468,7 +4470,7 @@
         const sharedHtml = shared.length ? `<h3 style="margin-top:1.1rem">Useamman kaupungin lähteet</h3>${list(shared)}` : "";
         return { title: "Lähteet", html: `<p>Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Vantaan tapahtumakalenterista on mukana tilannekuva 6.12.2026, joka ei päivity itsestään. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.</p>${sharedHtml}${perCity}<h3 style="margin-top:1.1rem">Kohteiden tunnisteet ja osoitteet</h3><p class="fine" style="padding:0">Kohteiden tunnisteet, osoitteet ja nettisivut on tarkistettu 6.12.2026 näistä avoimista lähteistä.</p>${list(fixed.ids)}<h3 style="margin-top:1.1rem">Aukioloajat</h3><p class="fine" style="padding:0">${HOURS.status === "ok" ? `Aukiolot haettu ${HOURS.fetched.getDate()}.${HOURS.fetched.getMonth() + 1}.${HOURS.fetched.getFullYear()}: Haukista päiväkohtaisesti kahdeksi viikoksi ja OpenStreetMapista, jos merkintä on yksiselitteinen viikkoaikataulu.` : HOURS.status === "stale" ? "Aukiolotiedosto on yli 10 päivää vanha, joten sitä ei käytetä. Tarkista aukiolo kohteen sivulta." : "Aukiolotiedostoa ei saatu ladattua. Tarkista aukiolo kohteen sivulta."}</p>${list(fixed.hours)}<h3 style="margin-top:1.1rem">Tapahtumat</h3>${list(fixed.events)}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(fixed.holidays)}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list(fixed.water)}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list(fixed.map)}` };
       }
-      return { title: "Anna palautetta", html: `<label for="fb" style="font-weight:800">Mitä ajattelet sovelluksesta?</label><textarea id="fb" placeholder="Kirjoita tähän…"></textarea><button class="btn primary" type="button" data-action="send-feedback">Lähetä (demo)</button>` };
+      return { title: "", html: "" };
     }
     function openSub(name) {
       const sub = subContent(name);
@@ -4817,7 +4819,6 @@
             confirmClear = false; S.saved.clear(); persist(); refresh(); el.textContent = "Tyhjennä tallennetut (0)"; toast("Tallennetut tyhjennetty");
           }
           break;
-        case "send-feedback": toast("Kiitos! (Demo: palautetta ei lähetetä)"); dismiss(); break;
       }
     });
 
@@ -4913,7 +4914,7 @@
       "Kerro perheestä, niin ehdotukset sopivat paremmin.": "Tell us about your family for better suggestions.", "Lasten iät": "Children's ages",
       "🚗 Minulla on auto": "🚗 I have a car", "Ehdotukset painottuvat 20 km:n säteelle, ilman autoa 10 km:n.": "Suggestions focus on a 20 km radius (10 km without a car).",
       "🚸 Liikun rattaiden kanssa": "🚸 I'm using a stroller", "Kaupunki": "City", "Lähtöpaikka": "Starting point", "Perhe ja budjetti": "Family & budget",
-      "Lomat ja juhlapyhät": "Holidays & public holidays", "Juhlat ja perinteet": "Finnish traditions", "Asetukset": "Settings", "Kieli": "Language", "Tietosuoja": "Privacy", "Anna palautetta": "Give feedback",
+      "Lomat ja juhlapyhät": "Holidays & public holidays", "Juhlat ja perinteet": "Finnish traditions", "Asetukset": "Settings", "Kieli": "Language", "Tietosuoja": "Privacy", "Anna palautetta": "Give feedback", "Anna palautetta (avautuu uuteen välilehteen)": "Give feedback (opens in a new tab)",
       "Ei asetettu": "Not set", "Muu kaupunki…": "Other city…", "Missä liikutaan?": "Where are you?", "Kuinka kauas?": "How far?", "Miten liikutte?": "How do you travel?",
       "📍 Käytä sijaintiani": "📍 Use my location", "Sivu ei kerää käyttäjätietoja, eikä sillä ole kirjautumista, analytiikkaa tai evästeitä.": "The site does not collect user data and has no login, analytics or cookies.", "Sijainti": "Location", "Jos valitset \"Käytä sijaintiani\", selain kysyy luvan paikannukseen. Sijaintia käytetään vain selaimessa etäisyyksien laskemiseen ja lähimmän kaupungin valintaan. Sitä ei lähetetä minnekään eikä tallenneta: muistiin jää vain tieto, että valitsit oman sijainnin, ja seuraavalla käynnillä selain kysyy sijainnin uudelleen.": "If you choose \"Use my location\", your browser asks for permission. Your location is used only in the browser to calculate distances and pick the nearest city. It is not sent anywhere or stored: only the fact that you chose your own location is remembered, and on your next visit the browser asks for your location again.", "Tähän selaimeen tallennetut tiedot": "Data stored in this browser", "Tallennetut kohteet, lasten iät, perheen koko ja budjetti, kaupunki ja lähtöpaikka, hakusäde, Rattaat-valinta ja kieli säilyvät vain tämän selaimen muistissa (localStorage). Voit poistaa perheen tiedot Asetuksista ja kaikki tiedot tyhjentämällä sivuston tiedot selaimesta.": "Saved places, children's ages, family size and budget, city and starting point, search radius, the stroller setting and language are kept only in this browser's storage (localStorage). You can delete the family details in Settings, and everything by clearing the site data in your browser.", "Palvelut, joista sivu hakee tietoa": "Services the site loads data from", "Sivu hakee tietoa suoraan näistä avoimista palveluista. Pyynnöissä ei ole sijaintiasi eikä muita tietojasi, mutta palvelin näkee tavalliseen tapaan IP-osoitteesi.": "The site loads data directly from these open services. The requests do not include your location or other details, but as usual the server sees your IP address.", "Tapahtumat: Helsingin ja Espoon Linked Events -rajapinnat (api.hel.fi, api.espoo.fi)": "Events: Helsinki and Espoo Linked Events APIs (api.hel.fi, api.espoo.fi)", "Sää: Open-Meteo (api.open-meteo.com), kaupunkien keskipisteille": "Weather: Open-Meteo (api.open-meteo.com), for city centres", "Latujen ja luistelupaikkojen kunto: Helsingin palvelukartan rajapinta (api.hel.fi/servicemap)": "Ski track and skating rink conditions: Helsinki Service Map API (api.hel.fi/servicemap)", "Veden lämpötila: UiRaS (iot.fvh.fi)": "Water temperature: UiRaS (iot.fvh.fi)", "Karttapohja: OpenFreeMap (tiles.openfreemap.org), kun avaat kartan": "Base map: OpenFreeMap (tiles.openfreemap.org), when you open the map", "Karttakirjasto: MapLibre GL JS (unpkg.com)": "Map library: MapLibre GL JS (unpkg.com)", "Aukioloajat luetaan sivun omasta tiedostosta (data/hours.json).": "Opening hours are read from the site's own file (data/hours.json).", "📍 Oma sijainti käytössä · päivitä": "📍 My location in use · refresh", "📍 Haetaan sijaintia…": "📍 Finding your location…", "Sijaintia ei voi käyttää tiedostosta avatulla sivulla. Valitse lähtöpaikka listasta.": "Location can't be used on a page opened from a file. Choose a starting point from the list.", "Selain ei tue paikannusta. Valitse lähtöpaikka listasta.": "Your browser doesn't support location. Choose a starting point from the list.", "Sijaintisi on yli 60 km pääkaupunkiseudulta, Tampereelta ja Turusta. Lähtöpaikka pysyy ennallaan.": "You are more than 60 km from the Helsinki region, Tampere and Turku. Your starting point stays the same.", "Sijaintilupaa ei annettu. Valitse lähtöpaikka listasta.": "Location permission was not given. Choose a starting point from the list.", "Sijaintia ei saatu. Valitse lähtöpaikka listasta.": "Couldn't get your location. Choose a starting point from the list.", "Valmis": "Done", "🚌 Ilman autoa · 10 km": "🚌 No car · 10 km", "🚗 Autolla · 20 km": "🚗 By car · 20 km",
       "Täällä on vielä tyhjää": "Nothing here yet", "Napauta sydäntä kortissa, niin paikka tallentuu tänne.": "Tap the heart on a card to save a place here.", "Etsi tekemistä": "Find something to do",
@@ -5180,6 +5181,7 @@
       }
     }
     loadHours();
+    if (FEEDBACK_URL) { $("#feedback-row").href = FEEDBACK_URL; $("#feedback-row").hidden = false; }
     if (S.wantGeo) { S.fixed = localStorage.getItem("pp-fixed"); locate(true); }
     loadWater();
     loadSports();
