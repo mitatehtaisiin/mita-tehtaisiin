@@ -492,14 +492,12 @@
     .linkrow .i { width: 1.15rem; height: 1.15rem; color: var(--muted); }
     .sources { margin: 1rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
     .sources a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--accent); font-size: .875rem; font-weight: 700; text-decoration: none; }
-    .steps { margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: s; }
-    .steps li { position: relative; margin-bottom: .6rem; padding: .85rem 1rem .85rem 3.1rem; border-radius: 1.1rem; background: var(--surface); box-shadow: var(--shadow-s); font-weight: 700; counter-increment: s; }
-    .steps li::before { content: counter(s); position: absolute; left: .9rem; top: .8rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: .8rem; }
     .big-num { margin-top: .5rem; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
 
     .cta-bar { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: .5rem; padding: .75rem 1rem calc(.8rem + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 -1px 0 var(--line); }
     .cta { min-height: 3.25rem; padding: 0 .4rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 999px; font-size: .9rem; font-weight: 800; line-height: 1.1; transition: transform .18s var(--spring); }
     .cta:active { transform: scale(.96); }
+    a.cta { text-decoration: none; }
     .cta.ghost { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
     .cta.ghost[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #e0364f; color: #b3203a; }
     .cta.ghost[aria-pressed="true"] .i { fill: #e0364f; stroke: #e0364f; }
@@ -2377,7 +2375,7 @@
       return mode === "car" ? Math.round(5 + m / 1000 * 1.4) : Math.round(6 + m / 1000 * 2.5);
     }
     function travel(m) {
-      return `${{ walk: "🚶", bus: "🚌", car: "🚗" }[travelMode(m)]} ${travelMin(m)} min`;
+      return `${{ walk: "🚶", bus: "🚌", car: "🚗" }[travelMode(m)]} n. ${travelMin(m)} min`;
     }
     // "Sopii nyt": arvioitu vaiva minuutteina (matka + odotus + sakot). Pienin ensin.
     function fitCost(item) {
@@ -4275,7 +4273,7 @@
         <div class="cta-bar">
           ${extLinks ? `<div class="cta-links">${extLinks}</div>` : ""}
           <button class="cta ghost" type="button" data-action="toggle-save" data-id="${id}" aria-pressed="${saved}">${IC.heart}<span class="lbl">${saved ? "Tallennettu" : "Tallenna"}</span></button>
-          <button class="cta primary" type="button" data-action="route" data-id="${id}">${IC.route}Reitti</button>
+          <a class="cta primary" href="${routeUrl(item)}" target="_blank" rel="noopener noreferrer" aria-label="Reitti: ${item.name}, Google Mapsissa (avautuu uuteen välilehteen)">${IC.route}Reitti</a>
           <button class="cta ghost" type="button" data-action="share" data-id="${id}">${IC.share}Jaa</button>
         </div>
         <div class="pane" id="pane" hidden></div>`;
@@ -4308,23 +4306,11 @@
       $("#tabbar").inert = true;
       LEFT_VIEWS.forEach(name => { $(`#view-${name}`).inert = col; });
     }
-    function openRoute(id) {
-      const item = withDist(ITEMS).find(entry => entry.id === id);
-      if (!inRegion(item)) { toast(`Vaihda kaupungiksi ${CITIES[item.city].label}, niin reitti lasketaan sieltä.`); return; }
-      const from = origin().label;
-      showPane("Reitti", `
-        <p class="meta">${from} → ${item.name}</p>
-        <p class="big-num">${travel(item.dist)}</p>
-        <p class="meta">${fmtDist(item.dist)} · esimerkkireitti</p>
-        <ol class="steps">
-          <li>Lähde: ${from}</li>
-          <li>Suuntaa kohti: ${item.area} (${fmtDist(item.dist)})</li>
-          ${item.boat ? `<li>⛴️ ${item.boat.by}: ${item.boat.from}</li>` : ""}
-          <li>Perillä: ${item.name}</li>
-        </ol>
-        ${item.stroller ? `<p style="margin-top:.75rem"><span class="tag">🚸 Sopii rattaille</span></p>` : `<p style="margin-top:.75rem"><span class="tag">⚠️ Rattaille voi olla hankala</span></p>`}`,
-        `<button class="cta primary" type="button" data-action="open-maps">Avaa karttasovelluksessa</button>`);
-    }
+    // Reittiohje Google Mapsissa: määränpää kohteen koordinaateilla, kulkutapa travelMode-arvion mukaan. Lähtöpaikkaa ei
+    // lähetetä (oma sijainti pysyy selaimessa), joten Google Maps käyttää omaa sijaintiaan tai kysyy lähtöpaikan.
+    // Toisen kaupungin kohteessa kulkutapaa ei anneta, koska matka-arvio lasketaan nykyisestä lähtöpaikasta.
+    const ROUTE_MODE = { walk: "walking", bus: "transit", car: "driving" };
+    const routeUrl = item => `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}${inRegion(item) ? `&travelmode=${ROUTE_MODE[travelMode(item.dist)]}` : ""}`;
     // Tarkistuspäivä (checked) ja lähde: palvelukartan yksikkö (unitId) tai OpenStreetMap-kohde (osmId).
     function checkedLine(item) {
       if (!item.checked) return "";
@@ -4801,7 +4787,6 @@
           else $(`#sheet-list [data-card="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
           break;
         case "toggle-save": setSaved(id); break;
-        case "route": openRoute(id); break;
         case "tickets": openTickets(id); break;
         case "share": {
           const item = ITEMS.find(entry => entry.id === id);
@@ -4811,7 +4796,6 @@
           else toast("Jakovalikko avautuisi tässä (demo).");
           break;
         }
-        case "open-maps": toast("Reittiohjeet aukeaisivat karttasovelluksessa. Tämä on demo."); break;
         case "open-tickets-demo": toast("Lipunmyynti avautuisi palveluntarjoajan sivulla. Tämä on demo."); break;
         case "open-sub": openSub(v); break;
         case "open-holidays": go("profile"); openSub("holidays"); break;
@@ -4926,7 +4910,7 @@
       "TILANNE": "STATUS", "LÄHTÖ": "DEPARTS", "KULKEE": "RUNS", "LIPUT": "TICKETS", "YMPÄRI VUODEN": "ALL YEAR", "TALVELLA": "IN WINTER", "KESÄLLÄ": "IN SUMMER", "NYT": "NOW",
       "NÄYTÖKSET": "SHOWS", "SÄÄ": "WEATHER", "HYVÄ TIETÄÄ": "GOOD TO KNOW", "METSÄPALOVAROITUS": "FOREST FIRE WARNING", "OTA MUKAAN": "BRING", "TYYPPI": "TYPE",
       "VEDEN LÄMPÖTILA": "WATER TEMPERATURE", "SINILEVÄTILANNE": "BLUE-GREEN ALGAE", "Tarkista ennen lähtöä": "Check before you go",
-      "Avaa karttasovelluksessa": "Open in maps app", "esimerkkireitti": "example route", "Siirry lipunmyyntiin (demo)": "Go to ticket sales (demo)",
+      "Siirry lipunmyyntiin (demo)": "Go to ticket sales (demo)",
       "Kerro perheestä, niin ehdotukset sopivat paremmin.": "Tell us about your family for better suggestions.", "Lasten iät": "Children's ages",
       "🚗 Minulla on auto": "🚗 I have a car", "Ehdotukset painottuvat 20 km:n säteelle, ilman autoa 10 km:n.": "Suggestions focus on a 20 km radius (10 km without a car).",
       "🚸 Liikun rattaiden kanssa": "🚸 I'm using a stroller", "Kaupunki": "City", "Lähtöpaikka": "Starting point", "Perhe ja budjetti": "Family & budget",
@@ -4941,6 +4925,8 @@
     const trEN = s => trPhrase(s);
     const WHEN_EN = { nyt: "now", "tänään": "today", huomenna: "tomorrow", viikonloppuna: "the weekend", "ensi viikonloppuna": "next weekend" };
     const EN_RE = [
+      [/^(🚶|🚌|🚗) n\. (\d+) min$/, "$1 approx. $2 min"],
+      [/^Reitti: (.+), Google Mapsissa \(avautuu uuteen välilehteen\)$/, "Directions to $1 in Google Maps (opens in a new tab)"],
       [/^📍 Oma sijainti käytössä \((.+)\)$/, "📍 My location in use ($1)"],
       [/^Mitattu tänään klo (.+)$/, "Measured today at $1"], [/^anturi: (.+)$/, "sensor: $1"],
       [/^🕒 (?:Aukiolo (Haukissa|OpenStreetMapissa)|Ohjattu toiminta \((Hauki|OpenStreetMap)\))(?: tänään (?:klo (.+)|(kiinni)))? · haettu (\d+\.\d+\.\d{4})$/, (m, src, staff, t, closed, d) => `🕒 ${staff ? `Staffed hours (${staff})` : `${src === "Haukissa" ? "Hauki" : "OpenStreetMap"} opening hours`}${t ? `: today ${t}` : closed ? ": closed today" : ""} · fetched ${d}`],
