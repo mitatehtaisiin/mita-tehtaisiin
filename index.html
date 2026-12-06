@@ -1058,7 +1058,7 @@
       { id: "10-12", lo: 10, hi: 12, label: "10–12 v" },
       { id: "13+", lo: 13, hi: 17, label: "13+ v" }
     ];
-    // Kaupungit: lähtöpaikat, esimerkkisää, lähteet ja lisävinkkien sivu.
+    // Kaupungit: lähtöpaikat, lähteet ja lisävinkkien sivu.
     // center = piste, joka osuu kartan kohtaan y=390; valittu niin, että lähtöpaikka näkyy n. y=290:ssa alapaneelin yläpuolella.
     const CITIES = {
       helsinki: {
@@ -1072,7 +1072,6 @@
           tikkurila: { label: "Tikkurila", group: "Vantaa", lat: 60.2928, lon: 25.0446 },
           myyrmaki: { label: "Myyrmäki", group: "Vantaa", lat: 60.2614, lon: 24.8559 }
         },
-        weather: { icon: "🌥️", temp: 3, label: "pilvistä" },
         sources: ["hel", "urheiluhallit", "vantaauinti", "lipas", "lapsihel", "helmet", "myhel", "timeout", "pienten", "helretki", "helpolut", "heluinti", "helmaa", "flamingo", "ursa", "suomenlinna", "hsl", "jtpihlaja", "jtvalli", "haltiala", "katrineberg", "kuusijarvi", "pks4h", "ulkoliikunta", "liikuntahel", "myhelluistelu", "suomenlatu10", "finaviafi", "finavia", "heureka", "sealife", "linnanmaki", "linnanmakiliput", "ratikkamuseo", "merkki", "teatterimuseo", "teatterimuseoliput", "paradox", "stadiontorni", "stadionauki", "korkee", "korkeehinnat", "laguunimustikkamaa", "laguuniinfo", "naturavivavuosaari", "naturavivasauna", "myhelsade", "myhelurbaani", "tropicario", "talvipuutarha", "kaisaniemi", "palomuseo", "lastentarhamuseo", "nkkkirjasto", "suvilahtigraffiti", "teurastamo", "bryga", "sisahattu", "uutela", "leikkiluola", "myhelleikki", "lpruoholahti", "lpmellunmaki", "lpmaunula", "lpsibelius", "lpvenny", "lpkruunuvuori", "lptuhkimo", "palettilampi", "palettilampihel", "myhelpaiva", "skywheel", "allasliput", "allasinfo", "toolonlahtileikki", "vhistoria", "vhistoriauutinen", "artsi", "artsitapahtumat", "fazer", "visitvantaafazer", "ilmailumuseo", "ilmailumuseohinnat", "funpark", "funparkhinnat", "superparkvantaa", "superparkvantaafaq", "vleikkipaikat", "vleikkiavik", "vleikkiille", "vleikkikvartsi", "vleikkisipuli", "vleikkikenraali", "vkenraalipulkka", "vkartanonkoski", "vluistelukentat", "jumbokirjasto", "tikkurilakirjasto", "vkesalampaat", "vtammisto", "ombrarts", "ombra", "ombrabetoni", "pajutalli", "pajutallivisit", "leosoutlet", "leosfaq", "niskala", "haltialaluonto", "ruutinkoski", "hm1alakivi", "hm1albert", "hm1alppikyla", "hm1amosrex", "hm1amosrexvisit", "hm1amosrexsm", "hm1annala", "hm1annalasm", "hm1annantalo", "hm1annantalovisit", "hm1annantaloevents", "hm1aurinkolahti", "hm1fastholma", "hm1alppiruusu", "hm1harakka", "hm1harakkasm", "hm1merenkavijat", "hm1kalkkikallio", "hm1kalkkikalliosm", "hm1kanneltalo", "hm1kanneltalosm", "hm1lauttasaari", "hm1lauttasaarism", "hm1kaari", "hm1kaarihours", "hm1linnunlaulu", "hm2longinoja", "hm2malminkmyhel", "hm2malminkreitti", "hm2malminkuudistus", "hm2malmitalo", "hm2malmitalosaav", "hm2maunulamaja", "hm2maunulakahvila", "hm2maunulamajasm", "hm2maunulatalo", "hm2maunulatalosm", "hm2verkkokauppa", "hm2verkkokauppasm", "hm2minitripla", "hm2munkkiniemi", "hm2mustasaari", "hm2mustasaarism", "hm2mustasaariranta", "hm2mustikkamaa", "hm2sampo", "hm2samponayttelyt", "hm2samposaapuminen", "hm2kiasma", "hm2patterimaki", "hm2patterimakiuut", "hm2patterimakism", "hm2hiidenkirnut", "hm2hiidenkirnutsm", "hm2plotti", "hm2plottism", "hm2puotila", "hm2kirsikka", "hm2kirsikkasm", "hm3seurasaari", "hm3seuraulkomuseo", "hm3pk", "hm3syotava", "hm3mustikkamaa", "hm3tahto", "hm3tahtosaav", "hm3taivas", "hm3tali", "hm3tmliput", "hm3tmpoik", "hm3tmsaap", "hm3tm", "hm3terva", "hm3tuomari", "hm3tuomaripk", "hm3tuori", "hm3toolo", "hm3toolokirjastot", "hm3koski", "hm3kks", "hm3veija", "hm3vhuippu", "hm3vhuippupk", "hp1etupelto", "pk2palvelukartta", "hp1eugen", "hp1sahkottaja", "hp1telakka", "hp1arabia", "hp1brahe", "hp1filpus", "hp1haruspuisto", "hp1hilleri", "hp1ida", "hp1intia", "hp1isoantti", "hp1isonneva", "hp1kankare", "hp1kannelmaki", "hp1kesanto", "hp1kiikku", "hp1kiiltotahti", "hp1kimmo", "hp1kipina", "hp2kotinummi", "hp3smapi", "hp2kurranummi", "hp2lahnalahti", "hp2lampi", "hp2laurinniitty", "hp2lehdokki", "hp2linnunrata", "hp2lohikaarmepuisto", "hp2maasalpa", "hp2maatulli", "hp2munkki", "hp2mustakivi", "hp2myllynsiipi", "hp2makitorppa", "hp2nuoli", "hp2nurkka", "hp2orava", "hp2roihuvuori", "hp2loru", "hp2kurkimaki", "hp3rudolf", "hp3pihlajisto", "hp3santahamina", "hp3seppa", "pk3strombergleikki", "hp3taivallahti", "hp3viikkari", "hp3vahatupa", "hp3torpparinmaki", "hp3kajuutta", "hp3rusthollari", "hp3rusthollarilk", "hp3trumpetti", "hp3trumpettilk", "hp3tullinpuomi", "hp3tullinpuomilk", "hp3tuorinniemi", "hp3ulvila", "hp3ulvilalk", "hp3viiri", "hp3viirilk", "pk1vantaaleikki", "pk1arabiapk", "pk1arabiakirjastot", "pk1ateneumliput", "pk1ateneumlapset", "pk1isokallahti", "pk1kallahdenniemi", "pk1kivinokka", "pk1kontula", "pk1kormu", "pk1kumpula", "pk1kuusiluoto", "pk1laajasalo", "pk2lemmen", "pk2leos", "pk2leppakorpi", "pk2myllyhks", "pk2myllyesite", "pk2pilvipolku", "pk2pilviranta", "pk2salmi", "pk2sarvi", "pk2sarviluontoon", "pk3zippy", "pk3zippyhinnat", "pk3siimes", "pk3skata", "pk3skatasm", "pk3soltorp", "pk3soltorplsa", "pk3vantaaluonto", "pk3stortrask", "pk3stromberg", "pk3uutela", "pk3herppi", "pk3saaksi", "pk3tapaninvainio", "pk3vantaankoski", "pk3vetokannas"],
         ref: ["Pienten Helsinki: Minne tällä viikolla?", "https://www.pientenhelsinki.fi/categories/minne-talla-viikolla/"],
         algae: [["Helsingin uimaveden laatu ja sinilevät", "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/uimaveden-laatu-ja-sinilevat"], ["Ulkoliikunta.fi", "https://ulkoliikunta.fi"]]
@@ -1084,7 +1083,6 @@
           otaniemi: { label: "Otaniemi", lat: 60.1860, lon: 24.8280 },
           niittykumpu: { label: "Niittykumpu", lat: 60.1710, lon: 24.7710 }
         },
-        weather: { icon: "🌥️", temp: 3, label: "pilvistä" },
         sources: ["kulttuuriespoo", "kauniainenuinti", "visitespoo", "helmet", "espoouinti", "espoopolut", "nuuksio", "lohja", "espoosaaret", "vasikka", "pirttimaki", "oittaa", "oittaaranta", "pks4h", "ulkoliikunta", "espooluistelu", "espootekojaa", "leikijaliiku", "laguunikeilis", "laguuniinfo", "huippu", "huippuhinnat", "serena", "serenahinnat", "naturavivanuuksio", "museoleikki", "museotleikki", "maurikunnas", "poropuisto", "myhelporo", "leossuomenoja", "leoslaajalahti", "dapespoo", "dapliput", "esangry", "esniittypuisto", "esnoropuisto", "marketanpuisto", "esmarketta", "esmatinkylaap", "essoukkaap", "essuvelaap", "leikkikyla", "gallenkallela", "gallenkallelapalvelut", "matinniittyminigolf", "eshanikka", "estremanskarr", "luukki", "pentala", "espoosaaristo", "kirkuimahalli", "kirkkirjasto", "kirkmeiko", "kirkulkoilu", "porkkala", "kirkpahkina", "kantvik", "muurahaispolut", "kirkuimarannat", "kirkasukaspuistot", "kirkveikkolakirjasto", "kirkfyyriap", "retkivaransby", "pk2palvelukartta", "pk2punsulka", "pk3siikajarvi", "pk3vaakkoi", "pk3visitespoopulkka", "pk3westendportaat", "pk3westend"],
         ref: ["Visit Espoo: tapahtumat", "https://tapahtumat.visitespoo.fi"],
         algae: [["Ulkoliikunta.fi", "https://ulkoliikunta.fi"]]
@@ -1096,7 +1094,6 @@
           tammela: { label: "Tammela", lat: 61.5005, lon: 23.7820 },
           pyynikki: { label: "Pyynikki", lat: 61.4955, lon: 23.7380 }
         },
-        weather: { icon: "🌨️", temp: 0, label: "lumisadetta" },
         sources: ["tampere", "tamuimahallit", "tamuinti", "visittampere", "piki", "tamnuotio", "tampereenursa", "viikinsaari", "niihama", "tamelaimet", "liikkuvatampere", "tamluistelu", "tamperhe", "treemil", "treemiln", "treflow", "treflowukk", "treflowpalv", "trearb", "treirti", "treirtih", "treiv", "treliik", "trerulla", "treluola", "treluolal", "trenayt", "trepk", "trepoliisi", "trepoliisipokela", "treransu", "tretiit", "trewerstas", "trevakoilu"],
         ref: ["Visit Tampere", "https://visittampere.fi"],
         algae: [["Ulkoliikunta.fi", "https://ulkoliikunta.fi"]]
@@ -1108,7 +1105,6 @@
           kupittaa: { label: "Kupittaa", lat: 60.4480, lon: 22.2900 },
           linna: { label: "Linnanniemi", lat: 60.4370, lon: 22.2330 }
         },
-        weather: { icon: "🌧️", temp: 4, label: "sateista" },
         sources: ["turku", "visitturku", "vaski", "turkuuinti", "caribia", "turunursa", "fori", "turkuladut", "turkujaa", "turkukartta", "turkuhallit", "turkuluistelukoulu", "turkuliikunta", "kurala", "tkuqwensel", "tkuqwenselhinnat", "tkuqwensellapset", "tkuqwenselesteet", "tkubiomuseo", "tkubiomuseohinnat", "tkubiomuseoesteet", "tkubiomuseodioraamat", "tkuluostarinmaki", "tkuluostarinmakihinnat", "tkuluostarinmakifaq", "tkuluostarinmakiesteet", "tkufuni", "tkufori", "tkujukupark", "tkujukuliput", "tkujukuhuvitukset", "tkukupittaa", "tkukupittaaaltaat", "tkuliikuntahinnat", "tkumaauimalat2026", "tkusamppalinna", "tkusamppalinnaaltaat", "tkuluolavuoripulkka", "tkuluolavuorirata", "tkuluolavuoriportaat", "tkumannerheimi", "tkunaulatehdas"],
         ref: ["Visit Turku: lapsiperheille", "https://www.visitturku.fi/lapsiperheet"],
         algae: [["Ulkoliikunta.fi", "https://ulkoliikunta.fi"]]
@@ -2211,7 +2207,8 @@
     const regionCities = () => Object.keys(CITIES).filter(id => regionOf(id) === regionOf(S.city));
     const inRegion = item => regionOf(item.city) === regionOf(S.city);
     // Sää: Open-Meteon ennuste (CC BY 4.0) valitulle ajalle: Nyt, Tänään, Huomenna tai Viikonloppuna.
-    // Jos haku epäonnistuu, käytetään kaupungin esimerkkisäätä.
+    // Jos ennustetta ei ole (haku epäonnistui tai ajalle ei ole päiviä), weatherFor palauttaa null: säätä ei näytetä
+    // aikavälilehdillä eikä se vaikuta järjestykseen.
     const WX = { status: "loading", at: 0, data: {} };
     const WMO = [[[0], "☀️", "selkeää"], [[1, 2], "🌤️", "puolipilvistä"], [[3], "🌥️", "pilvistä"], [[45, 48], "🌫️", "sumuista"],
       [[51, 53, 55, 56, 57], "🌦️", "tihkusadetta"], [[61, 63, 65, 66, 67, 80, 81, 82], "🌧️", "sateista"],
@@ -2241,11 +2238,11 @@
     }
     function weatherFor(key, t) {
       const fc = WX.data[key];
-      if (!fc) return { ...CITIES[key].weather, demo: true };
+      if (!fc) return null;
       if (t === "now") return { ...wmo(fc.current.code), temp: Math.round(fc.current.temp) };
       const [from, to] = timeWindow(t);
       const days = fc.days.filter(d => d.date >= isoDay(from) && d.date < isoDay(to));
-      if (!days.length) return { ...CITIES[key].weather, demo: true };
+      if (!days.length) return null;
       const one = d => ({ ...wmo(d.code), temp: Math.round(d.max), pop: d.pop, code: d.code });
       if (days.length === 1) return one(days[0]);
       // Viikonloppu: järjestys määräytyy huonomman päivän mukaan, otsikossa näkyvät molemmat.
@@ -2255,10 +2252,11 @@
     }
     const isRain = code => code >= 51 && code <= 67 || code >= 80 && code <= 82 || code >= 95;
     const weather = () => weatherFor(S.city, S.time);
-    const isCold = () => weather().temp <= 5;
-    const isWet = () => { const w = weather(); return w.code !== undefined ? isRain(w.code) : /sat|tihku|ukko/.test(w.label); };
+    const isCold = () => { const w = weather(); return !!w && w.temp <= 5; };
+    const isWet = () => { const w = weather(); return !!w && (w.code !== undefined ? isRain(w.code) : /sat|tihku|ukko/.test(w.label)); };
     const CLEAR = /selkeä|aurinkoista|puolipilvistä/;
-    const isClear = () => { const w = weather(); return w.both ? w.both.every(d => CLEAR.test(d.label)) : CLEAR.test(w.label); };
+    // Ilman ennustetta null (ei tiedossa): ei sakkoa järjestyksessä eikä peruutusvaroitusta.
+    const isClear = () => { const w = weather(); return !w ? null : w.both ? w.both.every(d => CLEAR.test(d.label)) : CLEAR.test(w.label); };
     // Otsikon "N sopii nyt · M myöhemmin" ja rivin "Ei auki nyt" aikasana sekä fits-osion otsikko.
     const WHEN_LOW = { now: "nyt", today: "tänään", tomorrow: "huomenna", get weekend() { return weekendOver() ? "ensi viikonloppuna" : "viikonloppuna"; } };
     const FIT_TITLE = { now: "Sopii nyt", today: "Sopii tänään", tomorrow: "Sopii huomenna", get weekend() { return weekendOver() ? "Sopii ensi viikonloppuna" : "Sopii viikonloppuna"; } };
@@ -2390,7 +2388,7 @@
         else if (e.in + e.dur < trip + 20) cost += 60;
       } else if (S.time === "now") cost += { open: 0, unknown: 20, closed: 120 }[openState(item)]; // varmasti auki ensin
       if ((isCold() || isWet()) && !item.indoor) cost += isWet() ? 35 : 25;
-      if (item.clear && !isClear()) cost += 45;
+      if (item.clear && isClear() === false) cost += 45;
       if (!inSeason(item)) cost += 300;
       if (item.dist > reach()) cost += 240; // tavoittavuuden ulkopuoliset viimeiseksi
       if (newlyOpened(item)) cost -= 45; // kausi alkoi juuri: nostetaan ensimmäisen kuukauden ajan
@@ -3382,7 +3380,7 @@
     function starsBlock(item) {
       if (!item.obs) return "";
       const w = weatherFor(item.city, S.time);
-      const sky = item.clear ? `<div class="fact"><b>SÄÄ</b><span>Vain selkeällä säällä</span><small>${w.demo ? "Esimerkkisää" : `Ennuste (${WHEN_WORD[S.time].toLocaleLowerCase("fi")})`} ${CITIES[item.city].in}: ${w.icon} ${w.label}${isClear() ? "." : ", joten näytös voi peruuntua."} ${item.obs.notice}</small></div>`
+      const sky = item.clear ? `<div class="fact"><b>SÄÄ</b><span>Vain selkeällä säällä</span><small>${w ? `Ennuste (${WHEN_WORD[S.time].toLocaleLowerCase("fi")}) ${CITIES[item.city].in}: ${w.icon} ${w.label}${isClear() ? "." : ", joten näytös voi peruuntua."} ` : ""}${item.obs.notice}</small></div>`
         : `<div class="fact"><b>SÄÄ</b><span>Myös pilvisellä</span><small>${item.obs.notice}</small></div>`;
       return `<section class="info-block" aria-label="Tähtinäytös">
         <h3>Tähtinäytös</h3>
@@ -3479,8 +3477,8 @@
         el.innerHTML = `<div class="seg" role="group" aria-label="Milloin">${[["now", "Nyt"], ["today", "Tänään"], ["tomorrow", "Huomenna"], ["weekend", weekendLabel()]]
           .map(([v, label]) => {
             const w = weatherFor(S.city, v);
-            const aria = S.time === v ? ` aria-label="${label}: ${w.temp} astetta, ${w.label} (${w.demo ? "esimerkki" : "ennuste"})"` : "";
-            return `<button class="seg-btn" type="button" data-action="set-time" data-v="${v}" aria-pressed="${S.time === v}"${aria}>${label}<small class="seg-wx">${w.both ? w.both.map(d => d.icon).join("") : w.icon} ${w.temp}°</small></button>`;
+            const aria = S.time === v && w ? ` aria-label="${label}: ${w.temp} astetta, ${w.label} (ennuste)"` : "";
+            return `<button class="seg-btn" type="button" data-action="set-time" data-v="${v}" aria-pressed="${S.time === v}"${aria}>${label}${w ? `<small class="seg-wx">${w.both ? w.both.map(d => d.icon).join("") : w.icon} ${w.temp}°</small>` : ""}</button>`;
           }).join("")}</div>`;
       },
       cats(el) {
@@ -4963,7 +4961,7 @@
       [/^👶 ((?:\d+(?:–\d+|\+) v(?:, )?)+)$/, (m, l) => `👶 ${l.split(", ").map(trEN).join(", ")}`],
       [/^Lasten iät: (.+)\. Muuta suodattimista$/, (m, l) => `Children's ages: ${l.split(", ").map(trEN).join(", ")}. Change in filters`],
       [/^Vaihda lähtöpaikkaa ja etäisyyttä\. Nyt: (.+)$/, "Change starting point and distance. Now: $1"],
-      [/^(Nyt|Tänään|Huomenna|Viikonloppu): (-?\d+) astetta, (.+) \((ennuste|esimerkki)\)$/, (m, d, t, w, k) => `${trEN(d)}: ${t} degrees, ${w.split(/(,? )/).map(tok => ({ la: "Sat", su: "Sun" })[tok] || EN[tok] || tok).join("")} (${k === "ennuste" ? "forecast" : "example"})`],
+      [/^(Nyt|Tänään|Huomenna|Viikonloppu): (-?\d+) astetta, (.+) \((ennuste)\)$/, (m, d, t, w, k) => `${trEN(d)}: ${t} degrees, ${w.split(/(,? )/).map(tok => ({ la: "Sat", su: "Sun" })[tok] || EN[tok] || tok).join("")} (${k === "ennuste" ? "forecast" : "example"})`],
       [/^(.+) \(avautuu uuteen välilehteen\)$/, (m, a) => `${trEN(a)} (opens in a new tab)`], [/^(.+) ↗$/, (m, a) => `${trEN(a)} ↗`]
     ];
     function trPhrase(s) {
