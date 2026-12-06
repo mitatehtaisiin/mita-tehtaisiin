@@ -377,6 +377,9 @@
     .panel > h2 { padding: 0 1.25rem .75rem; font-size: 1.0625rem; font-weight: 800; }
     .panel .pill-row { padding: 0 1.25rem; }
     .pill-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .og { display: flex; flex-wrap: wrap; gap: .5rem; flex-basis: 100%; }
+    .og + .og { margin-top: .35rem; }
+    .og-label { flex-basis: 100%; font-size: .75rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .25rem 1.25rem; min-height: 3.25rem; font-size: 1rem; font-weight: 700; }
     .switch { position: relative; flex: none; width: 3.5rem; height: 2rem; border-radius: 999px; background: rgba(23, 21, 31, .2); transition: background-color .2s; }
     .switch::after { content: ""; position: absolute; top: .19rem; left: .19rem; width: 1.62rem; height: 1.62rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(23, 21, 31, .3); transition: transform .25s var(--spring); }
@@ -1039,12 +1042,15 @@
     // center = piste, joka osuu kartan kohtaan y=390; valittu niin, että lähtöpaikka näkyy n. y=290:ssa alapaneelin yläpuolella.
     const CITIES = {
       helsinki: {
-        label: "Helsinki", in: "Helsingissä", center: { lat: 60.158, lon: 24.945 },
+        label: "Helsinki", in: "Helsingissä", center: { lat: 60.158, lon: 24.945 }, region: "pks",
+        // group: lähtöpaikkalistan ryhmä pääkaupunkiseudulla (Vantaan kohteet ovat Helsingin alla). Vantaan koordinaatit: asemat Nominatimista.
         origins: {
           tori: { label: "Rautatientori", lat: 60.1710, lon: 24.9414 },
           kallio: { label: "Kallio", lat: 60.1843, lon: 24.9506 },
           toolo: { label: "Töölö", lat: 60.1766, lon: 24.9215 },
-          kaivo: { label: "Kaivopuisto", lat: 60.1580, lon: 24.9560 }
+          kaivo: { label: "Kaivopuisto", lat: 60.1580, lon: 24.9560 },
+          tikkurila: { label: "Tikkurila", group: "Vantaa", lat: 60.2928, lon: 25.0446 },
+          myyrmaki: { label: "Myyrmäki", group: "Vantaa", lat: 60.2614, lon: 24.8559 }
         },
         weather: { icon: "🌥️", temp: 3, label: "pilvistä" },
         sources: ["hel", "urheiluhallit", "vantaauinti", "lipas", "lapsihel", "helmet", "myhel", "timeout", "pienten", "helretki", "helpolut", "heluinti", "helmaa", "flamingo", "ursa", "suomenlinna", "hsl", "jtpihlaja", "jtvalli", "haltiala", "katrineberg", "kuusijarvi", "pks4h", "ulkoliikunta", "liikuntahel", "myhelluistelu", "suomenlatu10", "finavia", "heureka", "sealife", "myhellapset", "linnanmaki", "linnanmakiliput", "ratikkamuseo", "merkki", "teatterimuseo", "teatterimuseoliput", "paradox", "stadiontorni", "stadionauki", "korkee", "korkeehinnat", "laguunimustikkamaa", "laguuniinfo", "naturavivavuosaari", "myhelsade", "myhelurbaani", "tropicario", "talvipuutarha", "kaisaniemi", "palomuseo", "lastentarhamuseo", "nkkkirjasto", "suvilahtigraffiti", "teurastamo", "bryga", "sisahattu", "uutela", "leikkiluola", "myhelleikki", "lpruoholahti", "lpmellunmaki", "lpmaunula", "lpsibelius", "lpvenny", "lpkruunuvuori", "lptuhkimo", "palettilampi", "palettilampihel", "myhelpaiva", "skywheel", "allasliput", "allasinfo", "toolonlahtileikki", "vhistoria", "vhistoriauutinen", "artsi", "artsitapahtumat", "fazer", "visitvantaafazer", "ilmailumuseo", "ilmailumuseohinnat", "funpark", "funparkhinnat", "superparkvantaa", "superparkvantaafaq", "vleikkipaikat", "vleikkiavik", "vleikkiille", "vleikkikvartsi", "vleikkisipuli", "vleikkikenraali", "vkenraalipulkka", "vkartanonkoski", "vluistelukentat", "jumbokirjasto", "tikkurilakirjasto", "vkesalampaat", "vtammisto", "ombra", "ombrabetoni", "pajutalli", "pajutallivisit", "leosoutlet", "leosfaq", "niskala", "haltialaluonto", "ruutinkoski", "hm1alakivi", "hm1albert", "hm1alppikyla", "hm1amosrex", "hm1amosrexvisit", "hm1amosrexsm", "hm1annala", "hm1annalasm", "hm1annantalo", "hm1annantalovisit", "hm1annantaloevents", "hm1aurinkolahti", "hm1fastholma", "hm1alppiruusu", "hm1harakka", "hm1harakkasm", "hm1merenkavijat", "hm1kalkkikallio", "hm1kalkkikalliosm", "hm1kanneltalo", "hm1kanneltalosm", "hm1lauttasaari", "hm1lauttasaarism", "hm1kaari", "hm1kaarihours", "hm1linnunlaulu", "hm2longinoja", "hm2malminkmyhel", "hm2malminkreitti", "hm2malminkuudistus", "hm2malmitalo", "hm2malmitalosaav", "hm2maunulamaja", "hm2maunulakahvila", "hm2maunulamajasm", "hm2maunulatalo", "hm2maunulatalosm", "hm2verkkokauppa", "hm2verkkokauppasm", "hm2minitripla", "hm2munkkiniemi", "hm2mustasaari", "hm2mustasaarism", "hm2mustasaariranta", "hm2mustikkamaa", "hm2sampo", "hm2samponayttelyt", "hm2samposaapuminen", "hm2kiasma", "hm2patterimaki", "hm2patterimakiuut", "hm2patterimakism", "hm2hiidenkirnut", "hm2hiidenkirnutsm", "hm2plotti", "hm2plottism", "hm2puotila", "hm2kirsikka", "hm2kirsikkasm", "hm3seurasaari", "hm3seuraulkomuseo", "hm3pk", "hm3syotava", "hm3mustikkamaa", "hm3tahto", "hm3tahtosaav", "hm3taivas", "hm3tali", "hm3tmliput", "hm3tmpoik", "hm3tmsaap", "hm3tm", "hm3terva", "hm3tuomari", "hm3tuomaripk", "hm3tuori", "hm3toolo", "hm3toolokirjastot", "hm3koski", "hm3kks", "hm3veija", "hm3vhuippu", "hm3vhuippupk", "hp1etupelto", "hp1palvelukartta", "hp1eugen", "hp1sahkottaja", "hp1telakka", "hp1arabia", "hp1brahe", "hp1filpus", "hp1haruspuisto", "hp1hilleri", "hp1ida", "hp1intia", "hp1isoantti", "hp1isonneva", "hp1kankare", "hp1kannelmaki", "hp1kesanto", "hp1kiikku", "hp1kiiltotahti", "hp1kimmo", "hp1kipina", "hp2kotinummi", "hp2palvelukartta", "hp2kurranummi", "hp2lahnalahti", "hp2lampi", "hp2laurinniitty", "hp2lehdokki", "hp2linnunrata", "hp2lohikaarmepuisto", "hp2maasalpa", "hp2maatulli", "hp2munkki", "hp2mustakivi", "hp2myllynsiipi", "hp2makitorppa", "hp2nuoli", "hp2nurkka", "hp2orava", "hp2roihuvuori", "hp2loru", "hp2kurkimaki", "hp3rudolf", "hp3smapi", "hp3pihlajisto", "hp3santahamina", "hp3seppa", "hp3stromberg", "hp3taivallahti", "hp3viikkari", "hp3vahatupa", "hp3torpparinmaki", "hp3kajuutta", "hp3rusthollari", "hp3rusthollarilk", "hp3trumpetti", "hp3trumpettilk", "hp3tullinpuomi", "hp3tullinpuomilk", "hp3tuorinniemi", "hp3ulvila", "hp3ulvilalk", "hp3viiri", "hp3viirilk", "pk1vantaaleikki", "pk1arabiapk", "pk1arabiakirjastot", "pk1ateneumliput", "pk1ateneumlapset", "pk1isokallahti", "pk1kallahdenniemi", "pk1kivinokka", "pk1kontula", "pk1kormu", "pk1kumpula", "pk1kuusiluoto", "pk1laajasalo", "pk2palvelukartta", "pk2lemmen", "pk2leos", "pk2leppakorpi", "pk2myllyhks", "pk2myllyesite", "pk2pilvipolku", "pk2pilviranta", "pk2salmi", "pk2sarvi", "pk2sarviluontoon", "pk3zippy", "pk3zippyhinnat", "pk3siimes", "pk3skata", "pk3skatasm", "pk3soltorp", "pk3soltorplsa", "pk3vantaaluonto", "pk3stortrask", "pk3stromberg", "pk3strombergleikki", "pk3uutela", "pk3herppi", "pk3saaksi", "pk3tapaninvainio", "pk3vantaankoski", "pk3vetokannas"],
@@ -1052,7 +1058,7 @@
         algae: [["Helsingin uimaveden laatu ja sinilevät", "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/uimarannat/uimaveden-laatu-ja-sinilevat"], ["Ulkoliikunta.fi", "https://ulkoliikunta.fi"]]
       },
       espoo: {
-        label: "Espoo", in: "Espoossa", center: { lat: 60.1627, lon: 24.800 },
+        label: "Espoo", in: "Espoossa", center: { lat: 60.1627, lon: 24.800 }, region: "pks",
         origins: {
           tapiola: { label: "Tapiola", lat: 60.1755, lon: 24.8050 },
           otaniemi: { label: "Otaniemi", lat: 60.1860, lon: 24.8280 },
@@ -2172,6 +2178,12 @@
     const sortLabel = () => ({ fit: S.time === "now" ? "✨ Sopii nyt" : "✨ Sopivimmat", distance: "🚶 Lähimmät", start: "⏱ Alkaa pian" })[S.sort];
     const city = () => CITIES[S.city];
     const origin = () => city().origins[S.origin];
+    // Alue: Helsinki ja Espoo (sis. Vantaa, Kauniainen, Kirkkonummi) muodostavat pääkaupunkiseudun (pks).
+    // Saman alueen kohteet näytetään etäisyyden perusteella kaupunkikentästä riippumatta. S.city on lähtöpaikan kaupunki
+    // (sää, lomat, vinkkilinkki ja varakartta seuraavat sitä).
+    const regionOf = id => CITIES[id].region || id;
+    const regionCities = () => Object.keys(CITIES).filter(id => regionOf(id) === regionOf(S.city));
+    const inRegion = item => regionOf(item.city) === regionOf(S.city);
     // Sää: Open-Meteon ennuste (CC BY 4.0) valitulle ajalle: Nyt, Tänään, Huomenna tai Viikonloppuna.
     // Jos haku epäonnistuu, käytetään kaupungin esimerkkisäätä.
     const WX = { status: "loading", at: 0, data: {} };
@@ -2250,7 +2262,10 @@
       S.saved = new Set(JSON.parse(localStorage.getItem("pp-saved") || "[]"));
       S.ages = new Set(JSON.parse(localStorage.getItem("pp-ages") || "[]"));
       const savedCity = localStorage.getItem("pp-city");
-      if (CITIES[savedCity]) { S.city = savedCity; S.origin = Object.keys(CITIES[savedCity].origins)[0]; }
+      if (CITIES[savedCity]) {
+        const savedOrigin = localStorage.getItem("pp-origin");
+        S.city = savedCity; S.origin = CITIES[savedCity].origins[savedOrigin] ? savedOrigin : Object.keys(CITIES[savedCity].origins)[0];
+      }
       S.car = localStorage.getItem("pp-car") === "1";
       if (!SORTS.includes(S.sort)) S.sort = "fit"; // poistettu "rating"-järjestys palautuu oletukseen
       S.onboarded = localStorage.getItem("pp-onboarded") === "1";
@@ -2264,6 +2279,7 @@
         localStorage.setItem("pp-saved", JSON.stringify([...S.saved]));
         localStorage.setItem("pp-ages", JSON.stringify([...S.ages]));
         localStorage.setItem("pp-city", S.city);
+        localStorage.setItem("pp-origin", S.origin);
         localStorage.setItem("pp-family", JSON.stringify(S.family));
         localStorage.setItem("pp-car", S.car ? "1" : "0");
       } catch (error) { /* ei haittaa */ }
@@ -2541,9 +2557,9 @@
       if (items.some(item => item.live)) return "Ei auki nyt";
       return "Myöhemmin";
     }
-    const cityItems = () => ITEMS.filter(item => item.city === S.city);
-    const catNow = id => id === "all" || cityItems().some(item => item.cat === id && usableNow(item));
-    const catWhen = id => seasonWord(cityItems().filter(item => item.cat === id));
+    const regionItems = () => ITEMS.filter(inRegion);
+    const catNow = id => id === "all" || regionItems().some(item => item.cat === id && usableNow(item));
+    const catWhen = id => seasonWord(regionItems().filter(item => item.cat === id));
     // Jakaa listan ajankohtaisiin ja myöhempiin; valittu pysyy aina näkyvissä.
     function splitNow(list, isNow, isSelected) {
       const now = [], later = [];
@@ -2572,7 +2588,7 @@
     // Ulkoliikunta.fi-kohteita on satoja: suljetut näytetään vain Liikunta-kategoriassa tai luistelu- ja hiihtoideoissa.
     function liveOk(item) { return !item.live || item.open.now || S.cat === "sport"; }
     function baseOk(item, idea = S.idea, anyTime = false) {
-      return item.city === S.city && liveOk(item, idea) && (anyTime || timeOk(item)) && (S.cat === "all" || item.cat === S.cat) && quickOk(item) && ageOk(item) && queryOk(item) && ideaOk(item, idea) && poolOk(item);
+      return inRegion(item) && liveOk(item, idea) && (anyTime || timeOk(item)) && (S.cat === "all" || item.cat === S.cat) && quickOk(item) && ageOk(item) && queryOk(item) && ideaOk(item, idea) && poolOk(item);
     }
     function matches(item) { return item.dist <= S.radius && baseOk(item); }
     // Idean kohteet nykyisillä suodattimilla säteestä riippumatta, lähin ensin.
@@ -2581,7 +2597,7 @@
     }
     // Idean seuraava myöhempi tapahtuma, kun lähipäivinä ei ole mitään (esim. tähtinäytös vasta tiistaina).
     function ideaNext(id) {
-      return ITEMS.filter(item => item.city === S.city && ideaOf(id).match(item) && item.ev && item.ev.day === "later" && item.ev.when.includes("klo"))[0] || null;
+      return ITEMS.filter(item => inRegion(item) && ideaOf(id).match(item) && item.ev && item.ev.day === "later" && item.ev.when.includes("klo"))[0] || null;
     }
     // Aika, jolla idean kohteita löytyy (Nyt → Tänään → Viikonloppuna).
     function ideaTime(id) {
@@ -2871,7 +2887,7 @@
       return start;
     }
     async function loadOpenings() {
-      const open = withDist(ITEMS).filter(item => item.live && item.open.now && item.city === S.city && item.openedAt === undefined)
+      const open = withDist(ITEMS).filter(item => item.live && item.open.now && inRegion(item) && item.openedAt === undefined)
         .sort((a, b) => a.dist - b.dist).slice(0, 40);
       if (!open.length) return;
       await Promise.all(open.map(async item => {
@@ -2911,10 +2927,10 @@
     }
     function sportSummary() {
       if (!(S.cat === "sport" || S.idea === "skate" || S.idea === "ski")) return "";
-      if (S.city === "tampere" || S.city === "turku") return "";
+      if (regionOf(S.city) !== "pks") return "";
       if (SPORT.status === "loading") return `<div>❄️ Haetaan latujen ja jäiden kuntoa…</div>`;
       if (SPORT.status === "error") return `<div>❄️ Kuntotietoja ei saatu haettua. Tarkista ulkoliikunta.fi.</div>`;
-      const near = withDist(ITEMS).filter(item => item.live && item.city === S.city && item.dist <= S.radius);
+      const near = withDist(ITEMS).filter(item => item.live && inRegion(item) && item.dist <= S.radius);
       const count = sport => { const all = near.filter(item => item.sport === sport); return `${all.filter(item => item.open.now).length}/${all.length}`; };
       return `<div>⛸️ Luistelupaikkoja auki ${count("skate")} · ⛷️ latuja auki ${count("ski")} hakualueella (ulkoliikunta.fi)</div>`;
     }
@@ -3083,7 +3099,7 @@
       return `<button class="heart glass" type="button" data-action="toggle-save" data-id="${item.id}" aria-pressed="${saved}" aria-label="Tallenna ${item.name}">${IC.heart}</button>`;
     }
     function distLine(item) {
-      return item.city === S.city ? `${travel(item.dist)} · ${fmtDist(item.dist)}` : `📍 ${CITIES[item.city].label} · ${item.area}`;
+      return inRegion(item) ? `${travel(item.dist)} · ${fmtDist(item.dist)}` : `📍 ${CITIES[item.city].label} · ${item.area}`;
     }
     function cardHTML(item) {
       const st = statusOf(item);
@@ -3105,11 +3121,11 @@
     function eventNote() {
       if (!(S.cat === "events" || (S.cat === "all" && !S.idea && !S.query.trim()))) return "";
       const box = (emoji, title, extra = "") => `<div class="ev-note"><span class="rc-e" aria-hidden="true">${emoji}</span><span class="rc-t"><strong>${title}</strong>${extra}</span></div>`;
-      const api = EVENT_CITY[S.city];
-      if (!api) return box("🗓️", "Tapahtumatietoja ei ole vielä saatavilla", `<a href="${city().ref[1]}" target="_blank" rel="noopener noreferrer" aria-label="${city().ref[0]} (avautuu uuteen välilehteen)">${city().ref[0]} ↗</a>`);
+      const apis = regionCities().map(id => EVENT_CITY[id]).filter(Boolean);
+      if (!apis.length) return box("🗓️", "Tapahtumatietoja ei ole vielä saatavilla", `<a href="${city().ref[1]}" target="_blank" rel="noopener noreferrer" aria-label="${city().ref[0]} (avautuu uuteen välilehteen)">${city().ref[0]} ↗</a>`);
       if (EVENTS.status === "loading") return box("⏳", "Haetaan tapahtumia…");
-      if (EVENTS.failed.has(api.base)) return box("⚠️", "Tapahtumia ei saatu ladattua", `<button type="button" data-action="retry-events">Yritä uudelleen</button>`);
-      if (cityItems().some(item => item.ev && timeOk(item))) return "";
+      if (apis.some(api => EVENTS.failed.has(api.base))) return box("⚠️", "Tapahtumia ei saatu ladattua", `<button type="button" data-action="retry-events">Yritä uudelleen</button>`);
+      if (regionItems().some(item => item.ev && timeOk(item))) return "";
       const next = { now: ["tomorrow", "Huomenna"], today: ["tomorrow", "Huomenna"], tomorrow: ["weekend", "Viikonloppu"] }[S.time];
       return box("🗓️", "Ei tapahtumia tälle ajalle", next ? `<button type="button" data-action="set-time" data-v="${next[0]}">${next[1]}<span aria-hidden="true"> →</span></button>` : "");
     }
@@ -3149,7 +3165,7 @@
         const kinds = SUBKINDS[S.cat];
         if (!kinds) { el.innerHTML = ""; return; }
         const kind = subKind(S.poolKind);
-        const inCat = cityItems().filter(item => item.cat === S.cat);
+        const inCat = regionItems().filter(item => item.cat === S.cat);
         const [now, later] = splitNow(kinds, k => inCat.some(item => k.match(item) && usableNow(item)), k => S.poolKind === k.id);
         const open = S.more.has("kinds");
         const chip = (k, when = "") => `<button class="chip ${when ? "is-later" : ""}" type="button" data-action="set-pool" data-v="${k.id}" aria-pressed="${S.poolKind === k.id}"><span aria-hidden="true">${k.emoji}</span>${k.label}${when ? ` · ${when}` : ""}</button>`;
@@ -3174,7 +3190,7 @@
           }
           if (!later.length && next) { note = `Seuraava ${next.ev.when.replace(/ klo.*/, "").toLocaleLowerCase("fi")}`; rank = 3; }
           else if (!places.length && soon) { note = soon.ev.day === "today" ? `Tänään klo ${soon.ev.when.split("klo ")[1]}` : soon.ev.when.replace(/ klo.*/, ""); rank = 2; }
-          else if (!live.length) { note = seasonWord(ITEMS.filter(item => item.city === S.city && idea.match(item))) === "Kesällä" ? "Kesällä" : "Ei nyt kausi"; rank = 3; }
+          else if (!live.length) { note = seasonWord(ITEMS.filter(item => inRegion(item) && idea.match(item))) === "Kesällä" ? "Kesällä" : "Ei nyt kausi"; rank = 3; }
           else if (!usable.length) { note = "Ei auki nyt"; rank = 3; }
           else if (near.length) { const fresh = near.filter(newlyOpened).length; note = fresh ? `🆕 ${fresh} juuri avattu` : `${near.length} lähellä`; rank = fresh ? -1 : 0; }
           else { note = `Lähin ${fmtDist(usable[0].dist)}`; rank = 1; }
@@ -3191,7 +3207,18 @@
         el.innerHTML = `<div class="ages" role="group" aria-label="Lapsen ikä">${label}${AGES.map(a => `<button class="age-btn" type="button" data-action="toggle-age" data-v="${a.id}" aria-pressed="${S.ages.has(a.id)}">${a.label}</button>`).join("")}</div>`;
       },
       origins(el) {
-        el.innerHTML = Object.entries(city().origins).map(([id, o]) => `<button class="chip" type="button" data-action="set-origin" data-v="${id}" aria-pressed="${S.origin === id}">${o.label}</button>`).join("");
+        // Pääkaupunkiseudulla yksi ryhmitelty lista (Helsinki, Espoo, Vantaa); data-v = "kaupunki:lähtöpaikka".
+        const groups = [];
+        regionCities().forEach(cityId => Object.entries(CITIES[cityId].origins).forEach(([id, o]) => {
+          const name = o.group || CITIES[cityId].label;
+          let g = groups.find(entry => entry.name === name);
+          if (!g) groups.push(g = { name, chips: [] });
+          g.chips.push(`<button class="chip" type="button" data-action="set-origin" data-v="${cityId}:${id}" aria-pressed="${S.city === cityId && S.origin === id}">${o.label}</button>`);
+        }));
+        groups.sort((a, b) => regionCities().some(id => CITIES[id].label === b.name) - regionCities().some(id => CITIES[id].label === a.name)); // kaupungit ensin, Vantaa viimeisenä
+        el.innerHTML = groups.length > 1
+          ? groups.map(g => `<div class="og" role="group" aria-label="${g.name}"><span class="og-label" aria-hidden="true">${g.name}</span>${g.chips.join("")}</div>`).join("")
+          : groups[0].chips.join("");
       },
       cities(el) {
         el.innerHTML = Object.entries(CITIES).map(([id, c]) => `<button class="chip" type="button" data-action="set-city" data-v="${id}" aria-pressed="${S.city === id}">${c.label}</button>`).join("")
@@ -3293,14 +3320,14 @@
       // Kauden ulkopuoliset kohteet löytyvät kategorioiden ja ideoiden "Lisää"-painikkeen takaa, joten niistä ei muistuteta tässä.
       if (S.time === "now" && (S.cat === "pool" || S.cat === "boat" || S.idea === "boat")) {
         const boats = S.cat === "boat" || S.idea === "boat";
-        const closed = withDist(ITEMS).filter(item => item.city === S.city && (boats ? item.boat : item.cat === "pool" && poolOk(item)) && !inSeason(item));
+        const closed = withDist(ITEMS).filter(item => inRegion(item) && (boats ? item.boat : item.cat === "pool" && poolOk(item)) && !inSeason(item));
         if (closed.length) parts.push(`<div>${boats ? "⛴️" : "☀️"} ${closed.map(item => item.name).join(", ")}: ${boats ? "vesibussit kulkevat vain kesällä" : "kiinni talvikaudella"}<button type="button" data-action="set-time" data-v="today">Näytä silti</button></div>`);
       }
       const fresh = results().filter(newlyOpened).slice(0, 3);
       if (fresh.length) parts.push(`<div>🆕 Kausi alkoi juuri: ${fresh.map(item => `${item.name} (${fmtDay(newlyOpened(item))})`).join(", ")}</div>`);
       const sportNote = sportSummary();
       if (sportNote) parts.push(sportNote);
-      if (S.cat === "sport" && (RENTALS[S.city] || []).length) parts.push(`<div data-notr>🎿 ${lx("Välineitä voi vuokrata", "Equipment rental")}: ${RENTALS[S.city].map(r => `${r.name} (${lx(...r.what).split(",")[0].toLowerCase()})`).join(", ")}</div>`);
+      if (S.cat === "sport" && regionRentals().length) parts.push(`<div data-notr>🎿 ${lx("Välineitä voi vuokrata", "Equipment rental")}: ${regionRentals().map(r => `${r.name} (${lx(...r.what).split(",")[0].toLowerCase()})`).join(", ")}</div>`);
       $("#idea-guide").innerHTML = ideaGuideHTML();
       const note = $("#context-note");
       note.hidden = !parts.length;
@@ -3565,7 +3592,7 @@
     }
 
     function renderSaved() {
-      const saved = withDist(ITEMS).filter(item => S.saved.has(item.id)).sort((a, b) => (a.city !== S.city) - (b.city !== S.city));
+      const saved = withDist(ITEMS).filter(item => S.saved.has(item.id)).sort((a, b) => !inRegion(a) - !inRegion(b));
       $("#saved-sub").textContent = saved.length ? `${saved.length} ${saved.length === 1 ? "suosikki" : "suosikkia"}` : "";
       $("#saved-list").innerHTML = saved.length
         ? saved.map(cardHTML).join("")
@@ -3752,7 +3779,7 @@
             <p class="blurb" data-notr>${item.blurb}</p>
             ${isEN() ? `<p class="en-note" data-notr>ℹ️ In this prototype, place descriptions and details are in Finnish. Key labels are translated.</p>` : ""}
             <div class="info-grid">
-              <div class="fact"><b>${item.city === S.city ? "MATKA" : "KAUPUNKI"}</b><span>${item.city === S.city ? `${travel(item.dist)} · ${fmtDist(item.dist)}` : CITIES[item.city].label}</span></div>
+              <div class="fact"><b>${inRegion(item) ? "MATKA" : "KAUPUNKI"}</b><span>${inRegion(item) ? `${travel(item.dist)} · ${fmtDist(item.dist)}` : CITIES[item.city].label}</span></div>
               ${item.price == null ? "" : `<div class="fact"><b>HINTA</b>${priceFact}</div>`}
             </div>
             <div class="tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
@@ -3805,7 +3832,7 @@
     }
     function openRoute(id) {
       const item = withDist(ITEMS).find(entry => entry.id === id);
-      if (item.city !== S.city) { toast(`Vaihda kaupungiksi ${CITIES[item.city].label}, niin reitti lasketaan sieltä.`); return; }
+      if (!inRegion(item)) { toast(`Vaihda kaupungiksi ${CITIES[item.city].label}, niin reitti lasketaan sieltä.`); return; }
       const from = origin().label;
       showPane("Reitti", `
         <p class="meta">${from} → ${item.name}</p>
@@ -4200,7 +4227,13 @@
           if (action === "reset") { S.time = "today"; S.radius = Math.max(reach(), 20000); }
           persist(); refresh(); break;
         case "cycle-sort": S.sort = SORTS[(SORTS.indexOf(S.sort) + 1) % SORTS.length]; refresh(); break;
-        case "set-origin": S.origin = v; refresh(); break;
+        case "set-origin": {
+          const [cityId, originId] = v.split(":");
+          if (!CITIES[cityId]?.origins[originId]) break;
+          if (cityId !== S.city) { S.city = cityId; S.selected = null; }
+          S.origin = originId; persist(); refresh();
+          break;
+        }
         case "set-city":
           if (v === S.city) break;
           S.city = v; S.origin = Object.keys(CITIES[v].origins)[0]; S.cat = "all"; S.selected = null;
@@ -4593,11 +4626,13 @@
       ],
       tampere: [{ t: ["skate"], name: "Retkiluistinvuokraamo, Nahkatehtaankatu 12", what: ["Retkiluistimet, talvella myymälä Näsijärven lähellä", "Touring skates; winter shop near Lake Näsijärvi"], url: "https://visittampere.fi/en/destination/tour-skating-rental-shop/" }],
       turku: [{ t: ["ski"], name: "Impivaaran suksivuokraamo", what: ["Sukset talvikaudella säävarauksella", "Skis in winter, weather permitting"], url: "https://www.turku.fi/liikunta/kuntoradat-ja-hiihtoladut" }]
-    };
+    };    // Pääkaupunkiseudulla näytetään koko alueen vuokraamot, koska alueen kohteetkin näkyvät.
+    const regionRentals = () => regionCities().flatMap(id => RENTALS[id] || []);
+
     function rentalsHTML(types) {
-      const list = (RENTALS[S.city] || []).filter(r => r.t.some(t => types.includes(t)));
+      const list = regionRentals().filter(r => r.t.some(t => types.includes(t)));
       if (!list.length) return "";
-      return `<details open><summary>${lx(`Vuokraa välineet ${city().in}`, `Rent equipment in ${city().label}`)}</summary><ul>${list.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name} ↗</a> – ${lx(...r.what)}</li>`).join("")}</ul></details>`;
+      return `<details open><summary>${regionOf(S.city) === "pks" ? lx("Vuokraa välineet pääkaupunkiseudulla", "Rent equipment in the Helsinki region") : lx(`Vuokraa välineet ${city().in}`, `Rent equipment in ${city().label}`)}</summary><ul>${list.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name} ↗</a> – ${lx(...r.what)}</li>`).join("")}</ul></details>`;
     }
 
     $("#canvas").addEventListener("click", event => { if (colMode() && !event.target.closest(".pin")) dismiss(); });
@@ -4611,7 +4646,7 @@
     if (startId) {
       const id = decodeURIComponent(startId), item = ITEMS.find(entry => entry.id === id);
       if (item) {
-        if (item.city !== S.city) { S.city = item.city; S.origin = Object.keys(CITIES[item.city].origins)[0]; S.cat = "all"; refresh(); }
+        if (!inRegion(item)) { S.city = item.city; S.origin = Object.keys(CITIES[item.city].origins)[0]; S.cat = "all"; refresh(); }
         openDetail(id);
       }
     }
