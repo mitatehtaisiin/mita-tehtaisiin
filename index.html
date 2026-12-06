@@ -1957,6 +1957,18 @@
       { base: "https://api.hel.fi/linkedevents/v1", page: id => `https://tapahtumat.hel.fi/fi/events/${id}` },
       { base: "https://api.espoo.fi/events/v1", page: () => "https://www.espoo.fi/fi/tapahtumat" }
     ];
+    // Paikkakohtaiset haut (location = toimipisterekisterin tprek-tunnus, publisher = julkaisijat pilkulla erotettuna).
+    // Ne hakevat paikan kaikki tapahtumat, myös ilman lapset-avainsanaa, joten mukaan otetaan vain perheille sopivat (familyEvent).
+    const EVENT_PLACES = [
+      { api: EVENT_APIS[0], location: "tprek:8740", publisher: "ahjo:u48040010,ahjo:u480400" } // Malmitalo
+    ];
+    const FAMILY_KW = new Set(["yso:p4354", "yso:p13050", "kulke:105"]); // lapset, lapsiperheet, Kulttuurikeskusten lastentapahtumat
+    function familyEvent(e) {
+      const name = fiText(e.name), kw = (e.keywords || []).map(k => k.id);
+      if (kw.some(k => FAMILY_KW.has(k)) || (e.audience_min_age != null && e.audience_min_age <= 10)) return true;
+      if (/\((12|16|18)\)/.test(name) || /\bDoc\b|dokumentti/i.test(name) || kw.includes("kulke:734") || kw.includes("kulke:354")) return false; // K12+, dokumentit, nuorille, senioreille
+      return /\((S|7)\)/.test(name) || /perhe|lapsi|lasten|muskari|joulupuk|lucia|satu|nukke|sirkus/i.test(`${name} ${fiText(e.short_description)}`);
+    }
     const EVENTS = { status: "loading", at: 0, count: 0 };
     const LOCALITY = { helsinki: "helsinki", vantaa: "helsinki", espoo: "espoo", kauniainen: "espoo" };
     const EV_EMOJI = [
@@ -2010,13 +2022,18 @@
       const tomorrow = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + 1);
       const windows = [`start=now&end=today`, `start=${iso(sat)}&end=${iso(sun)}`];
       if (tomorrow < sat) windows.push(`start=${iso(tomorrow)}&end=${iso(tomorrow)}`);
-      const urls = EVENT_APIS.flatMap(api => windows.map(w => ({ api, url: `${api.base}/event/?keyword=yso:p4354&${w}&super_event_type=none&include=location,keywords&sort=start_time&page_size=100` })));
+      const query = (api, filter, w) => `${api.base}/event/?${filter}&${w}&super_event_type=none&include=location,keywords&sort=start_time&page_size=100`;
+      const urls = [
+        ...EVENT_APIS.flatMap(api => windows.map(w => ({ api, url: query(api, "keyword=yso:p4354", w) }))),
+        ...EVENT_PLACES.flatMap(p => windows.map(w => ({ api: p.api, place: true, url: query(p.api, `location=${p.location}${p.publisher ? `&publisher=${p.publisher}` : ""}`, w) })))
+      ];
       try {
-        const results = await Promise.allSettled(urls.map(({ api, url }) => fetch(url).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(json => ({ api, json }))));
+        const results = await Promise.allSettled(urls.map(({ api, place, url }) => fetch(url).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(json => ({ api, place, json }))));
         const ok = results.filter(r => r.status === "fulfilled").map(r => r.value);
         if (!ok.length) throw new Error("no events");
         const seen = new Set(), items = [];
-        ok.forEach(({ api, json }) => (json.data || []).forEach(e => {
+        ok.forEach(({ api, place, json }) => (json.data || []).forEach(e => {
+          if (place && !familyEvent(e)) return;
           const item = eventItem(e, api, now, todayEnd);
           if (!item) return;
           const dup = `${item.name}|${item.area}|${item.ev.when}`.toLowerCase();
