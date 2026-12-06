@@ -218,6 +218,11 @@
       position: absolute; z-index: 2; left: .9rem; bottom: .9rem; display: inline-flex; align-items: center; gap: .5rem; max-width: 62%;
       padding: .4rem .75rem .4rem .65rem; border-radius: 999px; font-size: .84rem; font-weight: 700; line-height: 1.2;
     }
+    /* Suhteellinen aika rivittyy piiloon toiselle riville, jos se ei mahdu: kellonaika jää näkyviin. */
+    .stat[data-ev] { max-width: 76%; }
+    .stat.has-rel { flex-wrap: wrap; row-gap: 2rem; max-height: calc(1.2em + .8rem); overflow: hidden; }
+    .stat.has-rel .st-t, .stat .rel { white-space: nowrap; }
+    .ev-range { margin-top: .4rem; font-size: .9375rem; font-weight: 700; }
     .ok { --dot: #12a36b; } .soon { --dot: #e8541f; } .info { --dot: #8b86a0; } .closed { --dot: #d6404b; }
     .stat i, .status i { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--dot); }
 
@@ -1845,12 +1850,33 @@
       if (!item.ev && seasonOpen(item)) return { now: true, text: "Kausi käynnissä · tarkista aukiolo", tone: "ok" };
       if (!item.ev) return item.open;
       const e = item.ev;
+      if (e.start) return evStatus(e, new Date(e.start));
       if (e.day !== "today") return { text: e.when, tone: "info" };
       if (e.in <= 0) return { text: `Käynnissä · ${e.in + e.dur} min jäljellä`, tone: "ok" };
       if (e.in < 60) return { text: `Alkaa ${e.in} min päästä`, tone: "soon" };
       const h = Math.floor(e.in / 60), m = e.in % 60;
       return { text: `Alkaa ${h} h${m ? ` ${m} min` : ""} päästä`, tone: "info" };
     }
+    // Tapahtuman tila kellonaikana. rel = suhteellinen osa, joka jätetään pois, jos kortin tilamerkkiin ei mahdu.
+    const hm = d => `${pad2(d.getHours())}.${pad2(d.getMinutes())}`;
+    const dayNum = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const evEnd = (e, start) => (e.dur && !e.noEnd ? new Date(start.getTime() + e.dur * 6e4) : null);
+    function evStatus(e, start) {
+      const now = new Date(), end = evEnd(e, start);
+      if (start <= now) return end ? { text: `Käynnissä · päättyy klo ${hm(end)}`, tone: "ok" } : { text: `Käynnissä · alkoi klo ${hm(start)}`, tone: "ok" };
+      const days = Math.round((dayNum(start) - dayNum(now)) / 864e5), mins = Math.ceil((start - now) / 6e4);
+      if (days === 0 && mins < 60) return { text: `Alkaa klo ${hm(start)}`, rel: `${mins} min päästä`, tone: "soon" };
+      if (days === 0) return { text: `Tänään klo ${hm(start)}`, tone: "info" };
+      if (days === 1) return { text: `Huomenna klo ${hm(start)}`, tone: "info" };
+      return { text: `${WD[start.getDay()]} ${start.getDate()}.${start.getMonth() + 1}. klo ${hm(start)}`, tone: "info" };
+    }
+    // Koko aikaväli tietonäkymään: "Su 6.12. klo 19.30–20.00", tai pelkkä alkamisaika, jos kestoa ei tiedetä.
+    function evRange(item) {
+      if (!item.ev || !item.ev.start) return "";
+      const start = new Date(item.ev.start), end = evEnd(item.ev, start);
+      return `${WD[start.getDay()]} ${start.getDate()}.${start.getMonth() + 1}. klo ${hm(start)}${end ? `–${hm(end)}` : ""}`;
+    }
+    const statusInner = st => `<i></i><span class="st-t">${st.text}</span>${st.rel ? `<span class="rel"> · ${st.rel}</span>` : ""}`;
     function ageLabel(item) {
       if (item.ages[0] > 10) return `${item.ages[0]}+ v`; // esim. K12-elokuva
       return item.ages[0] === 0 && item.ages[1] >= 10 ? "Koko perheelle" : `${item.ages[0]}–${item.ages[1]} v`;
@@ -1859,7 +1885,7 @@
       if (item.live) return true; // kunto näkyy tilana; suljetut karsitaan liveOk:ssa
       if (item.ev) {
         if (S.time === "tomorrow" || S.time === "weekend") return item.ev.day !== "later" && inWindow(item, S.time);
-        if (S.time === "today") return item.ev.day === "today";
+        if (S.time === "today") return item.ev.day === "today" && (item.ev.in === undefined || item.ev.in + (item.ev.dur || 60) > 0);
         return item.ev.day === "today" && item.ev.in <= 120 && item.ev.in + item.ev.dur > 0;
       }
       return S.time !== "now" || isOpen(item);
@@ -2016,8 +2042,9 @@
       const priceText = free ? 0 : fiText(offer.price) ? (/€/.test(fiText(offer.price)) ? fiText(offer.price) : `${fiText(offer.price)} €`).slice(0, 18) : "Tarkista hinta";
       const fmt = d => `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}. klo ${pad2(d.getHours())}.${pad2(d.getMinutes())}`;
       const tomorrowEnd = new Date(todayEnd.getTime() + 864e5);
-      const ev = start <= todayEnd ? { day: "today", in: Math.round((start - now) / 6e4), dur, when: fmt(start), start }
-        : { day: start <= tomorrowEnd && start.getDay() !== 6 && start.getDay() !== 0 ? "tomorrow" : "weekend", when: fmt(start), dur, start };
+      const noEnd = !e.end_time; // kesto on silloin arvio (60 min), joten päättymisaikaa ei näytetä
+      const ev = start <= todayEnd ? { day: "today", in: Math.round((start - now) / 6e4), dur, noEnd, when: fmt(start), start }
+        : { day: start <= tomorrowEnd && start.getDay() !== 6 && start.getDay() !== 0 ? "tomorrow" : "weekend", when: fmt(start), dur, noEnd, start };
       const key = `le-${e.id}`;
       SOURCES[key] = ["Tapahtuman sivu (kaupungin tapahtumakalenteri)", fiText(e.info_url) || api.page(e.id)];
       const blurb = strip(fiText(e.short_description)) || strip(fiText(e.description)).slice(0, 180);
@@ -2070,6 +2097,30 @@
       renderControls();
       renderResults();
       renderSaved();
+    }
+    // Minuutin välein: tapahtumien tilatekstit päivitetään paikallaan. Päättyneet poistetaan, ja lista piirretään
+    // uudelleen vain, jos sen sisältö muuttui (esim. tapahtuma päättyi tai tuli Nyt-ikkunaan).
+    let renderedIds = "";
+    function tickEvents() {
+      const now = Date.now();
+      applySchedules();
+      for (let i = ITEMS.length - 1; i >= 0; i--) {
+        const e = ITEMS[i].ev;
+        if (!e || !e.start) continue;
+        e.in = Math.round((e.start - now) / 6e4);
+        if (ITEMS[i].liveEvent && e.start.getTime() + (e.dur || 60) * 6e4 <= now) ITEMS.splice(i, 1);
+      }
+      if (results().map(item => item.id).join() !== renderedIds) { renderResults(); renderSaved(); return; }
+      $$("[data-st]").forEach(el => {
+        const item = ITEMS.find(entry => entry.id === el.dataset.st);
+        if (!item || !item.ev) return;
+        const st = statusOf(item);
+        el.classList.remove("ok", "soon", "info", "closed");
+        el.classList.add(st.tone);
+        if (el.classList.contains("stat")) el.classList.toggle("has-rel", !!st.rel);
+        el.innerHTML = statusInner(st);
+        applyLang(el);
+      });
     }
     const MUNI = { helsinki: ["helsinki", "Helsinki"], vantaa: ["helsinki", "Vantaa"], espoo: ["espoo", "Espoo"], kauniainen: ["espoo", "Kauniainen"] };
     async function loadSports() {
@@ -2339,7 +2390,7 @@
     }
     function cardHTML(item) {
       const st = statusOf(item);
-      const badges = `${priceBadge(item)}<span class="stat glass ${st.tone}"><i></i>${st.text}</span>`;
+      const badges = `${priceBadge(item)}<span class="stat glass ${st.tone}${st.rel ? " has-rel" : ""}" data-st="${item.id}"${item.ev ? " data-ev" : ""}>${statusInner(st)}</span>`;
       return `<article class="card ${S.selected === item.id ? "is-sel" : ""}" data-card="${item.id}">
         <button class="card-main" type="button" data-action="open-item" data-id="${item.id}" aria-label="Avaa ${item.name}">
           ${art(item, badges)}
@@ -2508,6 +2559,7 @@
 
     function renderResults() {
       const list = results();
+      renderedIds = list.map(item => item.id).join();
       const n = list.length;
       const title = `${n} ${n === 1 ? "idea" : "ideaa"} lähellä`;
       $("#list-title").textContent = title;
@@ -2992,7 +3044,8 @@
           <div class="detail-body">
             <h2 id="detail-title" data-notr>${item.name}</h2>
             <p class="meta" data-notr>${item.area}</p>
-            <span class="status ${st.tone}"><i></i>${st.text}</span>
+            <span class="status ${st.tone}" data-st="${item.id}">${statusInner(st)}</span>
+            ${evRange(item) ? `<p class="ev-range">🗓️ ${evRange(item)}</p>` : ""}
             ${newlyOpened(item) ? `<span class="status ok" style="margin-left:.4rem">🆕 ${item.live ? "Avattu" : "Kausi alkoi"} ${fmtDay(newlyOpened(item))}</span>` : ""}
             <p class="blurb" data-notr>${item.blurb}</p>
             ${isEN() ? `<p class="en-note" data-notr>ℹ️ In this prototype, place descriptions and details are in Finnish. Key labels are translated.</p>` : ""}
@@ -3597,7 +3650,10 @@
     const trEN = s => trPhrase(s);
     const EN_RE = [
       [/^(\d+) ideaa? lähellä$/, "$1 ideas nearby"], [/^(\d+) lähellä$/, "$1 nearby"], [/^Lähin (.+)$/, "Nearest $1"], [/^Seuraava (.+)$/, "Next $1"],
-      [/^Tänään klo (.+)$/, "Today at $1"], [/^🆕 (\d+) juuri avattu$/, "🆕 $1 just opened"], [/^＋ Lisää \((\d+)\)$/, "＋ More ($1)"], [/^Lisää \((\d+)\)$/, "More ($1)"],
+      [/^Tänään klo (.+)$/, "Today at $1"], [/^Huomenna klo (.+)$/, "Tomorrow at $1"], [/^Alkaa klo (\d{1,2}\.\d{2})$/, "Starts at $1"], [/^· (\d+) min päästä$/, "· in $1 min"],
+      [/^Käynnissä · päättyy klo (.+)$/, "Ongoing · ends at $1"], [/^Käynnissä · alkoi klo (.+)$/, "Ongoing · started at $1"],
+      [/^(Ma|Ti|Ke|To|Pe|La|Su) (\d{1,2}\.\d{1,2}\.) klo (.+)$/, (m, d, date, t) => `${{ Ma: "Mon", Ti: "Tue", Ke: "Wed", To: "Thu", Pe: "Fri", La: "Sat", Su: "Sun" }[d]} ${date} at ${t}`],
+      [/^🗓️ (.+)$/, (m, a) => `🗓️ ${trEN(a)}`], [/^🆕 (\d+) juuri avattu$/, "🆕 $1 just opened"], [/^＋ Lisää \((\d+)\)$/, "＋ More ($1)"], [/^Lisää \((\d+)\)$/, "More ($1)"],
       [/^Suodattimet, (\d+) käytössä$/, "Filters, $1 active"], [/^Poista suodatin (.+)$/, (m, a) => `Remove filter ${trEN(a)}`], [/^Näytä (\d+) ideaa?$/, "Show $1 ideas"],
       [/^Budjettiin \((.+)\)$/, "Within budget ($1)"], [/^(\d+)–(\d+) v$/, "$1–$2 y"], [/^(\d+)\+ v$/, "$1+ y"],
       [/^Alkaa (\d+) min päästä$/, "Starts in $1 min"], [/^Alkaa (\d+) h päästä$/, "Starts in $1 h"], [/^Alkaa (\d+) h (\d+) min päästä$/, "Starts in $1 h $2 min"],
@@ -3821,6 +3877,7 @@
     loadWeather();
     setInterval(() => { if (Date.now() - WX.at > 60 * 6e4) loadWeather(); }, 10 * 6e4);
     setInterval(() => { if (Date.now() - EVENTS.at > 30 * 6e4) loadEvents(); }, 5 * 6e4);
+    setInterval(tickEvents, 6e4);
   </script>
 </body>
 </html>
