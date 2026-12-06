@@ -35,6 +35,14 @@ python3 tools/update-sources.py --only p1,es-k1    # vain valitut kohteet
 
 Skripti tarvitsee vain Python 3:n (ei paketteja) ja verkkoyhteyden. Se vertaa osoitetta, sijaintia (raja 150 m) ja nettisivua sekä näyttää lähteen aukiolotiedon käsin verrattavaksi. OpenStreetMap-haut tehdään Nominatimin käyttöehtojen mukaisesti enintään kerran sekunnissa, joten koko ajo kestää muutaman minuutin. Muutokset viedään `index.html`:ään käsin, ja `checked`-päivä päivitetään samalla.
 
+## Lähteet-sivu
+
+Lähteet-sivua ei ylläpidetä käsin. Se kootaan sivua avattaessa:
+
+- Kunkin kaupungin lista on `CITIES[id].sources` (yleiset inspiraatiolähteet) yhdistettynä kaupungin kohteiden `src`-avaimiin. Uuden kohteen lähde tulee sivulle automaattisesti, kun se on kohteen `src`-kentässä ja määritelty `SOURCES`-objektissa.
+- Jokainen osoite näkyy sivulla kerran. Kiinteät osiot (tunnisteet, aukioloajat, tapahtumat, koululomat, veden lämpötila, kartta) menevät ensin. Usean kaupungin yhteiset lähteet näkyvät omassa osiossaan, ja vasta sitten tulevat kaupungit.
+- Lisää uusi lähde näin: `SOURCES.avain = ["Nimi", "https://…"]` ja avain kohteen `src`-listaan. Jos samalle osoitteelle on jo avain, käytä sitä.
+
 ## Aukioloajat (data/hours.json)
 
 Sovellus lataa käynnistyessään oikeat aukioloajat tiedostosta `data/hours.json`. Tiedosto tehdään skriptillä:
