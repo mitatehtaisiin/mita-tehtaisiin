@@ -1991,19 +1991,31 @@
     }
 
     /* ---------- Latujen ja jäiden kunto (ulkoliikunta.fi) ---------- */
-    // Tapahtumat päivittyvät itsestään kaupunkien avoimesta Linked Events -rajapinnasta (yso:p4354 = lapset).
+    // Tapahtumat päivittyvät itsestään kaupunkien avoimesta Linked Events -rajapinnasta (lapsi- ja perheavainsanat, ks. kw).
     // Helsingin rajapinnassa ovat myös Vantaan ja Helmet-kirjastojen tapahtumat, Espoon omassa Espoon kaupungin tapahtumat.
     // Tampereelle ja Turulle ei löytynyt avointa tuotantorajapintaa: niissä tapahtumaosio ohjaa kaupungin omalle tapahtumasivulle.
+    // kw = rajapintakohtainen avainsanarajaus. Helsinki: lapset TAI lapsiperheet (keyword_OR_set1).
+    // Espoon rajapinta ei tue keyword_OR_set1-parametria (se ohitetaan hiljaa), mutta keyword=a,b,c on siellä TAI-haku:
+    // espoo:a1 = lapsiperheet (kohderyhmä), yso:p13050 = lapsiperheet, yso:p4354 = lapset.
     const EVENT_APIS = [
-      { base: "https://api.hel.fi/linkedevents/v1", page: id => `https://tapahtumat.hel.fi/fi/events/${id}` },
-      { base: "https://api.espoo.fi/events/v1", page: () => "https://www.espoo.fi/fi/tapahtumat" }
+      { base: "https://api.hel.fi/linkedevents/v1", kw: "keyword_OR_set1=yso:p4354,yso:p13050", page: id => `https://tapahtumat.hel.fi/fi/events/${id}` },
+      { base: "https://api.espoo.fi/events/v1", kw: "keyword=espoo:a1,yso:p13050,yso:p4354", page: () => "https://www.espoo.fi/fi/tapahtumat" }
     ];
     // Paikkakohtaiset haut (location = toimipisterekisterin tprek-tunnus, publisher = julkaisijat pilkulla erotettuna).
     // Ne hakevat paikan kaikki tapahtumat, myös ilman lapset-avainsanaa, joten mukaan otetaan vain perheille sopivat (familyEvent).
     const EVENT_PLACES = [
       { api: EVENT_APIS[0], location: "tprek:8740", publisher: "ahjo:u48040010,ahjo:u480400" } // Malmitalo
     ];
-    const FAMILY_KW = new Set(["yso:p4354", "yso:p13050", "kulke:105"]); // lapset, lapsiperheet, Kulttuurikeskusten lastentapahtumat
+    const FAMILY_KW = new Set(["yso:p4354", "yso:p13050", "kulke:105", "espoo:a1"]); // lapset, lapsiperheet, Kulttuurikeskusten lastentapahtumat, Espoon lapsiperheet
+    // Verkkotapahtumat, muualla kuin Espoossa pidettävät ja senioreille suunnatut pois, ellei mukana ole myös lapsiavainsanaa.
+    const SKIP_KW = new Set(["espoo:p63", "espoo:p62", "espoo:a4", "yso:p2433"]); // online, muu kuin Espoo, seniorit, ikääntyneet
+    function skipEvent(e) {
+      const kw = (e.keywords || []).map(k => k.id);
+      return kw.some(k => SKIP_KW.has(k)) && !kw.some(k => FAMILY_KW.has(k));
+    }
+    // Tapahtuman aihe avainsanoista; ohjaa kortin kuvaketta.
+    const TOPIC_KW = { "yso:p14710": "satutunti", "yso:p2625": "teatteri", "yso:p1278": "tanssi", "yso:p1808": "musiikki", "yso:p8630": "kädentaidot", "yso:p13084": "luonto", "yso:p6062": "pelit" };
+    const TOPIC_EMOJI = { satutunti: ["📚", "🐻"], teatteri: ["🎭", "🎪"], tanssi: ["💃", "🎶"], musiikki: ["🎶", "🎵"], kädentaidot: ["🎨", "✂️"], luonto: ["🌲", "🍂"], pelit: ["🎮", "🧩"] };
     function familyEvent(e) {
       const name = fiText(e.name), kw = (e.keywords || []).map(k => k.id);
       if (kw.some(k => FAMILY_KW.has(k)) || (e.audience_min_age != null && e.audience_min_age <= 10)) return true;
@@ -2034,6 +2046,8 @@
       const dur = Math.round((end - start) / 6e4);
       if (!(dur > 0) || dur > 8 * 60 || end <= now) return null; // monipäiväiset näyttelyt ja kurssit pois
       const text = `${name} ${(e.keywords || []).map(k => fiText(k.name)).join(" ")}`.toLowerCase();
+      const kwIds = (e.keywords || []).map(k => k.id);
+      const topic = TOPIC_KW[Object.keys(TOPIC_KW).find(k => kwIds.includes(k))] || null;
       const rating = (name.match(/\((7|12|16|18)\)/) || [])[1]; // elokuvan ikäraja nimessä, esim. "(12)"
       const min = Math.max(e.audience_min_age || 0, rating ? Number(rating) : 0) || e.audience_min_age, max = e.audience_max_age;
       if (min != null && min > 12) return null; // K12 asti mukaan, ikäraja näkyy kortissa
@@ -2050,7 +2064,7 @@
       const blurb = strip(fiText(e.short_description)) || strip(fiText(e.description)).slice(0, 180);
       return {
         id: key, liveEvent: true, city, cat: "events", name, area: fiText(loc.name) || fiText(loc.street_address) || "",
-        lat: pos[1], lon: pos[0], emoji: (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
+        lat: pos[1], lon: pos[0], topic, emoji: TOPIC_EMOJI[topic] || (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
         price: priceText, ages: min > 10 ? [min, min] : [Math.max(0, min || 0), Math.min(10, max || 10)], indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
         baby: /vauva|taapero/.test(text) || min === 0, stroller: true, wc: true, ev,
         blurb: blurb || "Tapahtuma kaupungin tapahtumakalenterista.", web: SOURCES[key][1], src: [key]
@@ -2069,7 +2083,7 @@
       if (tomorrow < sat || tomorrow > sun) windows.push(`start=${iso(tomorrow)}&end=${iso(tomorrow)}`); // sunnuntaina huominen on maanantai
       const query = (api, filter, w) => `${api.base}/event/?${filter}&${w}&super_event_type=none&include=location,keywords&sort=start_time&page_size=100`;
       const urls = [
-        ...EVENT_APIS.flatMap(api => windows.map(w => ({ api, url: query(api, "keyword=yso:p4354", w) }))),
+        ...EVENT_APIS.flatMap(api => windows.map(w => ({ api, url: query(api, api.kw, w) }))),
         ...EVENT_PLACES.flatMap(p => windows.map(w => ({ api: p.api, place: true, url: query(p.api, `location=${p.location}${p.publisher ? `&publisher=${p.publisher}` : ""}`, w) })))
       ];
       try {
@@ -2079,7 +2093,7 @@
         if (!ok.length) throw new Error("no events");
         const seen = new Set(), items = [];
         ok.forEach(({ api, place, json }) => (json.data || []).forEach(e => {
-          if (place && !familyEvent(e)) return;
+          if ((place && !familyEvent(e)) || skipEvent(e)) return;
           const item = eventItem(e, api, now, todayEnd);
           if (!item) return;
           const dup = `${item.name}|${item.area}|${item.ev.when}`.toLowerCase();
