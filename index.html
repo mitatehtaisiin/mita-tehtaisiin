@@ -1117,7 +1117,7 @@
     const RADII = [500, 1000, 3000, 5000, 10000, 20000, 50000];
     // Ehdotukset painottuvat tälle säteelle: autolla 20 km, ilman autoa 10 km.
     const REACH = { car: 20000, nocar: 10000 };
-    const LANGS = ["Suomi", "Svenska", "English"];
+    const LANGS = ["Suomi", "English"];
     const SOURCES = {
       hel: ["tapahtumat.hel.fi", "https://tapahtumat.hel.fi"],
       lapsihel: ["Lapsiperheiden Helsinki", "https://www.hel.fi/lapsiperheiden-helsinki"],
@@ -2182,7 +2182,7 @@
 
     const S = {
       tab: "find", time: "now", cat: "all", quick: new Set(), ages: new Set(), sort: "fit", city: "helsinki", origin: "tori", radius: 3000,
-      query: "", saved: new Set(), selected: null, lang: "Suomi", pref: { notify: true, geo: true },
+      query: "", saved: new Set(), selected: null, lang: "Suomi",
       idea: null, poolKind: null, car: false, more: new Set(), onboarded: false,
       // Perhe ja budjetti: määrää koko perheen hinnan. on = käyttäjä on asettanut perheen.
       family: { adults: 2, kids: [], budget: 0, on: false },
@@ -4354,12 +4354,7 @@
     function subContent(name) {
       if (name === "settings") {
         return { title: "Asetukset", html: `
-          <button class="btn danger" type="button" data-action="clear-saved" id="clear-saved">Tyhjennä tallennetut (${S.saved.size})</button>
-          <section class="panel" style="margin:1rem 0 0">
-            <div class="switch-row"><span id="pn">🔔 Ilmoitukset</span><button class="switch" type="button" role="switch" data-action="toggle-pref" data-v="notify" aria-labelledby="pn" aria-checked="${S.pref.notify}"></button></div>
-            <div class="switch-row"><span id="pg">📍 Käytä sijaintia</span><button class="switch" type="button" role="switch" data-action="toggle-pref" data-v="geo" aria-labelledby="pg" aria-checked="${S.pref.geo}"></button></div>
-          </section>
-          <p class="fine" style="padding-left:.25rem">Asetukset ovat esimerkkejä eivätkä vaikuta prototyypin toimintaan.</p>` };
+          <button class="btn danger" type="button" data-action="clear-saved" id="clear-saved">Tyhjennä tallennetut (${S.saved.size})</button>` };
       }
       if (name === "holidays") {
         const h = HOLIDAYS[S.city], next = nextHoliday();
@@ -4424,7 +4419,7 @@
           ${f.on ? `<button class="btn ghost" type="button" data-action="fam-clear" style="margin-top:.75rem">Poista perheen tiedot</button>` : ""}` };
       }
       if (name === "language") {
-        return { title: lx("Kieli", "Language"), html: LANGS.map(l => `<button class="radio" type="button" role="radio" data-action="set-lang" data-v="${l}" aria-checked="${S.lang === l}" data-notr><span>${l}</span><span aria-hidden="true">${S.lang === l ? "✓" : ""}</span></button>`).join("") + `<p class="fine" style="padding-left:.25rem" data-notr>${lx("English kääntää käyttöliittymän, ideaohjeet sekä juhlat ja perinteet. Kohteiden kuvaukset ovat prototyypissä suomeksi. Svenska ei ole vielä käytössä.", "English translates the interface, idea guides and Finnish traditions. Place descriptions are in Finnish in this prototype. Svenska is not available yet.")}</p>` };
+        return { title: lx("Kieli", "Language"), html: LANGS.map(l => `<button class="radio" type="button" role="radio" data-action="set-lang" data-v="${l}" aria-checked="${S.lang === l}" data-notr><span>${l}</span><span aria-hidden="true">${S.lang === l ? "✓" : ""}</span></button>`).join("") + `<p class="fine" style="padding-left:.25rem" data-notr>${lx("English kääntää käyttöliittymän, ideaohjeet sekä juhlat ja perinteet. Kohteiden kuvaukset ovat suomeksi.", "English translates the interface, idea guides and Finnish traditions. Place descriptions are in Finnish.")}</p>` };
       }
       if (name === "privacy") {
         return { title: "Tietosuoja", html: `<p>Sivu ei kerää käyttäjätietoja, eikä sillä ole kirjautumista, analytiikkaa tai evästeitä.</p>
@@ -4801,7 +4796,6 @@
         case "open-sub": openSub(v); break;
         case "open-holidays": go("profile"); openSub("holidays"); break;
         case "set-lang":
-          if (v === "Svenska") { toast(lx("Svenska ei ole vielä käytössä.", "Svenska is not available yet.")); break; }
           setLang(v); openSub("language"); break;
         case "quick-lang": setLang(isEN() ? "Suomi" : "English"); toast(isEN() ? "In English · place descriptions stay in Finnish" : "Suomeksi"); break;
         case "open-culture": {
@@ -4809,7 +4803,6 @@
           if (v) requestAnimationFrame(() => $(`#cult-${v}`)?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }));
           break;
         }
-        case "toggle-pref": S.pref[v] = !S.pref[v]; el.setAttribute("aria-checked", String(S.pref[v])); break;
         case "clear-saved":
           if (!confirmClear) {
             confirmClear = true;
