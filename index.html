@@ -4344,7 +4344,7 @@
         ${body}
         <p class="meta" style="margin-top:.75rem">${note}</p>
         ${links ? `<ul class="sources" aria-label="Lähteet">${links}</ul>` : ""}`,
-        `<button class="cta primary" type="button" data-action="open-tickets-demo">Siirry lipunmyyntiin (demo)</button>`);
+        item.web ? `<a class="cta primary" style="grid-column:1 / -1" href="${item.web}" target="_blank" rel="noopener noreferrer" aria-label="Kohteen sivu (avautuu uuteen välilehteen)">Kohteen sivu ↗</a>` : "");
     }
 
     /* ---------- Profiilin alasivut ---------- */
@@ -4796,7 +4796,6 @@
           else toast("Jakovalikko avautuisi tässä (demo).");
           break;
         }
-        case "open-tickets-demo": toast("Lipunmyynti avautuisi palveluntarjoajan sivulla. Tämä on demo."); break;
         case "open-sub": openSub(v); break;
         case "open-holidays": go("profile"); openSub("holidays"); break;
         case "set-lang":
@@ -4910,7 +4909,7 @@
       "TILANNE": "STATUS", "LÄHTÖ": "DEPARTS", "KULKEE": "RUNS", "LIPUT": "TICKETS", "YMPÄRI VUODEN": "ALL YEAR", "TALVELLA": "IN WINTER", "KESÄLLÄ": "IN SUMMER", "NYT": "NOW",
       "NÄYTÖKSET": "SHOWS", "SÄÄ": "WEATHER", "HYVÄ TIETÄÄ": "GOOD TO KNOW", "METSÄPALOVAROITUS": "FOREST FIRE WARNING", "OTA MUKAAN": "BRING", "TYYPPI": "TYPE",
       "VEDEN LÄMPÖTILA": "WATER TEMPERATURE", "SINILEVÄTILANNE": "BLUE-GREEN ALGAE", "Tarkista ennen lähtöä": "Check before you go",
-      "Siirry lipunmyyntiin (demo)": "Go to ticket sales (demo)",
+     
       "Kerro perheestä, niin ehdotukset sopivat paremmin.": "Tell us about your family for better suggestions.", "Lasten iät": "Children's ages",
       "🚗 Minulla on auto": "🚗 I have a car", "Ehdotukset painottuvat 20 km:n säteelle, ilman autoa 10 km:n.": "Suggestions focus on a 20 km radius (10 km without a car).",
       "🚸 Liikun rattaiden kanssa": "🚸 I'm using a stroller", "Kaupunki": "City", "Lähtöpaikka": "Starting point", "Perhe ja budjetti": "Family & budget",
