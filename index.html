@@ -230,7 +230,6 @@
     .body { display: block; padding: 1rem 1.1rem 1.1rem; }
     .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
     .title-row .title { font-size: 1.125rem; line-height: 1.22; font-weight: 800; letter-spacing: -.015em; }
-    .rating { flex: none; padding: .15rem .55rem; border-radius: 999px; background: var(--soft); font-size: .84rem; font-weight: 800; }
     .meta { display: block; margin-top: .4rem; font-size: .9375rem; font-weight: 600; color: var(--muted); }
     .tagline { display: block; margin-top: .5rem; font-size: .875rem; font-weight: 600; color: var(--muted); }
     .status { display: inline-flex; align-items: center; gap: .5rem; margin-top: .75rem; font-size: .9375rem; font-weight: 700; }
@@ -358,7 +357,7 @@
     #sheet[data-state="peek"] .art-main { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); font-size: 46px; }
     #sheet[data-state="peek"] .body { flex: 1; min-width: 0; padding: .7rem 2.9rem .7rem .85rem; }
     #sheet[data-state="peek"] .title-row .title { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    #sheet[data-state="peek"] .rating, #sheet[data-state="peek"] .tagline, #sheet[data-state="peek"] .meta.water { display: none; }
+    #sheet[data-state="peek"] .tagline, #sheet[data-state="peek"] .meta.water { display: none; }
     #sheet[data-state="peek"] .meta { margin-top: .25rem; font-size: .875rem; }
     #sheet[data-state="peek"] .heart { top: .4rem; right: .4rem; }
 
@@ -452,8 +451,6 @@
     .linkrow { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3.25rem; margin-top: .9rem; padding: 0 1rem; border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shadow-s); font-size: 1rem; font-weight: 800; text-align: left; }
     .linkrow span { flex: 1; }
     .linkrow .i { width: 1.15rem; height: 1.15rem; color: var(--muted); }
-    .review { margin-top: .9rem; padding: 1rem; border-radius: 1.25rem; background: linear-gradient(135deg, #eeeaff, #f9ecf4); font-size: .9375rem; font-weight: 800; line-height: 1.45; }
-    .review small { display: block; margin-top: .25rem; font-weight: 600; color: var(--muted); }
     .sources { margin: 1rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
     .sources a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--accent); font-size: .875rem; font-weight: 700; text-decoration: none; }
     .steps { margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: s; }
@@ -1613,8 +1610,8 @@
     // Alapalkin välilehdet: kartta on Löydä-näkymän toinen esitystapa, ei oma välilehti.
     const NAV_TABS = ["find", "saved", "profile"];
     const navTab = tab => (tab === "map" ? "find" : tab);
-    const SORTS = ["fit", "distance", "start", "rating"];
-    const sortLabel = () => ({ fit: S.time === "now" ? "✨ Sopii nyt" : "✨ Sopivimmat", rating: "★ Parhaat arviot", distance: "🚶 Lähimmät", start: "⏱ Alkaa pian" })[S.sort];
+    const SORTS = ["fit", "distance", "start"];
+    const sortLabel = () => ({ fit: S.time === "now" ? "✨ Sopii nyt" : "✨ Sopivimmat", distance: "🚶 Lähimmät", start: "⏱ Alkaa pian" })[S.sort];
     const city = () => CITIES[S.city];
     const origin = () => city().origins[S.origin];
     // Sää: Open-Meteon ennuste (CC BY 4.0) valitulle ajalle: Nyt, Tänään, Huomenna tai Viikonloppuna.
@@ -1679,8 +1676,7 @@
       refresh();
     }
     const SORT_FN = {
-      fit: (a, b) => fitCost(a) - fitCost(b) || (b.rating || 0) - (a.rating || 0),
-      rating: (a, b) => (b.rating || 0) - (a.rating || 0) || a.dist - b.dist,
+      fit: (a, b) => fitCost(a) - fitCost(b) || a.dist - b.dist,
       distance: (a, b) => a.dist - b.dist,
       start: (a, b) => startKey(a) - startKey(b)
     };
@@ -1698,6 +1694,7 @@
       const savedCity = localStorage.getItem("pp-city");
       if (CITIES[savedCity]) { S.city = savedCity; S.origin = Object.keys(CITIES[savedCity].origins)[0]; }
       S.car = localStorage.getItem("pp-car") === "1";
+      if (!SORTS.includes(S.sort)) S.sort = "fit"; // poistettu "rating"-järjestys palautuu oletukseen
       S.onboarded = localStorage.getItem("pp-onboarded") === "1";
       if (localStorage.getItem("pp-lang") === "English") S.lang = "English";
       S.radius = S.car ? REACH.car : REACH.nocar;
@@ -1817,7 +1814,6 @@
       if (!f.on) return "Ei asetettu";
       return `${f.adults} aik. + ${f.kids.length} ${f.kids.length === 1 ? "lapsi" : "lasta"}${f.budget ? ` · ${f.budget} €` : ""}`;
     }
-    function fmtRating(value) { return value.toFixed(1).replace(".", ","); }
     function radiusLabel(r) { return r < 1000 ? `${r} m` : `${r / 1000} km`; }
     function startKey(item) {
       if (!item.ev) return 1e6 + item.dist;
@@ -2351,7 +2347,7 @@
         <button class="card-main" type="button" data-action="open-item" data-id="${item.id}" aria-label="Avaa ${item.name}">
           ${art(item, badges)}
           <span class="body">
-            <span class="title-row"><strong class="title" data-notr>${item.name}</strong>${item.rating ? `<span class="rating" aria-label="Arvio ${fmtRating(item.rating)}">★ ${fmtRating(item.rating)}</span>` : ""}</span>
+            <span class="title-row"><strong class="title" data-notr>${item.name}</strong></span>
             <span class="meta">${distLine(item)}</span>
             ${waterLine(item)}
             <span class="tagline">${tagLine(item)}</span>
@@ -3002,7 +2998,6 @@
             ${starsBlock(item)}
             ${fireBlock(item)}
             ${waterBlock(item)}
-            ${item.rating ? `<div class="review">★ ${fmtRating(item.rating)} Google-arvio<small>Esimerkkiarvio – oikeat arviot haettaisiin myöhemmin.</small></div>` : ""}
             ${links ? `<ul class="sources" aria-label="Lähteet">${links}</ul>` : ""}
           </div>
         </div>
@@ -3550,7 +3545,7 @@
       "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "🛟 Rantapelastajat kesällä klo 10–18": "🛟 Lifeguards in summer 10–18", "🚿 Pukusuoja ja ulkosuihku": "🚿 Changing shelter and outdoor shower", "Ulkopuutarha auki 20 asti": "Outdoor garden open until 20", "Avoinna ti ja ke klo 12–19": "Open Tue and Wed 12–19", "Avoinna ti–to klo 12–19": "Open Tue–Thu 12–19", "Kahlaten matalan veden aikaan": "Wade across at low water", "🐍 Jättiläiskäärmeitä ja varaaneja": "🐍 Giant snakes and monitor lizards", "Kausi alkaa toukokuussa": "Season starts in May", "Kausi alkaa kesäkuussa": "Season starts in June", "Auki la–su klo 11–19": "Open Sat–Sun 11–19", "Lumikengät vuokrattavissa lumisella kelillä": "Snowshoe rental when there is snow", "Sisävesipuisto": "Indoor water park", "Ulkovesipuisto kesällä": "Outdoor water park in summer", "🛶 Kanootteja ja soutuveneitä vuokralle": "🛶 Canoes and rowing boats for rent", "☕ Cafe Harbö": "☕ Cafe Harbö", "🛶 Kanootteja ja soutuveneitä Haukkalammella": "🛶 Canoes and rowing boats on Haukkalampi", "🥾 Lumikengät omatoimivuokrauksena talvella": "🥾 Self-service snowshoe rental in winter", "Opetusallas": "Teaching pool", "Opetusallas 30 °C": "Teaching pool 30 °C", "Opetusallas 29 °C": "Teaching pool 29 °C", "Opetusallas 0,9 m": "Teaching pool 0.9 m", "Lasten- ja opetusallas 31 °C": "Kids' and teaching pool 31 °C", "Lasten- ja opetusallas 30 °C": "Kids' and teaching pool 30 °C", "Lasten- ja opetusallas 28 °C": "Kids' and teaching pool 28 °C", "Lastenallas 31 °C": "Kids' pool 31 °C", "Lasten- ja kahluuallas 30 °C": "Kids' and paddling pool 30 °C", "Lämmin iso allas 30 °C": "Warm main pool 30 °C", "Kahluuallas": "Paddling pool", "Kahluuallas ulkona": "Outdoor paddling pool", "Lasten kahluuallas": "Kids' paddling pool", "Vesihieronta-allas": "Hydromassage pool", "Terapia-allas": "Therapy pool", "Terapia-allas 31 °C": "Therapy pool 31 °C", "Monitoimiallas": "Multi-purpose pool", "Poreallas": "Hot tub", "Hyppyallas": "Diving pool", "Hyppytorni": "Diving tower", "10 metrin hyppytorni": "10 m diving tower", "50 metrin allas": "50 m pool", "Vain iso allas": "Main pool only", "Iso allas 2 m syvä": "Main pool 2 m deep", "Liukumäki ja lastenaltaat auki 25.1.2027 alkaen": "Slide and kids' pools open from 25 Jan 2027", "Vesiliukumäki": "Water slide", "Kalliouimala": "Pool inside the bedrock", "Ulkoaltaat": "Outdoor pools", "Vesipuisto": "Water park", "Liukumäkiä": "Water slides", "Lasten seikkailuallas": "Kids' adventure pool", "Erillinen aikuisten kylpylä": "Separate adults' spa", "Lämmitetty vesi": "Heated water", "Virkistysuimala": "Leisure pool", "Lastenallas 32 °C": "Kids' pool 32 °C", "Lasten allasmaailma": "Kids' pool world", "Perusaltaat – lastenaltaasta ei tietoa": "Basic pools – no info on a kids' pool", "Lähennä": "Zoom in", "Loitonna": "Zoom out", "Näytä tai piilota lähdemerkintä": "Toggle attribution", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
-      "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "★ Parhaat arviot": "★ Top rated", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
+      "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
       "Alkaa pian": "Starting soon", "Tapahtumat tänään": "Events today", "Tapahtumat huomenna": "Events tomorrow", "Viikonlopun tapahtumat": "Weekend events", "Auki nyt lähellä": "Open now nearby", "Paikat lähellä": "Places nearby",
       "Etsitkö lisää ideoita?": "Looking for more ideas?", "Lomat ja lomaohjelmien järjestäjät": "School holidays and holiday programmes",
       "Hmm, ei löytynyt mitään": "Hmm, nothing found", "Kokeile ottaa joku suodatin pois tai katso laajemmin.": "Try removing a filter or widening the area.", "Nollaa suodattimet": "Reset filters",
@@ -3562,7 +3557,6 @@
       "Maksullinen": "Paid", "Pääsymaksu": "Admission fee", "Suljettu": "Closed", "Jäädytetty": "Frozen", "Aurattu": "Ploughed", "Jäädytys aloitettu": "Freezing started", "Hyvä": "Good", "Tyydyttävä": "Fair", "Huono": "Poor",
       "MATKA": "TRAVEL", "HINTA": "PRICE", "KAUPUNKI": "CITY", "🎟️ Liput ja hinnat": "🎟️ Tickets and prices", "Liput ja hinnat": "Tickets and prices",
       "Tallenna": "Save", "Arviot Google Mapsissa ↗": "Reviews on Google Maps ↗", "Arviot Google Mapsissa (avautuu uuteen välilehteen)": "Reviews on Google Maps (opens in a new tab)", "Kohteen sivu ↗": "Website ↗", "Tapahtuman sivu ↗": "Event page ↗", "Kohteen sivu (avautuu uuteen välilehteen)": "Website (opens in a new tab)", "Tapahtuman sivu (avautuu uuteen välilehteen)": "Event page (opens in a new tab)", "Tallennettu": "Saved", "Reitti": "Route", "Jaa": "Share", "Lähteet": "Sources", "Sulje kohteen tiedot": "Close details", "Sulje": "Close", "Takaisin": "Back",
-      "Esimerkkiarvio – oikeat arviot haettaisiin myöhemmin.": "Example rating – real ratings would be fetched later.",
       "🏠 Sisällä": "🏠 Indoors", "🌳 Ulkona": "🌳 Outdoors", "🍼 Sopii vauvalle": "🍼 Good for babies", "🚸 Rattaillakin pääsee": "🚸 Stroller-friendly", "🚼 Vessa / hoitopöytä": "🚼 Toilet / changing table",
       "Uimavesi": "Swimming water", "Tulenteko": "Making a fire", "Tähtinäytös": "Star show", "Venematka": "Boat trip", "Mitä täällä voi tehdä": "What you can do here",
       "Altaat ja lasten jutut": "Pools and kids' features", "Ladun kunto": "Track condition", "Jään kunto": "Ice condition",
