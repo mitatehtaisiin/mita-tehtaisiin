@@ -1838,6 +1838,7 @@
       return { text: `Alkaa ${h} h${m ? ` ${m} min` : ""} päästä`, tone: "info" };
     }
     function ageLabel(item) {
+      if (item.ages[0] > 10) return `${item.ages[0]}+ v`; // esim. K12-elokuva
       return item.ages[0] === 0 && item.ages[1] >= 10 ? "Koko perheelle" : `${item.ages[0]}–${item.ages[1]} v`;
     }
     function timeOk(item) {
@@ -1966,8 +1967,8 @@
     function familyEvent(e) {
       const name = fiText(e.name), kw = (e.keywords || []).map(k => k.id);
       if (kw.some(k => FAMILY_KW.has(k)) || (e.audience_min_age != null && e.audience_min_age <= 10)) return true;
-      if (/\((12|16|18)\)/.test(name) || /\bDoc\b|dokumentti/i.test(name) || kw.includes("kulke:734") || kw.includes("kulke:354")) return false; // K12+, dokumentit, nuorille, senioreille
-      return /\((S|7)\)/.test(name) || /perhe|lapsi|lasten|muskari|joulupuk|lucia|satu|nukke|sirkus/i.test(`${name} ${fiText(e.short_description)}`);
+      if (/\((16|18)\)/.test(name) || /\bDoc\b|dokumentti/i.test(name) || kw.includes("kulke:734") || kw.includes("kulke:354")) return false; // K16+, dokumentit, nuorille, senioreille
+      return /\((S|7|12)\)/.test(name) || /perhe|lapsi|lasten|muskari|joulupuk|lucia|satu|nukke|sirkus/i.test(`${name} ${fiText(e.short_description)}`);
     }
     const EVENTS = { status: "loading", at: 0, count: 0 };
     const LOCALITY = { helsinki: "helsinki", vantaa: "helsinki", espoo: "espoo", kauniainen: "espoo" };
@@ -1991,8 +1992,9 @@
       const dur = Math.round((end - start) / 6e4);
       if (!(dur > 0) || dur > 8 * 60 || end <= now) return null; // monipäiväiset näyttelyt ja kurssit pois
       const text = `${name} ${(e.keywords || []).map(k => fiText(k.name)).join(" ")}`.toLowerCase();
-      const min = e.audience_min_age, max = e.audience_max_age;
-      if (min != null && min > 10) return null;
+      const rating = (name.match(/\((7|12|16|18)\)/) || [])[1]; // elokuvan ikäraja nimessä, esim. "(12)"
+      const min = Math.max(e.audience_min_age || 0, rating ? Number(rating) : 0) || e.audience_min_age, max = e.audience_max_age;
+      if (min != null && min > 12) return null; // K12 asti mukaan, ikäraja näkyy kortissa
       const offer = (e.offers || [])[0];
       const free = !offer || offer.is_free;
       const priceText = free ? 0 : fiText(offer.price) ? (/€/.test(fiText(offer.price)) ? fiText(offer.price) : `${fiText(offer.price)} €`).slice(0, 18) : "Tarkista hinta";
@@ -2006,7 +2008,7 @@
       return {
         id: key, liveEvent: true, city, cat: "events", name, area: fiText(loc.name) || fiText(loc.street_address) || "",
         lat: pos[1], lon: pos[0], emoji: (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
-        price: priceText, ages: [Math.max(0, min || 0), Math.min(10, max || 10)], indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
+        price: priceText, ages: min > 10 ? [min, min] : [Math.max(0, min || 0), Math.min(10, max || 10)], indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
         baby: /vauva|taapero/.test(text) || min === 0, stroller: true, wc: true, ev,
         blurb: blurb || "Tapahtuma kaupungin tapahtumakalenterista.", src: [key]
       };
@@ -3553,7 +3555,7 @@
       [/^(\d+) ideaa? lähellä$/, "$1 ideas nearby"], [/^(\d+) lähellä$/, "$1 nearby"], [/^Lähin (.+)$/, "Nearest $1"], [/^Seuraava (.+)$/, "Next $1"],
       [/^Tänään klo (.+)$/, "Today at $1"], [/^🆕 (\d+) juuri avattu$/, "🆕 $1 just opened"], [/^＋ Lisää \((\d+)\)$/, "＋ More ($1)"], [/^Lisää \((\d+)\)$/, "More ($1)"],
       [/^Suodattimet, (\d+) käytössä$/, "Filters, $1 active"], [/^Poista suodatin (.+)$/, (m, a) => `Remove filter ${trEN(a)}`], [/^Näytä (\d+) ideaa?$/, "Show $1 ideas"],
-      [/^Budjettiin \((.+)\)$/, "Within budget ($1)"], [/^(\d+)–(\d+) v$/, "$1–$2 y"],
+      [/^Budjettiin \((.+)\)$/, "Within budget ($1)"], [/^(\d+)–(\d+) v$/, "$1–$2 y"], [/^(\d+)\+ v$/, "$1+ y"],
       [/^Alkaa (\d+) min päästä$/, "Starts in $1 min"], [/^Alkaa (\d+) h päästä$/, "Starts in $1 h"], [/^Alkaa (\d+) h (\d+) min päästä$/, "Starts in $1 h $2 min"],
       [/^(\d+) min jäljellä$/, "$1 min left"], [/^Auki (\d+) asti$/, "Open until $1"], [/^Aukeaa klo (\d+)$/, "Opens at $1"],
       [/^(Suljettu|Jäädytetty|Aurattu|Jäädytys aloitettu|Hyvä|Tyydyttävä|Huono) \((\d+\.\d+\.)(, vanha tieto)?\)$/, (m, a, d, old) => `${trEN(a)} (${d}${old ? ", old info" : ""})`],
