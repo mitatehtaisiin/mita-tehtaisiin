@@ -305,7 +305,7 @@
     #mlmap .pin::before { content: ""; position: absolute; inset: calc((2.5rem - var(--touch)) / 2 - 3px); border-radius: 50%; }
     #mlmap .pin:active { scale: .9; }
     #mlmap .pin.is-sel { scale: 1.3; }
-    #mlmap .pin-label { z-index: 5; }
+    #mlmap .pin-label { z-index: 5; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); scale: calc(1 / 1.3); transform-origin: 50% 100%; color: var(--ink); }
     #mlmap .me { margin: 0; }
     #mlmap .maplibregl-marker { position: absolute; top: 0; left: 0; }
     /* Valitun nastan nimilappu: kankaan sisällä, kääntyy reunoilla alle tai sivulle. */
@@ -427,6 +427,11 @@
 
     .detail { top: 1.2rem; max-height: none; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
     .detail-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+    .detail-top { display: none; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .75rem; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .detail-top .back-btn { min-height: var(--touch); padding: 0 .9rem; border-radius: 999px; font-size: .95rem; font-weight: 800; }
+    .detail-top .back-btn:hover, .detail-top .close-x:hover { background: var(--soft); }
+    #detail-title:focus { outline: none; }
+    #detail-title:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: .3rem; }
     .detail .art { height: 250px; border-radius: 1.9rem 1.9rem 0 0; touch-action: none; }
     .detail .art-main { font-size: 118px; right: 30px; bottom: 22px; }
     .detail .art-d1 { font-size: 54px; right: 160px; bottom: 20px; }
@@ -606,6 +611,17 @@
       .detail { top: 50%; height: min(52rem, calc(100% - 3rem)); max-height: none; padding: 0; }
       .detail .art { border-radius: 1.5rem 1.5rem 0 0; }
       .detail .grabber { display: none; }
+      /* Kohdetiedot vasemmassa sarakkeessa listan päällä: ei taustaa, kartta jää käytettäväksi. Lista pysyy alla DOMissa. */
+      .overlay.col { left: 6rem; right: auto; width: 440px; }
+      .overlay.col .scrim { display: none; }
+      .overlay.col .detail {
+        inset: 0; width: 100%; height: 100%; max-height: none; transform: none; border-radius: 0; animation: none;
+        box-shadow: 1px 0 0 var(--line), 12px 0 32px rgba(23, 21, 31, .06);
+      }
+      .overlay.col .detail.leaving { transform: none !important; opacity: 1; }
+      .overlay.col .detail .art { border-radius: 0; }
+      .overlay.col .detail-top { display: flex; }
+      .overlay.col .detail .art-close { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2672,9 +2688,9 @@
     const fitKeyNow = () => `${S.city}|${S.origin}|${S.radius}`;
 
     function renderMap(list) {
-      mapList = list;
-      if (ML.state === "ready") syncMap(list);
-      else if (ML.state === "failed") { renderSvgMap(list); layoutSvgMap(); }
+      mapList = list.filter(item => Number.isFinite(item.lat) && Number.isFinite(item.lon)); // ilman koordinaatteja ei nastaa
+      if (ML.state === "ready") syncMap(mapList);
+      else if (ML.state === "failed") { renderSvgMap(mapList); layoutSvgMap(); }
     }
     // Kutsutaan aina, kun kartta tulee näkyviin tai sen koko voi muuttua (näkymän vaihto, ikkunan koko, leveä/kapea).
     function mapShown() {
@@ -2739,6 +2755,7 @@
         addRadiusLayers();
         // Kun käyttäjä alkaa siirtää karttaa, puolikorkea paneeli laskeutuu pieneksi.
         map.on("dragstart", () => { if (!isWide() && S.tab === "map" && sheetState === "half") applySheet("peek"); });
+        map.on("click", event => { if (colMode() && !event.originalEvent.target.closest(".pin, .maplibregl-ctrl")) dismiss(); });
         updateMapPadding();
         syncMap(mapList);
         mapShown();
@@ -2846,15 +2863,15 @@
     function placePinLabel() {
       if (ML.state === "failed") { placeSvgPinLabel(); return; }
       if (ML.state !== "ready") return;
+      // Nimilappu piirretään valitun nastan sisään: lappu ja valintakehys ovat aina samassa elementissä (lähde: S.selected).
+      $$("#mlmap .pin-label").forEach(label => label.remove());
       const item = S.selected && mapList.find(entry => entry.id === S.selected);
-      if (!item) { ML.label?.remove(); return; }
-      if (!ML.label) {
-        const el = document.createElement("span");
-        el.className = "pin-label"; el.setAttribute("aria-hidden", "true");
-        ML.label = new ML.lib.Marker({ element: el, anchor: "bottom", offset: [0, -32] });
-      }
-      ML.label.getElement().innerHTML = `<span data-notr>${item.name}</span><small>${travel(item.dist)}</small>`;
-      ML.label.setLngLat([item.lon, item.lat]).addTo(ML.map);
+      const pin = item && ML.pins.get(item.id)?.getElement();
+      if (!pin) return;
+      const el = document.createElement("span");
+      el.className = "pin-label"; el.setAttribute("aria-hidden", "true");
+      el.innerHTML = `<span data-notr>${item.name}</span><small>${travel(item.dist)}</small>`;
+      pin.appendChild(el);
     }
 
     /* SVG-varakartta (ei WebGL:ää tai karttapohja ei latautunut): kaupungin piirretty kartta 390 × 780 -kankaalla. */
@@ -2990,9 +3007,9 @@
     /* ---------- Kerrokset (sheetit, sivut) ja takaisin-käytös ---------- */
     const layers = [];
     let lastFocus = null;
-    function pushLayer(name) {
+    function pushLayer(name, url) {
       layers.push(name);
-      history.pushState({ d: layers.length }, "");
+      history.pushState({ d: layers.length }, "", url);
       renderPill();
     }
     function dismiss() {
@@ -3013,7 +3030,7 @@
       $("#views").inert = on;
       $("#tabbar").inert = on;
     }
-    function showModal(name) {
+    function showModal(name, url) {
       lastFocus = document.activeElement;
       const overlay = $("#overlay");
       overlay.classList.remove("leaving");
@@ -3025,7 +3042,7 @@
         modal.style.transition = "";
       });
       setInert(true);
-      pushLayer(name);
+      pushLayer(name, url);
       const modal = $(`[data-modal="${name}"]`);
       (modal.querySelector("[data-first]") || modal.querySelector("button"))?.focus();
     }
@@ -3042,6 +3059,7 @@
         overlay.classList.remove("leaving");
         delete overlay.dataset.open;
         setInert(false);
+        if (name === "detail") { overlay.classList.remove("col"); LEFT_VIEWS.forEach(view => { $(`#view-${view}`).inert = false; }); }
         if (lastFocus && lastFocus.isConnected) lastFocus.focus();
       }, reduceMotion() ? 0 : 240);
     }
@@ -3086,14 +3104,15 @@
       ].join("");
       const price = priceBadge(item).replace('class="price', 'style="left:.9rem;top:3rem" class="price');
       $('[data-modal="detail"]').innerHTML = `
+        <div class="detail-top"><button class="back-btn" type="button" data-action="dismiss"><span aria-hidden="true">← </span>Takaisin</button><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje kohteen tiedot">${IC.close}</button></div>
         <div class="detail-scroll">
           <div style="position:relative" data-dismiss>
             ${art(item, price)}
             <span class="grabber" aria-hidden="true"></span>
-            <button class="close-x" type="button" data-action="dismiss" aria-label="Sulje kohteen tiedot" data-first>${IC.close}</button>
+            <button class="close-x art-close" type="button" data-action="dismiss" aria-label="Sulje kohteen tiedot" data-first>${IC.close}</button>
           </div>
           <div class="detail-body">
-            <h2 id="detail-title" data-notr>${item.name}</h2>
+            <h2 id="detail-title" tabindex="-1" data-notr>${item.name}</h2>
             <p class="meta" data-notr>${item.area}</p>
             ${st ? `<span class="status ${st.tone}" data-st="${item.id}">${statusInner(st)}</span>` : ""}
             ${item.hours ? `<p class="ev-range" data-notr>🕒 ${item.hours}</p>` : ""}
@@ -3129,7 +3148,30 @@
       $('[data-modal="detail"]').removeAttribute("aria-label");
       S.detailId = id;
       if (item.cat === "beach" && Date.now() - WATER.at > 3e5) loadWater();
-      showModal("detail");
+      // Jo auki oleva kohdekortti vaihtaa vain sisältönsä (ei uutta historiamerkintää eikä listan välähdystä).
+      if (layers[layers.length - 1] === "detail") {
+        if (document.activeElement && document.activeElement.closest(".pin, .card")) lastFocus = document.activeElement;
+        history.replaceState({ d: layers.length }, "", itemHash(id));
+      } else showModal("detail", itemHash(id));
+      applyDetailMode();
+      if (isWide()) { select(id); $("#detail-title").focus(); }
+    }
+    // Avattu kohde osoitteessa (#kohde=<id>): suora linkki ja jakaminen.
+    const itemHash = id => `#kohde=${encodeURIComponent(id)}`;
+    const itemUrl = id => `${location.href.split("#")[0]}${itemHash(id)}`;
+    // Leveässä näkymässä kohdetiedot ovat vasemmassa sarakkeessa (kartta käytettävissä), kapeassa koko ruudun ikkunana.
+    const LEFT_VIEWS = ["find", "saved", "profile"];
+    const colMode = () => isWide() && layers.includes("detail");
+    function applyDetailMode() {
+      const open = layers.includes("detail"), col = open && isWide();
+      const modal = $('[data-modal="detail"]');
+      $("#overlay").classList.toggle("col", col);
+      modal.setAttribute("role", col ? "region" : "dialog");
+      if (col) modal.removeAttribute("aria-modal"); else modal.setAttribute("aria-modal", "true");
+      if (!open) return;
+      $("#views").inert = !col;
+      $("#tabbar").inert = true;
+      LEFT_VIEWS.forEach(name => { $(`#view-${name}`).inert = col; });
     }
     function openRoute(id) {
       const item = withDist(ITEMS).find(entry => entry.id === id);
@@ -3555,22 +3597,22 @@
           if (ML.state === "ready" && mapVisible()) ML.map.easeTo({ center: [origin().lon, origin().lat], duration: mapAnim(450) });
           break;
         case "open-item": openItem(id); break;
-        // Nastan napautus valitsee kohteen, vie listan kortin näkyviin ja avaa kohdekortin.
+        // Leveässä näkymässä nasta avaa kohdetiedot vasempaan sarakkeeseen (lista ei vierity alla).
+        // Kapeassa nasta valitsee kohteen ja näyttää sen kortin alapaneelissa.
         case "pin":
+          if (isWide()) { if (S.tab !== "find" && !layers.includes("detail")) go("find"); openItem(id); break; }
           select(id);
-          if (isWide()) {
-            const reveal = () => $(`#find-list [data-card="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
-            if (S.tab === "find") reveal(); else { go("find"); requestAnimationFrame(reveal); }
-          } else if (sheetState === "peek") scrollCarouselTo(id);
+          if (sheetState === "peek") scrollCarouselTo(id);
           else $(`#sheet-list [data-card="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
-          openItem(id);
           break;
         case "toggle-save": setSaved(id); break;
         case "route": openRoute(id); break;
         case "tickets": openTickets(id); break;
         case "share": {
           const item = ITEMS.find(entry => entry.id === id);
-          if (navigator.share) navigator.share({ title: item.name, text: `${item.name} – ${item.area}` }).catch(() => {});
+          const url = itemUrl(id);
+          if (navigator.share) navigator.share({ title: item.name, text: `${item.name} – ${item.area}`, url }).catch(() => {});
+          else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast("Linkki kopioitu"), () => toast("Jakovalikko avautuisi tässä (demo)."));
           else toast("Jakovalikko avautuisi tässä (demo).");
           break;
         }
@@ -3613,7 +3655,7 @@
 
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && layers.length) { dismiss(); return; }
-      if (event.key === "Tab" && layers.some(name => name !== "sub")) {
+      if (event.key === "Tab" && layers.some(name => name !== "sub") && !(colMode() && layers[layers.length - 1] === "detail")) {
         const modal = $("[data-modal]:not([hidden])");
         const items = modal ? $$("button, a[href], textarea, input", modal).filter(el => !el.closest("[hidden]") && el.offsetParent !== null) : [];
         if (items.length) {
@@ -3635,6 +3677,7 @@
     window.addEventListener("resize", () => { if (mapVisible()) { if (S.tab === "map") applySheet(sheetState, false); mapShown(); } });
     WIDE.addEventListener("change", () => {
       go(S.tab);
+      applyDetailMode();
       $("#tabbar").setAttribute("aria-orientation", isWide() ? "vertical" : "horizontal");
       requestAnimationFrame(() => { mapShown(); renderPill(false); });
     });
@@ -3667,7 +3710,7 @@
       "(Helsinki ja Espoo, CC BY 4.0). Sääennuste:": "(Helsinki and Espoo, CC BY 4.0). Weather forecast:",
       "(CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.": "(CC BY 4.0). Saved items stay in this browser only.",
       "Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.": "These sites served as inspiration and reference for this prototype. Events are fetched directly from the Helsinki and Espoo event APIs. Opening hours and prices may change, so always check the source.",
-      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Aina auki": "Always open", "Remontissa, avautuu kesällä 2027": "Under renovation, reopens in summer 2027", "Kiinni kauden ulkopuolella": "Closed out of season", "Tarkista aukiolo": "Check opening hours", "🕒 Tarkista aukiolo ↗": "🕒 Check opening hours ↗", "Lämminvesiallas 27 °C": "Warm-water pool 27 °C", "Merivesiallas": "Seawater pool", "Saunat": "Saunas", "🛟 Rantapelastajat kesällä klo 10–18": "🛟 Lifeguards in summer 10–18", "🚿 Pukusuoja ja ulkosuihku": "🚿 Changing shelter and outdoor shower", "Avoinna ti ja ke klo 12–19": "Open Tue and Wed 12–19", "Avoinna ti–to klo 12–19": "Open Tue–Thu 12–19", "Kahlaten matalan veden aikaan": "Wade across at low water", "🐍 Jättiläiskäärmeitä ja varaaneja": "🐍 Giant snakes and monitor lizards", "Kausi alkaa toukokuussa": "Season starts in May", "Kausi alkaa kesäkuussa": "Season starts in June", "Auki la–su klo 11–19": "Open Sat–Sun 11–19", "Lumikengät vuokrattavissa lumisella kelillä": "Snowshoe rental when there is snow", "Sisävesipuisto": "Indoor water park", "Ulkovesipuisto kesällä": "Outdoor water park in summer", "🛶 Kanootteja ja soutuveneitä vuokralle": "🛶 Canoes and rowing boats for rent", "☕ Cafe Harbö": "☕ Cafe Harbö", "🛶 Kanootteja ja soutuveneitä Haukkalammella": "🛶 Canoes and rowing boats on Haukkalampi", "🥾 Lumikengät omatoimivuokrauksena talvella": "🥾 Self-service snowshoe rental in winter", "Opetusallas": "Teaching pool", "Opetusallas 30 °C": "Teaching pool 30 °C", "Opetusallas 29 °C": "Teaching pool 29 °C", "Opetusallas 0,9 m": "Teaching pool 0.9 m", "Lasten- ja opetusallas 31 °C": "Kids' and teaching pool 31 °C", "Lasten- ja opetusallas 30 °C": "Kids' and teaching pool 30 °C", "Lasten- ja opetusallas 28 °C": "Kids' and teaching pool 28 °C", "Lastenallas 31 °C": "Kids' pool 31 °C", "Lasten- ja kahluuallas 30 °C": "Kids' and paddling pool 30 °C", "Lämmin iso allas 30 °C": "Warm main pool 30 °C", "Kahluuallas": "Paddling pool", "Kahluuallas ulkona": "Outdoor paddling pool", "Lasten kahluuallas": "Kids' paddling pool", "Vesihieronta-allas": "Hydromassage pool", "Terapia-allas": "Therapy pool", "Terapia-allas 31 °C": "Therapy pool 31 °C", "Monitoimiallas": "Multi-purpose pool", "Poreallas": "Hot tub", "Hyppyallas": "Diving pool", "Hyppytorni": "Diving tower", "10 metrin hyppytorni": "10 m diving tower", "50 metrin allas": "50 m pool", "Vain iso allas": "Main pool only", "Iso allas 2 m syvä": "Main pool 2 m deep", "Liukumäki ja lastenaltaat auki 25.1.2027 alkaen": "Slide and kids' pools open from 25 Jan 2027", "Vesiliukumäki": "Water slide", "Kalliouimala": "Pool inside the bedrock", "Ulkoaltaat": "Outdoor pools", "Vesipuisto": "Water park", "Liukumäkiä": "Water slides", "Lasten seikkailuallas": "Kids' adventure pool", "Erillinen aikuisten kylpylä": "Separate adults' spa", "Lämmitetty vesi": "Heated water", "Virkistysuimala": "Leisure pool", "Lastenallas 32 °C": "Kids' pool 32 °C", "Lasten allasmaailma": "Kids' pool world", "Perusaltaat – lastenaltaasta ei tietoa": "Basic pools – no info on a kids' pool", "Lähennä": "Zoom in", "Loitonna": "Zoom out", "Näytä tai piilota lähdemerkintä": "Toggle attribution", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
+      "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Aina auki": "Always open", "Linkki kopioitu": "Link copied", "Remontissa, avautuu kesällä 2027": "Under renovation, reopens in summer 2027", "Kiinni kauden ulkopuolella": "Closed out of season", "Tarkista aukiolo": "Check opening hours", "🕒 Tarkista aukiolo ↗": "🕒 Check opening hours ↗", "Lämminvesiallas 27 °C": "Warm-water pool 27 °C", "Merivesiallas": "Seawater pool", "Saunat": "Saunas", "🛟 Rantapelastajat kesällä klo 10–18": "🛟 Lifeguards in summer 10–18", "🚿 Pukusuoja ja ulkosuihku": "🚿 Changing shelter and outdoor shower", "Avoinna ti ja ke klo 12–19": "Open Tue and Wed 12–19", "Avoinna ti–to klo 12–19": "Open Tue–Thu 12–19", "Kahlaten matalan veden aikaan": "Wade across at low water", "🐍 Jättiläiskäärmeitä ja varaaneja": "🐍 Giant snakes and monitor lizards", "Kausi alkaa toukokuussa": "Season starts in May", "Kausi alkaa kesäkuussa": "Season starts in June", "Auki la–su klo 11–19": "Open Sat–Sun 11–19", "Lumikengät vuokrattavissa lumisella kelillä": "Snowshoe rental when there is snow", "Sisävesipuisto": "Indoor water park", "Ulkovesipuisto kesällä": "Outdoor water park in summer", "🛶 Kanootteja ja soutuveneitä vuokralle": "🛶 Canoes and rowing boats for rent", "☕ Cafe Harbö": "☕ Cafe Harbö", "🛶 Kanootteja ja soutuveneitä Haukkalammella": "🛶 Canoes and rowing boats on Haukkalampi", "🥾 Lumikengät omatoimivuokrauksena talvella": "🥾 Self-service snowshoe rental in winter", "Opetusallas": "Teaching pool", "Opetusallas 30 °C": "Teaching pool 30 °C", "Opetusallas 29 °C": "Teaching pool 29 °C", "Opetusallas 0,9 m": "Teaching pool 0.9 m", "Lasten- ja opetusallas 31 °C": "Kids' and teaching pool 31 °C", "Lasten- ja opetusallas 30 °C": "Kids' and teaching pool 30 °C", "Lasten- ja opetusallas 28 °C": "Kids' and teaching pool 28 °C", "Lastenallas 31 °C": "Kids' pool 31 °C", "Lasten- ja kahluuallas 30 °C": "Kids' and paddling pool 30 °C", "Lämmin iso allas 30 °C": "Warm main pool 30 °C", "Kahluuallas": "Paddling pool", "Kahluuallas ulkona": "Outdoor paddling pool", "Lasten kahluuallas": "Kids' paddling pool", "Vesihieronta-allas": "Hydromassage pool", "Terapia-allas": "Therapy pool", "Terapia-allas 31 °C": "Therapy pool 31 °C", "Monitoimiallas": "Multi-purpose pool", "Poreallas": "Hot tub", "Hyppyallas": "Diving pool", "Hyppytorni": "Diving tower", "10 metrin hyppytorni": "10 m diving tower", "50 metrin allas": "50 m pool", "Vain iso allas": "Main pool only", "Iso allas 2 m syvä": "Main pool 2 m deep", "Liukumäki ja lastenaltaat auki 25.1.2027 alkaen": "Slide and kids' pools open from 25 Jan 2027", "Vesiliukumäki": "Water slide", "Kalliouimala": "Pool inside the bedrock", "Ulkoaltaat": "Outdoor pools", "Vesipuisto": "Water park", "Liukumäkiä": "Water slides", "Lasten seikkailuallas": "Kids' adventure pool", "Erillinen aikuisten kylpylä": "Separate adults' spa", "Lämmitetty vesi": "Heated water", "Virkistysuimala": "Leisure pool", "Lastenallas 32 °C": "Kids' pool 32 °C", "Lasten allasmaailma": "Kids' pool world", "Perusaltaat – lastenaltaasta ei tietoa": "Basic pools – no info on a kids' pool", "Lähennä": "Zoom in", "Loitonna": "Zoom out", "Näytä tai piilota lähdemerkintä": "Toggle attribution", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
       "✨ Sopii nyt": "✨ Best now", "✨ Sopivimmat": "✨ Best match", "🚶 Lähimmät": "🚶 Nearest", "⏱ Alkaa pian": "⏱ Starting soon",
@@ -3919,11 +3962,21 @@
       return `<details open><summary>${lx(`Vuokraa välineet ${city().in}`, `Rent equipment in ${city().label}`)}</summary><ul>${list.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name} ↗</a> – ${lx(...r.what)}</li>`).join("")}</ul></details>`;
     }
 
-    history.replaceState({ d: 0 }, "");
+    $("#canvas").addEventListener("click", event => { if (colMode() && !event.target.closest(".pin")) dismiss(); });
+    // Suora linkki #kohde=<id>: osoiteosa poistetaan aina alkutilasta; löytynyt kohde avataan omaksi historiamerkinnäkseen.
+    const startId = (/^#kohde=(.+)$/.exec(location.hash) || [])[1];
+    history.replaceState({ d: 0 }, "", location.href.split("#")[0]);
     refresh();
     renderPill(false);
     if (isWide()) { $("#tabbar").setAttribute("aria-orientation", "vertical"); go("find"); }
     if (isEN()) { document.documentElement.lang = "en"; applyLang(); }
+    if (startId) {
+      const id = decodeURIComponent(startId), item = ITEMS.find(entry => entry.id === id);
+      if (item) {
+        if (item.city !== S.city) { S.city = item.city; S.origin = Object.keys(CITIES[item.city].origins)[0]; S.cat = "all"; refresh(); }
+        openDetail(id);
+      }
+    }
     loadWater();
     loadSports();
     loadEvents();
