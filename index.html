@@ -730,7 +730,7 @@
             <button class="row" type="button" data-action="open-sub" data-v="sources"><span class="ri" aria-hidden="true">🔗</span><span class="rt">Lähteet</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="feedback"><span class="ri" aria-hidden="true">💬</span><span class="rt">Anna palautetta</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </section>
-          <p class="fine">Tämä on prototyyppi: lähtöpaikat ja etäisyydet ovat esimerkkejä. Tapahtumat: <a href="https://api.hel.fi/linkedevents/v1/" target="_blank" rel="noopener noreferrer">Linked Events</a> (Helsinki ja Espoo, CC BY 4.0). Sääennuste: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.</p>
+          <p class="fine">Tämä on prototyyppi: lähtöpaikat ja etäisyydet ovat esimerkkejä. Tapahtumat: <a href="https://api.hel.fi/linkedevents/v1/" target="_blank" rel="noopener noreferrer">Linked Events</a> (Helsinki ja Espoo, CC BY 4.0) ja <a href="https://tapahtumat.vantaa.fi/" target="_blank" rel="noopener noreferrer" aria-label="Vantaan tapahtumakalenteri (avautuu uuteen välilehteen)">Vantaan tapahtumakalenteri</a> (tilannekuva 6.12.2026). Sääennuste: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.</p>
         </div>
         <div class="subpage" id="subpage" hidden aria-label="Alasivu">
           <header class="subhead">
@@ -2042,6 +2042,61 @@
     const EVENT_PLACES = [
       { api: EVENT_APIS[0], location: "tprek:8740", publisher: "ahjo:u48040010,ahjo:u480400" } // Malmitalo
     ];
+    // Vantaan tapahtumakalenteri (tapahtumat.vantaa.fi), tilannekuva 6.12.2026: lapsille ja perheille merkityt tapahtumat,
+    // joilla on ajankohta. Kalenterilla ei ole avointa rajapintaa, joten lista ei päivity itsestään. Jatkuva toiminta (perhekahvilat,
+    // kerhot) ja vanhemmille suunnatut infotilaisuudet jätettiin pois. Toistuvista näytetään ensimmäinen kerta.
+    // [kalenterin id, nimi, alkaa, päättyy klo, paikka, lat, lon, hinta (€, "0" = maksuton), ajankohtia, viimeinen päivä]
+    const VANTAA_SNAPSHOT = "6.12.2026";
+    const VANTAA_EVENTS = [
+      ["69a55d68131ef22a8a4c07cb", "Kulttuurikoto – luovan toiminnan perhekahvila", "2026-12-07T10:00", "13:00", "Lastenkulttuurikeskus Pessi", 60.29050, 25.04446, "0", 2, "2026-12-14"],
+      ["6ab44cbade8da67695ca3c89", "Värikylpy / Tikkurila klo 9.30, Kulttuurilapset", "2026-12-08T09:30", "10:15", "Lastenkulttuurikeskus Pessi", 60.29047, 25.04446, "0", 1, "2026-12-08"],
+      ["6b02b270200dfc4d42e0e898", "Håkansbölen tonttuaitta", "2026-12-08T09:30", "12:00", "Håkansbölen kartano", 60.27479, 25.11419, "0", 8, "2026-12-16"],
+      ["6ab44cb6de8da67695ca3bb2", "Värikylpy / Tikkurila klo 10.45, Kulttuurilapset", "2026-12-08T10:45", "11:30", "Lastenkulttuurikeskus Pessi", 60.29047, 25.04446, "0", 1, "2026-12-08"],
+      ["6ab44cb8de8da67695ca3c0e", "Värikylpy / Tikkurila klo 12.00, Kulttuurilapset", "2026-12-08T12:00", "12:45", "Lastenkulttuurikeskus Pessi", 60.29047, 25.04446, "0", 1, "2026-12-08"],
+      ["6ab44c55de8da67695ca16ea", "Vauvateatteriesitys Pumpuli / Myyrmäki klo 9.30, Kulttuurilapset", "2026-12-09T09:30", "10:00", "Lastenkulttuurikeskus Toteemi", 60.26777, 24.85235, "0", 1, "2026-12-09"],
+      ["6accc106f2e7ba04a3ae6a84", "Tulkaa meidän kanssa leikkimään!", "2026-12-09T10:00", "11:00", "Huvimaania ry / Peremaja, Luhtimäki 2", 60.26851, 24.81901, "0", 2, "2026-12-16"],
+      ["6ab44c57de8da67695ca1aa3", "Vauvateatteriesitys Pumpuli / Myyrmäki klo 11.00, Kulttuurilapset", "2026-12-09T11:00", "11:30", "Lastenkulttuurikeskus Toteemi", 60.26777, 24.85235, "0", 1, "2026-12-09"],
+      ["6aedc18ef006964a633ff31b", "Jamkidsin joulu - kiertue Vantaalla", "2026-12-09T18:00", "18:40", "Laajaniityntie 3", 60.27778, 24.85127, "0", 2, "2026-12-15"],
+      ["6ab44c59de8da67695ca1d39", "Vauvateatteriesitys Pumpuli / Tikkurila klo 10.00, Kulttuurilapset", "2026-12-10T10:00", "10:30", "Lastenkulttuurikeskus Pessi", 60.29047, 25.04446, "0", 1, "2026-12-10"],
+      ["6ab44c5bde8da67695ca1dbc", "Vauvateatteriesitys Pumpuli / Tikkurila klo 11.30, Kulttuurilapset", "2026-12-10T11:30", "12:00", "Lastenkulttuurikeskus Pessi", 60.29047, 25.04446, "0", 1, "2026-12-10"],
+      ["6ab44c5dde8da67695ca1e36", "Vauvateatteriesitys Pumpuli / Tikkurila klo 13.00, Kulttuurilapset", "2026-12-10T13:00", "13:30", "Lastenkulttuurikeskus Pessi", 60.29047, 25.04446, "0", 1, "2026-12-10"],
+      ["6ab44c53de8da67695ca13c2", "Tööt tööt! – Menevät runoleikit / Kivistö klo 17.30, Kulttuurilapset", "2026-12-10T17:30", "18:00", "Mosaiikin kirjasto", 60.31295, 24.84609, "0", 1, "2026-12-10"],
+      ["6ab44c4ade8da67695ca0e25", "Tööt tööt! – Menevät runoleikit / Jumbo klo 17.30, Kulttuurilapset", "2026-12-11T17:30", "18:00", "Jumbon kirjasto", 60.29015, 24.97103, "0", 1, "2026-12-11"],
+      ["6a856f265269594af2b29911", "Mosaiikin Joulu esittää: MATKALAUKKUSATUJA: Joulutarinoita", "2026-12-12T10:00", "10:30", "Kaupunkikulttuurikeskus Mosaiikki", 60.31291, 24.84617, "0", 1, "2026-12-12"],
+      ["6b03e32d200dfc4d42e34744", "MLL Tikkurilan perhekahvila la 12.12.", "2026-12-12T10:00", "12:00", "Avoin kohtaamispaikka Ukko-Pekka", 60.30060, 25.03443, "0", 1, "2026-12-12"],
+      ["6aec6575e180f84a7c4a598c", "Mosaiikin Joulu - koko perheen tapahtuma!", "2026-12-12T10:00", "14:00", "Kaupunkikulttuurikeskus Mosaiikki", 60.31291, 24.84617, "0", 1, "2026-12-12"],
+      ["6a79d14be9621f271b6e321f", "Joulukuun lasten lauantait", "2026-12-12T10:00", "13:00", "Lastenkulttuurikeskus Pyykkitupa", 60.27540, 25.11336, "0", 2, "2026-12-19"],
+      ["6b0eae9f43e2174f5d46e5e1", "Ilmainen ulkojääluistelu- ja kiekkokoulu Vantaan tekojäillä!", "2026-12-12T10:00", "11:00", "Martinlaakson liikuntapuiston tekojääkenttä", 60.28336, 24.84907, "0", 6, "2026-12-19"],
+      ["6ac6328bf2e7ba04a3a00815", "Soivat joulumarkkinat", "2026-12-12T12:00", "15:00", "Kulttuurikeskus Orvokki", 60.29918, 25.03865, "0", 1, "2026-12-12"],
+      ["6a2272c4d8fdca645618ee72", "Hämärinkäinen", "2026-12-12T17:00", "18:00", "Tanssiteatteri Raatikko", 60.28878, 25.03716, "16.5", 2, "2026-12-19"],
+      ["6a61ac741725120e0dbfc6f0", "Perhesunnuntai Flamingossa", "2026-12-13T09:00", "11:00", "Flamingo, Tasetie", 60.28984, 24.96739, "0", 1, "2026-12-13"],
+      ["6ab44ccbde8da67695ca4250", "Peikkojen aikamatka klo 10.15, Kulttuurilapset", "2026-12-13T10:15", "10:45", "Vantaan kaupunginmuseo", 60.29094, 25.04316, "0", 1, "2026-12-13"],
+      ["6ab44c8ade8da67695ca2dc4", "Tanssi mun pikkuinen! klo 17.00 (2–3 -vuotiaat), Kulttuurilapset", "2026-12-14T17:00", "18:00", "Vantaan Tanssiopisto", 60.25855, 24.85168, "0", 1, "2026-12-14"],
+      ["6ab44c8cde8da67695ca2e3c", "Tanssi mun pikkuinen! klo 10.00 (1–2 -vuotiaat), Kulttuurilapset", "2026-12-15T10:00", "11:00", "Vantaan Tanssiopisto", 60.25855, 24.85168, "0", 1, "2026-12-15"],
+      ["6ab44c8ede8da67695ca2ed0", "Tanssi mun pikkuinen! klo 11.00 (0–12 kk), Kulttuurilapset", "2026-12-15T11:00", "12:00", "Vantaan Tanssiopisto", 60.25855, 24.85168, "0", 1, "2026-12-15"],
+      ["6a79cb7ae3f6d8468d930579", "Pyykkituvan avoimet ovet", "2026-12-16T12:00", "16:00", "Lastenkulttuurikeskus Pyykkitupa", 60.27540, 25.11336, "0", 3, "2026-12-18"],
+      ["6ab44c91de8da67695ca2f6f", "Pirttipuuhat: Jouluinen satuhetki klo 10.00, Kulttuurilapset", "2026-12-18T10:00", "11:00", "Kestikievari Övre Nybacka", 60.28760, 24.87450, "0", 1, "2026-12-18"],
+      ["6ab44c97de8da67695ca3195", "Salainen saari -sirkusesitys klo 16.00, Kulttuurilapset", "2026-12-18T16:00", "16:30", "Lumosali", 60.35167, 25.07661, "0", 1, "2026-12-18"],
+      ["6afed44af1dfda04b7736584", "Valon laulajaiset Kuusijärvellä", "2026-12-18T17:00", "19:00", "Kuusijärvi", 60.31370, 25.11329, "0", 1, "2026-12-18"],
+      ["6aedbaebf172774729d698c9", "Joulukuun Lasten sunnuntai: Simpan pipari- ja kuusenkoristepaja", "2026-12-20T10:00", "17:00", "Suomen Ilmailumuseo", 60.30400, 24.96107, "0-14", 1, "2026-12-20"],
+      ["6afdb3cce0c9ee131de33e59", "Satuhahmojen joulu 21.12.", "2026-12-21T17:30", "19:00", "Läntinen Valkoisenlähteentie 54", 60.30046, 25.02808, "0-10", 1, "2026-12-21"],
+      ["6af705097033b73d8bdb7cc1", "Backaksen laskiaisrieha 6.2.2027", "2027-02-06T10:00", "13:00", "Ravintola Backas", 60.28622, 24.95618, "0", 1, "2027-02-06"],
+      ["6a74863fe3f6d8468d859aeb", "Rivien välissä -musikaali", "2027-03-06T13:00", "15:00", "Lumosali", 60.35207, 25.07690, "19.5-36", 4, "2027-03-07"]
+    ];
+    // Tilannekuvan rivi Linked Events -muotoon, jotta eventItem käsittelee sen kuten rajapinnan tapahtuman.
+    function vantaaEvent([id, name, start, endHm, place, lat, lon, price, count, last]) {
+      const end = `${start.slice(0, 11)}${endHm}`;
+      const eur = price.replace(/\./g, ",").replace("-", "–");
+      const [y, m, d] = last.split("-").map(Number);
+      const more = count > 1 ? ` Toistuu, ${count} kertaa ${d}.${m}. asti.` : "";
+      return {
+        id: `vantaa-${id}`, name: { fi: name }, start_time: start, end_time: end > start ? end : null,
+        location: { name: { fi: place }, address_locality: { fi: "vantaa" }, position: { coordinates: [lon, lat] } },
+        offers: [price === "0" ? { is_free: true } : { is_free: false, price: { fi: `${eur} €` } }],
+        info_url: { fi: `https://tapahtumat.vantaa.fi/fi-FI/page/${id}` },
+        short_description: { fi: `Vantaan tapahtumakalenterista, tilannekuva ${VANTAA_SNAPSHOT}.${more}` }
+      };
+    }
     const FAMILY_KW = new Set(["yso:p4354", "yso:p13050", "kulke:105", "espoo:a1"]); // lapset, lapsiperheet, Kulttuurikeskusten lastentapahtumat, Espoon lapsiperheet
     // Verkkotapahtumat, muualla kuin Espoossa pidettävät ja senioreille suunnatut pois, ellei mukana ole myös lapsiavainsanaa.
     const SKIP_KW = new Set(["espoo:p63", "espoo:p62", "espoo:a4", "yso:p2433"]); // online, muu kuin Espoo, seniorit, ikääntyneet
@@ -2152,6 +2207,12 @@
           if (seen.has(e.id) || seen.has(dup)) return;
           seen.add(e.id); seen.add(dup); items.push(item);
         }));
+        // Vantaan tilannekuva: samat aikaikkunat kuin rajapintahauissa (tänään, viikonloppu ja huominen).
+        const days = new Set([iso(day0), iso(sat), iso(sun), iso(tomorrow)]);
+        VANTAA_EVENTS.filter(row => days.has(row[2].slice(0, 10))).forEach(row => {
+          const item = eventItem(vantaaEvent(row), EVENT_APIS[0], now, todayEnd);
+          if (item) items.push(item);
+        });
         // Aiemmat rajapintatapahtumat korvataan uusilla. Aikataulutetut (esim. Ursa) eivät ole liveEvent-kohteita.
         for (let i = ITEMS.length - 1; i >= 0; i--) if (ITEMS[i].liveEvent) ITEMS.splice(i, 1);
         ITEMS.push(...items);
@@ -3302,7 +3363,7 @@
         const list = entries => `<ul class="sources">${entries.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join("")}</ul>`;
         const orgLinks = id => HOLIDAY_ORGS[id].flatMap(([, , ...links]) => links).filter((entry, i, all) => all.findIndex(other => other[1] === entry[1]) === i);
         const perCity = Object.entries(CITIES).map(([id, c]) => `<h3 style="margin-top:1.1rem">${c.label}</h3>${list(c.sources.map(key => SOURCES[key]))}<p class="fine" style="padding:0;margin-top:.6rem">Lomaohjelmat aiempina vuosina</p>${list(orgLinks(id))}`).join("");
-        return { title: "Lähteet", html: `<p>Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.</p>${perCity}<h3 style="margin-top:1.1rem">Tapahtumat</h3>${list([["Helsinki: Linked Events", "https://api.hel.fi/linkedevents/v1/"], ["Espoo: Linked Events", "https://api.espoo.fi/events/v1/"]])}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(Object.values(HOLIDAYS).flatMap(h => h.src).filter((entry, i, all) => all.findIndex(other => other[1] === entry[1]) === i))}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list([["UiRaS (Helsingin rannat)", "https://uiras.fvh.io/"]])}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list([["OpenFreeMap", "https://openfreemap.org/"], ["OpenStreetMap", "https://www.openstreetmap.org/copyright"], ["MapLibre GL JS", "https://maplibre.org/"]])}` };
+        return { title: "Lähteet", html: `<p>Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Vantaan tapahtumakalenterista on mukana tilannekuva 6.12.2026, joka ei päivity itsestään. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.</p>${perCity}<h3 style="margin-top:1.1rem">Tapahtumat</h3>${list([["Helsinki: Linked Events", "https://api.hel.fi/linkedevents/v1/"], ["Espoo: Linked Events", "https://api.espoo.fi/events/v1/"], ["Vantaa: tapahtumakalenteri (tilannekuva 6.12.2026)", "https://tapahtumat.vantaa.fi/"]])}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(Object.values(HOLIDAYS).flatMap(h => h.src).filter((entry, i, all) => all.findIndex(other => other[1] === entry[1]) === i))}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list([["UiRaS (Helsingin rannat)", "https://uiras.fvh.io/"]])}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list([["OpenFreeMap", "https://openfreemap.org/"], ["OpenStreetMap", "https://www.openstreetmap.org/copyright"], ["MapLibre GL JS", "https://maplibre.org/"]])}` };
       }
       return { title: "Anna palautetta", html: `<label for="fb" style="font-weight:800">Mitä ajattelet sovelluksesta?</label><textarea id="fb" placeholder="Kirjoita tähän…"></textarea><button class="btn primary" type="button" data-action="send-feedback">Lähetä (demo)</button>` };
     }
@@ -3707,9 +3768,9 @@
       "Tapahtumatietoja ei ole vielä saatavilla": "Event listings are not available yet", "Haetaan tapahtumia…": "Loading events…",
       "Tapahtumia ei saatu ladattua": "Couldn't load events", "Yritä uudelleen": "Try again", "Ei tapahtumia tälle ajalle": "No events for this time",
       "Tämä on prototyyppi: lähtöpaikat ja etäisyydet ovat esimerkkejä. Tapahtumat:": "This is a prototype: starting points and distances are examples. Events:",
-      "(Helsinki ja Espoo, CC BY 4.0). Sääennuste:": "(Helsinki and Espoo, CC BY 4.0). Weather forecast:",
+      "(Helsinki ja Espoo, CC BY 4.0) ja": "(Helsinki and Espoo, CC BY 4.0) and", "Vantaan tapahtumakalenteri": "Vantaa events calendar", "(tilannekuva 6.12.2026). Sääennuste:": "(snapshot from 6 Dec 2026). Weather forecast:", "Vantaa: tapahtumakalenteri (tilannekuva 6.12.2026)": "Vantaa: events calendar (snapshot from 6 Dec 2026)",
       "(CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.": "(CC BY 4.0). Saved items stay in this browser only.",
-      "Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.": "These sites served as inspiration and reference for this prototype. Events are fetched directly from the Helsinki and Espoo event APIs. Opening hours and prices may change, so always check the source.",
+      "Nämä sivustot toimivat tämän prototyypin inspiraationa ja tarkistuspaikkoina. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Vantaan tapahtumakalenterista on mukana tilannekuva 6.12.2026, joka ei päivity itsestään. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.": "These sites served as inspiration and reference for this prototype. Events are fetched directly from the Helsinki and Espoo event APIs. A snapshot of the Vantaa events calendar from 6 Dec 2026 is included; it does not update automatically. Opening hours and prices may change, so always check the source.",
       "Suodattimet": "Filters", "Suodattimet ja aika": "Filters and time", "Oma sijainti": "My location", "Aina auki": "Always open", "Linkki kopioitu": "Link copied", "Remontissa, avautuu kesällä 2027": "Under renovation, reopens in summer 2027", "Kiinni kauden ulkopuolella": "Closed out of season", "Tarkista aukiolo": "Check opening hours", "🕒 Tarkista aukiolo ↗": "🕒 Check opening hours ↗", "Lämminvesiallas 27 °C": "Warm-water pool 27 °C", "Merivesiallas": "Seawater pool", "Saunat": "Saunas", "🛟 Rantapelastajat kesällä klo 10–18": "🛟 Lifeguards in summer 10–18", "🚿 Pukusuoja ja ulkosuihku": "🚿 Changing shelter and outdoor shower", "Avoinna ti ja ke klo 12–19": "Open Tue and Wed 12–19", "Avoinna ti–to klo 12–19": "Open Tue–Thu 12–19", "Kahlaten matalan veden aikaan": "Wade across at low water", "🐍 Jättiläiskäärmeitä ja varaaneja": "🐍 Giant snakes and monitor lizards", "Kausi alkaa toukokuussa": "Season starts in May", "Kausi alkaa kesäkuussa": "Season starts in June", "Auki la–su klo 11–19": "Open Sat–Sun 11–19", "Lumikengät vuokrattavissa lumisella kelillä": "Snowshoe rental when there is snow", "Sisävesipuisto": "Indoor water park", "Ulkovesipuisto kesällä": "Outdoor water park in summer", "🛶 Kanootteja ja soutuveneitä vuokralle": "🛶 Canoes and rowing boats for rent", "☕ Cafe Harbö": "☕ Cafe Harbö", "🛶 Kanootteja ja soutuveneitä Haukkalammella": "🛶 Canoes and rowing boats on Haukkalampi", "🥾 Lumikengät omatoimivuokrauksena talvella": "🥾 Self-service snowshoe rental in winter", "Opetusallas": "Teaching pool", "Opetusallas 30 °C": "Teaching pool 30 °C", "Opetusallas 29 °C": "Teaching pool 29 °C", "Opetusallas 0,9 m": "Teaching pool 0.9 m", "Lasten- ja opetusallas 31 °C": "Kids' and teaching pool 31 °C", "Lasten- ja opetusallas 30 °C": "Kids' and teaching pool 30 °C", "Lasten- ja opetusallas 28 °C": "Kids' and teaching pool 28 °C", "Lastenallas 31 °C": "Kids' pool 31 °C", "Lasten- ja kahluuallas 30 °C": "Kids' and paddling pool 30 °C", "Lämmin iso allas 30 °C": "Warm main pool 30 °C", "Kahluuallas": "Paddling pool", "Kahluuallas ulkona": "Outdoor paddling pool", "Lasten kahluuallas": "Kids' paddling pool", "Vesihieronta-allas": "Hydromassage pool", "Terapia-allas": "Therapy pool", "Terapia-allas 31 °C": "Therapy pool 31 °C", "Monitoimiallas": "Multi-purpose pool", "Poreallas": "Hot tub", "Hyppyallas": "Diving pool", "Hyppytorni": "Diving tower", "10 metrin hyppytorni": "10 m diving tower", "50 metrin allas": "50 m pool", "Vain iso allas": "Main pool only", "Iso allas 2 m syvä": "Main pool 2 m deep", "Liukumäki ja lastenaltaat auki 25.1.2027 alkaen": "Slide and kids' pools open from 25 Jan 2027", "Vesiliukumäki": "Water slide", "Kalliouimala": "Pool inside the bedrock", "Ulkoaltaat": "Outdoor pools", "Vesipuisto": "Water park", "Liukumäkiä": "Water slides", "Lasten seikkailuallas": "Kids' adventure pool", "Erillinen aikuisten kylpylä": "Separate adults' spa", "Lämmitetty vesi": "Heated water", "Virkistysuimala": "Leisure pool", "Lastenallas 32 °C": "Kids' pool 32 °C", "Lasten allasmaailma": "Kids' pool world", "Perusaltaat – lastenaltaasta ei tietoa": "Basic pools – no info on a kids' pool", "Lähennä": "Zoom in", "Loitonna": "Zoom out", "Näytä tai piilota lähdemerkintä": "Toggle attribution", "Demo: sijainti pysyy valitussa lähtöpaikassa.": "Demo: your location stays at the selected starting point.", "👶 Lisää lapsen ikä": "👶 Add child's age", "Minkä ikäisiä lapsia on mukana?": "How old are the children coming along?", "Ohita": "Skip", "Lapsen ikä": "Child's age", "Poista kaikki": "Clear all", "Näytä ulkopaikat": "Show outdoor places", "Pikasuodattimet": "Quick filters",
       "Ilmainen": "Free", "Sisällä": "Indoors", "Ulkona": "Outdoors", "Sopii vauvalle": "Good for babies", "Rattaillakin pääsee": "Stroller-friendly", "Vessa / hoitopöytä": "Toilet / changing table",
       "Koko perheelle": "Whole family", "Vauvalle": "Babies", "Rattaille": "Strollers", "10+ v": "10+ y",
@@ -3745,6 +3806,7 @@
     };
     const trEN = s => trPhrase(s);
     const EN_RE = [
+      [/^Vantaan tapahtumakalenterista, tilannekuva (\d+)\.(\d+)\.(\d{4})\.(?: Toistuu, (\d+) kertaa (\d+)\.(\d+)\. asti\.)?$/, (m, d, mo, y, n, d2, m2) => `From the Vantaa events calendar, snapshot from ${d}.${mo}.${y}.${n ? ` Repeats ${n} times until ${d2}.${m2}.` : ""}`],
       [/^(\d+) ideaa? lähellä$/, "$1 ideas nearby"], [/^(\d+) lähellä$/, "$1 nearby"], [/^Lähin (.+)$/, "Nearest $1"], [/^Seuraava (.+)$/, "Next $1"],
       [/^Tänään klo (.+)$/, "Today at $1"], [/^Huomenna klo (.+)$/, "Tomorrow at $1"], [/^Alkaa klo (\d{1,2}\.\d{2})$/, "Starts at $1"], [/^· (\d+) min päästä$/, "· in $1 min"],
       [/^Käynnissä · päättyy klo (.+)$/, "Ongoing · ends at $1"], [/^Käynnissä · alkoi klo (.+)$/, "Ongoing · started at $1"],
