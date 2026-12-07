@@ -617,6 +617,8 @@
     .guide .g-head p { margin-top: .15rem; font-size: .9rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
     .guide .g-head p.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
     .guide .g-more { min-height: 2.25rem; padding: 0; font-size: .85rem; font-weight: 800; color: var(--accent-ink); }
+    .guide .g-link { margin-top: .7rem; }
+    .guide .g-link a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9375rem; font-weight: 800; color: var(--accent-ink); }
     .guide .g-close { flex: none; margin-left: auto; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); }
     .guide .g-close .i { width: 1rem; height: 1rem; }
     .guide .g-facts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
@@ -1034,6 +1036,7 @@
       // follow = anywhere-idea on ajankohtainen silloin, kun toinen idea on (lumi: sama kuin Pulkkamäki).
       { id: "snow", label: "Lumilinna ja lumiukko", emoji: "⛄", anywhere: true, follow: "sled", season: [12, 3], where: ["Lähipiha tai -puisto", "Nearby yard or park"], match: () => false, tip: "" },
       { id: "feeder", label: "Lintulauta ja lintujen ruokinta", emoji: "🐦", anywhere: true, season: [11, 3], top: [12], where: ["Kotipiha tai parveke", "Yard or balcony"], match: () => false, tip: "" },
+      { id: "playnear", label: "Lähin leikkipaikka", emoji: "🛝", anywhere: true, where: ["Palvelukartalla", "On the service map"], match: () => false, tip: "" },
       { id: "geo", label: "Geokätköily", emoji: "🧭", anywhere: true, where: ["Lähimetsä tai kaupunki", "Nearby forest or town"], match: () => false, tip: "" },
       { id: "sled", label: "Pulkkamäki", emoji: "🛷", match: i => i.sled, tip: "Kypärä pienimmille. Mäet ovat käytössä, kun lunta on tarpeeksi." }
     ];
@@ -1220,6 +1223,8 @@
         gear: ["Lintulauta tai ruokinta-automaatti", "Auringonkukansiemeniä, maapähkinöitä ja talia", "Lintukirja tai -sovellus"],
         tips: ["Aloita ruokinta, kun maa jäätyy tai peittyy lumeen, ja jatka ilman taukoja kevääseen asti. Kesällä lintuja ei ruokita.", "Hyviä ruokia ovat auringonkukansiemenet, maapähkinät ja tali. Älä anna kinkunrasvaa, leipää, homeista tai suolaista ruokaa.", "Valitse talipallot ilman verkkoa, ettei lintujen jalat jää kiinni.", "BirdLifen Pihabongaus on 30.–31.1.2027: tunnin ajan lasketaan pihan linnut ja ilmoitetaan ne. Yksikin lintu kannattaa ilmoittaa."],
         src: ["birdfood", "birdstart", "pihabongaus"] },
+      playnear: { desc: "Pääkaupunkiseudulla on satoja leikkipaikkoja. Katso lähin Palvelukartasta.", time: "Maksuton, ympäri vuoden", age: "1–12 v",
+        link: ["Leikkipaikat Palvelukartalla", "https://palvelukartta.hel.fi/fi/search?q=leikkipaikka"], gear: [], tips: [], src: [] },
       geo: { desc: "Geokätköilyssä etsitään puhelimen avulla piilotettuja purkkeja. Lapselle se on aarteenetsintää, ja kätköjä on lähes jokaisessa puistossa.", time: "1–2 h", age: "5–12 v",
         gear: ["Puhelin ja Geocaching-sovellus", "Kynä lokikirjan kuittaamiseen", "Pieni vaihtotavara, jos purkissa vaihdetaan", "Eväät"],
         tips: ["Rekisteröidy ensin Geocaching.com-palveluun. Ilmainen jäsenyys riittää aloittamiseen.", "Valitse aluksi helppo kätkö, jonka vaikeus ja maasto ovat 1–1,5, ja lähellä polkua.", "Kuittaa lokikirja ja laita purkki takaisin täsmälleen samaan paikkaan.", "Kätköjen etsiminen kuuluu Suomessa jokaisenoikeuksiin, mutta pihoihin ja istutuksiin ei mennä."],
@@ -1315,6 +1320,8 @@
       feeder: { desc: "Put up a bird feeder in the yard or on the balcony and watch winter birds from the window – tits, sparrows and bullfinches come very close.", time: "15 min at a time, all winter", age: "2–10 y",
         gear: ["Bird table or feeder", "Sunflower seeds, peanuts and suet", "Bird book or app"],
         tips: ["Start feeding when the ground freezes or is covered with snow, and continue without breaks until spring. Don't feed in summer.", "Good foods are sunflower seeds, peanuts and suet. Don't give ham fat, bread, or mouldy or salty food.", "Choose fat balls without a net so birds' feet don't get caught.", "BirdLife's Garden Bird Count is 30–31.1.2027: count the birds in your yard for an hour and report them – even one bird is worth reporting."] },
+      playnear: { desc: "There are hundreds of playgrounds in the Helsinki region. Find the nearest one on the service map.", time: "Free, all year round", age: "1–12 y",
+        link: ["Playgrounds on the service map", "https://palvelukartta.hel.fi/en/search?q=leikkipaikka"] },
       geo: { desc: "In geocaching you use a phone to find hidden containers. For kids it's a treasure hunt, and there are caches in almost every park.", time: "1–2 h", age: "5–12 y",
         gear: ["Phone and the Geocaching app", "Pen to sign the logbook", "Small trade item if the cache has swaps", "Snacks"],
         tips: ["First register at Geocaching.com – a free membership is enough to start.", "Start with an easy cache (difficulty and terrain 1–1.5) close to a path.", "Sign the logbook and put the container back exactly where you found it.", "Geocaching is part of everyman's rights in Finland, but stay out of yards and plantings."] }
@@ -1329,8 +1336,9 @@
         <div class="g-head"><span class="ie" aria-hidden="true">${idea.emoji}</span><div><h3>${label}</h3><p class="${S.guideMore ? "" : "clamp"}" id="g-desc">${g.desc}</p><button class="g-more" type="button" data-action="guide-more" aria-expanded="${S.guideMore}" aria-controls="g-desc" hidden>${S.guideMore ? lx("Näytä vähemmän", "Show less") : lx("Lue lisää", "Read more")}</button></div>
           <button class="g-close" type="button" data-action="set-idea" data-v="${idea.id}" aria-label="${lx("Sulje idea", "Close idea")} ${label}">${ico("x")}</button></div>
         <div class="g-facts ${S.guideMore ? "" : "clamp"}"><span>⏱ ${g.time}</span><span>👧 ${lx("Kivointa", "Best for")}: ${g.age}</span></div>
-        <details><summary>${lx("Mitä mukaan", "What to bring")}</summary>${list(g.gear)}</details>
-        <details><summary>${lx("Näin onnistutte", "Tips for success")}</summary>${list(g.tips)}<p class="g-src g-src-in">${lx("Vinkit perustuvat vanhempien kokemuksiin ja järjestöjen ohjeisiin", "Tips are based on parents' experiences and organisations' advice")}: ${g.src.map(key => `<a href="${S_[key][1]}" target="_blank" rel="noopener noreferrer">${S_[key][0]} ↗</a>`).join(" · ")}</p></details>
+        ${g.link ? `<p class="g-link"><a href="${g.link[1]}" target="_blank" rel="noopener noreferrer" aria-label="${g.link[0]} (${NEW_TAB()})">${g.link[0]} ↗</a></p>` : ""}
+        ${g.gear.length ? `<details><summary>${lx("Mitä mukaan", "What to bring")}</summary>${list(g.gear)}</details>` : ""}
+        ${g.tips.length ? `<details><summary>${lx("Näin onnistutte", "Tips for success")}</summary>${list(g.tips)}<p class="g-src g-src-in">${lx("Vinkit perustuvat vanhempien kokemuksiin ja järjestöjen ohjeisiin", "Tips are based on parents' experiences and organisations' advice")}: ${g.src.map(key => `<a href="${S_[key][1]}" target="_blank" rel="noopener noreferrer">${S_[key][0]} ↗</a>`).join(" · ")}</p></details>` : ""}
         ${g.season && g.season.months.includes(new Date().getMonth() + 1) ? `<details class="g-season"><summary>${g.season.title}</summary>${list(g.season.tips)}<p class="g-src g-src-in">${lx("Lähteet", "Sources")}: ${g.season.src.map(key => `<a href="${S_[key][1]}" target="_blank" rel="noopener noreferrer">${S_[key][0]} ↗</a>`).join(" · ")}</p></details>` : ""}
         ${idea.id === "story" && !ideaItems("story").some(i => i.liveEvent && i.tc !== "later") ? `<p class="fine">${lx("Satutunnit näkyvät, kun kirjastot ovat julkaisseet ne.", "Story times appear once libraries have published them.")}</p>` : ""}
         ${rentTypes ? rentalsHTML(rentTypes) : ""}
@@ -5756,6 +5764,7 @@
       "Luistelu": "Skating", "Hiihto": "Skiing", "Lajikokeilut": "Try a sport", "Perusuimahalli": "Basic pool",
       "Uimapaikan tyyppi": "Pool type", "Eläinkohteen tyyppi": "Animal place type", "Museon tyyppi": "Museum type", "Ulkona vai sisällä": "Outdoors or indoors", "Eläintarhat ja akvaariot": "Zoos & aquariums", "Kotieläintilat": "Farms", "Laidunlampaat": "Grazing sheep", "Lapsille tehdyt": "Made for kids", "Taide": "Art", "Historia ja tekniikka": "History & technology", "Eläintarha, akvaario ja trooppinen eläintalo. Auki ympäri vuoden, ja sisätiloissa on lämmintä myös talvella.": "Zoo, aquarium and tropical animal house. Open all year, and warm indoors in winter too.", "Kotieläintilat, 4H-kotieläinpihat, tallit ja poropuisto. Moni on maksuton, ja osa on auki vain kesällä.": "Farms, 4H animal yards, stables and a reindeer park. Many are free, and some open only in summer.", "Kaupungin laitumet, joilla lampaat ovat kesällä. Lampaita katsotaan aidan takaa, ja käynti on maksuton.": "City pastures with sheep in summer. You watch them from behind the fence, and it is free.", "Museot ja keskukset, joissa on oma lastennäyttely tai -osasto: saa koskea, kokeilla ja leikkiä.": "Museums and centres with their own children's exhibition or section: touch, try and play.", "Taidemuseot. Alaikäiset pääsevät usein ilmaiseksi, ja monessa on perhepäiviä ja työpajoja.": "Art museums. Under-18s often get in free, and many have family days and workshops.", "Historian, luonnontieteen ja tekniikan museot: koneita, kulkuneuvoja, eläinnäyttelyitä ja vanhan ajan elämää.": "History, natural history and technology museums: machines, vehicles, animal exhibits and life in the old days.", "Huvipuistot, seikkailupuistot, vesipuistot ja minigolf. Useimmat ovat auki vain kesäkaudella.": "Amusement parks, adventure parks, water parks and mini golf. Most are open only in summer.", "Trampoliini- ja seikkailupuistot sekä maailmanpyörä. Auki ympäri vuoden, sopii sadepäivään.": "Trampoline and adventure parks and a big wheel. Open all year, good for a rainy day.", "Retkikohteen tyyppi": "Outing type", "Lajin tyyppi": "Sport type",
       "Ei lunta – pulkkamäki ei ole käytössä": "No snow – the sledding hill is not in use", "Ei lunta": "No snow",
+      "Lähin leikkipaikka": "Nearest playground", "Palvelukartalla": "On the service map",
       "Ideoita tekemiseen": "Ideas", "Makkaranpaisto": "Sausage grilling", "Eväsretki": "Picnic outing", "Luontobingo": "Nature bingo", "Lintutornille": "Bird watching",
       "Eläimiä katsomaan": "See animals", "Saareen veneellä": "Boat to an island", "Tähtien katselu": "Stargazing", "Luistelemaan": "Ice skating", "Hiihtämään": "Skiing",
       "Lajikokeilu": "Try a sport", "Pulkkamäki": "Sledding", "Lentokoneita katsomaan": "Plane spotting", "Kotipäivä": "Day at home",
