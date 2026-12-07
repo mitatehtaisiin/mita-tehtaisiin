@@ -1,0 +1,56 @@
+# Tarkistaa kohdetiedot avoimista lähteistä kerran kuukaudessa (tools/update-sources.py) ja avaa eroista
+# pull requestin. Skripti ei muuta index.html:ää: PR sisältää päivitetyn data/source-check.json-tiedoston, ja sen
+# kuvauksessa on uudet tai muuttuneet erot taulukkona. Korjaukset tehdään käsin PR:n haaraan. Ei committia mainiin.
+# Käsin ajo: Actions → Tarkista kohdetiedot → Run workflow.
+name: Tarkista kohdetiedot
+
+on:
+  schedule:
+    - cron: "23 1 1 * *" # kuun 1. päivä 1.23 UTC = 4.23 Suomen kesäaikaa, 3.23 talviaikaa
+  workflow_dispatch:
+
+permissions:
+  contents: write # haaran push
+  pull-requests: write # pull requestin avaaminen
+
+concurrency:
+  group: update-sources
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tarkista lähteet
+        run: python3 tools/update-sources.py --baseline data/source-check.json --pr-md "$RUNNER_TEMP/pr.md" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Avaa pull request, jos eroja on
+        env:
+          GH_TOKEN: ${{ github.token }} # ajon oma tunniste, ei erillistä salaisuutta
+        run: |
+          if [ ! -s "$RUNNER_TEMP/pr.md" ]; then echo "Ei uusia eroja, pull requestia ei avata."; exit 0; fi
+          if ! git diff --quiet -- index.html; then echo "index.html muuttui, keskeytetään."; exit 1; fi
+          branch="kohdetiedot-$(date -u +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/source-check.json
+          git commit -m "Kohdetietojen tarkistus $(date -u +%Y-%m-%d)"
+          git push --force -u origin "$branch"
+          if gh pr view "$branch" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/pr.md"
+          else
+            gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" \
+              --title "Kohdetietojen tarkistus $(date -u +%m/%Y)" --body-file "$RUNNER_TEMP/pr.md"
+          fi

@@ -1,18 +1,23 @@
 # Päivittää data/hours.json kerran vuorokaudessa (tools/update-hours.py) ja commitoi sen, jos se muuttui.
 # Työ ei koske index.html:ään. Käsin ajo: Actions → Päivitä aukiolot → Run workflow.
+# Jos haku epäonnistuu tai tulos on vajaa, skripti päättyy virheeseen eikä kirjoita tiedostoa: vanha jää voimaan.
 name: Päivitä aukiolot
 
 on:
   schedule:
-    - cron: "15 3 * * *" # joka yö klo 3.15 UTC (5.15 tai 6.15 Suomen aikaa)
+    - cron: "17 0 * * *" # 0.17 UTC = 3.17 Suomen kesäaikaa, 2.17 talviaikaa
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: write # data/hours.json -commit ja push; muita oikeuksia ei tarvita
 
 concurrency:
   group: update-hours
   cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # = bash -eo pipefail: putken (| tee) virhe kaataa ajon
 
 jobs:
   update:
@@ -28,19 +33,21 @@ jobs:
       - name: Hae aukiolot
         run: python3 tools/update-hours.py | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Commitoi vain data/hours.json, jos aukiolot muuttuivat
+      - name: Commitoi vain data/hours.json, jos se muuttui
         run: |
-          # Hakuaika (fetched) ja jakso (range) muuttuvat joka ajossa, joten niitä ei lasketa muutokseksi.
-          strip() { python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); [d.pop(k,None) for k in ("fetched","range")]; print(json.dumps(d,sort_keys=True))' "$1"; }
-          git show HEAD:data/hours.json > /tmp/old-hours.json 2>/dev/null || echo '{}' > /tmp/old-hours.json
-          if [ "$(strip /tmp/old-hours.json)" = "$(strip data/hours.json)" ] && [ -n "$(git ls-files data/hours.json)" ]; then
-            # Tiedosto pitää silti päivittää ennen kuin se vanhenee (sovellus hylkää yli 10 päivää vanhan).
-            age=$(python3 -c 'import json,datetime as t; f=t.datetime.fromisoformat(json.load(open("/tmp/old-hours.json"))["fetched"]); print((t.datetime.now(t.timezone.utc)-f).days)' 2>/dev/null || echo 99)
-            if [ "$age" -lt 5 ]; then echo "Aukiolot eivät muuttuneet."; exit 0; fi
+          if git diff --quiet -- data/hours.json; then echo "Aukiolot eivät muuttuneet."; exit 0; fi
+          # Pelkkä hakuaika (fetched) ei ole muutos, ellei tiedosto ole jo 2 päivää vanha: sivu näyttää
+          # Lähteet-sivulla huomautuksen yli 3 päivää vanhasta tiedostosta ja hylkää yli 10 päivää vanhan.
+          strip() { python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); d.pop("fetched",None); print(json.dumps(d,sort_keys=True))' "$1"; }
+          git show HEAD:data/hours.json > "$RUNNER_TEMP/old-hours.json"
+          if [ "$(strip "$RUNNER_TEMP/old-hours.json")" = "$(strip data/hours.json)" ]; then
+            age=$(python3 -c 'import json,sys,datetime as t; f=t.datetime.fromisoformat(json.load(open(sys.argv[1]))["fetched"]); print((t.datetime.now(t.timezone.utc)-f).days)' "$RUNNER_TEMP/old-hours.json")
+            if [ "$age" -lt 2 ]; then echo "Vain hakuaika muuttui."; exit 0; fi
           fi
           if ! git diff --quiet -- index.html; then echo "index.html muuttui, keskeytetään."; exit 1; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/hours.json
           git commit -m "Aukiolot päivitetty $(date -u +%Y-%m-%d)"
+          git pull --rebase
           git push

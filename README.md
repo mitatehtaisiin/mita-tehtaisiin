@@ -67,15 +67,26 @@ Tilan päättely sovelluksessa:
 - Leikkipuistoissa ja muissa aina auki olevissa kohteissa tila on "Aina auki". Haukin aika näytetään tietonäkymässä ohjatun toiminnan aikana.
 - Jos tiedostoa ei saada ladattua tai se on yli 10 päivää vanha, sitä ei käytetä, ja kohteet näyttävät "Tarkista aukiolo".
 
-### Päivittäinen ajo (GitHub Actions)
+### Automaattiset päivitykset (GitHub Actions)
 
-Työ `.github/workflows/update-hours.yml` ajaa skriptin joka yö klo 3.15 UTC ja commitoi `data/hours.json`:n vain, jos aukiolot muuttuivat. Hakuaikaa ei lasketa muutokseksi. Tiedosto päivitetään kuitenkin viimeistään viiden päivän välein, jotta se ei vanhene (sovellus hylkää yli 10 päivää vanhan). Työ ei muokkaa `index.html`:ää; jos se muuttuisi, työ keskeytyy. Ajon raportti, myös OpenStreetMap-merkinnät, joita ei muunnettu, näkyy ajon yhteenvedossa (Summary).
+Kaksi ajoa, kumpikin ilman salaisuuksia tai API-avaimia (ne käyttävät vain ajon omaa `GITHUB_TOKEN`-tunnistetta):
 
-GitHub ajaa ajastetut työt vain oletushaarassa (`main`), joten työ alkaa toimia, kun tiedosto on yhdistetty mainiin.
+- **Päivitä aukiolot** (`.github/workflows/update-hours.yml`): joka yö 0.17 UTC (3.17 Suomen kesäaikaa, 2.17 talviaikaa). Ajaa `tools/update-hours.py`:n ja commitoi `data/hours.json`:n suoraan, jos se muuttui. Pelkkä hakuaika ei ole muutos, ellei tiedosto ole jo kaksi päivää vanha (sivu näyttää Lähteet-sivulla huomautuksen yli 3 päivää vanhasta ja hylkää yli 10 päivää vanhan). Jos haku epäonnistuu tai Haukista tulee alle puolet edellisen tiedoston kohteista, ajo päättyy virheeseen eikä tiedostoa kirjoiteta: vanha jää voimaan. Oikeudet: `contents: write`.
+- **Tarkista kohdetiedot** (`.github/workflows/update-sources.yml`): kuun 1. päivänä 1.23 UTC (4.23 kesäaikaa, 3.23 talviaikaa). Ajaa `tools/update-sources.py`:n ja vertaa tulosta edelliseen tarkistukseen (`data/source-check.json`). Jos uusia tai muuttuneita eroja on, ajo avaa pull requestin haarasta `kohdetiedot-VVVV-KK`; kuvauksessa on taulukko (kohde, kenttä, vanha arvo = index.html, uusi arvo = lähde). Skripti ei muuta `index.html`:ää: korjaukset tehdään käsin PR:n haaraan, ja yhdistäminen päivittää vertailutiedoston. Ei eroja → ei pull requestia. Oikeudet: `contents: write`, `pull-requests: write`.
 
-- **Käsin ajo:** GitHubissa Actions → Päivitä aukiolot → Run workflow. Komentorivillä: `gh workflow run update-hours.yml`.
-- **Pois kytkentä:** Actions → Päivitä aukiolot → ⋯ → Disable workflow, tai `gh workflow disable update-hours.yml` (takaisin: `gh workflow enable update-hours.yml`). Pysyvästi: poista tiedosto `.github/workflows/update-hours.yml`.
-- Työ tarvitsee kirjoitusoikeuden repositorioon (`permissions: contents: write`). Jos organisaatio rajoittaa Actionsin oikeuksia, salli se kohdasta Settings → Actions → General → Workflow permissions.
+Ajon raportti näkyy ajon yhteenvedossa (Summary). Kumpikaan ajo ei muokkaa `index.html`:ää; jos se muuttuisi, ajo keskeytyy.
+
+**Päälle laittaminen**
+
+1. Yhdistä työnkulut oletushaaraan (`main`): GitHub ajaa ajastetut työt vain siellä.
+2. Settings → Actions → General → Workflow permissions: valitse **Read and write permissions** ja ruksi **Allow GitHub Actions to create and approve pull requests** (ilman sitä kohdetietojen ajo ei voi avata pull requestia).
+3. Pages: Settings → Pages → Source: *Deploy from a branch*, haara `main`, kansio `/ (root)`. Aukiolojen commit päivittää sivuston automaattisesti.
+
+**Käsin ajo:** Actions → Päivitä aukiolot (tai Tarkista kohdetiedot) → Run workflow. Komentorivillä `gh workflow run update-hours.yml` tai `gh workflow run update-sources.yml`.
+
+**Jos GitHub on pysäyttänyt ajastuksen:** julkisessa repositoriossa ajastetut työt kytketään pois, jos repositoriossa ei ole ollut toimintaa 60 päivään (Actions-välilehdellä näkyy ilmoitus). Avaa Actions → työ → **Enable workflow** (tai `gh workflow enable update-hours.yml`) ja aja se kerran käsin. Myös Lähteet-sivun huomautus "Aukiolojen päivitys on myöhässä" kertoo, että ajo ei ole kulkenut.
+
+**Pois kytkentä:** Actions → työ → ⋯ → Disable workflow, tai `gh workflow disable update-hours.yml`. Pysyvästi: poista tiedosto.
 
 Selaimet eivät salli tiedoston lataamista, kun `index.html` avataan suoraan levyltä (`file://`). Aukiolot näkyvät, kun sivu avataan verkkopalvelimelta, esimerkiksi `python3 -m http.server` projektikansiossa ja osoite http://localhost:8000/. Ilman palvelinta sovellus toimii muuten normaalisti.
 

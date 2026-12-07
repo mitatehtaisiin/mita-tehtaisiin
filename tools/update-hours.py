@@ -226,11 +226,23 @@ def main():
         "items": dict(sorted(result.items())),
         "rejected": rejected,
     }
+    n_h = sum(1 for v in result.values() if v["src"] == "hauki")
+    # Tyhjää tai selvästi vajaata hakua ei tallenneta: vanha tiedosto jää voimaan ja ajo päättyy virheeseen.
+    # Raja: Haukista vähintään puolet edellisen tiedoston määrästä (ja ainakin yksi kohde).
+    try:
+        prev = json.load(open(args.out, encoding="utf-8"))
+        prev_h = sum(1 for v in prev.get("items", {}).values() if v.get("src") == "hauki")
+    except (OSError, ValueError):
+        prev_h = 0
+    if n_h == 0 or n_h < prev_h / 2:
+        sys.exit(f"Virhe: Haukista saatiin vain {n_h} kohdetta (edellisessä tiedostossa {prev_h}). Tiedostoa ei kirjoitettu.")
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as f:
+    tmp = args.out + ".tmp"  # kirjoitetaan ensin väliaikaiseen tiedostoon, jotta keskeytynyt ajo ei jätä rikkinäistä tiedostoa
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=False)
         f.write("\n")
-    n_h = sum(1 for v in result.values() if v["src"] == "hauki")
+    json.load(open(tmp, encoding="utf-8"))  # tarkistus: tiedosto on ehjää JSONia
+    os.replace(tmp, args.out)
     print(f"# Aukiolot {today.strftime('%d.%m.%Y')}\n")
     print(f"- Haukista: {n_h} kohdetta ({len(units)} yksiköstä)")
     print(f"- OpenStreetMapista: {len(report_osm)} kohdetta")

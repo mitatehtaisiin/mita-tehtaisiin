@@ -9,6 +9,9 @@ Käyttö:
     python3 tools/update-sources.py               # raportti (Markdown) näytölle
     python3 tools/update-sources.py --json out.json  # lisäksi koneluettava raportti
     python3 tools/update-sources.py --only p1,x2  # vain nämä kohteet
+    python3 tools/update-sources.py --baseline data/source-check.json --pr-md pr.md
+        # vertaa edelliseen tarkistukseen: uudet tai muuttuneet erot taulukkona pr.md:hen (tiedostoa ei
+        # synny, jos muutoksia ei ole) ja päivittää baseline-tiedoston. Käytössä update-sources.yml-ajossa.
 
 Lähteet: palvelukartta (api.hel.fi/servicemap/v2, CC BY 4.0) ja OpenStreetMap Nominatim
 (ODbL, käyttöehdot: enintään 1 pyyntö sekunnissa). Vain Pythonin vakiokirjasto.
@@ -126,6 +129,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--json", help="kirjoita raportti myös JSON-tiedostoon")
     ap.add_argument("--only", help="pilkulla erotetut kohde-id:t")
+    ap.add_argument("--baseline", help="edellisen tarkistuksen erot (JSON); päivitetään ajon lopuksi")
+    ap.add_argument("--pr-md", help="uudet tai muuttuneet erot Markdown-taulukkona (vain jos niitä on)")
     args = ap.parse_args()
     items = read_items()
     if args.only:
@@ -163,6 +168,49 @@ def main():
             print(f"- `{iid}`: {why}")
     if args.json:
         json.dump({"report": report, "failed": failed}, open(args.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if items and len(failed) == len(items):
+        sys.exit("Virhe: yhtäkään kohdetta ei saatu tarkistettua. Baseline-tiedostoa ei päivitetty.")
+    if args.baseline:
+        update_baseline(args.baseline, report, failed, args.pr_md)
+
+
+def update_baseline(path, report, failed, pr_md):
+    """Baseline = edellisen tarkistuksen erot avaimella "id|kenttä". Uusi tai muuttunut ero (lähteen arvo eri kuin viimeksi)
+    päätyy pull requestin taulukkoon. Epäonnistuneiden kohteiden vanhat erot säilytetään, jotta ne eivät näy ensi kerralla uusina."""
+    try:
+        old = json.load(open(path, encoding="utf-8")).get("rows", {})
+    except (OSError, ValueError):
+        old = {}
+    rows = {}
+    for entry in report:
+        for c in entry["changes"]:
+            rows[f'{entry["id"]}|{c["field"]}'] = {"id": entry["id"], "name": entry["name"], "field": c["field"], "current": c["current"], "source": c["source"]}
+    failed_ids = {iid for iid, _ in failed}
+    rows.update({k: v for k, v in old.items() if v["id"] in failed_ids and k not in rows})
+    changed = [r for k, r in rows.items() if k not in old or old[k]["source"] != r["source"] or old[k]["current"] != r["current"]]
+    gone = [r for k, r in old.items() if k not in rows]
+    cell = lambda t: str(t).replace("|", "\\|").replace("\n", " ")
+    if pr_md and (changed or gone):
+        with open(pr_md, "w", encoding="utf-8") as f:
+            f.write(f"Kuukausittainen kohdetietojen tarkistus {time.strftime('%d.%m.%Y')} (tools/update-sources.py). "
+                    "Vanha arvo = index.html, uusi arvo = lähde (palvelukartta tai OpenStreetMap). Korjaa index.html käsin tähän "
+                    "haaraan tai jätä ero huomiotta; yhdistäminen päivittää data/source-check.json-tiedoston, jota seuraava "
+                    "tarkistus vertaa.\n\n")
+            if changed:
+                f.write("| Kohde | Kenttä | Vanha arvo | Uusi arvo |\n|---|---|---|---|\n")
+                for r in sorted(changed, key=lambda r: (r["name"] or "", r["field"])):
+                    f.write(f'| {cell(r["name"] or "(nimi eri rivillä)")} (`{r["id"]}`) | {cell(r["field"])} | {cell(r["current"])} | {cell(r["source"])} |\n')
+            if gone:
+                f.write(f"\nPoistuneet erot (korjattu tai lähde muuttunut): {len(gone)}\n\n| Kohde | Kenttä |\n|---|---|\n")
+                for r in gone:
+                    f.write(f'| {cell(r["name"])} (`{r["id"]}`) | {cell(r["field"])} |\n')
+            if failed:
+                f.write(f"\nEpäonnistui {len(failed)} kohdetta: " + ", ".join(f"`{iid}`" for iid, _ in failed) + "\n")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"checked": time.strftime("%Y-%m-%d"), "rows": dict(sorted(rows.items()))}, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(f"Uusia tai muuttuneita eroja {len(changed)}, poistuneita {len(gone)}.", file=sys.stderr)
 
 
 if __name__ == "__main__":
