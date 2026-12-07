@@ -3194,6 +3194,9 @@
     // "Parhaimmillaan"-ikä nimestä. Ensin nimeen kirjoitettu ikä, sitten pienten lasten sanat (myös yhdyssanan osana).
     // Palauttaa { best, rule } tai null. Kuukaudet: alaraja alaspäin, yläraja ylöspäin vuosiksi (0–12 kk → 0–1, 4kk–2v → 0–2).
     const AGE_WORDS = [
+      // Läksyapu ja koululaisten kerhot ovat kouluikäisille (7 v alkaen).
+      [/alakoululai/, [7, 12], "alakoululaiset"],
+      [/läksy|laksy|koululai/, [7, 15], "läksyapu/koululaiset"],
       [/vauva(teatter|sirkus|muskar|uinti|uinni)/, [0, 1], "vauvateatteri/-sirkus/-muskari/-uinti"],
       [/(vauva|baby|bebis).*(taapero|toddler)|(taapero|toddler).*(vauva|baby|bebis)/, [0, 3], "vauva ja taapero"],
       [/vauva|baby|bebis/, [0, 1], "vauva"],
