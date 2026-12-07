@@ -38,6 +38,11 @@ REMINDERS = [
     ("2027-08-01", "Lasten liikennekaupunki (Laakso, `h-lk1`)",
      "Sivun mukaan \"Lasten liikennekaupunki pois käytöstä lukuvuosina 2025–2027\" (leipätekstissä \"suljettu lukuvuoden 2026-2027\"), ja toiminnan on tarkoitus jatkua Laaksossa vuoden 2028 aikana. Tarkista tilanne ja päivitä kohde.",
      "https://nuorten.hel.fi/nuorisotalot/lasten-liikennekaupunki/"),
+    ("2027-04-01", "Lasten liikennekaupunki Rastilassa (Vuosaari)",
+     "Rastilan leirintäalue, kulku Karavaanikujan päästä. Väliaikainen liikennekaupunki Laakson (`h-lk1`) tilalle; avautumisen "
+     "piti olla viimeistään syksyllä 2026. Tarkista, onko auki, osoite, aukiolot ja onko vapaa käyttö omilla pyörillä. Lisää "
+     "kohteeksi, jos auki.",
+     "https://www.hel.fi/fi/uutiset/uusi-lasten-liikennekaupunki-vuosaareen-2026"),
     ("2027-01-15", "HALO, Hosantie 2, Vantaa",
      "Nuorten katukulttuurikeskus, avautuminen marras–joulukuu 2026. Tarkista avoimet vuorot, ikärajat ja hinta. Jos skuuttaus- "
      "tai koripallovuoroja on avoinna alle 13-vuotiaille, lisää kohteeksi (sport/try).",
