@@ -558,6 +558,8 @@
     .guide .g-head .ie { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: .9rem; background: rgba(255, 255, 255, .8); font-size: 1.4rem; }
     .guide h3 { font-size: 1.0625rem; font-weight: 800; }
     .guide .g-head p { margin-top: .15rem; font-size: .9rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
+    .guide .g-head p.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+    .guide .g-more { min-height: 2.25rem; padding: 0; font-size: .85rem; font-weight: 800; color: var(--accent); }
     .guide .g-close { flex: none; margin-left: auto; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .8); }
     .guide .g-close .i { width: 1rem; height: 1rem; }
     .guide .g-facts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
@@ -1071,10 +1073,10 @@
       const rentTypes = { skate: ["skate"], ski: ["ski", "snowshoe"], sled: ["sled"] }[idea.id];
       const label = isEN() ? trEN(idea.label) : idea.label;
       return `<section class="guide" data-notr aria-label="Idea: ${label}">
-        <div class="g-head"><span class="ie" aria-hidden="true">${idea.emoji}</span><div><h3>${label}</h3><p>${g.desc}</p></div>
+        <div class="g-head"><span class="ie" aria-hidden="true">${idea.emoji}</span><div><h3>${label}</h3><p class="${S.guideMore ? "" : "clamp"}" id="g-desc">${g.desc}</p><button class="g-more" type="button" data-action="guide-more" aria-expanded="${S.guideMore}" aria-controls="g-desc" hidden>${S.guideMore ? lx("Näytä vähemmän", "Show less") : lx("Lue lisää", "Read more")}</button></div>
           <button class="g-close" type="button" data-action="set-idea" data-v="${idea.id}" aria-label="${lx("Sulje idea", "Close idea")} ${label}">${IC.close}</button></div>
         <div class="g-facts"><span>⏱ ${g.time}</span><span>👧 ${lx("Kivointa", "Best for")}: ${g.age}</span></div>
-        <details open><summary>${lx("Mitä mukaan", "What to bring")}</summary>${list(g.gear)}</details>
+        <details><summary>${lx("Mitä mukaan", "What to bring")}</summary>${list(g.gear)}</details>
         <details><summary>${lx("Näin onnistutte", "Tips for success")}</summary>${list(g.tips)}</details>
         ${rentTypes ? rentalsHTML(rentTypes) : ""}
         <p class="g-src">${lx("Vinkit perustuvat vanhempien kokemuksiin ja järjestöjen ohjeisiin", "Tips are based on parents' experiences and organisations' advice")}: ${g.src.map(key => `<a href="${S_[key][1]}" target="_blank" rel="noopener noreferrer">${S_[key][0]} ↗</a>`).join(" · ")}</p>
@@ -2216,7 +2218,7 @@
     const S = {
       tab: "find", time: "now", cat: "all", quick: new Set(), ages: new Set(), sort: "fit", city: "helsinki", origin: "tori", radius: 3000,
       query: "", saved: new Set(), selected: null, lang: "Suomi",
-      idea: null, poolKind: null, car: false, more: new Set(), onboarded: false,
+      idea: null, guideMore: false, poolKind: null, car: false, more: new Set(), onboarded: false,
       // Perhe ja budjetti: määrää koko perheen hinnan. on = käyttäjä on asettanut perheen.
       family: { adults: 2, kids: [], budget: 0, on: false },
       geo: null, fixed: null
@@ -3825,6 +3827,8 @@
       if (sportNote) parts.push(sportNote);
       if (S.cat === "sport" && regionRentals().length) parts.push(`<div data-notr>🎿 ${lx("Välineitä voi vuokrata", "Equipment rental")}: ${regionRentals().map(r => `${r.name} (${lx(...r.what).split(",")[0].toLowerCase()})`).join(", ")}</div>`);
       $("#idea-guide").innerHTML = ideaGuideHTML();
+      const gDesc = $("#g-desc"), gMore = $("#idea-guide .g-more");
+      if (gDesc && gMore) gMore.hidden = !S.guideMore && gDesc.scrollHeight <= gDesc.clientHeight + 1;
       const note = $("#context-note");
       note.hidden = !parts.length;
       note.innerHTML = parts.join("");
@@ -4792,7 +4796,9 @@
           break;
         }
         case "set-pool": S.poolKind = S.poolKind === v ? null : v; refresh(); break;
+        case "guide-more": S.guideMore = !S.guideMore; refresh(); $("#idea-guide .g-more")?.focus(); break;
         case "set-idea": {
+          S.guideMore = false; // uusi idea alkaa tiivistettynä
           if (S.idea === v) { S.idea = null; refresh(); break; }
           S.idea = v;
           if (ideaOf(v).anywhere) { refresh(); break; }
