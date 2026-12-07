@@ -2295,6 +2295,9 @@
     const isEvening = (d = new Date()) => d.getHours() >= 20 || d.getHours() < 5;
     const defaultTime = (d = new Date()) => (d.getHours() >= 20 ? "tomorrow" : d.getHours() < 5 ? "today" : "now");
     S.time = (() => { try { return sessionStorage.getItem("pp-time"); } catch (error) { return null; } })() || defaultTime();
+    // Päivä, jona käyttäjä valitsi ajan itse (myös tallennettu valinta tältä selainistunnolta). Päivän vaihtuessa
+    // aikavalinta palaa oletukseen, ellei aikaa ole valittu jo uutena päivänä.
+    let timePickedDay = S.time !== defaultTime() ? "start" : null; // "start" = valittu ennen sivun latausta; ei vastaa mitään uutta päivää
     const TABS = ["find", "map", "saved", "profile"];
     // Alapalkin välilehdet: kartta on Löydä-näkymän toinen esitystapa, ei oma välilehti.
     const NAV_TABS = ["find", "saved", "profile"];
@@ -2368,7 +2371,7 @@
     const FIT_TITLE = { now: "Sopii nyt", today: "Sopii tänään", tomorrow: "Sopii huomenna", get weekend() { return weekendOver() ? "Sopii ensi viikonloppuna" : "Sopii viikonloppuna"; } };
     const lowerFirst = text => text.charAt(0).toLocaleLowerCase("fi") + text.slice(1);
     const WHEN_WORD = { now: "Nyt", today: "Tänään", tomorrow: "Huomenna", get weekend() { return weekendOver() ? "Ensi viikonloppuna" : "Viikonloppuna"; } };
-    async function loadWeather() {
+    async function loadWeather(quiet = false) {
       const keys = Object.keys(CITIES);
       const pts = keys.map(k => CITIES[k].center || Object.values(CITIES[k].origins)[0]);
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${pts.map(p => p.lat).join(",")}&longitude=${pts.map(p => p.lon).join(",")}`
@@ -2387,7 +2390,7 @@
       } catch (error) {
         WX.status = "error";
       }
-      refresh();
+      if (!quiet) refresh();
     }
     const SORT_FN = {
       fit: (a, b) => fitCost(a) - fitCost(b) || a.dist - b.dist,
@@ -2693,7 +2696,7 @@
     const HOURS = { status: "loading", items: {}, fetched: null };
     const HOURS_MAX_AGE = 10 * 864e5;
     const HOURS_LATE = 3 * 864e5; // yli 3 päivää vanha tiedosto: päivitysajo on luultavasti pysähtynyt (Lähteet-sivun huomautus)
-    async function loadHours() {
+    async function loadHours(quiet = false) {
       try {
         const res = await fetch("data/hours.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(res.status);
@@ -2702,6 +2705,7 @@
         if (!HOURS.fetched || Date.now() - at > HOURS_MAX_AGE) HOURS.status = "stale";
         else { HOURS.items = data.items || {}; HOURS.status = "ok"; }
       } catch (error) { HOURS.status = "failed"; }
+      if (quiet) return;
       renderResults();
       renderSaved();
     }
@@ -3349,7 +3353,7 @@
       if (next) EVENTS.capped.push(url);
       return { data };
     }
-    async function loadEvents() {
+    async function loadEvents(quiet = false) {
       EVENTS.capped = [];
       const now = new Date();
       const day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -3397,6 +3401,7 @@
         EVENTS.status = "error";
         EVENTS.failed = new Set(EVENT_APIS.map(api => api.base));
       }
+      if (quiet) return;
       renderControls();
       renderResults();
       renderSaved();
@@ -3428,7 +3433,7 @@
       });
     }
     const MUNI = { helsinki: ["helsinki", "Helsinki"], vantaa: ["helsinki", "Vantaa"], espoo: ["espoo", "Espoo"], kauniainen: ["espoo", "Kauniainen"] };
-    async function loadSports() {
+    async function loadSports(quiet = false) {
       try {
         const response = await fetch(SPORT_URL);
         if (!response.ok) throw new Error(String(response.status));
@@ -3463,6 +3468,7 @@
       } catch (error) {
         SPORT.status = "error";
       }
+      if (quiet) return;
       renderControls();
       renderResults();
       renderSaved();
@@ -3530,7 +3536,7 @@
     }
 
     /* ---------- Veden lämpötila (UiRaS) ja sinilevä ---------- */
-    async function loadWater() {
+    async function loadWater(quiet = false) {
       try {
         const response = await fetch(UIRAS_URL, { cache: "no-store" });
         if (!response.ok) throw new Error(String(response.status));
@@ -3547,6 +3553,7 @@
       } catch (error) {
         if (!WATER.at) WATER.status = "error";
       }
+      if (quiet) return;
       renderResults();
       renderSaved();
       refreshWaterBlock();
@@ -5095,7 +5102,7 @@
       switch (action) {
         case "tab": if (v === S.tab) reselect(v); else go(v); break;
         case "view": if (v !== S.tab) go(v); break;
-        case "set-time": track(`aika/${v}`); S.time = v; try { sessionStorage.setItem("pp-time", v); } catch (error) { /* ei haittaa */ } refresh(); break;
+        case "set-time": track(`aika/${v}`); S.time = v; timePickedDay = isoDay(new Date()); try { sessionStorage.setItem("pp-time", v); } catch (error) { /* ei haittaa */ } refresh(); break;
         case "retry-events": EVENTS.status = "loading"; EVENTS.failed.clear(); renderResults(); loadEvents(); break;
         case "set-cat":
           track(`kategoria/${v}`);
@@ -5618,9 +5625,42 @@
     loadSports();
     loadEvents();
     loadWeather();
-    setInterval(() => { if (Date.now() - WX.at > 60 * 6e4) loadWeather(); }, 10 * 6e4);
-    setInterval(() => { if (Date.now() - EVENTS.at > 30 * 6e4) loadEvents(); }, 5 * 6e4);
-    setInterval(tickEvents, 6e4);
+    setInterval(() => { if (!document.hidden && Date.now() - WX.at > 60 * 6e4) loadWeather(); }, 10 * 6e4);
+    setInterval(() => { if (!document.hidden && Date.now() - EVENTS.at > 30 * 6e4) loadEvents(); }, 5 * 6e4);
+    setInterval(() => { if (!document.hidden) tickEvents(); }, 6e4);
+    // Sovellus tuodaan esiin (välilehti, kotinäytöltä avattu sivu taustalta, bfcache): yli 15 minuuttia vanhat tiedot haetaan
+    // uudelleen. Päivän vaihtuessa myös aukiolot ja aikavalinta. Lista ja kartta piirretään kerran, kun haut ovat valmiit.
+    const RESUME_AGE = 15 * 6e4;
+    let loadedDay = isoDay(new Date()), resuming = false;
+    async function resume() {
+      if (document.hidden || resuming) return;
+      resuming = true;
+      try {
+        const now = Date.now(), today = isoDay(new Date()), dayChanged = today !== loadedDay;
+        const jobs = [];
+        if (now - EVENTS.at > RESUME_AGE) jobs.push(loadEvents(true));
+        if (now - WX.at > RESUME_AGE) jobs.push(loadWeather(true));
+        if (now - (SPORT.at || 0) > RESUME_AGE) jobs.push(loadSports(true));
+        if (now - (WATER.at || 0) > RESUME_AGE) jobs.push(loadWater(true));
+        if (dayChanged) jobs.push(loadHours(true));
+        if (!jobs.length && !dayChanged) return;
+        await Promise.allSettled(jobs);
+        if (dayChanged) {
+          loadedDay = today;
+          if (timePickedDay !== today) {
+            S.time = defaultTime(); timePickedDay = null;
+            try { sessionStorage.removeItem("pp-time"); } catch (error) { /* ei haittaa */ }
+          }
+        }
+        // Vieritys säilyy: listat piirretään uudelleen ja vierityskohdat palautetaan.
+        const scrolls = $$(".scroll").map(el => [el, el.scrollTop]);
+        refresh();
+        refreshWaterBlock();
+        scrolls.forEach(([el, top]) => { if (el.isConnected) el.scrollTop = top; });
+      } finally { resuming = false; }
+    }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) resume(); });
+    window.addEventListener("pageshow", event => { if (event.persisted) resume(); });
   </script>
 </body>
 </html>
