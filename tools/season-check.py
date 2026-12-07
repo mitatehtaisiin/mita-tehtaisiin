@@ -5,7 +5,8 @@ Lukee index.html:n kohteet ja listaa ne, joiden
 - kausi (season: [alkukuukausi, loppukuukausi], opens: "KK-PP") alkaa tai päättyy seuraavien 10 viikon aikana,
 - sulku päättyy (closedUntil) tai alkaa (closedFrom) 10 viikon sisällä tai on jo mennyt,
 - open-teksti mainitsee kuukauden tai vuodenajan, joka alkaa 10 viikon sisällä,
-- notes-huomion until on mennyt tai menee 10 viikon sisällä.
+- notes-huomion until on mennyt tai menee 10 viikon sisällä,
+- REMINDERS-muistion päivä on mennyt tai osuu 10 viikon sisään.
 
 Jokaisen kohteen web-sivu haetaan (robots.txt:tä noudattaen, enintään yksi pyyntö sekunnissa) ja siitä etsitään
 tulevan kauden merkkejä: tuleva vuosi, päivämäärät tulevilta kausikuukausilta tai sanat kuten "avautuu" ja
@@ -31,6 +32,13 @@ WEEKS = 10
 FI_MONTHS = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
 FI_MONTH_STEMS = ["tammi", "helmi", "maalis", "huhti", "touko", "kesä", "heinä", "elo", "syys", "loka", "marras", "joulu"]
 SEASON_WORDS = {"keväällä": [3, 4, 5], "kesällä": [6, 7, 8], "syksyllä": [9, 10, 11], "talvella": [12, 1, 2]}
+# Muistiot: tarkistettava asia, joka ei näy kohteen kaudesta tai huomioista. Näkyy issuessa, kun päivä on
+# tarkistusjaksolla tai jo mennyt. Poista rivi, kun asia on tarkistettu.
+REMINDERS = [
+    ("2027-08-01", "Lasten liikennekaupunki (Laakso, `h-lk1`)",
+     "Sivun mukaan \"Lasten liikennekaupunki pois käytöstä lukuvuosina 2025–2027\" (leipätekstissä \"suljettu lukuvuoden 2026-2027\"), ja toiminnan on tarkoitus jatkua Laaksossa vuoden 2028 aikana. Tarkista tilanne ja päivitä kohde.",
+     "https://nuorten.hel.fi/nuorisotalot/lasten-liikennekaupunki/"),
+]
 MONTH_NAMES = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
 
 
@@ -313,6 +321,10 @@ def main():
         print(f"  {n}/{len(hits)} {it['name']}", file=sys.stderr)
     if not hits:
         lines.append("Ei kohteita, joiden kausi alkaa tai päättyy tarkistusjaksolla.")
+    due = [r for r in REMINDERS if datetime.date.fromisoformat(r[0]) <= limit]
+    if due:
+        lines += ["", f"## Muistiot ({len(due)})", ""]
+        lines += [f"- [ ] **{name}** ({fmt(datetime.date.fromisoformat(d))}): {text} · [sivu]({url})" for d, name, text, url in due]
     if today.month == 4 or args.holidays:
         lines += ["", "## Seuraavan lukuvuoden loma-ajat", ""] + check_holidays(f, today, not args.no_fetch)
     body = "\n".join(lines) + "\n"
