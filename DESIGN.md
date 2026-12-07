@@ -1,6 +1,6 @@
 # Design direction v2 — Mitä tehtäisiin?
 
-Lämmin, leikkisä mutta ei lapsellinen mobiilikokemus pienten lasten (0–10 v) vanhemmille, jotka selaavat usein kiireessä toinen käsi vapaana. Edellinen versio on tallessa tiedostoissa `archive/index-v1.html` ja `archive/DESIGN-v1.md`.
+Lämmin, leikkisä mutta ei lapsellinen mobiilikokemus pienten lasten (0–10 v) vanhemmille, jotka selaavat usein kiireessä toinen käsi vapaana. Edellinen versio löytyy git-historiasta.
 
 ## Rakenne
 - Yksi näkymä ilman vaiheita: lähtöpaikka ja sää, otsikko ja haku, Nyt · Tänään · Viikonloppuna, isot kategoriakortit, yksi suodatinrivi (Suodattimet-painike + aktiiviset chipit + "Lapsen ikä?" jos ikää ei ole asetettu), tulokset. Pikasuodattimet ja ikä ovat Suodattimet-sheetissä, jotta ensimmäinen tulos näkyy nopeammin; ikä muistetaan.
