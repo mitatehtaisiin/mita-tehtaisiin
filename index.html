@@ -157,9 +157,7 @@
     .age-badge { flex: none; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); font-size: .9rem; font-weight: 700; white-space: nowrap; }
     .age-badge.is-empty { box-shadow: inset 0 0 0 1.5px rgba(23, 21, 31, .22); color: var(--muted); }
     .age-badge:active { transform: scale(.96); }
-    .onboard { margin: 0 1.25rem 1rem; padding: 1.1rem 1.1rem 1.15rem; border-radius: 1.4rem; background: var(--surface); box-shadow: var(--shadow-m); }
-    .onboard h2 { font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em; }
-    .onboard .ages { margin-top: .8rem; padding: 0; flex-wrap: wrap; overflow: visible; }
+    [data-modal="onboard"] .ages { margin-top: .8rem; padding: 0; flex-wrap: wrap; overflow: visible; }
     .onboard-actions { display: flex; gap: .5rem; margin-top: .9rem; }
     .onboard-actions .btn { flex: 1; min-height: var(--touch); }
     .wx-hint { display: flex; align-items: center; gap: .5rem; margin: -.6rem 0 0; padding: 0 1.25rem; font-size: .8125rem; font-weight: 600; color: var(--muted); }
@@ -685,14 +683,6 @@
           </div>
           <div id="idea-guide"></div>
           <p class="context-note" id="context-note" hidden></p>
-          <section class="onboard" id="onboard" aria-labelledby="onboard-title" hidden>
-            <h2 id="onboard-title">Minkä ikäisiä lapsia on mukana?</h2>
-            <div data-render="ages" data-variant="profile"></div>
-            <div class="onboard-actions">
-              <button class="btn primary" type="button" data-action="onboard" data-v="done">Valmis</button>
-              <button class="btn ghost" type="button" data-action="onboard" data-v="skip">Ohita</button>
-            </div>
-          </section>
           <div class="cards" id="find-list"></div>
         </div>
       </section>
@@ -801,6 +791,15 @@
         <div class="pill-row" data-render="car"></div>
         <button class="btn ghost wide" type="button" data-action="gps" id="gps-btn" aria-pressed="false">📍 Käytä sijaintiani</button>
         <button class="btn primary wide" type="button" data-action="dismiss" style="margin-top:.6rem">Valmis</button>
+      </div>
+      <div class="modal" data-modal="onboard" id="onboard" hidden role="dialog" aria-modal="true" aria-labelledby="onboard-title">
+        <div class="grab" data-dismiss aria-hidden="true"></div>
+        <div class="modal-head"><h2 id="onboard-title">Minkä ikäisiä lapsia on mukana?</h2></div>
+        <div data-render="ages" data-variant="profile"></div>
+        <div class="onboard-actions">
+          <button class="btn primary" type="button" data-action="onboard" data-v="done" data-first>Valmis</button>
+          <button class="btn ghost" type="button" data-action="onboard" data-v="skip">Ohita</button>
+        </div>
       </div>
       <div class="modal" data-modal="sort" hidden role="dialog" aria-modal="true" aria-labelledby="sort-title">
         <div class="grab" data-dismiss aria-hidden="true"></div>
@@ -3670,7 +3669,6 @@
       $("#lang-chip").textContent = isEN() ? "FI" : "EN";
       $("#fam-value").textContent = famSummary();
       $("#hol-value").textContent = holidaySummary();
-      $("#onboard").hidden = S.onboarded;
       renderActive();
     }
 
@@ -4228,7 +4226,13 @@
       if (name === "pane") hidePane();
       else if (name === "sub") hideSub();
       else if (name) hideModal(name);
+      if (name === "onboard") markOnboarded();
       renderPill();
+    }
+    // Ensikäynnin ikäkysely on oma ikkunansa. Mikä tahansa sulkemistapa (Valmis, Ohita, taustan napautus, takaisin) kuittaa sen.
+    function markOnboarded() {
+      S.onboarded = true;
+      try { localStorage.setItem("pp-onboarded", "1"); } catch (error) { /* ei haittaa */ }
     }
     function setInert(on) {
       $("#views").inert = on;
@@ -4792,12 +4796,7 @@
           if (v === "outdoor") S.quick.delete("indoor");
           if (v === "stroller") persist();
           refresh(); break;
-        case "onboard":
-          S.onboarded = true;
-          try { localStorage.setItem("pp-onboarded", "1"); } catch (error) { /* ei haittaa */ }
-          $("#onboard").hidden = true;
-          $("#age-badge")?.focus();
-          break;
+        case "onboard": dismiss(); break; // sulkeminen merkitsee kyselyn tehdyksi (closeTop)
         case "show-outdoor": S.quick.add("outdoor"); S.quick.delete("indoor"); refresh(); break;
         case "age-all": S.ageAll = true; refresh(); break;
         case "toggle-age":
@@ -5257,6 +5256,7 @@
         openDetail(id);
       }
     }
+    if (!S.onboarded && !startId) showModal("onboard");
     loadHours();
     if (FEEDBACK_URL) { $("#feedback-row").href = FEEDBACK_URL; $("#feedback-row").hidden = false; }
     if (S.wantGeo) { S.fixed = localStorage.getItem("pp-fixed"); locate(true); }
