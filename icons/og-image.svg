@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#faf7f2"/>
+  <circle cx="1040" cy="90" r="230" fill="#ece9ff"/>
+  <circle cx="1110" cy="560" r="120" fill="#ece9ff"/>
+  <g transform="translate(800 150) scale(.66)">
+    <rect width="512" height="512" rx="112" fill="#5b4bf5"/>
+    <path d="M256 92c-70 0-126 54-126 122 0 88 104 186 118 199a12 12 0 0 0 16 0c14-13 118-111 118-199 0-68-56-122-126-122z" fill="#faf7f2"/>
+    <circle cx="256" cy="214" r="54" fill="#ece9ff"/>
+    <path d="M256 180l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#5b4bf5"/>
+  </g>
+  <g font-family="'Avenir Next Rounded','SF Pro Rounded',ui-rounded,system-ui,-apple-system,'Segoe UI',sans-serif" fill="#17151f">
+    <text x="80" y="270" font-size="84" font-weight="800" letter-spacing="-2">Mitä tehtäisiin?</text>
+    <text x="80" y="350" font-size="36" font-weight="600" fill="#6a6577">Lasten ja perheiden tekemistä lähellä</text>
+    <text x="80" y="400" font-size="36" font-weight="600" fill="#6a6577">tänään, huomenna ja viikonloppuna</text>
+    <text x="80" y="520" font-size="30" font-weight="700" fill="#5b4bf5">Helsinki · Espoo · Vantaa · Tampere · Turku</text>
+  </g>
+</svg>
