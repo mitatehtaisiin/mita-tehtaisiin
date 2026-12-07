@@ -38,6 +38,17 @@ REMINDERS = [
     ("2027-08-01", "Lasten liikennekaupunki (Laakso, `h-lk1`)",
      "Sivun mukaan \"Lasten liikennekaupunki pois käytöstä lukuvuosina 2025–2027\" (leipätekstissä \"suljettu lukuvuoden 2026-2027\"), ja toiminnan on tarkoitus jatkua Laaksossa vuoden 2028 aikana. Tarkista tilanne ja päivitä kohde.",
      "https://nuorten.hel.fi/nuorisotalot/lasten-liikennekaupunki/"),
+    ("2027-01-15", "HALO, Hosantie 2, Vantaa",
+     "Nuorten katukulttuurikeskus, avautuminen marras–joulukuu 2026. Tarkista avoimet vuorot, ikärajat ja hinta. Jos skuuttaus- "
+     "tai koripallovuoroja on avoinna alle 13-vuotiaille, lisää kohteeksi (sport/try).",
+     "https://www.vantaa.fi/en/service-group/youth-services"),
+    ("2027-02-01", "Malmin jäähallin sisäskeittipuisto, Helsinki",
+     "Avautuu vaiheittain tammikuussa 2027, avoimet vuorot kaikille, toiminta kevääseen 2028. Tarkista osoite, aukiolot ja hinta "
+     "nuorten.hel.fi-sivulta ja lisää kohteeksi Luupin (`h-n3`) tapaan.",
+     "https://www.hel.fi/en/news/new-indoor-skatepark-and-recreation-hall-in-malmi"),
+    ("2027-02-01", "Gräsa taitojen talo, Luomanportti 6, Espoo (palvelukartta 20037)",
+     "Tarkista, onko perheille tai alle 12-vuotiaille avoimia kädentaitopajoja.",
+     "https://palvelukartta.hel.fi/fi/unit/20037"),
 ]
 MONTH_NAMES = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
 
