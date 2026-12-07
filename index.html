@@ -5305,6 +5305,7 @@
        Suomenkieliset tekstit pysyvät lähdekoodissa. Englanniksi käyttöliittymän tekstit käännetään sanaston avulla,
        kun ne ilmestyvät näytölle. Kohteiden kuvaukset (data-notr) jäävät suomeksi. */
     const EN = {
+      "Kerro, keitä on lähdössä, niin kohteissa näkyy koko perheen hinta. Budjetti ei rajaa tuloksia, ellet valitse sitä suodattimeksi.": "Tell us who is coming and the places show the price for the whole family. The budget does not limit the results unless you choose it as a filter.", "Keitä lähtee?": "Who is coming?", "Aikuiset": "Adults", "+ Lisää lapsi": "+ Add a child", "Budjetti kerralla": "Budget per outing", "Ei rajaa": "No limit", "Poista": "Remove", "Poista perheen tiedot": "Delete family details", "Budjetti": "Budget", "Aikuisten määrä": "Number of adults", "Aikuisten määrä: vähemmän": "Number of adults: fewer", "Aikuisten määrä: enemmän": "Number of adults: more", "Tallennetut tyhjennetty": "Saved places cleared",
       "Mitä tehtäisiin?": "What shall we do?", "Mitä etsit?": "What are you looking for?", "Hae paikkaa tai tapahtumaa": "Search places or events", "Vaihda lähtöpaikkaa ja etäisyyttä": "Change starting point and distance", "Tyhjennä haku": "Clear search",
       "Löydä": "Discover", "Kartta": "Map", "Tallennetut": "Saved", "Profiili": "Profile", "Lista": "List", "Päävalikko": "Main menu", "Näkymä": "View",
       "Nyt": "Now", "Tänään": "Today", "Huomenna": "Tomorrow", "Viikonloppuna": "Weekend", "Viikonloppu": "Weekend", "Milloin": "When", "Kategoriat": "Categories",
@@ -5365,6 +5366,8 @@
     const trEN = s => trPhrase(s);
     const WHEN_EN = { nyt: "now", "tänään": "today", huomenna: "tomorrow", viikonloppuna: "the weekend", "ensi viikonloppuna": "next weekend" };
     const EN_RE = [
+      [/^Tyhjennä tallennetut \((\d+)\)$/, "Clear saved places ($1)"], [/^Vahvista: poista kaikki \((\d+)\)$/, "Confirm: delete all ($1)"],
+      [/^Lapsi (\d+)$/, "Child $1"], [/^Lapsen (\d+) ikä(?:: (vähemmän|enemmän))?$/, (m, n, d) => `Age of child ${n}${d ? `: ${d === "vähemmän" ? "younger" : "older"}` : ""}`], [/^Poista lapsi (\d+)$/, "Remove child $1"],
       [/^⚠️ Aukiolojen päivitys on myöhässä: tiedot on haettu (\d+) päivää sitten\.$/, "⚠️ The opening-hours update is late: the data was fetched $1 days ago."],
       [/^🧪 Kokeilukerta (\d+(?:,\d+)?) €$/, "🧪 Trial session $1 €"],
       [/^\+ (\d+) muuta tapahtumaa$/, "+ $1 more events"],
