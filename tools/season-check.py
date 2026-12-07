@@ -73,6 +73,30 @@ def read_items():
     return out
 
 
+def read_holiday_orgs():
+    """Lomasivun vinkit (HOLIDAY_ORGS): rivit ["Otsikko", "kuvaus", ["linkki", "url"], { notes: [...], until: "..." }]."""
+    src = open(INDEX, encoding="utf-8").read()
+    start = src.index("const HOLIDAY_ORGS = {")
+    block = src[start:src.index("\n    };", start)]
+    out, city = [], None
+    for line in block.split("\n"):
+        m = re.match(r"\s{6}(\w+): \[", line)
+        if m:
+            city = m.group(1)
+            continue
+        m = re.match(r'\s{8}\["((?:[^"\\]|\\.)*)", "(?:[^"\\]|\\.)*", \["(?:[^"\\]|\\.)*", "([^"]+)"\]', line)
+        if not m:
+            continue
+        notes = [{"text": json.loads('"' + t + '"'), "until": u} for t, u in re.findall(r'\{ text: "((?:[^"\\]|\\.)*)", until: "(\d{4}-\d{2}-\d{2})" \}', line)]
+        whole = re.search(r'\{ (?:[^{}]*, )?until: "(\d{4}-\d{2}-\d{2})"[^{}]*\}\]\s*,?\s*$', line)
+        if whole:
+            notes.append({"text": "koko vinkki piilotetaan tämän jälkeen", "until": whole.group(1)})
+        name = json.loads('"' + m.group(1) + '"')
+        out.append({"id": f"lomavinkki/{city}", "name": f"{name} (lomasivu, {city})", "web": m.group(2), "season": None,
+                    "opens": None, "closedUntil": None, "closedFrom": None, "open": None, "notes": notes})
+    return out
+
+
 # --- Ajankohdat --------------------------------------------------------------------------------
 def next_date(today, month, day=1):
     """Seuraava (tai tämänpäiväinen) päivämäärä month/day."""
@@ -189,14 +213,18 @@ def page_signals(text, today, months):
     nxt = today.year + 1
     for m in re.finditer(r"\b(\d{1,2})\.\s?(\d{1,2})\.(\s?(20\d\d))?", text):
         day, mon, year = int(m.group(1)), int(m.group(2)), m.group(4)
-        if 1 <= day <= 31 and mon in months and (not year or int(year) >= today.year):
-            if not year and next_date(today, mon, min(day, 28)) > today + datetime.timedelta(days=400):
-                continue
+        if not (1 <= day <= 31 and 1 <= mon <= 12 and mon in months):
+            continue
+        try:  # vuodeton päivä: tämän vuoden, jos kuukausi ei ole vielä mennyt, muuten ensi vuoden
+            d = datetime.date(int(year) if year else today.year + (mon < today.month), mon, day)
+        except ValueError:
+            continue
+        if today <= d <= today + datetime.timedelta(days=400):
             return "päivämäärä tulevalta kaudelta", snippet(text, m)
     m = re.search(rf"\b{nxt}\b", text)
     if m:
         return f"vuosi {nxt}", snippet(text, m)
-    m = re.search(r"(?i)avautuu|aukeaa|kausi alkaa|kauden avaus|season opens|opens on|avoinna (jälleen|taas)", text)
+    m = re.search(r"(?i)avautuu(?! uu(teen|dessa) (välilehte|ikkuna))|aukeaa|kausi alkaa|kauden avaus|season opens|opens on|avoinna (jälleen|taas)", text)
     if m:
         return "avainsana", snippet(text, m)
     return None
@@ -257,7 +285,7 @@ def main():
     today = datetime.date.fromisoformat(args.date) if args.date else datetime.date.today()
     limit = today + datetime.timedelta(weeks=WEEKS)
     title = f"Kausitarkistus {MONTH_NAMES[today.month - 1]} {today.year}"
-    items = read_items()
+    items = read_items() + read_holiday_orgs()
     hits = [(it, fs) for it in items for fs in [findings(it, today, limit)] if fs]
     print(f"{len(items)} kohdetta, listalle {len(hits)} (tarkistusjakso {fmt(today)}–{fmt(limit)})", file=sys.stderr)
     f = Fetcher()
