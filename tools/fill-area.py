@@ -41,7 +41,10 @@ def servicemap(lat, lon):
     rows = (d or {}).get("results", [])
     by = {r["type"]: r["name"].get("fi") for r in rows if r.get("name")}
     muni = next((r.get("municipality") for r in rows if r.get("municipality")), None)
-    names = [n for n in (by.get("sub_district"), by.get("neighborhood")) if n]
+    # Listakortin taso on virallinen kaupunginosa (neighborhood); osa-alue vain poikkeuksissa (ks. split-district.py).
+    except_ = {"Haltiala", "Paloheinä", "Pirkkola", "Kalasatama", "Jätkäsaari", "Keilaniemi", "Otaniemi"}
+    sub = by.get("sub_district")
+    names = [n for n in ((sub, by.get("neighborhood")) if sub in except_ else (by.get("neighborhood"), sub)) if n]
     return (names[0] if names else ""), sorted(set(names)), (muni or "").capitalize()
 
 
