@@ -660,6 +660,7 @@
     .hol-list li { display: flex; justify-content: space-between; gap: .75rem; padding: .7rem 1rem; border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow-s); font-size: .9375rem; font-weight: 700; }
     .hol-list li span:last-child { flex: none; color: var(--muted); font-weight: 600; }
     .hol-list li.is-next { box-shadow: inset 0 0 0 2px var(--accent); }
+    .hol-hours { margin: .4rem 0 .6rem 1.1rem; display: grid; gap: .3rem; font-size: .9375rem; line-height: 1.45; }
     .org-list { margin: .5rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
     .org-list li { padding: .8rem 1rem; border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow-s); }
     .org-list strong { display: block; font-size: .9375rem; font-weight: 800; }
@@ -1039,6 +1040,11 @@
     // Ideoiden ohjekortit: mitä tekeminen on, kauanko siihen kannattaa varata aikaa, minkä ikäisille se on kivointa,
     // mitä ottaa mukaan ja vanhempien sekä järjestöjen vinkit onnistumiseen. Lähteet näytetään kortissa.
     const S_ = {
+      marttapaasiainen: ["Martat: Pääsiäinen", "https://www.martat.fi/teemat/kodin-juhlat/paasiainen/"],
+      marttamunat: ["Martat: Kananmunien värjääminen", "https://www.martat.fi/teemat/junnukokki/kadentoissa/juhlapaivat/pikkukokin-paasiainen/kananmunien-varjaaminen/"],
+      marttamuna: ["Martat: Värjätty muna", "https://www.martat.fi/teemat/kodin-juhlat/paasiainen/kasityot-ja-askartelu/varjatty-muna/"],
+      ylerairuoho: ["Yle: Rairuohon kylvö", "https://yle.fi/a/3-8722211"],
+      virpominen: ["Wikipedia: Virpominen", "https://fi.wikipedia.org/wiki/Virpominen"],
       yle: ["Yle: retkeily lasten kanssa", "https://yle.fi/a/20-63351"],
       thule: ["Thule: aktiivisen perheen vinkit", "https://www.thule.com/fi-fi/articles/tips/camping-with-kids-tips-from-an-active-family"],
       mtvevas: ["MTV: talven retkieväät", "https://www.mtvuutiset.fi/artikkeli/talven-parhaat-retkievaat/3343536"],
@@ -1145,7 +1151,15 @@
       home: { desc: "Kaikkea ei tarvitse lähteä hakemaan kauempaa. Vanhemmat suosittelevat keskustelupalstoilla yksinkertaisia kotipuuhia, joista pienet innostuvat.", time: "Koko päivä pätkissä", age: "1–6 v",
         gear: ["Viltit ja tyynyt majaa varten", "Pieni taikina valmiiksi leipomista varten", "Matala vati, vettä ja pyyhe vesileikkeihin"],
         tips: ["Rakentakaa maja viltistä pöydän tai tuolien yli. Siellä voi pitää myös eväsretken.", "Tehkää temppurata: tunneli peitosta pyykkitelineen yli, konttaus maton yli ja pehmolelujen heitto koriin.", "Leipokaa: tee pieni taikina etukäteen ja anna lapsen koristella sämpylät rusinoilla ja omenapaloilla.", "Vesileikki: matalaan vatiin vähän vettä ja pyyhe alle, sitten pestään pikkuautoja.", "Ohjeleikki: \"hiivi sohvalle, hypi eteiseen, konttaa äidin luo\". Lapset jaksavat sitä pitkään."],
-        src: ["palsta", "palsta2"] },
+        src: ["palsta", "palsta2"],
+        season: { months: [3, 4], title: "Pääsiäisen kotipuuhat: rairuoho, munien värjäys, pajunoksat", src: ["ylerairuoho", "marttapaasiainen", "marttamunat", "marttamuna", "virpominen"], tips: [
+          "Rairuoho kylvetään noin viikkoa ennen pääsiäistä matalaan astiaan multaan, ja kylvö pidetään kosteana. Koristeeksi keltaiset tiput ja munat. Kun ruoho on kasvanut, lapsi voi leikata nurmikkoa saksilla.",
+          "Munien värjäys: keitetyt munat värjätään sipulinkuorilla (kellanruskea), punajuuren kuorilla (punaruskea), kurkumalla tai currylla (keltainen) tai elintarvikeväreillä. Kuvioita saa, kun munan ympärille kietoo lehden tai kukan ja sukkahousunpalan ennen värjäystä.",
+          "Pienten kanssa turvallisin tapa on koristella munat tusseilla tai tarroilla.",
+          "Tyhjiksi puhalletut munat voi ripustaa koristeeksi pajunoksiin.",
+          "Pajunoksat koristellaan ennen palmusunnuntaita höyhenillä ja kreppipaperilla. Trullin asuun kuuluvat huivi, luuta ja kahvipannu, ja poskiin piirretään pisamia.",
+          "Virpomisloru: \"Virvon varvon tuoreeks terveeks tulevaks vuodeks. Vitsa sulle, palkka mulle.\""
+        ] } },
       outplay: { desc: "Lähipihalla tai puistossa ulkoillaan säällä kuin säällä. Oikeat vaatteet ratkaisevat.", time: "30 min – 2 h", age: "1–8 v",
         gear: ["Kurahousut ja kumisaappaat", "Varakintaat", "Pillimehua ja keksejä"],
         tips: ["Hyppikää lätäköihin, tehkää hiekkalaatikolla kakkuja ja leikkikää kauppaa.", "Syksyllä hypitään lehtikasoihin, talvella rakennetaan lumilinna.", "Pitkälle kävelylle voi ottaa jalkapallon mukaan ja pelata matkan varrella.", "Jätä suunnittelu vähälle: pieni nauttii mistä tahansa uudesta, vaikka aikuisesta se tuntuisi tavalliselta."],
@@ -1247,7 +1261,15 @@
         tips: ["Strollers stay by the entrance – they don't fit in the lift.", "The outdoor terrace is closed in winter, but the warm indoor terrace has good views.", "Outside the airport you can watch planes e.g. from Tullimiehen kallio and Ruskeasannantie."] },
       home: { desc: "You don't have to go far. On parenting forums, parents recommend simple home activities that little ones love.", time: "All day in short bursts", age: "1–6 y",
         gear: ["Blankets and pillows for a den", "A small ready-made dough for baking", "A shallow tub, water and a towel for water play"],
-        tips: ["Build a blanket den over a table or chairs – have a picnic inside.", "Make an obstacle course: a blanket tunnel over a drying rack, crawling across a rug, throwing soft toys into a basket.", "Baking: prepare a small dough and let the child decorate buns with raisins and apple pieces.", "Water play: a little water in a shallow tub with a towel underneath – wash toy cars.", "Instruction game: 'tiptoe to the sofa, hop to the hall, crawl to mum' keeps kids busy for ages."] },
+        tips: ["Build a blanket den over a table or chairs – have a picnic inside.", "Make an obstacle course: a blanket tunnel over a drying rack, crawling across a rug, throwing soft toys into a basket.", "Baking: prepare a small dough and let the child decorate buns with raisins and apple pieces.", "Water play: a little water in a shallow tub with a towel underneath – wash toy cars.", "Instruction game: 'tiptoe to the sofa, hop to the hall, crawl to mum' keeps kids busy for ages."] ,
+        season: { months: [3, 4], title: "Easter at home: Easter grass, egg dyeing, willow twigs", src: ["ylerairuoho", "marttapaasiainen", "marttamunat", "marttamuna", "virpominen"], tips: [
+          "Sow Easter grass (rairuoho) about a week before Easter in a shallow dish of soil and keep it moist. Decorate with yellow chicks and eggs. Once it has grown, the child can mow the lawn with scissors.",
+          "Egg dyeing: dye boiled eggs with onion skins (yellowish brown), beetroot peel (reddish brown), turmeric or curry (yellow) or food colouring. For patterns, wrap a leaf or flower and a piece of nylon stocking around the egg before dyeing.",
+          "With little ones, the safest way is to decorate eggs with felt-tip pens or stickers.",
+          "Blown-out eggs can be hung on willow twigs as decorations.",
+          "Before Palm Sunday, decorate willow twigs with feathers and crepe paper. An Easter witch (trulli) wears a headscarf and carries a broom and a coffee pot, with freckles drawn on the cheeks.",
+          "The Palm Sunday rhyme: \"Virvon varvon tuoreeks terveeks tulevaks vuodeks. Vitsa sulle, palkka mulle.\" (\"I wave a twig for a fresh and healthy year ahead; a twig for you, a treat for me!\")"
+        ] } },
       outplay: { desc: "Play outside in any weather in the yard or a nearby park – the right clothes make all the difference.", time: "30 min – 2 h", age: "1–8 y",
         gear: ["Rain trousers and wellies", "Spare mittens", "Juice boxes and biscuits"],
         tips: ["Jump in puddles, bake sand cakes and play shop at the sandpit.", "In autumn jump in leaf piles, in winter build a snow fort.", "Take a football on a long walk and play along the way.", "Skip the planning: a small child enjoys anything new, even if it feels ordinary to you."] },
@@ -1309,6 +1331,7 @@
         <div class="g-facts ${S.guideMore ? "" : "clamp"}"><span>⏱ ${g.time}</span><span>👧 ${lx("Kivointa", "Best for")}: ${g.age}</span></div>
         <details><summary>${lx("Mitä mukaan", "What to bring")}</summary>${list(g.gear)}</details>
         <details><summary>${lx("Näin onnistutte", "Tips for success")}</summary>${list(g.tips)}<p class="g-src g-src-in">${lx("Vinkit perustuvat vanhempien kokemuksiin ja järjestöjen ohjeisiin", "Tips are based on parents' experiences and organisations' advice")}: ${g.src.map(key => `<a href="${S_[key][1]}" target="_blank" rel="noopener noreferrer">${S_[key][0]} ↗</a>`).join(" · ")}</p></details>
+        ${g.season && g.season.months.includes(new Date().getMonth() + 1) ? `<details class="g-season"><summary>${g.season.title}</summary>${list(g.season.tips)}<p class="g-src g-src-in">${lx("Lähteet", "Sources")}: ${g.season.src.map(key => `<a href="${S_[key][1]}" target="_blank" rel="noopener noreferrer">${S_[key][0]} ↗</a>`).join(" · ")}</p></details>` : ""}
         ${idea.id === "story" && !ideaItems("story").some(i => i.liveEvent && i.tc !== "later") ? `<p class="fine">${lx("Satutunnit näkyvät, kun kirjastot ovat julkaisseet ne.", "Story times appear once libraries have published them.")}</p>` : ""}
         ${rentTypes ? rentalsHTML(rentTypes) : ""}
       </section>`;
@@ -5135,6 +5158,13 @@
       return own.length ? own : e.cult ? [e.cult] : [];
     }
     // Vakiintuneet tapahtumat (past): { pks: [[nimi, kuvaus, [linkin teksti, url]]], tampere: [...] }. Päivät vaihtelevat vuosittain.
+    // hours = pyhien aukiolot tekstinä, places = sovelluksen kohteet, joihin linkitetään (näkyvät, jos ne ovat valitulla alueella).
+    function cultHoursHTML(c) {
+      if (!c.hours) return "";
+      const items = withDist((c.places || []).map(id => ITEMS.find(i => i.id === id)).filter(i => i && inRegion(i)));
+      const rows = items.map(i => `<button class="he-row" type="button" data-action="open-item" data-id="${i.id}"><span aria-hidden="true">${CAT[i.cat].emoji}</span><span><strong>${i.name}</strong><small>${i.area ? `${i.area} · ` : ""}${fmtDist(i.dist)}</small></span></button>`).join("");
+      return `<h4>${lx("Pyhien aukiolot", "Opening over the holidays")}</h4><ul class="hol-hours">${c.hours.map(h => `<li>${lx(...h)}</li>`).join("")}</ul>${rows}`;
+    }
     function cultPastHTML(c) {
       const rows = (c.past && c.past[regionOf(S.city)]) || [];
       if (!rows.length) return "";
@@ -5185,7 +5215,7 @@
       parts.push(holIdeasHTML(e));
       if (e.kinds.includes("loma")) parts.push(holOrgsHTML());
       if (e.kinds.includes("pyha")) parts.push(holOpenHTML(e));
-      if (e.cult && !home) holCults(e).forEach(c => { parts.push(cultPastHTML(c)); parts.push(cultSrcHTML(c)); });
+      if (e.cult && !home) holCults(e).forEach(c => { parts.push(cultHoursHTML(c)); parts.push(cultPastHTML(c)); parts.push(cultSrcHTML(c)); });
       if (e.range) parts.push(`<p class="g-src">${HOLIDAYS[S.city].src.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label} (${NEW_TAB()})">${label} ↗</a>`).join(" · ")}</p>`);
       return parts.join("");
     }
@@ -5211,10 +5241,11 @@
       HOLEV[key] = { status: "loading" }; paintHolEvents(key);
       const now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), todayEnd = new Date(day0.getTime() + 864e5 - 1);
       // evText = perinteen tapahtumat haetaan tekstihaulla evDays päivää ennen merkintää (esim. kekri), ilman lapsiavainsanoja.
+      // evEnd = haku jatkuu näin monta päivää merkinnän jälkeen (esim. pääsiäinen palmusunnuntaista 2. pääsiäispäivään).
       const tc = holCults(e).find(c => c.evText);
-      const start = tc ? addDays(e.from, -(tc.evDays || 14)) : e.from;
+      const start = tc ? addDays(e.from, -(tc.evDays ?? 14)) : e.from;
       const from = start < day0 ? day0 : start;
-      const to = e.season ? new Date(Math.min(e.to, from.getTime() + 13 * 864e5)) : e.to;
+      const to = tc && tc.evEnd != null ? addDays(e.from, tc.evEnd) : e.season ? new Date(Math.min(e.to, from.getTime() + 13 * 864e5)) : e.to;
       const w = `start=${isoDay(from)}&end=${isoDay(to)}`;
       const capped = EVENTS.capped.length;
       const filter = api => tc ? `text=${encodeURIComponent(tc.evText)}` : api.kw;
@@ -5891,6 +5922,14 @@
     const fmtDayW = date => `${(isEN() ? WD_EN : WD)[date.getDay()]} ${date.getDate()}.${date.getMonth() + 1}.`;
 
     const CULT_SRC = {
+      myhelpaasiainen: ["MyHelsinki: Pääsiäinen Helsingissä", "https://www.myhelsinki.fi/fi/vieraile/nahtavaa-ja-koettavaa/paasiainen-helsingissa/"],
+      helpaasiainen: ["Helsingin kaupunki: pääsiäisvinkit 2026", "https://www.hel.fi/fi/uutiset/helsingin-parhaat-paasiaisvinkit-iloista-tekemista-koko-perheelle"],
+      seurasaarikokko: ["Seurasaarisäätiö: Easter bonfires 2026", "https://www.seurasaarisaatio.fi/wp/en/?p=3666"],
+      talvipuutarha: ["Helsingin kaupunki: Talvipuutarha", "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/puistot/talvipuutarha"],
+      viacrucis: ["Time Out: Via Crucis 2026", "https://www.timeout.com/fi/helsinki/uutiset/via-crucis-032626"],
+      hamaukiolo: ["HAM: aukioloajat", "https://hamhelsinki.fi/en/visitors/opening-hours"],
+      finlandeaster: ["This is Finland: Wandering witches", "https://finland.fi/life-society/wandering-witches-welcome-finnish-easter/"],
+      virpominen: ["Wikipedia: Virpominen", "https://fi.wikipedia.org/wiki/Virpominen"],
       infofinland: ["InfoFinland: Finnish holidays", "https://www.infofinland.fi/information-about-finland/finnish-holidays"],
       visitfinland: ["Visit Finland: Finnish celebrations", "https://visitfinland.com/articles/traditional-finnish-celebrations-and-parties"],
       turkujoulu: ["Joulukaupunki Turku: traditions", "https://www.joulukaupunkiturku.fi/en/christmas-traditions/"],
@@ -5941,9 +5980,24 @@
       { key: "shrove", ideas: ["sled"], emoji: "🛷", fi: "Laskiainen", en: "Shrovetide", date: y => addDays(easter(y), -47),
         text: ["Laskiaistiistaina lasketaan mäkeä ja syödään laskiaispullia (kerma ja hillo tai mantelimassa) ja usein hernekeittoa.", "On Shrove Tuesday Finns go sledding and eat shrove buns with whipped cream and jam or almond paste, often with pea soup."],
         kids: ["Mäenlaskutapahtumia on monissa puistoissa. Katso Pulkkamäki-idea.", "Many parks host sledding events. See the Sledding idea."], src: ["infofinland"] },
-      { key: "easter", ideas: ["animals"], emoji: "🐣", fi: "Pääsiäinen ja virpominen", en: "Easter and the witches", date: y => addDays(easter(y), -7),
+      { key: "easter", ideas: ["animals", "picnic", "bingo"], emoji: "🐣", fi: "Pääsiäinen ja virpominen", en: "Easter and the witches", date: y => addDays(easter(y), -7),
         text: ["Palmusunnuntaina lapset pukeutuvat noidiksi ja kiertävät naapureissa koristeltujen pajunoksien kanssa lorua lausuen. Vastineeksi annetaan karkkia. Pääsiäisenä syödään mämmiä, lammasta ja suklaamunia, ja kotona kasvatetaan rairuohoa.", "On Palm Sunday children dress up as witches and visit neighbours with decorated willow twigs, reciting a rhyme; they get sweets in return. At Easter Finns eat mämmi, lamb and chocolate eggs and grow ryegrass at home."],
-        kids: ["Virpominen on hauska tapa tutustua naapureihin. Pajunoksat koristellaan höyhenillä ja kreppipaperilla.", "The Palm Sunday rounds are a fun way to meet neighbours – decorate willow twigs with feathers and crepe paper."], src: ["infofinland"] },
+evText: "pääsiäinen", evDays: 0, evEnd: 8,
+        kids: ["Pajunoksat haetaan ja koristellaan ennen palmusunnuntaita höyhenillä ja kreppipaperilla. Virpoessa lausutaan loru \"Virvon varvon tuoreeks terveeks tulevaks vuodeks. Vitsa sulle, palkka mulle.\" Rairuoho kylvetään noin viikkoa ennen pääsiäistä, ja pöytään kuuluvat mämmi ja pasha. Suklaamunia voi piilottaa pihalle etsittäviksi. Luontobingossa voi etsiä kevään ensimmäisiä merkkejä.", "Children dress up as Easter witches (trulli: headscarf, broom, coffee pot) and go virpominen: on Palm Sunday they visit neighbours with willow twigs decorated with feathers and crepe paper, recite a rhyme wishing a fresh and healthy year, and get a treat in return. Rairuoho is Easter grass sown in a dish about a week before Easter. Mämmi is a dark rye-and-malt pudding eaten with cream and sugar. Hide chocolate eggs in the yard, and look for the first signs of spring on a nature bingo walk."],
+        hours: [
+          ["Kaupunginmuseo, Hakasalmen huvila ja Ratikkamuseo ovat kiinni pitkäperjantaista toiseen pääsiäispäivään. HAM on kiinni pitkäperjantaina ja maanantaina.", "Helsinki City Museum, Hakasalmi Villa and the Tram Museum are closed from Good Friday to Easter Monday. HAM is closed on Good Friday and Monday."],
+          ["Kirjastot ovat kiinni perjantaina, sunnuntaina ja maanantaina. Lauantaina Oodi ja osa isoista kirjastoista on auki, ja omatoimikirjastot palvelevat rekisteröityneitä käyttäjiä.", "Libraries are closed on Friday, Sunday and Monday. On Saturday Oodi and some larger libraries are open, and self-service libraries serve registered users."],
+          ["Ulkoilualueet ja Seurasaaren saari ovat auki. Fallkullan kotieläintila on auki pe–ma klo 10–14 ja Talvipuutarha pyhäpäivinä klo 10–16.", "Outdoor areas and Seurasaari island are open. Fallkulla farm is open Fri–Mon 10–14 and the Winter Garden 10–16 on public holidays."],
+          ["Tiedot ovat pääsiäiseltä 2026. Tarkista ajat kohteen sivulta.", "Based on Easter 2026. Check the times on the place's website."]
+        ], places: ["hm3-1", "a1", "x15"],
+        past: { pks: [
+          ["Seurasaaren pääsiäiskokot", ["Lankalauantaina juhlakentällä sytytetään ensin pienempi ja sitten isompi kokko (2026 klo 18.30–22). Paikalle tulee kymmeniä trulleiksi pukeutuneita lapsia kahvipannuineen ja luutineen. Vapaa pääsy. Kokkoja ei sytytetä, jos metsäpalovaroitus on voimassa.", "On Holy Saturday a smaller and then a bigger bonfire are lit at the festival field (2026: 18:30–22). Dozens of children come dressed as Easter witches with coffee pots and brooms. Free entry. No bonfires during a forest fire warning."], ["Seurasaarisäätiö: Easter bonfires", "https://www.seurasaarisaatio.fi/wp/en/?p=3666"]],
+          ["Fallkullan kotieläintila", ["Kotieläintila ja kahvila Kilikuppila ovat auki pääsiäispyhinä pe–ma klo 10–14. Hevosajelulle pääsee joka päivä klo 11–13.", "The farm and Kilikuppila café are open over Easter, Fri–Mon 10–14. Horse rides every day 11–13."], ["Helsingin kaupunki: pääsiäisvinkit", "https://www.hel.fi/fi/uutiset/helsingin-parhaat-paasiaisvinkit-iloista-tekemista-koko-perheelle"]],
+          ["Talvipuutarhan pääsiäiskukat", ["Talvipuutarha koristellaan pääsiäisenä pääsiäisliljoilla ja tulppaaneilla. Ilmainen sisäänpääsy.", "The Winter Garden is decorated with daffodils and tulips for Easter. Free entry."], ["Helsingin kaupunki: Talvipuutarha", "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/puistot/talvipuutarha"]],
+          ["Via Crucis", ["Pääsiäisvaellus kulkee pääsiäislauantaina Kaisaniemen puistosta Säätytalon kautta Tuomiokirkon portaille (2026 klo 21–22.15). Maksuton, sopii isommille lapsille.", "The Easter passion procession goes on Holy Saturday from Kaisaniemi Park past the House of the Estates to the Cathedral steps (2026: 21–22:15). Free, suits older children."], ["Time Out: Via Crucis", "https://www.timeout.com/fi/helsinki/uutiset/via-crucis-032626"]],
+          ["Teurastamon pääsiäismarkkinat", ["Lauantaina viikkoa ennen pääsiäistä Teurastamolla (2026 klo 11–18), aamupäivällä virvontaoksatyöpaja.", "On the Saturday a week before Easter at Teurastamo (2026: 11–18), with a willow-twig workshop in the morning."], ["Time Out: Helsingin pääsiäinen", "https://www.timeout.com/fi/helsinki/tekemista/helsinki-paasiainen"]]
+        ] },
+        src: ["infofinland", "myhelpaasiainen", "helpaasiainen", "seurasaarikokko", "talvipuutarha", "viacrucis", "hamaukiolo", "virpominen", "finlandeaster"] },
       { key: "vappu", emoji: "🎈", fi: "Vappu", en: "May Day (Vappu)", date: y => new Date(y, 3, 30),
         text: ["Kevään ja ylioppilaiden juhla. Syödään munkkeja ja tippaleipiä ja juodaan simaa, koristellaan ilmapalloin ja vietetään piknikiä. Helsingissä Havis Amanda lakitetaan vappuaattona Kauppatorilla, ja vappupäivänä Kaivopuistossa piknikoidaan.", "A celebration of spring and students. People eat doughnuts and tippaleipä funnel cakes, drink sima, decorate with balloons and have picnics. In Helsinki the Havis Amanda statue is capped on May Day Eve at the Market Square, and on May Day people picnic in Kaivopuisto."],
         kids: ["Ilmapallot ja serpentiinit ovat lasten suosikkeja. Aaton ruuhkat keskustassa kannattaa välttää pienten kanssa.", "Balloons and streamers are kids' favourites; avoid the Eve crowds in the city centre with small children."], src: ["infofinland", "myheltrad"] },
