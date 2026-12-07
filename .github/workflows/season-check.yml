@@ -1,0 +1,53 @@
+# Kausitarkistus neljästi vuodessa (tools/season-check.py): kohteet, joiden kausi alkaa tai päättyy 10 viikon sisällä,
+# ja vanhenevat huomiot. Skripti hakee kohteiden sivut (robots.txt, 1 haku/s) mutta ei muuta kohteita. Tulos tulee
+# issueksi "Kausitarkistus <kuukausi vuosi>"; jos edellinen kausitarkistus-issue on yhä auki, tulos lisätään siihen
+# kommenttina. Huhtikuussa tarkistetaan myös seuraavan lukuvuoden loma-ajat.
+# Käsin ajo: Actions → Kausitarkistus → Run workflow.
+name: Kausitarkistus
+
+on:
+  schedule:
+    - cron: "11 2 1 2,4,8,10 *" # 1.2., 1.4., 1.8. ja 1.10. klo 2.11 UTC = 5.11 Suomen kesäaikaa, 4.11 talviaikaa
+  workflow_dispatch:
+
+permissions:
+  contents: read # koodin luku
+  issues: write # issuen avaaminen tai kommentointi
+
+concurrency:
+  group: season-check
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tarkista kaudet ja huomiot
+        run: python3 tools/season-check.py --out "$RUNNER_TEMP/issue.md" --title-out "$RUNNER_TEMP/title.txt"
+
+      - name: Avaa issue tai kommentoi avointa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat "$RUNNER_TEMP/issue.md" >> "$GITHUB_STEP_SUMMARY"
+          title="$(cat "$RUNNER_TEMP/title.txt")"
+          open="$(gh issue list --state open --search "Kausitarkistus in:title" --json number,title \
+            --jq '[.[] | select(.title | startswith("Kausitarkistus"))][0].number // empty')"
+          if [ -n "$open" ]; then
+            { echo "## $title"; echo; cat "$RUNNER_TEMP/issue.md"; } > "$RUNNER_TEMP/comment.md"
+            gh issue comment "$open" --body-file "$RUNNER_TEMP/comment.md"
+            echo "Lisätty kommentti avoimeen issueen #$open" >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"
+          fi

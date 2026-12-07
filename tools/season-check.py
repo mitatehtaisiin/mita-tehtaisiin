@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Kausitarkistus: kohteet, joiden kausi alkaa tai päättyy pian, ja vanhenevat huomiot.
+
+Lukee index.html:n kohteet ja listaa ne, joiden
+- kausi (season: [alkukuukausi, loppukuukausi], opens: "KK-PP") alkaa tai päättyy seuraavien 10 viikon aikana,
+- sulku päättyy (closedUntil) tai alkaa (closedFrom) 10 viikon sisällä tai on jo mennyt,
+- open-teksti mainitsee kuukauden tai vuodenajan, joka alkaa 10 viikon sisällä,
+- notes-huomion until on mennyt tai menee 10 viikon sisällä.
+
+Jokaisen kohteen web-sivu haetaan (robots.txt:tä noudattaen, enintään yksi pyyntö sekunnissa) ja siitä etsitään
+tulevan kauden merkkejä: tuleva vuosi, päivämäärät tulevilta kausikuukausilta tai sanat kuten "avautuu" ja
+"kausi alkaa". Löydetty tekstinpätkä näytetään (enintään 200 merkkiä). Skripti EI muuta kohteita.
+
+Huhtikuussa (tai valinnalla --holidays) tarkistetaan lisäksi HOLIDAYS-lähteistä, onko seuraavan lukuvuoden
+loma-ajat julkaistu.
+
+Tulos on Markdown-tarkistuslista GitHub-issueen. Vain Pythonin vakiokirjasto.
+
+Käyttö:
+    python3 tools/season-check.py                       # tulostaa listan
+    python3 tools/season-check.py --out issue.md --title-out title.txt
+    python3 tools/season-check.py --date 2027-04-01      # muu tarkistuspäivä (testaus); huhtikuu → myös loma-ajat
+    python3 tools/season-check.py --no-fetch            # vain lista, ei sivuhakuja
+"""
+import argparse, datetime, html, json, os, re, sys, time, urllib.parse, urllib.request, urllib.robotparser
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INDEX = os.path.join(ROOT, "index.html")
+UA = "MitaTehtaisiin-kausitarkistus/1.0 (lasten tekemisen prototyyppi; kerran kuussa ajettava tarkistus)"
+WEEKS = 10
+FI_MONTHS = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
+FI_MONTH_STEMS = ["tammi", "helmi", "maalis", "huhti", "touko", "kesä", "heinä", "elo", "syys", "loka", "marras", "joulu"]
+SEASON_WORDS = {"keväällä": [3, 4, 5], "kesällä": [6, 7, 8], "syksyllä": [9, 10, 11], "talvella": [12, 1, 2]}
+MONTH_NAMES = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
+
+
+# --- Kohteet index.html:stä -------------------------------------------------------------------
+def js_str(block, key):
+    m = re.search(r'\b' + key + r': "((?:[^"\\]|\\.)*)"', block)
+    return json.loads('"' + m.group(1) + '"') if m else None
+
+
+def read_items():
+    """Kohteet alkavat rivillä '{ id: "..."' ja jatkuvat seuraavan kohteen tai listan loppuun asti (myös monirivinen)."""
+    lines = open(INDEX, encoding="utf-8").read().split("\n")
+    items, cur = [], None
+    for line in lines:
+        m = re.match(r'\s*\{ id: "([^"]+)", ', line)
+        if m:
+            if cur:
+                items.append(cur)
+            cur = {"id": m.group(1), "block": line}
+        elif cur is not None:
+            if re.match(r'\s*\];', line) or not line.startswith("        "):
+                items.append(cur)
+                cur = None
+            else:
+                cur["block"] += "\n" + line
+    if cur:
+        items.append(cur)
+    out = []
+    for it in items:
+        b = it["block"]
+        season = re.search(r'\bseason: \[(\d+), (\d+)\]', b)
+        opentext = re.search(r'\bopen: \{[^}]*?text: "((?:[^"\\]|\\.)*)"', b)
+        notes = [{"text": json.loads('"' + t + '"'), "until": u} for t, u in re.findall(r'\{ text: "((?:[^"\\]|\\.)*)", until: "(\d{4}-\d{2}-\d{2})" \}', b)]
+        out.append({
+            "id": it["id"], "name": js_str(b, "name") or it["id"], "web": js_str(b, "web"),
+            "season": [int(season.group(1)), int(season.group(2))] if season else None,
+            "opens": js_str(b, "opens"), "closedUntil": js_str(b, "closedUntil"), "closedFrom": js_str(b, "closedFrom"),
+            "open": json.loads('"' + opentext.group(1) + '"') if opentext else None, "notes": notes,
+        })
+    return out
+
+
+# --- Ajankohdat --------------------------------------------------------------------------------
+def next_date(today, month, day=1):
+    """Seuraava (tai tämänpäiväinen) päivämäärä month/day."""
+    d = datetime.date(today.year, month, day)
+    return d if d >= today else datetime.date(today.year + 1, month, day)
+
+
+def month_end(year, month):
+    return (datetime.date(year + (month == 12), month % 12 + 1, 1) - datetime.timedelta(days=1))
+
+
+def fmt(d):
+    return f"{d.day}.{d.month}.{d.year}"
+
+
+def findings(item, today, limit):
+    """Syyt, miksi kohde on listalla: [(kuvaus, tulevan kauden kuukaudet)]."""
+    out = []
+    if item["season"]:
+        a, b = item["season"]
+        if item["opens"]:
+            mm, dd = map(int, item["opens"].split("-"))
+            start = next_date(today, mm, dd)
+        else:
+            start = next_date(today, a)
+        end_month = month_end(today.year, b)
+        end = end_month if end_month >= today else month_end(today.year + 1, b)
+        months = list(range(a, b + 1)) if a <= b else list(range(a, 13)) + list(range(1, b + 1))
+        if start <= limit:
+            out.append((f"kausi alkaa {fmt(start)} (season {a}–{b}{', opens ' + item['opens'] if item['opens'] else ''})", months))
+        if end <= limit:
+            out.append((f"kausi päättyy {fmt(end)} (season {a}–{b})", months))
+    for key, label in (("closedUntil", "sulku päättyy"), ("closedFrom", "sulku alkaa")):
+        if item[key]:
+            d = datetime.date.fromisoformat(item[key][:10])
+            if d <= limit:
+                out.append((f"{label} {fmt(d)}{' (mennyt)' if d < today else ''} ({key})", [d.month]))
+    if item["open"]:
+        text = item["open"].lower()
+        months = [i + 1 for i, stem in enumerate(FI_MONTH_STEMS) if re.search(rf"(?<![a-zåäö]){stem}(kuu|kuussa|kuun)", text)]
+        for word, ms in SEASON_WORDS.items():
+            if word in text:
+                months += ms
+        soon = [m for m in months if next_date(today, m) <= limit]
+        if soon:
+            out.append((f"open-teksti: \"{item['open']}\"", months))
+    for n in item["notes"]:
+        d = datetime.date.fromisoformat(n["until"])
+        if d <= limit:
+            out.append((f"huomio {'vanheni' if d < today else 'vanhenee'} {fmt(d)}: \"{n['text']}\"", [d.month, d.month % 12 + 1]))
+    return out
+
+
+# --- Sivujen haku ------------------------------------------------------------------------------
+class Fetcher:
+    """Yksi pyyntö sekunnissa kaikkiin sivustoihin yhteensä; robots.txt luetaan kerran per sivusto."""
+
+    def __init__(self):
+        self.last = 0.0
+        self.robots = {}
+
+    def _wait(self):
+        delay = 1.0 - (time.time() - self.last)
+        if delay > 0:
+            time.sleep(delay)
+        self.last = time.time()
+
+    def _raw(self, url):
+        self._wait()
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "fi,en;q=0.5"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            ctype = r.headers.get("Content-Type", "")
+            data = r.read(2_000_000)
+            charset = re.search(r"charset=([\w-]+)", ctype)
+            return ctype, data.decode(charset.group(1) if charset else "utf-8", errors="replace")
+
+    def allowed(self, url):
+        parts = urllib.parse.urlsplit(url)
+        base = f"{parts.scheme}://{parts.netloc}"
+        if base not in self.robots:
+            rp = urllib.robotparser.RobotFileParser()
+            try:
+                _, text = self._raw(base + "/robots.txt")
+                rp.parse(text.splitlines())
+            except urllib.error.HTTPError as error:
+                rp.parse([] if error.code in (404, 410) else ["User-agent: *", "Disallow: /"])  # 401/403 → ei lupaa
+            except Exception:
+                rp.parse([])  # robots.txt ei vastaa: ei rajoituksia
+            self.robots[base] = rp
+        return self.robots[base].can_fetch(UA, url)
+
+    def text(self, url):
+        if not self.allowed(url):
+            return None, "robots.txt kieltää haun"
+        try:
+            ctype, body = self._raw(url)
+        except Exception as error:
+            return None, f"haku epäonnistui ({error})"
+        if "pdf" in ctype:
+            return None, "PDF-tiedosto, tarkista käsin"
+        body = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", body)
+        return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))).strip(), None
+
+
+def snippet(text, m, width=200):
+    a = max(0, m.start() - 80)
+    s = text[a:a + width].strip()
+    return ("…" if a > 0 else "") + s + ("…" if a + width < len(text) else "")
+
+
+def page_signals(text, today, months):
+    """Tulevan kauden merkki sivulta: (kuvaus, pätkä) tai None. Tarkimmat ensin: päivämäärä kausikuukaudelta,
+    tuleva vuosi, sitten avainsanat."""
+    nxt = today.year + 1
+    for m in re.finditer(r"\b(\d{1,2})\.\s?(\d{1,2})\.(\s?(20\d\d))?", text):
+        day, mon, year = int(m.group(1)), int(m.group(2)), m.group(4)
+        if 1 <= day <= 31 and mon in months and (not year or int(year) >= today.year):
+            if not year and next_date(today, mon, min(day, 28)) > today + datetime.timedelta(days=400):
+                continue
+            return "päivämäärä tulevalta kaudelta", snippet(text, m)
+    m = re.search(rf"\b{nxt}\b", text)
+    if m:
+        return f"vuosi {nxt}", snippet(text, m)
+    m = re.search(r"(?i)avautuu|aukeaa|kausi alkaa|kauden avaus|season opens|opens on|avoinna (jälleen|taas)", text)
+    if m:
+        return "avainsana", snippet(text, m)
+    return None
+
+
+# --- Loma-ajat (huhtikuu) ----------------------------------------------------------------------
+def holiday_sources():
+    src = open(INDEX, encoding="utf-8").read()
+    start = src.index("const HOLIDAYS = {")
+    block = src[start:src.index("\n    };", start)]
+    cities = re.findall(r'\n      (\w+): \{\s*\n?\s*src: (\[\[.*?\]\]),', block, re.S)
+    out = []
+    for city, srcs in cities:
+        years = re.findall(r'\["(\d{4})–(\d{4})", \[', block[block.index(f"{city}: {{"):])[:6]
+        out.append((city, json.loads(srcs), {y for y, _ in years}))
+    return out
+
+
+def check_holidays(f, today, fetch):
+    y = today.year  # huhtikuussa tarkistetaan lukuvuosi y–(y+1)
+    patterns = [f"{y}–{y + 1}", f"{y}-{y + 1}", f"{y}–{str(y + 1)[2:]}", f"{y}-{str(y + 1)[2:]}", f"{y} – {y + 1}", f"{y} - {y + 1}"]
+    rows = []
+    for city, srcs, have in holiday_sources():
+        if str(y) in have:
+            rows.append(f"- [x] **{city}**: lukuvuosi {y}–{y + 1} on jo HOLIDAYS-listassa.")
+            continue
+        found = None
+        for label, url in srcs:
+            if not fetch:
+                break
+            text, err = f.text(url)
+            if text is None:
+                rows.append(f"- [ ] **{city}** · {label}: {err} · [linkki]({url})")
+                continue
+            for p in patterns:
+                i = text.find(p)
+                if i >= 0:
+                    found = (label, url, text[max(0, i - 80):i + 120])
+                    break
+            if found:
+                break
+        if found:
+            rows.append(f"- [ ] **{city}**: lukuvuoden {y}–{y + 1} loma-ajat löytyvät lähteestä {found[0]}: \"{found[2].strip()}\" · [linkki]({found[1]})")
+        elif fetch:
+            rows.append(f"- [ ] **{city}**: lukuvuoden {y}–{y + 1} loma-aikoja ei löytynyt lähteistä ({', '.join(f'[{l}]({u})' for l, u in srcs)}). Tarkista käsin.")
+    return rows
+
+
+# --- Pääohjelma --------------------------------------------------------------------------------
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date", help="tarkistuspäivä YYYY-MM-DD (oletus tänään)")
+    ap.add_argument("--out", help="kirjoita Markdown tiedostoon")
+    ap.add_argument("--title-out", help="kirjoita issuen otsikko tiedostoon")
+    ap.add_argument("--holidays", action="store_true", help="tarkista loma-ajat myös muulloin kuin huhtikuussa")
+    ap.add_argument("--no-fetch", action="store_true", help="älä hae sivuja")
+    args = ap.parse_args()
+    today = datetime.date.fromisoformat(args.date) if args.date else datetime.date.today()
+    limit = today + datetime.timedelta(weeks=WEEKS)
+    title = f"Kausitarkistus {MONTH_NAMES[today.month - 1]} {today.year}"
+    items = read_items()
+    hits = [(it, fs) for it in items for fs in [findings(it, today, limit)] if fs]
+    print(f"{len(items)} kohdetta, listalle {len(hits)} (tarkistusjakso {fmt(today)}–{fmt(limit)})", file=sys.stderr)
+    f = Fetcher()
+    lines = [f"Tarkistusjakso {fmt(today)}–{fmt(limit)} ({WEEKS} viikkoa). Skripti `tools/season-check.py` ei muuta kohteita: "
+             "päivitä index.html käsin tai anna tämä lista agentille (ks. README, Päivitysrytmi).", ""]
+    if hits:
+        lines += [f"## Kohteet ({len(hits)})", ""]
+    for n, (it, fs) in enumerate(sorted(hits, key=lambda h: h[0]["name"]), 1):
+        months = sorted({m for _, ms in fs for m in ms})
+        page = "ei verkkosivua kohteessa"
+        if it["web"] and not args.no_fetch:
+            text, err = f.text(it["web"])
+            if text is None:
+                page = err
+            else:
+                sig = page_signals(text, today, months)
+                page = f"{sig[0]}: \"{sig[1]}\"" if sig else "sivulta ei löytynyt tulevan kauden tietoa"
+        elif args.no_fetch:
+            page = "ei haettu (--no-fetch)"
+        link = f" · [sivu]({it['web']})" if it["web"] else ""
+        lines.append(f"- [ ] **{it['name']}** (`{it['id']}`)")
+        for desc, _ in fs:
+            lines.append(f"  - Nyt: {desc}")
+        lines.append(f"  - Sivulta: {page}{link}")
+        print(f"  {n}/{len(hits)} {it['name']}", file=sys.stderr)
+    if not hits:
+        lines.append("Ei kohteita, joiden kausi alkaa tai päättyy tarkistusjaksolla.")
+    if today.month == 4 or args.holidays:
+        lines += ["", "## Seuraavan lukuvuoden loma-ajat", ""] + check_holidays(f, today, not args.no_fetch)
+    body = "\n".join(lines) + "\n"
+    if args.out:
+        open(args.out, "w", encoding="utf-8").write(body)
+    else:
+        print(body)
+    if args.title_out:
+        open(args.title_out, "w", encoding="utf-8").write(title)
+    print(title, file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
