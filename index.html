@@ -2367,6 +2367,7 @@
         }
       }
       S.car = localStorage.getItem("pp-car") === "1";
+      if (!CAT[S.cat]) S.cat = "all"; // poistunut kategoriatunnus palaa Kaikkiin
       if (!SORTS.includes(S.sort)) S.sort = "fit"; // poistetut järjestykset (rating, start) palautuvat oletukseen
       S.onboarded = localStorage.getItem("pp-onboarded") === "1";
       // Ensikäynnillä (ei omaa valintaa) kieli selaimesta: muu kuin suomi → englanti. Oma valinta (pp-lang) voittaa aina.
