@@ -3,7 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#faf7f2">
+  <meta name="theme-color" content="#0e1626">
+  <script>
+    // Teema ennen ensimmäistä piirtoa, jottei sivu välähdä vaaleana. pp-theme: dark (oletus), light tai auto (laitteen mukaan).
+    (function () {
+      var pref = "dark";
+      try { pref = localStorage.getItem("pp-theme") || "dark"; } catch (e) { /* ei haittaa */ }
+      var light = pref === "light" || (pref === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
+      document.documentElement.setAttribute("data-theme", light ? "light" : "dark");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", light ? "#ffffff" : "#0e1626");
+    })();
+  </script>
   <title>Mitä tehtäisiin?</title>
   <meta name="description" content="Lasten ja perheiden tekemistä lähellä tänään, huomenna ja viikonloppuna: tapahtumat, leikkipuistot, museot, uimahallit ja retkikohteet Helsingissä, Espoossa, Vantaalla, Tampereella ja Turussa.">
   <!-- Jakaminen (Open Graph). og:url ja og:image ovat absoluuttisia, kun SITE_URL on täytetty ja tools/set-site-url.py ajettu;
@@ -28,19 +38,61 @@
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css" media="print" onload="this.media='all'">
   <style>
-    :root {
+    /* Tumma teema on oletus; vaalea samalla rakenteella. Pinnat erotetaan ohuella reunalla (--edge), ei varjoilla. */
+    :root, [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0e1626;
+      --surface: #162036;
+      --surface-2: #1e2a45;
+      --ink: #eef3fb;
+      --muted: #9eabc2;
+      --line: rgba(255, 255, 255, .07);
+      --soft: rgba(255, 255, 255, .06);
+      --accent: #7cc4ff;
+      --accent-soft: rgba(124, 196, 255, .15);
+      --accent-ink: #7cc4ff; /* korostusvärinen teksti */
+      --on-accent: #0e1626;
+      --ok: #4ade80; --soon: #fb923c; --closed: #f87171; --info: #8b98b0;
+      --heart: #ff5a7a; --heart-ink: #ff7d95; --on-heart: #0e1626;
+      --danger: #ff9b9b; --danger-soft: rgba(248, 113, 113, .15);
+      --good-ink: #6ee7a0; --good-soft: rgba(74, 222, 128, .13); --warn-soft: rgba(251, 146, 60, .17);
+      --scrim: rgba(3, 7, 15, .62);
+      --glass: rgba(22, 32, 54, .9);
+      --bar: rgba(14, 22, 38, .92);
+      --grip: rgba(255, 255, 255, .24);
+      --pop: 0 4px 14px rgba(0, 0, 0, .38);
+      --icon-ink: #0e1626;
+      /* Karttapohja ja SVG-varakartta */
+      --map-bg: #111c30; --map-water: #0f2c47; --map-park: #15302c; --map-road: #26344f; --map-label: #8d9bb5; --map-water-label: #6b9cc4;
+    }
+    [data-theme="light"] {
       color-scheme: light;
-      --bg: #faf7f2;
-      --surface: #fff;
-      --ink: #17151f;
-      --muted: #6a6577;
-      --line: rgba(23, 21, 31, .09);
-      --soft: rgba(23, 21, 31, .05);
-      --accent: #5b4bf5;
-      --accent-soft: #ece9ff;
-      --danger: #b3203a;
-      --shadow-s: 0 1px 2px rgba(23, 21, 31, .06), 0 6px 18px rgba(23, 21, 31, .06);
-      --shadow-m: 0 1px 2px rgba(23, 21, 31, .05), 0 12px 32px rgba(23, 21, 31, .08);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f3f5f9;
+      --ink: #0e1626;
+      --muted: #5b6478;
+      --line: rgba(14, 22, 38, .08);
+      --soft: rgba(14, 22, 38, .05);
+      --accent: #1d6fd6;
+      --accent-soft: #e6f0fc;
+      --accent-ink: #1a63c0;
+      --on-accent: #ffffff;
+      --ok: #12a36b; --soon: #e8541f; --closed: #d6404b; --info: #8a93a6;
+      --heart: #e0364f; --heart-ink: #b3203a; --on-heart: #ffffff;
+      --danger: #b3203a; --danger-soft: #fdecef;
+      --good-ink: #0a5a40; --good-soft: #e3f6ec; --warn-soft: #fff3c4;
+      --scrim: rgba(14, 22, 38, .45);
+      --glass: rgba(255, 255, 255, .92);
+      --bar: rgba(255, 255, 255, .92);
+      --grip: rgba(14, 22, 38, .22);
+      --pop: 0 4px 14px rgba(14, 22, 38, .16);
+      --map-bg: #f3f5f9; --map-water: #d6e8f5; --map-park: #dcebd3; --map-road: #ffffff; --map-label: #6b7386; --map-water-label: #4f86ad;
+    }
+    :root {
+      --edge: inset 0 0 0 1px var(--line);
+      --shadow-s: var(--edge);
+      --shadow-m: var(--edge);
       --font: "Nunito", "Avenir Next Rounded", "SF Pro Rounded", ui-rounded, "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
       --spring: cubic-bezier(.34, 1.56, .64, 1);
       --ease: cubic-bezier(.2, .9, .3, 1);
@@ -56,10 +108,7 @@
       font-family: var(--font);
       font-size: 1rem;
       color: var(--ink);
-      background: #e9e4dc;
-      background-image:
-        radial-gradient(900px 500px at 10% -10%, #f6ecdc 0, transparent 60%),
-        radial-gradient(800px 500px at 100% 110%, #dcd8f3 0, transparent 55%);
+      background: var(--bg);
     }
 
     button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
@@ -67,7 +116,7 @@
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: .9rem; }
     [hidden] { display: none !important; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .i { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .i { width: 1.4rem; height: 1.4rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     .phone {
       position: relative;
@@ -94,7 +143,7 @@
     /* Hakukenttä: suurennuslasi, syöte, tyhjennys ja lähtöpaikka samassa kentässä. */
     .search {
       position: relative; flex: 1; min-width: 0; display: flex; align-items: center; min-height: 3rem; padding-left: 2.8rem; border-radius: 1rem;
-      background: var(--surface); box-shadow: var(--shadow-s), inset 0 0 0 1px var(--line);
+      background: var(--surface-2); box-shadow: var(--edge);
     }
     .search:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
     .search > .i { position: absolute; left: .95rem; top: 50%; width: 1.25rem; height: 1.25rem; margin-top: -.625rem; color: var(--muted); pointer-events: none; }
@@ -115,9 +164,10 @@
     .loc-chip:active { transform: scale(.96); }
     .loc-chip .loc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .loc-chip .loc-caret { flex: none; opacity: .55; }
+    .loc-chip .i { width: 1rem; height: 1rem; color: var(--accent-ink); }
 
-    .time-bar { position: sticky; top: 0; z-index: 5; padding: .6rem 1.25rem .75rem; background: linear-gradient(var(--bg) 72%, rgba(250, 247, 242, 0)); }
-    .seg { display: grid; grid-template-columns: repeat(4, auto); justify-content: stretch; padding: .25rem; border-radius: 1.1rem; background: rgba(23, 21, 31, .06); }
+    .time-bar { position: sticky; top: 0; z-index: 5; padding: .6rem 1.25rem .75rem; background: linear-gradient(var(--bg) 72%, transparent); }
+    .seg { display: grid; grid-template-columns: repeat(4, auto); justify-content: stretch; padding: .25rem; border-radius: 1.1rem; background: var(--surface-2); }
     .seg-btn {
       min-height: var(--touch); padding: 0 .25rem; border-radius: .85rem; font-size: .9375rem; font-weight: 700; color: var(--muted); line-height: 1.1;
       transition: background-color .18s, color .18s, box-shadow .18s, transform .18s var(--spring);
@@ -125,7 +175,8 @@
     .seg-btn:active { transform: scale(.96); }
     @media (max-width: 370px) { .seg-btn { font-size: .8125rem; } }
     .seg-wx { display: block; font-size: .72rem; font-weight: 600; opacity: .75; margin-top: .05rem; white-space: nowrap; }
-    .seg-btn[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 800; box-shadow: 0 1px 3px rgba(23, 21, 31, .14), 0 4px 12px rgba(23, 21, 31, .06); }
+    .seg-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 800; }
+    .seg-btn[aria-pressed="true"] .seg-wx { opacity: .85; }
 
     /* ---------- Kategoriat ja suodattimet ---------- */
     .cats, .chips, .mini-cats, .ages, .active { display: flex; gap: .6rem; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 1.25rem; }
@@ -136,18 +187,14 @@
       flex: 0 0 4rem; display: flex; flex-direction: column; align-items: center; gap: .4rem; color: var(--muted);
       font-size: .72rem; font-weight: 700; line-height: 1.15; text-align: center; hyphens: manual; scroll-snap-align: start;
     }
-    .cat-tile .tile {
-      display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 1.05rem; font-size: 1.425rem;
-      background: linear-gradient(145deg, var(--p), var(--a)); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7);
-      transition: transform .2s var(--spring), box-shadow .2s;
-    }
+    /* Kategorian värineliö: sama väri ja kuvake kategoriarivissä, korteissa, nastoissa ja tietonäkymässä. */
+    .sq { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 18px; background: var(--c); color: var(--icon-ink); }
+    .sq-i { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+    .cat-tile .tile { width: 48px; height: 48px; border-radius: 14px; transition: transform .2s var(--spring), box-shadow .2s; }
+    .cat-tile .tile .sq-i { width: 24px; height: 24px; }
     .cat-tile:active .tile { transform: scale(.92); }
     .cat-tile[aria-pressed="true"] { color: var(--ink); font-weight: 800; }
-    .cat-tile[aria-pressed="true"] .tile {
-      background: linear-gradient(145deg, var(--a), var(--s));
-      box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink), 0 10px 22px rgba(23, 21, 31, .16);
-      transform: scale(1.04);
-    }
+    .cat-tile[aria-pressed="true"] .tile { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 
     .chips { padding: 0 1.25rem .75rem; }
     .chip, .age-btn {
@@ -156,7 +203,9 @@
       transition: transform .18s var(--spring), background-color .15s, color .15s;
     }
     .chip:active, .age-btn:active { transform: scale(.95); }
-    .chip[aria-pressed="true"], .age-btn[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 700; box-shadow: none; }
+    .chip[aria-pressed="true"], .age-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; box-shadow: none; }
+    .chip .sq { width: 22px; height: 22px; border-radius: 7px; }
+    .chip .sq-i { width: 14px; height: 14px; stroke-width: 2.4; }
     .ages { padding: 0 1.25rem; align-items: center; }
     .row-label { flex: none; margin-right: .1rem; font-size: .8125rem; font-weight: 700; color: var(--muted); }
     .age-btn { padding: 0 .95rem; }
@@ -171,17 +220,18 @@
     }
     .filter-btn .i { width: 1.15rem; height: 1.15rem; }
     .filter-btn:active { transform: scale(.96); }
-    .filter-btn .fcount { min-width: 1.35rem; height: 1.35rem; padding: 0 .35rem; display: inline-grid; place-items: center; border-radius: 999px; background: var(--ink); color: #fff; font-size: .75rem; font-weight: 800; }
+    .filter-btn .fcount { min-width: 1.35rem; height: 1.35rem; padding: 0 .35rem; display: inline-grid; place-items: center; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: .75rem; font-weight: 800; }
     .age-badge { flex: none; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); font-size: .9rem; font-weight: 700; white-space: nowrap; }
-    .age-badge.is-empty { box-shadow: inset 0 0 0 1.5px rgba(23, 21, 31, .22); color: var(--muted); }
+    .age-badge.is-empty { box-shadow: inset 0 0 0 1.5px var(--grip); color: var(--muted); }
     .age-badge:active { transform: scale(.96); }
     [data-modal="onboard"] .ages { margin-top: .8rem; padding: 0; flex-wrap: wrap; overflow: visible; }
+    .switch-row.onboard-car { margin-top: .6rem; padding: 0; }
     .onboard-actions { display: flex; gap: .5rem; margin-top: .9rem; }
     .onboard-actions .btn { flex: 1; min-height: var(--touch); }
     .wx-hint { display: flex; align-items: center; gap: .5rem; margin: -.6rem 0 0; padding: 0 1.25rem; font-size: .8125rem; font-weight: 600; color: var(--muted); }
     .wx-hint span { flex: 0 1 auto; min-width: 0; line-height: 1.3; } /* rivittyy kahdelle riville, painike pysyy näkyvissä */
     .wx-hint button { flex: none; min-height: var(--touch); font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-    .context-note { margin: 0 1.25rem .75rem; padding: .55rem .85rem; display: grid; gap: .15rem; border-radius: 1rem; background: rgba(23, 21, 31, .045); font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--muted); }
+    .context-note { margin: 0 1.25rem .75rem; padding: .55rem .85rem; display: grid; gap: .15rem; border-radius: 1rem; background: var(--surface-2); font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--muted); }
     .context-note button { display: inline; margin-left: .4rem; min-height: 1.75rem; font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
     .group-title { margin-top: .6rem; display: flex; align-items: baseline; gap: .45rem; font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em; }
     .group-title:first-child { margin-top: 0; }
@@ -197,7 +247,7 @@
     .list-note { margin: 0 0 .25rem; padding: .85rem 1.1rem; border-radius: 1.25rem; background: var(--soft); font-size: .95rem; line-height: 1.35; }
     .achip {
       flex: none; min-height: var(--touch); padding: 0 .5rem 0 .95rem; display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px;
-      background: var(--accent-soft); color: #3a2fc4; font-size: .875rem; font-weight: 700; white-space: nowrap;
+      background: var(--accent-soft); color: var(--accent-ink); font-size: .875rem; font-weight: 700; white-space: nowrap;
     }
     .achip .i { width: 1.1rem; height: 1.1rem; stroke-width: 2.6; }
     .achip:active { transform: scale(.96); }
@@ -211,69 +261,53 @@
     /* Kelluva Lista/Kartta-pilleri alapalkin (tai kartan alapaneelin) yläpuolella. */
     .view-pill {
       position: absolute; z-index: 15; left: 50%; bottom: .9rem; transform: translateX(-50%); min-height: var(--touch); padding: 0 1.15rem;
-      display: inline-flex; align-items: center; gap: .45rem; border-radius: 999px; background: var(--ink); color: #fff; box-shadow: var(--shadow-m);
+      display: inline-flex; align-items: center; gap: .45rem; border-radius: 999px; background: var(--ink); color: var(--bg); box-shadow: var(--pop);
       font-size: .9375rem; font-weight: 800; white-space: nowrap; transition: bottom .28s var(--ease);
     }
     .view-pill:active { transform: translateX(-50%) scale(.96); }
     .view-pill.no-anim { transition: none; }
+    .view-pill .i { width: 1.15rem; height: 1.15rem; }
 
-    /* ---------- Kortit ---------- */
-    .cards { display: grid; gap: 1.1rem; padding: .25rem 1.25rem 0; }
+    /* ---------- Kortit: listarivi (värineliö, nimi, matka, tila ja merkit) ---------- */
+    .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: .25rem 1.25rem 0; }
+    .glass { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 
-    .card {
-      position: relative; overflow: hidden; border-radius: 1.75rem; background: var(--surface); box-shadow: var(--shadow-m);
-      transition: transform .2s var(--spring), box-shadow .2s;
-    }
-    .card:active { transform: scale(.978); }
-    .card.is-sel { box-shadow: 0 0 0 3px var(--ink), var(--shadow-m); }
-    .card-main { display: block; width: 100%; text-align: left; }
-
-    .art {
-      position: relative; display: block; height: 172px; overflow: hidden;
-      background:
-        radial-gradient(90% 120% at 8% 0%, var(--p) 0, transparent 62%),
-        radial-gradient(80% 100% at 100% 100%, var(--s) 0, transparent 62%),
-        var(--a);
-    }
-    .art::before { content: ""; position: absolute; right: -44px; top: -56px; width: 210px; height: 210px; border-radius: 50%; background: rgba(255, 255, 255, .34); }
-    .art-main { position: absolute; z-index: 1; right: 26px; bottom: 16px; font-size: 92px; line-height: 1; filter: drop-shadow(0 10px 14px rgba(23, 21, 31, .2)); }
-    .art-d1 { position: absolute; z-index: 1; right: 120px; bottom: 14px; font-size: 40px; line-height: 1; transform: rotate(-12deg); filter: drop-shadow(0 6px 8px rgba(23, 21, 31, .16)); }
-
-    .glass { background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-    .price { position: absolute; z-index: 2; left: .9rem; top: .9rem; padding: .35rem .75rem; border-radius: 999px; font-size: .84rem; font-weight: 800; }
-    .price.free { background: rgba(207, 244, 226, .9); color: #0a5a40; }
-    .stat {
-      position: absolute; z-index: 2; left: .9rem; bottom: .9rem; display: inline-flex; align-items: center; gap: .5rem; max-width: 62%;
-      padding: .4rem .75rem .4rem .65rem; border-radius: 999px; font-size: .84rem; font-weight: 700; line-height: 1.2;
-    }
-    /* Suhteellinen aika rivittyy piiloon toiselle riville, jos se ei mahdu: kellonaika jää näkyviin. */
-    .stat[data-ev] { max-width: 76%; }
-    .stat.has-rel { flex-wrap: wrap; row-gap: 2rem; max-height: calc(1.2em + .8rem); overflow: hidden; }
-    .stat.has-rel .st-t, .stat .rel { white-space: nowrap; }
+    .card { position: relative; border-radius: 20px; background: var(--surface); box-shadow: var(--edge); transition: transform .2s var(--spring); }
+    .card:active { transform: scale(.985); }
+    .card.is-sel { box-shadow: inset 0 0 0 2px var(--accent); }
+    .card-main { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 10px 44px 10px 10px; border-radius: inherit; text-align: left; }
+    .card .body { flex: 1; min-width: 0; display: grid; gap: 3px; padding-top: 2px; }
+    .card .title { font-size: 15px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card .meta { margin: 0; font-size: .8125rem; font-weight: 600; line-height: 1.3; color: var(--muted); }
+    .card .status { margin: 0; gap: .4rem; max-width: 100%; font-size: .8125rem; line-height: 1.3; }
+    .card .status .st-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* Suhteellinen aika rivittyy piiloon, jos se ei mahdu: kellonaika jää näkyviin. */
+    .card .status.has-rel { flex-wrap: wrap; row-gap: 2rem; max-height: 1.3em; overflow: hidden; }
+    .card .status .rel { white-space: nowrap; }
+    .card .idea-note { margin-top: 0; font-size: .75rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+    .badge { padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink); font-size: .75rem; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+    .badge.free { background: var(--accent); color: var(--on-accent); font-weight: 800; }
+    .badge.over { background: var(--danger-soft); color: var(--danger); }
+    .badge.new { background: var(--accent-soft); color: var(--accent-ink); }
     .ev-range { margin-top: .4rem; font-size: .9375rem; font-weight: 700; }
     .hours-link { display: inline-flex; align-items: center; min-height: var(--touch); margin-top: .5rem; padding: 0 1rem; border-radius: 999px; background: var(--soft); color: var(--ink); font-size: .9rem; font-weight: 800; text-decoration: none; }
-    .ok { --dot: #12a36b; } .soon { --dot: #e8541f; } .info { --dot: #8b86a0; } .closed { --dot: #d6404b; }
-    .stat i, .status i { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--dot); }
+    .ok { --dot: var(--ok); } .soon { --dot: var(--soon); } .info { --dot: var(--info); } .closed { --dot: var(--closed); }
+    .status i { flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--dot); }
 
-    .heart { position: absolute; z-index: 3; top: .65rem; right: .65rem; width: var(--touch); height: var(--touch); display: grid; place-items: center; border-radius: 50%; box-shadow: 0 2px 10px rgba(23, 21, 31, .12); }
-    .heart .i { width: 1.35rem; height: 1.35rem; stroke-width: 2.2; }
-    .heart[aria-pressed="true"] .i { fill: #e0364f; stroke: #e0364f; }
+    .heart { position: absolute; z-index: 3; top: 2px; right: 2px; width: var(--touch); height: var(--touch); display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
+    .heart .i { width: 1.25rem; height: 1.25rem; }
+    .heart[aria-pressed="true"] { color: var(--heart); }
+    .heart[aria-pressed="true"] .i { fill: var(--heart); stroke: var(--heart); }
     .pop .i { animation: pop .4s var(--spring); }
     @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
 
-    .body { display: block; padding: 1rem 1.1rem 1.1rem; }
-    .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
-    .title-row .title { font-size: 1.125rem; line-height: 1.22; font-weight: 800; letter-spacing: -.015em; }
     .meta { display: block; margin-top: .4rem; font-size: .9375rem; font-weight: 600; color: var(--muted); }
     .tagline { display: block; margin-top: .5rem; font-size: .875rem; font-weight: 600; color: var(--muted); }
     .status { display: inline-flex; align-items: center; gap: .5rem; margin-top: .75rem; font-size: .9375rem; font-weight: 700; }
 
-    .cards.compact .art { height: 128px; }
-    .cards.compact .art-main { font-size: 70px; }
-    .cards.compact .art-d1 { font-size: 30px; right: 100px; }
-
-    .empty { margin: .5rem 1.25rem 0; padding: 2rem 1.25rem; border-radius: 1.75rem; background: var(--surface); text-align: center; box-shadow: var(--shadow-m); }
-    .empty .big { display: inline-grid; place-items: center; width: 5.75rem; height: 5.75rem; border-radius: 50%; background: linear-gradient(145deg, #fff0d6, #ffd9cf); font-size: 2.6rem; }
+    .empty { margin: .5rem 1.25rem 0; padding: 2rem 1.25rem; border-radius: 1.75rem; background: var(--surface); text-align: center; box-shadow: var(--edge); }
+    .empty .big { display: inline-grid; place-items: center; width: 5.75rem; height: 5.75rem; border-radius: 50%; background: var(--surface-2); font-size: 2.6rem; }
     .empty h3 { margin-top: 1rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em; }
     .empty p { margin: .4rem 0 1.1rem; color: var(--muted); font-size: .9375rem; font-weight: 600; }
 
@@ -282,15 +316,15 @@
       border-radius: 999px; font-size: 1rem; font-weight: 800; transition: transform .18s var(--spring);
     }
     .btn:active { transform: scale(.96); }
-    .btn.primary { background: var(--ink); color: #fff; }
+    .btn.primary { background: var(--accent); color: var(--on-accent); }
     .btn.ghost { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .btn.danger { background: #fdecef; color: var(--danger); }
+    .btn.danger { background: var(--danger-soft); color: var(--danger); }
 
 
     /* ---------- Alanavigaatio (tab bar) ---------- */
     .tabbar {
       position: relative; z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); min-height: 4.4rem;
-      padding: .35rem .25rem calc(.35rem + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .9);
+      padding: .35rem .25rem calc(.35rem + env(safe-area-inset-bottom)); background: var(--bar);
       -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--line);
     }
     .tab {
@@ -299,57 +333,63 @@
     }
     .tab .ico { position: relative; display: grid; place-items: center; width: 3.5rem; height: 2rem; border-radius: 1rem; transition: background-color .2s, transform .2s var(--spring); }
     .tab:active .ico { transform: scale(.92); }
-    .tab .i { width: 1.5rem; height: 1.5rem; }
-    .tab .on { display: none; }
-    .tab .on .cut { fill: var(--accent-soft); stroke: none; }
-    .tab[aria-selected="true"] { color: var(--accent); font-weight: 800; }
+    .tab .i { width: 24px; height: 24px; }
+    .tab[aria-selected="true"] { color: var(--accent-ink); font-weight: 800; }
     .tab[aria-selected="true"] .ico { background: var(--accent-soft); }
-    .tab[aria-selected="true"] .on { display: block; }
-    .tab[aria-selected="true"] .off { display: none; }
-    .tab .on { fill: currentColor; stroke: currentColor; stroke-width: 1.2; }
+    .tab[aria-selected="true"] .i { stroke-width: 2.5; }
     .badge-count {
       position: absolute; top: -.2rem; right: .1rem; min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem; display: grid; place-items: center;
-      border-radius: .6rem; background: #e0364f; color: #fff; font-size: .6875rem; font-weight: 800; box-shadow: 0 0 0 2px #fff;
+      border-radius: .6rem; background: var(--heart-ink); color: var(--on-heart); font-size: .6875rem; font-weight: 800; box-shadow: 0 0 0 2px var(--bg);
     }
 
     /* ---------- Kartta ---------- */
-    .mapwrap { position: absolute; inset: 0; overflow: hidden; background: #d6e8f5; }
-    #mlmap { position: absolute; inset: 0; background: #f4f0e8; }
+    .mapwrap { position: absolute; inset: 0; overflow: hidden; background: var(--map-water); }
+    #mlmap { position: absolute; inset: 0; background: var(--map-bg); }
     .canvas { position: absolute; left: 0; top: 0; width: 390px; height: 780px; transform-origin: 0 0; }
     .canvas svg { display: block; }
+    /* SVG-varakartan värit teeman mukaan: piirroksen värimääritteet korvataan muuttujilla. */
+    .canvas [fill="#f4f0e8"] { fill: var(--map-bg); }
+    .canvas [fill="#d6e8f5"] { fill: var(--map-water); }
+    .canvas [stroke="#d6e8f5"] { stroke: var(--map-water); }
+    .canvas [fill="#dcebd3"] { fill: var(--map-park); }
+    .canvas [stroke="#fff"] { stroke: var(--map-road); }
+    .canvas [fill="#9690a6"] { fill: var(--map-label); }
+    .canvas [fill="#6fa3c6"] { fill: var(--map-water-label); }
+    /* Nasta: kategorian värineliö pyöreänä, tumma kuvake ja ohut reuna sivun taustavärillä. */
     .pin { display: grid; place-items: center; border-radius: 50%; line-height: 1; }
-    .canvas .pin, #mlmap .pin-dot { background: var(--c); border: 3px solid #fff; box-shadow: 0 4px 12px rgba(23, 21, 31, .28); }
+    .canvas .pin, #mlmap .pin-dot { background: var(--c); color: var(--icon-ink); border: 2px solid var(--bg); box-shadow: var(--pop); }
+    .pin-i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
     .pin:focus-visible { border-radius: 50%; }
     .pin.is-sel { z-index: 3; }
-    .canvas .pin.is-sel, #mlmap .pin.is-sel .pin-dot { box-shadow: 0 0 0 3px var(--ink), 0 8px 18px rgba(23, 21, 31, .3); }
+    .canvas .pin.is-sel, #mlmap .pin.is-sel .pin-dot { box-shadow: 0 0 0 3px var(--accent), var(--pop); }
     /* SVG-varakartta: nastat kankaan koordinaateissa kuten ennen. */
-    .canvas .pin { position: absolute; width: 42px; height: 42px; margin: -21px 0 0 -21px; font-size: 19px; transition: transform .2s var(--spring); }
+    .canvas .pin { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; transition: transform .2s var(--spring); }
     .canvas .pin:active { transform: scale(.9); }
     .canvas .pin.is-sel { transform: scale(1.3); }
     /* MapLibre-nastat: kiinteä koko kaikilla zoomtasoilla. Kartta sijoittaa merkkielementin (.pin) transformilla.
        Sen transformiin, scaleen tai positioon ei kosketa: scale yhdistyy transformiin ja skaalaisi myös sijainnin.
        Korostus ja valintakehys ovat siksi sisäelementissä .pin-dot. Näkymätön reunus kasvattaa kosketusalueen var(--touch) kokoiseksi. */
-    #mlmap .pin { width: 2.5rem; height: 2.5rem; padding: 0; border: 0; background: none; font-size: 1.15rem; cursor: pointer; }
-    #mlmap .pin::before { content: ""; position: absolute; inset: calc((2.5rem - var(--touch)) / 2); border-radius: 50%; }
+    #mlmap .pin { width: 2.375rem; height: 2.375rem; padding: 0; border: 0; background: none; cursor: pointer; }
+    #mlmap .pin::before { content: ""; position: absolute; inset: calc((2.375rem - var(--touch)) / 2); border-radius: 50%; }
     #mlmap .pin-dot { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; transition: scale .2s var(--spring); }
     #mlmap .pin:active .pin-dot { scale: .9; }
     #mlmap .pin.is-sel .pin-dot { scale: 1.3; }
-    /* Ryhmänasta: hieman yksittäistä suurempi, sisällä kohteiden määrä, väri yleisimmän kategorian mukaan. */
+    /* Ryhmänasta: hieman yksittäistä suurempi, sisällä kohteiden määrä tummalla, väri yleisimmän kategorian mukaan. */
     #mlmap .pin.cluster { width: 2.9rem; height: 2.9rem; }
     .pin.is-later:not(.is-sel) .pin-dot, #canvas .pin.is-later:not(.is-sel) { opacity: .55; }
-    #mlmap .pin.cluster .pin-dot { font-size: .95rem; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(23, 21, 31, .45); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent), 0 4px 12px rgba(23, 21, 31, .28); }
+    #mlmap .pin.cluster .pin-dot { font-size: .95rem; font-weight: 800; color: var(--icon-ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent), var(--pop); }
     #mlmap .pin-label { z-index: 5; left: 50%; bottom: calc(100% + 8px + .375rem); transform: translateX(-50%); color: var(--ink); }
     #mlmap .me { margin: 0; }
     #mlmap .maplibregl-marker { position: absolute; top: 0; left: 0; }
     /* Valitun nastan nimilappu: kankaan sisällä, kääntyy reunoilla alle tai sivulle. */
     .pin-label {
-      position: absolute; z-index: 4; max-width: 11rem; padding: .3rem .6rem; border-radius: .7rem; background: #fff; box-shadow: var(--shadow-s);
+      position: absolute; z-index: 4; max-width: 11rem; padding: .3rem .6rem; border-radius: .7rem; background: var(--surface); color: var(--ink); box-shadow: var(--edge), var(--pop);
       display: flex; gap: .3rem; font-size: .75rem; font-weight: 800; line-height: 1.25; white-space: nowrap; pointer-events: none;
     }
     .pin-label > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .pin-label small { flex: none; font-size: inherit; font-weight: 700; color: var(--muted); }
     .me { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; animation: ping 2s infinite; }
-    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(91, 75, 245, .5); } 70% { box-shadow: 0 0 0 18px rgba(91, 75, 245, 0); } 100% { box-shadow: 0 0 0 0 rgba(91, 75, 245, 0); } }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); } 70% { box-shadow: 0 0 0 18px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
     /* Yläosan tyhjät kohdat eivät estä kartan vetämistä; vain painikkeet ja kategoriarivi ottavat kosketuksen. */
     .map-top { position: absolute; z-index: 6; top: 0; left: 0; right: 0; padding: .75rem .75rem .5rem; pointer-events: none; }
@@ -361,44 +401,37 @@
     #mapwrap .maplibregl-ctrl-bottom-left { bottom: calc(var(--sheet-h, 0px) + 4.2rem); transition: bottom .28s var(--ease); }
     @media (min-width: 1024px) { #mapwrap .maplibregl-ctrl-bottom-left { bottom: 0; } }
     .map-top-row { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
-    .map-title { display: flex; align-items: center; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; font-size: 1.1rem; font-weight: 800; box-shadow: var(--shadow-s); }
+    .map-title { display: flex; align-items: center; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; font-size: 1.1rem; font-weight: 800; box-shadow: var(--edge), var(--pop); }
     .map-top-row .round-btn { margin-left: auto; }
-    .round-btn { position: relative; flex: none; width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--shadow-s); }
-    .round-btn .badge-count { top: -.15rem; right: -.15rem; background: var(--accent); }
+    .round-btn { position: relative; flex: none; width: 3.25rem; height: 3.25rem; display: grid; place-items: center; border-radius: 50%; background: var(--glass); color: var(--ink); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--edge), var(--pop); }
+    .round-btn .badge-count { top: -.15rem; right: -.15rem; background: var(--accent); color: var(--on-accent); }
     .mini-cats { padding: .15rem .1rem .25rem; }
     .mini-cat {
       flex: none; min-height: var(--touch); padding: 0 .95rem; display: inline-flex; align-items: center; gap: .45rem; border-radius: 999px;
-      background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--shadow-s);
+      background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--edge), var(--pop);
       font-size: .875rem; font-weight: 700; transition: transform .18s var(--spring);
     }
     .mini-cat:active { transform: scale(.94); }
-    .mini-cat[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .mini-cat[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+    .mini-cat .sq { width: 22px; height: 22px; border-radius: 7px; margin-left: -.45rem; }
+    .mini-cat .sq-i { width: 14px; height: 14px; stroke-width: 2.4; }
 
     .sheet {
       position: absolute; z-index: 7; left: 0; right: 0; display: flex; flex-direction: column; border-radius: 1.9rem 1.9rem 0 0;
-      background: var(--bg); box-shadow: 0 -12px 40px rgba(23, 21, 31, .16); transition: top .28s var(--ease), height .28s var(--ease);
+      background: var(--bg); box-shadow: 0 -1px 0 var(--line), 0 -10px 30px rgba(0, 0, 0, .22); transition: top .28s var(--ease), height .28s var(--ease);
     }
     .sheet.no-anim { transition: none; }
     .grip { height: 2.75rem; display: grid; place-items: center; width: 100%; touch-action: none; cursor: grab; }
-    .grip span { width: 44px; height: 5px; border-radius: 5px; background: rgba(23, 21, 31, .22); }
+    .grip span { width: 44px; height: 5px; border-radius: 5px; background: var(--grip); }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: 0 1.25rem .5rem; }
     .sheet-head h2 { font-size: 1.1875rem; font-weight: 800; letter-spacing: -.015em; }
     .sheet-list { flex: 1; min-height: 0; overflow-y: auto; padding: .25rem 1rem 1.75rem; overscroll-behavior: contain; }
     /* peek: sama lista vaakasuuntaisena karusellina, yksi kortti kerrallaan ja seuraavan reuna näkyvissä. */
     #sheet[data-state="peek"] .sheet-list { overflow-x: auto; overflow-y: hidden; padding: .1rem 1rem .9rem; scroll-snap-type: x mandatory; scroll-padding: 0 1rem; scrollbar-width: none; }
     #sheet[data-state="peek"] .sheet-list::-webkit-scrollbar { display: none; }
-    #sheet[data-state="peek"] .sheet-list > .cards { display: flex; gap: .6rem; }
+    #sheet[data-state="peek"] .sheet-list > .cards { display: flex; align-items: flex-start; gap: .6rem; }
     #sheet[data-state="peek"] .group-title { display: none; }
-    #sheet[data-state="peek"] .card { flex: 0 0 calc(100% - 2.25rem); scroll-snap-align: start; border-radius: 1.25rem; }
-    #sheet[data-state="peek"] .card-main { display: flex; align-items: stretch; }
-    #sheet[data-state="peek"] .art { flex: 0 0 5.5rem; height: auto; min-height: 5.5rem; }
-    #sheet[data-state="peek"] .art::before, #sheet[data-state="peek"] .art-d1, #sheet[data-state="peek"] .art .price, #sheet[data-state="peek"] .art .stat { display: none; }
-    #sheet[data-state="peek"] .art-main { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); font-size: 46px; }
-    #sheet[data-state="peek"] .body { flex: 1; min-width: 0; padding: .7rem 2.9rem .7rem .85rem; }
-    #sheet[data-state="peek"] .title-row .title { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    #sheet[data-state="peek"] .tagline, #sheet[data-state="peek"] .meta.water { display: none; }
-    #sheet[data-state="peek"] .meta { margin-top: .25rem; font-size: .875rem; }
-    #sheet[data-state="peek"] .heart { top: .4rem; right: .4rem; }
+    #sheet[data-state="peek"] .card { flex: 0 0 calc(100% - 2.25rem); scroll-snap-align: start; }
 
     /* ---------- Sivut ---------- */
     .page-head { padding: 1.5rem 1.25rem .4rem; }
@@ -417,9 +450,9 @@
     .hours-src { margin: .35rem 0 0; padding: 0; }
     .og-label { flex-basis: 100%; font-size: .75rem; font-weight: 800; letter-spacing: .02em; color: var(--muted); }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .25rem 1.25rem; min-height: 3.25rem; font-size: 1rem; font-weight: 700; }
-    .switch { position: relative; flex: none; width: 3.5rem; height: 2rem; border-radius: 999px; background: rgba(23, 21, 31, .2); transition: background-color .2s; }
+    .switch { position: relative; flex: none; width: 3.5rem; height: 2rem; border-radius: 999px; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: background-color .2s; }
     .switch::after { content: ""; position: absolute; top: .19rem; left: .19rem; width: 1.62rem; height: 1.62rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(23, 21, 31, .3); transition: transform .25s var(--spring); }
-    .switch[aria-checked="true"] { background: var(--ink); }
+    .switch[aria-checked="true"] { background: var(--accent); }
     .switch[aria-checked="true"]::after { transform: translateX(1.5rem); }
     .rows { padding: .35rem 0; }
     .row { display: flex; align-items: center; gap: .85rem; width: 100%; min-height: 3.5rem; padding: .35rem 1.25rem; text-align: left; font-size: 1rem; font-weight: 700; }
@@ -441,13 +474,13 @@
     .subbody p + p { margin-top: .75rem; }
     .subbody .btn { width: 100%; }
     .radio { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3.5rem; padding: 0 1rem; margin-bottom: .5rem; border-radius: 1.1rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 1rem; font-weight: 700; text-align: left; }
-    .radio[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+    .radio[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
     .radio span:first-child { flex: 1; }
 
     /* ---------- Modaalit ja sheetit ---------- */
     .overlay { position: absolute; inset: 0; z-index: 50; display: none; }
     .overlay[data-open] { display: block; }
-    .scrim { position: absolute; inset: 0; background: rgba(23, 21, 31, .45); animation: fade .24s; transition: opacity .24s; }
+    .scrim { position: absolute; inset: 0; background: var(--scrim); animation: fade .24s; transition: opacity .24s; }
     .overlay.leaving .scrim { opacity: 0; }
     .modal {
       position: absolute; left: 0; right: 0; bottom: 0; max-height: 92%; overflow-y: auto; padding: .5rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
@@ -455,7 +488,7 @@
     }
     .modal.leaving { transform: translateY(100%) !important; }
     .modal .grab { display: block; width: 100%; height: 2rem; margin: 0 0 .25rem; touch-action: none; cursor: grab; position: relative; }
-    .modal .grab::after { content: ""; position: absolute; left: 50%; top: .75rem; width: 44px; height: 5px; margin-left: -22px; border-radius: 5px; background: rgba(23, 21, 31, .22); }
+    .modal .grab::after { content: ""; position: absolute; left: 50%; top: .75rem; width: 44px; height: 5px; margin-left: -22px; border-radius: 5px; background: var(--grip); }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
     .modal h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -.025em; }
     .modal .section { margin: 1.25rem 0 .6rem; font-size: .8125rem; font-weight: 800; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
@@ -468,15 +501,14 @@
     .detail { top: 1.2rem; max-height: none; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
     .detail-scroll { flex: 1; min-height: 0; overflow-y: auto; }
     .detail-top { display: none; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .75rem; border-bottom: 1px solid var(--line); background: var(--bg); }
-    .detail-top .back-btn { min-height: var(--touch); padding: 0 .9rem; border-radius: 999px; font-size: .95rem; font-weight: 800; }
+    .detail-top .back-btn { min-height: var(--touch); padding: 0 .9rem 0 .5rem; display: inline-flex; align-items: center; gap: .2rem; border-radius: 999px; font-size: .95rem; font-weight: 800; }
     .detail-top .back-btn:hover, .detail-top .close-x:hover { background: var(--soft); }
     #detail-title:focus { outline: none; }
     #detail-title:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: .3rem; }
-    .detail .art { height: 250px; border-radius: 1.9rem 1.9rem 0 0; touch-action: none; }
-    .detail .art-main { font-size: 118px; right: 30px; bottom: 22px; }
-    .detail .art-d1 { font-size: 54px; right: 160px; bottom: 20px; }
-    .grabber { position: absolute; z-index: 4; left: 50%; top: .65rem; width: 44px; height: 5px; margin-left: -22px; border-radius: 5px; background: rgba(23, 21, 31, .3); }
-    .detail .close-x { position: absolute; z-index: 5; top: .9rem; right: .9rem; background: rgba(255, 255, 255, .85); box-shadow: 0 2px 10px rgba(23, 21, 31, .12); }
+    .dtop { position: relative; display: grid; place-items: center; height: 140px; border-radius: 1.9rem 1.9rem 0 0; background: color-mix(in srgb, var(--c) 20%, var(--bg)); touch-action: none; }
+    .dtop .price { position: absolute; z-index: 2; left: .9rem; top: 3rem; }
+    .grabber { position: absolute; z-index: 4; left: 50%; top: .65rem; width: 44px; height: 5px; margin-left: -22px; border-radius: 5px; background: var(--grip); }
+    .detail .close-x { position: absolute; z-index: 5; top: .9rem; right: .9rem; background: var(--glass); box-shadow: var(--edge); }
     .detail-body { padding: 1.25rem 1.25rem 1.6rem; }
     .detail-body h2 { margin: 0; font-size: 1.8rem; line-height: 1.1; font-weight: 800; letter-spacing: -.035em; }
     .detail-body .meta { font-size: 1rem; }
@@ -491,7 +523,7 @@
     .water-block .sources { margin-top: .6rem; }
     .credit { font-size: .75rem; font-weight: 600; line-height: 1.4; color: var(--muted); }
     .meta.water { margin-top: .2rem; }
-    .refcard { display: flex; align-items: center; gap: .85rem; min-height: 3.5rem; padding: .9rem 1.1rem; border-radius: 1.5rem; background: linear-gradient(135deg, #eeeaff, #f9ecf4); color: var(--ink); text-decoration: none; transition: transform .2s var(--spring); }
+    .refcard { display: flex; align-items: center; gap: .85rem; min-height: 3.5rem; padding: .9rem 1.1rem; border-radius: 1.5rem; background: var(--surface); box-shadow: var(--edge); color: var(--ink); text-decoration: none; transition: transform .2s var(--spring); }
     .refcard:active { transform: scale(.98); }
     .ev-note { display: flex; align-items: center; gap: .85rem; padding: .9rem 1.1rem; border-radius: 1.5rem; background: var(--surface); box-shadow: var(--shadow-m); }
     .ev-note .rc-e { font-size: 1.6rem; }
@@ -503,22 +535,22 @@
     .refcard small { display: block; margin-top: .15rem; font-size: .84rem; font-weight: 600; color: var(--muted); }
     .refcard .i { width: 1.15rem; height: 1.15rem; color: var(--muted); }
     .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-    .tag { padding: .45rem .75rem; border-radius: 999px; background: var(--soft); font-size: .84rem; font-weight: 700; }
+    .tag { padding: .45rem .75rem; border-radius: 999px; background: var(--surface-2); font-size: .84rem; font-weight: 700; }
     .linkrow { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 3.25rem; margin-top: .9rem; padding: 0 1rem; border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shadow-s); font-size: 1rem; font-weight: 800; text-align: left; }
     .linkrow span { flex: 1; }
     .linkrow .i { width: 1.15rem; height: 1.15rem; color: var(--muted); }
     .sources { margin: 1rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
-    .sources a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--accent); font-size: .875rem; font-weight: 700; text-decoration: none; }
+    .sources a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 1rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--accent-ink); font-size: .875rem; font-weight: 700; text-decoration: none; }
     .big-num { margin-top: .5rem; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; }
 
-    .cta-bar { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: .5rem; padding: .75rem 1rem calc(.8rem + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 -1px 0 var(--line); }
+    .cta-bar { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: .5rem; padding: .75rem 1rem calc(.8rem + env(safe-area-inset-bottom)); background: var(--bar); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 -1px 0 var(--line); }
     .cta { min-height: 3.25rem; padding: 0 .4rem; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 999px; font-size: .9rem; font-weight: 800; line-height: 1.1; transition: transform .18s var(--spring); }
     .cta:active { transform: scale(.96); }
     a.cta { text-decoration: none; }
     .cta.ghost { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-    .cta.ghost[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #e0364f; color: #b3203a; }
-    .cta.ghost[aria-pressed="true"] .i { fill: #e0364f; stroke: #e0364f; }
-    .cta.primary { background: var(--ink); color: #fff; }
+    .cta.ghost[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--heart); color: var(--heart-ink); }
+    .cta.ghost[aria-pressed="true"] .i { fill: var(--heart); stroke: var(--heart); }
+    .cta.primary { background: var(--accent); color: var(--on-accent); }
     .cta-links { grid-column: 1 / -1; display: flex; gap: .5rem; }
     .cta-links .cta { flex: 1; min-height: var(--touch); font-size: .84rem; text-decoration: none; color: inherit; }
     .cta .i { width: 1.2rem; height: 1.2rem; }
@@ -530,21 +562,22 @@
     .ideas::-webkit-scrollbar { display: none; }
     .idea { flex: none; scroll-snap-align: start; display: flex; align-items: center; gap: .6rem; min-height: 3.25rem; padding: .45rem 1rem .45rem .5rem; border-radius: 1.25rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); text-align: left; transition: transform .18s var(--spring); }
     .idea:active { transform: scale(.96); }
-    .idea .ie { flex: none; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: .85rem; background: linear-gradient(145deg, #e3f1d4, #c6e3a6); font-size: 1.2rem; }
+    .idea .ie { flex: none; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: .85rem; background: var(--surface-2); font-size: 1.2rem; }
     .idea strong { display: block; font-size: .9rem; font-weight: 800; white-space: nowrap; }
     .idea small { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .idea[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
-    .idea[aria-pressed="true"] small { color: rgba(255, 255, 255, .78); }
+    .idea[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+    .idea[aria-pressed="true"] small { color: var(--on-accent); opacity: .85; }
+    .idea[aria-pressed="true"] .ie { background: color-mix(in srgb, var(--on-accent) 18%, transparent); }
     .cat-tile .when { display: block; margin-top: .1rem; font-size: .68rem; font-weight: 700; color: var(--muted); }
-    .cat-tile.is-later .tile { filter: saturate(.55); opacity: .8; }
-    .cat-tile.more .tile { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); font-size: 1.2rem; font-weight: 800; color: var(--muted); }
-    .chip.more, .mini-cat.more, .idea.more { border: 1.5px dashed rgba(23, 21, 31, .22); box-shadow: none; background: transparent; color: var(--muted); font-weight: 700; }
+    .cat-tile.is-later .tile { opacity: .55; }
+    .cat-tile.more .tile { display: grid; place-items: center; background: var(--surface-2); box-shadow: var(--edge); font-size: 1.2rem; font-weight: 800; color: var(--muted); }
+    .chip.more, .mini-cat.more, .idea.more { border: 1.5px dashed var(--grip); box-shadow: none; background: transparent; color: var(--muted); font-weight: 700; }
     .idea.more { padding: .45rem 1rem; }
     .idea.is-later, .chip.is-later, .mini-cat.is-later { opacity: .72; }
     .lang-chip { min-height: 2.5rem; padding: 0 .9rem; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-s); font-size: .875rem; font-weight: 800; }
     .hello-row .lang-chip { flex: none; width: var(--touch); height: var(--touch); padding: 0; display: grid; place-items: center; border-radius: 50%; }
     .hol-list li.is-past { opacity: .5; }
-    .hol-list li button { flex: none; color: var(--accent); font-size: .84rem; font-weight: 700; }
+    .hol-list li button { flex: none; color: var(--accent-ink); font-size: .84rem; font-weight: 700; }
     .hol-entry { margin-top: .6rem; border-radius: 1.1rem; background: var(--surface); box-shadow: var(--shadow-s); scroll-margin-top: 1rem; }
     .hol-entry summary { display: flex; gap: .7rem; align-items: center; min-height: var(--touch); padding: .7rem .9rem; cursor: pointer; list-style: none; }
     .hol-entry summary::-webkit-details-marker { display: none; }
@@ -553,11 +586,11 @@
     .hol-entry .he-t strong { font-size: 1rem; font-weight: 800; }
     .hol-entry .he-t small { font-size: .8rem; font-weight: 600; color: var(--muted); }
     .hol-entry .he-d { flex: none; font-size: .8rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
-    .hol-entry.is-now .he-d { color: var(--accent); }
+    .hol-entry.is-now .he-d { color: var(--accent-ink); }
     .hol-entry .he-body { padding: 0 1rem 1rem; }
     .hol-entry .he-body p { margin-top: .4rem; font-size: .9rem; line-height: 1.5; }
     .hol-entry .he-body h4 { margin-top: 1rem; font-size: .9375rem; font-weight: 800; }
-    .hol-entry .kids { padding: .55rem .75rem; border-radius: .8rem; background: #eef7e8; font-weight: 600; }
+    .hol-entry .kids { padding: .55rem .75rem; border-radius: .8rem; background: var(--good-soft); font-weight: 600; }
     .hol-entry .he-row { display: flex; gap: .65rem; align-items: center; width: 100%; min-height: var(--touch); margin-top: .45rem; padding: .5rem .75rem; border-radius: .9rem; background: var(--bg); color: inherit; text-align: left; text-decoration: none; }
     .hol-entry .he-row > span:nth-child(2) { flex: 1; display: grid; gap: .1rem; }
     .hol-entry .he-row strong { font-size: .9rem; font-weight: 800; }
@@ -565,30 +598,30 @@
     .hol-entry .he-idea { margin-top: .8rem; }
     .hol-entry .fine { padding: .3rem 0 0; }
     .hol-entry .he-idea-t { font-weight: 800; }
-    .hol-entry .he-pick, .hol-entry .he-link { min-height: var(--touch); margin-top: .3rem; padding: 0 .1rem; color: var(--accent); font-size: .875rem; font-weight: 800; text-align: left; }
-    .hol-entry .he-warn { margin-top: 1rem; padding: .55rem .75rem; border-radius: .8rem; background: #fff3c4; font-weight: 700; }
+    .hol-entry .he-pick, .hol-entry .he-link { min-height: var(--touch); margin-top: .3rem; padding: 0 .1rem; color: var(--accent-ink); font-size: .875rem; font-weight: 800; text-align: left; }
+    .hol-entry .he-warn { margin-top: 1rem; padding: .55rem .75rem; border-radius: .8rem; background: var(--warn-soft); font-weight: 700; }
     .hol-entry .g-src { margin-top: .6rem; font-size: .78rem; color: var(--muted); }
-    .hol-entry .g-src a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .hol-entry .g-src a { color: var(--accent-ink); text-decoration: none; font-weight: 700; }
     .cult { margin-top: .75rem; padding: .9rem 1rem; border-radius: 1.1rem; background: var(--surface); box-shadow: var(--shadow-s); scroll-margin-top: 1rem; }
     .cult h3 { display: flex; gap: .5rem; align-items: baseline; font-size: 1.0625rem; font-weight: 800; }
     .cult h3 small { margin-left: auto; font-size: .8rem; font-weight: 700; color: var(--muted); }
     .cult p { margin-top: .35rem; font-size: .9rem; line-height: 1.5; }
-    .cult .kids { padding: .55rem .75rem; border-radius: .8rem; background: #eef7e8; font-weight: 600; }
+    .cult .kids { padding: .55rem .75rem; border-radius: .8rem; background: var(--good-soft); font-weight: 600; }
     .cult .g-src { margin-top: .4rem; font-size: .78rem; color: var(--muted); }
-    .cult .g-src a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .cult .g-src a { color: var(--accent-ink); text-decoration: none; font-weight: 700; }
     .en-note { margin-top: .6rem; padding: .5rem .75rem; border-radius: .8rem; background: var(--soft); font-size: .82rem; font-weight: 600; color: var(--muted); }
-    .guide { scroll-margin-top: .25rem; margin: 0 1.25rem .9rem; padding: 1rem 1.1rem 1.05rem; border-radius: 1.4rem; background: linear-gradient(135deg, #f1f8e9, #e8f3fb); box-shadow: var(--shadow-s); }
+    .guide { scroll-margin-top: .25rem; margin: 0 1.25rem .9rem; padding: 1rem 1.1rem 1.05rem; border-radius: 1.4rem; background: var(--surface); box-shadow: var(--edge); }
     .guide .g-head { display: flex; gap: .75rem; align-items: flex-start; }
-    .guide .g-head .ie { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: .9rem; background: rgba(255, 255, 255, .8); font-size: 1.4rem; }
+    .guide .g-head .ie { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: .9rem; background: var(--surface-2); font-size: 1.4rem; }
     .guide h3 { font-size: 1.0625rem; font-weight: 800; }
     .guide .g-head p { margin-top: .15rem; font-size: .9rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
     .guide .g-head p.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-    .guide .g-more { min-height: 2.25rem; padding: 0; font-size: .85rem; font-weight: 800; color: var(--accent); }
-    .guide .g-close { flex: none; margin-left: auto; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .8); }
+    .guide .g-more { min-height: 2.25rem; padding: 0; font-size: .85rem; font-weight: 800; color: var(--accent-ink); }
+    .guide .g-close { flex: none; margin-left: auto; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); }
     .guide .g-close .i { width: 1rem; height: 1rem; }
     .guide .g-facts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
-    .guide .g-facts span { padding: .35rem .7rem; border-radius: 999px; background: rgba(255, 255, 255, .85); font-size: .82rem; font-weight: 700; }
-    .guide details { margin-top: .6rem; border-radius: 1rem; background: rgba(255, 255, 255, .7); }
+    .guide .g-facts span { padding: .35rem .7rem; border-radius: 999px; background: var(--surface-2); font-size: .82rem; font-weight: 700; }
+    .guide details { margin-top: .6rem; border-radius: 1rem; background: var(--surface-2); }
     .guide summary { min-height: var(--touch); display: flex; align-items: center; padding: 0 .9rem; font-size: .9375rem; font-weight: 800; cursor: pointer; list-style: none; }
     .guide summary::-webkit-details-marker { display: none; }
     .guide summary::after { content: "⌄"; margin-left: auto; color: var(--muted); }
@@ -597,9 +630,11 @@
     .guide .g-src { margin-top: .6rem; font-size: .78rem; font-weight: 600; line-height: 1.5; color: var(--muted); }
     .guide .g-facts.clamp span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* koko teksti Lue lisää -painikkeella */
     .guide .g-src-in { margin: 0; padding: 0 .9rem .8rem; }
-    .guide .g-src a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .guide .g-src a { color: var(--accent-ink); text-decoration: none; font-weight: 700; }
     .kind-hint { padding: 0 1.25rem .75rem; margin-top: -.35rem; font-size: .84rem; font-weight: 600; color: var(--muted); }
-    .price.over { background: rgba(253, 236, 239, .94); color: var(--danger); }
+    .dtop .price { padding: .35rem .75rem; border-radius: 999px; background: var(--glass); color: var(--ink); font-size: .84rem; font-weight: 800; }
+    .dtop .price.free { background: var(--accent); color: var(--on-accent); }
+    .dtop .price.over { background: var(--danger-soft); color: var(--danger); }
     .info-block { display: grid; gap: .6rem; margin-top: 1.1rem; }
     .info-block h3 { font-size: 1.0625rem; font-weight: 800; letter-spacing: -.01em; }
     .info-block .sources { margin-top: .6rem; }
@@ -617,27 +652,27 @@
     .cost-lines li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow-s); font-size: .9375rem; font-weight: 700; }
     .cost-lines li small { display: block; font-weight: 600; color: var(--muted); }
     .cost-lines li > span:last-child { flex: none; white-space: nowrap; }
-    .hol-next { margin-top: .9rem; padding: 1rem 1.1rem; border-radius: 1.25rem; background: linear-gradient(135deg, #eeeaff, #f9ecf4); }
+    .hol-next { margin-top: .9rem; padding: 1rem 1.1rem; border-radius: 1.25rem; background: var(--surface); box-shadow: var(--edge); }
     .hol-next b { display: block; font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
     .hol-next strong { display: block; margin-top: .2rem; font-size: 1.25rem; font-weight: 800; }
     .hol-next span { display: block; margin-top: .15rem; font-weight: 700; }
     .hol-list { margin: .5rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
     .hol-list li { display: flex; justify-content: space-between; gap: .75rem; padding: .7rem 1rem; border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow-s); font-size: .9375rem; font-weight: 700; }
     .hol-list li span:last-child { flex: none; color: var(--muted); font-weight: 600; }
-    .hol-list li.is-next { box-shadow: inset 0 0 0 2px var(--ink); }
+    .hol-list li.is-next { box-shadow: inset 0 0 0 2px var(--accent); }
     .org-list { margin: .5rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
     .org-list li { padding: .8rem 1rem; border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow-s); }
     .org-list strong { display: block; font-size: .9375rem; font-weight: 800; }
     .org-list p { margin-top: .2rem; font-size: .875rem; font-weight: 600; line-height: 1.45; color: var(--muted); }
-    .org-list a { display: inline-block; margin-top: .35rem; font-size: .875rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .org-list a { display: inline-block; margin-top: .35rem; font-size: .875rem; font-weight: 700; color: var(--accent-ink); text-decoration: none; }
     button.refcard { width: 100%; text-align: left; margin-bottom: .75rem; }
     .budget-note { margin-top: .75rem; padding: .7rem 1rem; border-radius: 1rem; font-size: .9375rem; font-weight: 800; }
-    .budget-note.ok { background: #e3f6ec; color: #0a5a40; }
-    .budget-note.over { background: #fdecef; color: var(--danger); }
+    .budget-note.ok { background: var(--good-soft); color: var(--good-ink); }
+    .budget-note.over { background: var(--danger-soft); color: var(--danger); }
 
     .toast {
       position: absolute; z-index: 60; left: 1rem; right: 1rem; bottom: calc(5.5rem + env(safe-area-inset-bottom)); padding: .9rem 1.1rem; border-radius: 1.25rem;
-      background: var(--ink); color: #fff; font-size: .9375rem; font-weight: 600; line-height: 1.4; box-shadow: 0 12px 34px rgba(0, 0, 0, .3); animation: rise .25s var(--ease);
+      background: var(--ink); color: var(--bg); font-size: .9375rem; font-weight: 600; line-height: 1.4; box-shadow: 0 12px 34px rgba(0, 0, 0, .3); animation: rise .25s var(--ease);
     }
 
     /* ---------- Tabletti ja kapea läppäri (640–1023 px): mobiiliasettelu koko leveydellä ---------- */
@@ -656,7 +691,7 @@
         display: grid; grid-template-columns: 6rem 1fr; grid-template-rows: minmax(0, 1fr); padding-top: 0;
       }
       .views { grid-column: 2; grid-row: 1; }
-      #view-find, #view-saved, #view-profile { right: auto; width: 440px; z-index: 2; box-shadow: 1px 0 0 var(--line), 12px 0 32px rgba(23, 21, 31, .06); }
+      #view-find, #view-saved, #view-profile { right: auto; width: 440px; z-index: 2; box-shadow: 1px 0 0 var(--line); }
       #view-map { left: 440px; z-index: 1; }
       #sheet, .view-pill { display: none !important; }
       /* Otsikko, kategoriarivi ja suodatinpainike ovat jo vasemmassa sarakkeessa. */
@@ -671,23 +706,23 @@
       .modal {
         left: 50%; right: auto; top: 50%; bottom: auto; width: min(480px, calc(100% - 2rem)); max-height: 85%;
         border-radius: 1.5rem; transform: translate(-50%, -50%); animation: fade .2s; transition: opacity .2s;
-        padding-bottom: 1.5rem; box-shadow: 0 30px 80px rgba(23, 21, 31, .3);
+        padding-bottom: 1.5rem; box-shadow: var(--edge), 0 30px 80px rgba(0, 0, 0, .35);
       }
       .modal.leaving { transform: translate(-50%, -50%) !important; opacity: 0; }
       .modal .grab { display: none; }
       .modal .modal-head { margin-top: .75rem; }
       .detail { top: 50%; height: min(52rem, calc(100% - 3rem)); max-height: none; padding: 0; }
-      .detail .art { border-radius: 1.5rem 1.5rem 0 0; }
+      .dtop { border-radius: 1.5rem 1.5rem 0 0; }
       .detail .grabber { display: none; }
       /* Kohdetiedot vasemmassa sarakkeessa listan päällä: ei taustaa, kartta jää käytettäväksi. Lista pysyy alla DOMissa. */
       .overlay.col { left: 6rem; right: auto; width: 440px; }
       .overlay.col .scrim { display: none; }
       .overlay.col .detail {
         inset: 0; width: 100%; height: 100%; max-height: none; transform: none; border-radius: 0; animation: none;
-        box-shadow: 1px 0 0 var(--line), 12px 0 32px rgba(23, 21, 31, .06);
+        box-shadow: 1px 0 0 var(--line);
       }
       .overlay.col .detail.leaving { transform: none !important; opacity: 1; }
-      .overlay.col .detail .art { border-radius: 0; }
+      .overlay.col .detail .dtop { border-radius: 0; }
       .overlay.col .detail-top { display: flex; }
       .overlay.col .detail .art-close { display: none; }
     }
@@ -707,10 +742,10 @@
             <h1 class="sr-only">Mitä tehtäisiin?</h1>
             <div class="hello-row">
               <form class="search" id="search-form" role="search">
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
                 <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Mitä tehtäisiin?" aria-label="Hae paikkaa tai tapahtumaa">
-                <button class="clear" id="q-clear" type="button" aria-label="Tyhjennä haku" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-                <button class="loc-chip" id="loc-chip" type="button" data-action="open-location" aria-label="Vaihda lähtöpaikkaa ja etäisyyttä"><span aria-hidden="true">📍</span><span class="loc-name" id="loc-label"></span><span aria-hidden="true" class="loc-caret">⌄</span></button>
+                <button class="clear" id="q-clear" type="button" aria-label="Tyhjennä haku" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                <button class="loc-chip" id="loc-chip" type="button" data-action="open-location" aria-label="Vaihda lähtöpaikkaa ja etäisyyttä"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="loc-name" id="loc-label"></span><span aria-hidden="true" class="loc-caret">⌄</span></button>
               </form>
               <button class="lang-chip" type="button" data-action="quick-lang" id="lang-chip" data-notr aria-label="Vaihda kieli / Change language">EN</button>
             </div>
@@ -742,14 +777,14 @@
             <div class="map-top-row">
               <h1 class="map-title glass">Kartta</h1>
               <button class="round-btn" type="button" data-action="open-filters" aria-label="Suodattimet ja aika">
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>
                 <span class="badge-count" id="filter-count" hidden></span>
               </button>
             </div>
             <div class="mini-cats" data-render="cats" data-variant="mini" role="group" aria-label="Kategoriat"></div>
           </div>
           <button class="round-btn map-gps" id="map-gps" type="button" data-action="gps" aria-label="Oma sijainti">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/></svg>
           </button>
           <div class="sheet" id="sheet" data-state="peek">
             <button class="grip" type="button" id="grip" aria-label="Lista. Vedä ylös tai alas, tai napauta vaihtaaksesi korkeutta"><span></span></button>
@@ -781,19 +816,20 @@
           </section>
           <section class="panel"><h2>Kaupunki</h2><div class="pill-row" data-render="cities"></div><h2 style="margin-top:1rem">Lähtöpaikka</h2><div class="pill-row" data-render="origins"></div></section>
           <section class="panel rows" aria-label="Asetukset ja tiedot">
-            <button class="row" type="button" data-action="open-sub" data-v="family"><span class="ri" aria-hidden="true">💶</span><span class="rt">Perhe ja budjetti</span><span class="rv" id="fam-value"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button class="row" type="button" data-action="open-holidays" data-v=""><span class="ri" aria-hidden="true">🎒</span><span class="rt">Lomat ja juhlapyhät</span><span class="rv" id="hol-value" data-notr></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button class="row" type="button" data-action="open-sub" data-v="settings"><span class="ri" aria-hidden="true">⚙️</span><span class="rt">Asetukset</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button class="row" type="button" data-action="open-sub" data-v="language"><span class="ri" aria-hidden="true">🌐</span><span class="rt">Kieli</span><span class="rv" id="lang-value">Suomi</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button class="row" type="button" data-action="open-sub" data-v="privacy"><span class="ri" aria-hidden="true">🔒</span><span class="rt">Tietosuoja</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button class="row" type="button" data-action="open-sub" data-v="sources"><span class="ri" aria-hidden="true">🔗</span><span class="rt">Lähteet</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button class="row" type="button" data-action="open-sub" data-v="family"><span class="ri" aria-hidden="true">💶</span><span class="rt">Perhe ja budjetti</span><span class="rv" id="fam-value"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="row" type="button" data-action="open-holidays" data-v=""><span class="ri" aria-hidden="true">🎒</span><span class="rt">Lomat ja juhlapyhät</span><span class="rv" id="hol-value" data-notr></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="row" type="button" data-action="open-sub" data-v="settings"><span class="ri" aria-hidden="true">⚙️</span><span class="rt">Asetukset</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="row" type="button" data-action="open-sub" data-v="language"><span class="ri" aria-hidden="true">🌐</span><span class="rt">Kieli</span><span class="rv" id="lang-value">Suomi</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="row" type="button" data-action="open-sub" data-v="theme"><span class="ri" aria-hidden="true">🌓</span><span class="rt">Ulkoasu</span><span class="rv" id="theme-value">Tumma</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="row" type="button" data-action="open-sub" data-v="privacy"><span class="ri" aria-hidden="true">🔒</span><span class="rt">Tietosuoja</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="row" type="button" data-action="open-sub" data-v="sources"><span class="ri" aria-hidden="true">🔗</span><span class="rt">Lähteet</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
             <a class="row" id="feedback-row" href="#" target="_blank" rel="noopener noreferrer" aria-label="Anna palautetta (avautuu uuteen välilehteen)" hidden><span class="ri" aria-hidden="true">💬</span><span class="rt">Anna palautetta</span><span aria-hidden="true">↗</span></a>
           </section>
           <p class="fine">Tapahtumat: <a href="https://api.hel.fi/linkedevents/v1/" target="_blank" rel="noopener noreferrer">Linked Events</a> (Helsinki ja Espoo, CC BY 4.0) ja <a href="https://tapahtumat.vantaa.fi/" target="_blank" rel="noopener noreferrer" aria-label="Vantaan tapahtumakalenteri (avautuu uuteen välilehteen)">Vantaan tapahtumakalenteri</a> (tilannekuva 6.12.2026). Sääennuste: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (CC BY 4.0). Tallennetut pysyvät vain tässä selaimessa.</p>
         </div>
         <div class="subpage" id="subpage" hidden aria-label="Alasivu">
           <header class="subhead">
-            <button class="back" type="button" data-action="dismiss" aria-label="Takaisin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="back" type="button" data-action="dismiss" aria-label="Takaisin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
             <h2 id="sub-title"></h2>
           </header>
           <div class="subbody" id="sub-body"></div>
@@ -805,19 +841,16 @@
     <nav class="tabbar" id="tabbar" role="tablist" aria-label="Päävalikko">
       <button class="tab" type="button" role="tab" id="tab-find" data-action="tab" data-v="find" aria-controls="view-find" aria-selected="true">
         <span class="ico">
-          <svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg>
-          <svg class="i on" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path class="cut" d="M16 8l-2.3 5.7L8 16l2.3-5.7z"/></svg>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>
         </span>Löydä</button>
       <button class="tab" type="button" role="tab" id="tab-saved" data-action="tab" data-v="saved" aria-controls="view-saved" aria-selected="false" tabindex="-1">
         <span class="ico">
-          <svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9.2C1.8 7.4 4 4.5 7 4.5c1.8 0 3.2.9 5 3 1.8-2.1 3.2-3 5-3 3 0 5.2 2.9 4 6.3-2 4.8-9 9.2-9 9.2z"/></svg>
-          <svg class="i on" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9.2C1.8 7.4 4 4.5 7 4.5c1.8 0 3.2.9 5 3 1.8-2.1 3.2-3 5-3 3 0 5.2 2.9 4 6.3-2 4.8-9 9.2-9 9.2z"/></svg>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
           <span class="badge-count" id="saved-count" hidden></span>
         </span>Tallennetut</button>
       <button class="tab" type="button" role="tab" id="tab-profile" data-action="tab" data-v="profile" aria-controls="view-profile" aria-selected="false" tabindex="-1">
         <span class="ico">
-          <svg class="i off" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
-          <svg class="i on" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.6 21c.9-4.4 4.4-6.4 8.4-6.4s7.5 2 8.4 6.4z"/></svg>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </span>Profiili</button>
     </nav>
 
@@ -825,7 +858,7 @@
       <div class="scrim" data-action="dismiss"></div>
       <div class="modal" data-modal="location" hidden role="dialog" aria-modal="true" aria-labelledby="loc-title">
         <div class="grab" data-dismiss aria-hidden="true"></div>
-        <div class="modal-head"><h2 id="loc-title">Missä liikutaan?</h2><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje" data-first><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="modal-head"><h2 id="loc-title">Missä liikutaan?</h2><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje" data-first><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
         <div class="section">Kaupunki</div>
         <div class="pill-row" data-render="cities" role="group" aria-label="Kaupunki"></div>
         <div class="section">Lähtöpaikka</div>
@@ -841,6 +874,7 @@
         <div class="grab" data-dismiss aria-hidden="true"></div>
         <div class="modal-head"><h2 id="onboard-title">Minkä ikäisiä lapsia on mukana?</h2></div>
         <div data-render="ages" data-variant="profile"></div>
+        <div class="switch-row onboard-car"><span id="onboard-car-label">🚗 Minulla on auto käytössä</span><button class="switch" type="button" role="switch" data-action="toggle-car" aria-labelledby="onboard-car-label" aria-checked="false"></button></div>
         <div class="onboard-actions">
           <button class="btn primary" type="button" data-action="onboard" data-v="done" data-first>Valmis</button>
           <button class="btn ghost" type="button" data-action="onboard" data-v="skip">Ohita</button>
@@ -848,13 +882,13 @@
       </div>
       <div class="modal" data-modal="sort" hidden role="dialog" aria-modal="true" aria-labelledby="sort-title">
         <div class="grab" data-dismiss aria-hidden="true"></div>
-        <div class="modal-head"><h2 id="sort-title">Järjestä</h2><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje" data-first><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="modal-head"><h2 id="sort-title">Järjestä</h2><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje" data-first><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
         <div class="pill-row" data-render="sort" role="group" aria-label="Järjestys"></div>
         <p class="fine">Sopivimmat ottaa huomioon matka-ajan, aukiolon, alkamisajan ja sään. Lähimmät järjestää pelkän etäisyyden mukaan.</p>
       </div>
       <div class="modal" data-modal="filters" hidden role="dialog" aria-modal="true" aria-labelledby="filters-title">
         <div class="grab" data-dismiss aria-hidden="true"></div>
-        <div class="modal-head"><h2 id="filters-title">Suodattimet</h2><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje" data-first><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="modal-head"><h2 id="filters-title">Suodattimet</h2><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje" data-first><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
         <div class="section">Milloin</div>
         <div data-render="time"></div>
         <div class="section">Pikasuodattimet</div>
@@ -900,20 +934,20 @@
       } catch (error) { /* seuranta ei saa vaikuttaa sivuun */ }
     }
     const CATS = [
-      { id: "all", label: "Kaikki", emoji: "🌈", p: "#efeafd", a: "#dcd3fa", s: "#c3b5f8" },
-      { id: "events", label: "Tapahtumat", emoji: "🎈", p: "#ffe3dc", a: "#ffbcad", s: "#ff917c" },
-      { id: "playground", label: "Leikki&shy;puistot", emoji: "🛝", p: "#fff3c4", a: "#ffe483", s: "#ffc93c" },
-      { id: "nature", label: "Luonto ja retket", emoji: "🌲", p: "#e3f1d4", a: "#c6e3a6", s: "#8cc65a" },
-      { id: "sport", label: "Liikunta", emoji: "⛸️", p: "#e1ecff", a: "#bcd3ff", s: "#7aa7ff" },
-      { id: "boat", label: "Saaret ja veneily", emoji: "⛴️", p: "#d5f1f0", a: "#a7e2df", s: "#5cc8c2" },
-      { id: "pool", label: "Uima&shy;hallit ja kylpylät", emoji: "🏊", p: "#dcf0fc", a: "#b0dcf8", s: "#7cc4f5" },
-      { id: "beach", label: "Uima&shy;rannat", emoji: "🏖️", p: "#ffead2", a: "#ffd0a0", s: "#ffb36b" },
-      { id: "library", label: "Kirjastot", emoji: "📚", p: "#ece5fc", a: "#d6caf9", s: "#b8a4f5" },
-      { id: "animals", label: "Eläimet", emoji: "🦁", p: "#f6ead9", a: "#ecd2ae", s: "#d9a86c" },
-      { id: "museum", label: "Museot ja tiede", emoji: "🏛️", p: "#d9f5e8", a: "#aee8cf", s: "#6fd6a9" },
-      { id: "fun", label: "Huvi&shy;puistot ja seikkailu", emoji: "🎢", p: "#ffe4d6", a: "#ffc4a8", s: "#ff8f66" },
-      { id: "indoor", label: "Sisä&shy;leikki&shy;paikat", emoji: "🎪", p: "#ffdfee", a: "#ffbcd8", s: "#ff9cc7" },
-      { id: "sights", label: "Näköalat ja kaupunki&shy;retket", emoji: "🗼", p: "#e3e8f2", a: "#c4cfe3", s: "#8ea3c8" }
+      { id: "all", label: "Kaikki", emoji: "🌈", color: "#a78bfa", icon: "layout-grid" },
+      { id: "events", label: "Tapahtumat", emoji: "🎈", color: "#ff8a73", icon: "calendar" },
+      { id: "playground", label: "Leikki&shy;puistot", emoji: "🛝", color: "#f6c445", icon: "castle" },
+      { id: "nature", label: "Luonto ja retket", emoji: "🌲", color: "#7ccf63", icon: "trees" },
+      { id: "sport", label: "Liikunta", emoji: "⛸️", color: "#60a5fa", icon: "bike" },
+      { id: "boat", label: "Saaret ja veneily", emoji: "⛴️", color: "#2dd4bf", icon: "ship" },
+      { id: "pool", label: "Uima&shy;hallit ja kylpylät", emoji: "🏊", color: "#5bb8f5", icon: "waves" },
+      { id: "beach", label: "Uima&shy;rannat", emoji: "🏖️", color: "#fdba74", icon: "umbrella" },
+      { id: "library", label: "Kirjastot", emoji: "📚", color: "#c4b5fd", icon: "book-open" },
+      { id: "animals", label: "Eläimet", emoji: "🦁", color: "#4fd1a1", icon: "paw-print" },
+      { id: "museum", label: "Museot ja tiede", emoji: "🏛️", color: "#f9a8d4", icon: "landmark" },
+      { id: "fun", label: "Huvi&shy;puistot ja seikkailu", emoji: "🎢", color: "#fb7185", icon: "ferris-wheel" },
+      { id: "indoor", label: "Sisä&shy;leikki&shy;paikat", emoji: "🎪", color: "#f0abfc", icon: "toy-brick" },
+      { id: "sights", label: "Näköalat ja kaupunki&shy;retket", emoji: "🗼", color: "#93c5fd", icon: "binoculars" }
     ];
     const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
     const plain = text => text.replace(/&shy;/g, "");
@@ -1141,7 +1175,7 @@
       const label = isEN() ? trEN(idea.label) : idea.label;
       return `<section class="guide" data-notr aria-label="Idea: ${label}">
         <div class="g-head"><span class="ie" aria-hidden="true">${idea.emoji}</span><div><h3>${label}</h3><p class="${S.guideMore ? "" : "clamp"}" id="g-desc">${g.desc}</p><button class="g-more" type="button" data-action="guide-more" aria-expanded="${S.guideMore}" aria-controls="g-desc" hidden>${S.guideMore ? lx("Näytä vähemmän", "Show less") : lx("Lue lisää", "Read more")}</button></div>
-          <button class="g-close" type="button" data-action="set-idea" data-v="${idea.id}" aria-label="${lx("Sulje idea", "Close idea")} ${label}">${IC.close}</button></div>
+          <button class="g-close" type="button" data-action="set-idea" data-v="${idea.id}" aria-label="${lx("Sulje idea", "Close idea")} ${label}">${ico("x")}</button></div>
         <div class="g-facts ${S.guideMore ? "" : "clamp"}"><span>⏱ ${g.time}</span><span>👧 ${lx("Kivointa", "Best for")}: ${g.age}</span></div>
         <details><summary>${lx("Mitä mukaan", "What to bring")}</summary>${list(g.gear)}</details>
         <details><summary>${lx("Näin onnistutte", "Tips for success")}</summary>${list(g.tips)}<p class="g-src g-src-in">${lx("Vinkit perustuvat vanhempien kokemuksiin ja järjestöjen ohjeisiin", "Tips are based on parents' experiences and organisations' advice")}: ${g.src.map(key => `<a href="${S_[key][1]}" target="_blank" rel="noopener noreferrer">${S_[key][0]} ↗</a>`).join(" · ")}</p></details>
@@ -2268,16 +2302,87 @@
         </svg>`
     };
 
-    const IC = {
-      heart: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9.2C1.8 7.4 4 4.5 7 4.5c1.8 0 3.2.9 5 3 1.8-2.1 3.2-3 5-3 3 0 5.2 2.9 4 6.3-2 4.8-9 9.2-9 9.2z"/></svg>`,
-      back: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>`,
-      close: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
-      chevron: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`,
-      share: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7h14v-7"/></svg>`,
-      route: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 17-7-4-7 4z"/></svg>`,
-      list: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>`,
-      map: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>`
+    // Lucide-kuvakkeet (lucide.dev, ISC-lisenssi) inline-SVG:nä: vain kuvakkeen sisältö, ico() lisää kehyksen.
+    const ICONS = {
+      "compass": '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+      "heart": '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>',
+      "user": '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      "search": '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+      "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+      "sliders-horizontal": '<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>',
+      "locate": '<line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/>',
+      "map": '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
+      "list": '<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>',
+      "x": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      "chevron-left": '<path d="m15 18-6-6 6-6"/>',
+      "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+      "share": '<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>',
+      "navigation": '<path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/>',
+      "layout-grid": '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+      "calendar": '<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>',
+      "ferris-wheel": '<circle cx="12" cy="12" r="2"/><path d="M12 2v4"/><path d="m6.8 15-3.5 2"/><path d="m20.7 7-3.5 2"/><path d="M6.8 9 3.3 7"/><path d="m20.7 17-3.5-2"/><path d="m9 22 3-8 3 8"/><path d="M8 22h8"/><path d="M18 18.7a9 9 0 1 0-12 0"/>',
+      "trees": '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/>',
+      "bike": '<path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17"/><circle cx="16" cy="5" r="1" fill="currentColor"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/>',
+      "ship": '<path d="M12 2v2"/><path d="M12 9.189V13"/><path d="M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+      "waves": '<path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/>',
+      "umbrella": '<path d="M12 13v7a2 2 0 0 0 4 0"/><path d="M12 2v2"/><path d="M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z"/>',
+      "book-open": '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+      "paw-print": '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/>',
+      "landmark": '<path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+      "castle": '<path d="M10 5V3"/><path d="M14 5V3"/><path d="M15 21v-3a3 3 0 0 0-6 0v3"/><path d="M18 3v8"/><path d="M18 5H6"/><path d="M22 11H2"/><path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9"/><path d="M6 3v8"/>',
+      "toy-brick": '<rect width="18" height="12" x="3" y="8" rx="1"/><path d="M10 8V5c0-.6-.4-1-1-1H6a1 1 0 0 0-1 1v3"/><path d="M19 8V5c0-.6-.4-1-1-1h-3a1 1 0 0 0-1 1v3"/>',
+      "binoculars": '<path d="M10 10h4"/><path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"/><path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z"/><path d="M22 16H2"/><path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z"/><path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3"/>',
+      "baby": '<path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/>',
+      "tornado": '<path d="M21 4H3"/><path d="M18 8H6"/><path d="M19 12H9"/><path d="M16 16h-6"/><path d="M11 20H9"/>',
+      "tree-palm": '<path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>',
+      "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+      "house": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+      "flame": '<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/>',
+      "footprints": '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"/><path d="M16 17h4"/><path d="M4 13h4"/>',
+      "snowflake": '<path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/>',
+      "ice-skate": '<path d="M12 3 6.45 4.585A2 2 0 0 0 5 6.51V16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2 3 3 0 0 0-1.8-2.8L12 11l-3 1"/><path d="M12 2v9"/><path d="M12 7 9 8"/><path d="M16 18v4"/><path d="M3 22h14c2.1 0 3.9-1.1 5-2.7"/><path d="M8 18v4"/>',
+      "mountain-snow": '<path d="m8 3 4 8 5-5 5 15H2z"/><path d="M4.14 15.08q3.93-2.355 7.86.42c2.74 1.94 5.49 2 8.23.19"/>',
+      "person-standing": '<path d="M12 8v6"/><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21"/><path d="M5 6s3.5 2 7 2 7-2 7-2"/><circle cx="12" cy="4" r="1" fill="currentColor"/>',
+      "fish": '<path d="M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/>',
+      "rabbit": '<path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/>',
+      "fence": '<path d="M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"/><path d="M6 8h4"/><path d="M6 18h4"/><path d="m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"/><path d="M14 8h4"/><path d="M14 18h4"/><path d="m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z"/>',
+      "puzzle": '<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
+      "palette": '<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>',
+      "train-front": '<path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/>',
+      "building-2": '<path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
+      "book-open-text": '<path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/><path d="M6 13h2"/><path d="M6 9h2"/>',
+      "drama": '<path d="M10 11h.01"/><path d="M14 6h.01"/><path d="M18 6h.01"/><path d="M6.5 13.1h.01"/><path d="M22 5c0 9-4 12-6 12s-6-3-6-12q0-3 6-3c6 0 6 1 6 3"/><path d="M17.4 9.9c-.8.8-2 .8-2.8 0"/><path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"/><path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"/>',
+      "party-popper": '<path d="M10 2.015a3 3 0 0 1 .836 3.216"/><path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2"/><path d="M15 2h.01"/><path d="M21 16h.01"/><path d="M22 11.764a3 3 0 0 0-4.246.247"/><path d="M22 7h.01"/><path d="M3.828 15.828 8.13 20.13"/><path d="m5.46 11.462 7.001 7"/><path d="M6 3h.01"/><path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/>',
+      "music": '<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/>',
+      "scissors": '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+      "leaf": '<path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/>',
+      "gamepad-2": '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>'
     };
+    const ico = (name, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+    // Alatyyppien ja tapahtumien aiheiden kuvakkeet; väri tulee kategoriasta.
+    const SUB_ICON = {
+      pool: { outdoor: "sun", spa: "tree-palm", slide: "tornado", kids: "baby" },
+      nature: { hub: "house", fire: "flame", trail: "footprints", winter: "snowflake" },
+      sport: { skate: "ice-skate", ski: "mountain-snow", try: "person-standing" },
+      animals: { zoo: "fish", farm: "rabbit", pasture: "fence" },
+      museum: { kids: "puzzle", art: "palette", history: "train-front" },
+      fun: { out: "sun", in: "building-2" }
+    };
+    // Uimapaikoissa allastyyppi valitaan tässä järjestyksessä: lastenallas on lähes kaikissa, joten se ratkaisee vasta viimeisenä.
+    const SUB_ORDER = { pool: ["outdoor", "spa", "slide", "kids"] };
+    const TOPIC_ICON = { satutunti: "book-open-text", teatteri: "drama", tanssi: "party-popper", musiikki: "music", kädentaidot: "scissors", luonto: "leaf", pelit: "gamepad-2" };
+    function iconOf(item) {
+      if (item.topic && TOPIC_ICON[item.topic]) return TOPIC_ICON[item.topic];
+      const kinds = SUBKINDS[item.cat];
+      if (kinds) {
+        const order = SUB_ORDER[item.cat] || kinds.map(kind => kind.id);
+        const hit = order.map(id => kinds.find(kind => kind.id === id)).find(kind => kind && kind.match(item));
+        if (hit) return SUB_ICON[item.cat][hit.id];
+      }
+      return CAT[item.cat].icon;
+    }
+    // Värineliö: kategorian väri, tumma kuvake. Merkitys on aina tekstissä, joten neliö on aria-hidden.
+    const square = (color, icon, cls = "") => `<span class="sq${cls ? ` ${cls}` : ""}" style="--c:${color}" aria-hidden="true">${ico(icon, "sq-i")}</span>`;
 
     const S = {
       tab: "find", time: "now", cat: "all", quick: new Set(), ages: new Set(), sort: "fit", city: "helsinki", origin: "tori", radius: 3000,
@@ -2288,6 +2393,28 @@
       geo: null, fixed: null
     };
     const reach = () => S.car ? REACH.car : REACH.nocar;
+    // Ulkoasu: dark (oletus), light tai auto (laitteen mukaan). Ensimmäinen asetus tehdään jo <head>-osassa.
+    const THEMES = [["dark", "Tumma (oletus)"], ["light", "Vaalea"], ["auto", "Laitteen mukaan"]];
+    const LIGHT_MQ = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+    function themePref() { try { return localStorage.getItem("pp-theme") || "dark"; } catch (error) { return "dark"; } }
+    const themeNow = () => document.documentElement.dataset.theme;
+    const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    function applyTheme() {
+      const pref = themePref();
+      const theme = pref === "light" || (pref === "auto" && LIGHT_MQ && LIGHT_MQ.matches) ? "light" : "dark";
+      const changed = themeNow() !== theme;
+      document.documentElement.dataset.theme = theme;
+      $('meta[name="theme-color"]').setAttribute("content", theme === "light" ? "#ffffff" : "#0e1626");
+      const value = $("#theme-value");
+      if (value) value.textContent = { dark: "Tumma", light: "Vaalea", auto: "Laitteen mukaan" }[pref];
+      if (changed) restyleMap();
+    }
+    function setTheme(pref) {
+      try { localStorage.setItem("pp-theme", pref); } catch (error) { /* ei haittaa */ }
+      track(`ulkoasu/${pref}`);
+      applyTheme();
+    }
+    if (LIGHT_MQ) LIGHT_MQ.addEventListener("change", () => { if (themePref() === "auto") applyTheme(); });
     S.radius = reach();
     // Klo 20–24 avataan Huomenna-välilehti ja klo 0–5 Tänään-välilehti. Käyttäjän oma valinta säilyy istunnon ajan.
     const isEvening = (d = new Date()) => d.getHours() >= 20 || d.getHours() < 5;
@@ -2870,7 +2997,7 @@
       const names = [...new Set(fit.map(kid => kid.lo === kid.hi ? `${kid.lo}` : `${kid.lo}–${kid.hi}`))];
       const fi = names.length === 1 && fit[0].lo === fit[0].hi && fit.length === 1 ? `Sopii ${names[0]}-vuotiaalle` : `Sopii ${names.map(x => `${x}-`).join(", ").replace(/, ([^,]*)$/, " ja $1")}vuotiaille`;
       const en = `Good for ${names.length === 1 && fit[0].lo === fit[0].hi ? "age" : "ages"} ${names.join(", ").replace(/, ([^,]*)$/, " and $1")}`;
-      return `<span class="idea-note age-note" data-notr><span aria-hidden="true">👶 </span>${lx(fi, en)}</span>`;
+      return `<span class="badge age-note" data-notr>${lx(fi, en)}</span>`;
     }
     // Aikavalinta järjestää ja merkitsee kohteita, mutta ei piilota niitä. Jokainen tulos kuuluu yhteen luokkaan:
     //   soon    = tapahtuma valitussa aikaikkunassa (Nyt: alkaa 3 tunnin sisällä tai on käynnissä)
@@ -3428,7 +3555,7 @@
         const st = statusOf(item);
         el.classList.remove("ok", "soon", "info", "closed");
         el.classList.add(st.tone);
-        if (el.classList.contains("stat")) el.classList.toggle("has-rel", !!st.rel);
+        if (el.classList.contains("st-card")) el.classList.toggle("has-rel", !!st.rel);
         el.innerHTML = statusInner(st);
         applyLang(el);
       });
@@ -3588,7 +3715,7 @@
       if (item.ev) return "";
       const list = ITEMS.filter(e => e.liveEvent && meters(item, e) < 150 && !evPast(e)).sort((a, b) => a.ev.start - b.ev.start);
       if (!list.length) return "";
-      const rows = list.slice(0, 6).map(e => `<li><button class="linkrow" type="button" data-action="open-item" data-id="${e.id}"><span><span data-notr>${e.name}</span><small>${e.ev.when} · ${ageLabel(e)}</small></span>${IC.chevron}</button></li>`).join("");
+      const rows = list.slice(0, 6).map(e => `<li><button class="linkrow" type="button" data-action="open-item" data-id="${e.id}"><span><span data-notr>${e.name}</span><small>${e.ev.when} · ${ageLabel(e)}</small></span>${ico("chevron-right")}</button></li>`).join("");
       return `<section class="info-block" aria-label="Tulevat tapahtumat täällä"><h3>Tulevat tapahtumat täällä</h3><ul class="ev-here">${rows}</ul>${list.length > 6 ? `<p class="fine" style="padding:0">+ ${list.length - 6} muuta tapahtumaa</p>` : ""}</section>`;
     }
     function waterBlock(item) {
@@ -3620,20 +3747,15 @@
       if (item) block.outerHTML = waterBlock(item);
     }
 
-    function art(item, extra = "") {
-      const c = CAT[item.cat];
-      return `<span class="art" style="--p:${c.p};--a:${c.a};--s:${c.s}">
-        <span class="art-d1" aria-hidden="true">${item.emoji[1]}</span>
-        <span class="art-main" aria-hidden="true">${item.emoji[0]}</span>${extra}</span>`;
-    }
+    const itemSquare = (item, cls = "") => square(CAT[item.cat].color, iconOf(item), cls);
     // price puuttuu (esim. Kirkkonummen uimahalli): hintaa ei näytetä lainkaan.
     function priceBadge(item) {
       if (item.price == null) return "";
-      if (item.price === 0) return `<span class="price glass free">Ilmainen</span>`;
+      if (item.price === 0) return `<span class="badge price free">Ilmainen</span>`;
       const cost = S.family.on ? familyCost(item) : null;
-      if (!cost) return `<span class="price glass">${item.price}</span>`;
+      if (!cost) return `<span class="badge price">${item.price}</span>`;
       const over = S.family.budget && cost.total > S.family.budget;
-      return `<span class="price glass ${over ? "over" : ""}" aria-label="Koko perheelle ${cost.fee.guess ? "noin " : ""}${fmtEur(cost.total)}${over ? ", yli budjetin" : ""}">👪 ${cost.fee.guess ? "n. " : ""}${fmtEur(cost.total)}</span>`;
+      return `<span class="badge price ${over ? "over" : ""}" aria-label="Koko perheelle ${cost.fee.guess ? "noin " : ""}${fmtEur(cost.total)}${over ? ", yli budjetin" : ""}">👪 ${cost.fee.guess ? "n. " : ""}${fmtEur(cost.total)}</span>`;
     }
     const poolKind = id => POOL_KINDS.find(kind => kind.id === id);
     function tagLine(item) {
@@ -3706,24 +3828,28 @@
     }
     function heartButton(item) {
       const saved = S.saved.has(item.id);
-      return `<button class="heart glass" type="button" data-action="toggle-save" data-id="${item.id}" aria-pressed="${saved}" aria-label="Tallenna ${item.name}">${IC.heart}</button>`;
+      return `<button class="heart" type="button" data-action="toggle-save" data-id="${item.id}" aria-pressed="${saved}" aria-label="Tallenna ${item.name}">${ico("heart")}</button>`;
     }
     function distLine(item) {
       return inRegion(item) ? `${travel(item.dist)} · ${fmtDist(item.dist)}` : `📍 ${CITIES[item.city].label} · ${item.area}`;
     }
+    // Listarivikortti: värineliö, nimi, matka, tila ja merkit (hinta, ikä, Uusi, Kokeilukerta).
     function cardHTML(item) {
       const st = statusOf(item);
-      const badges = `${priceBadge(item)}${st ? `<span class="stat glass ${st.tone}${st.rel ? " has-rel" : ""}" data-st="${item.id}"${item.ev ? " data-ev" : ""}>${statusInner(st)}</span>` : ""}`;
+      const trial = (item.extras || []).find(x => /Kokeilukerta/.test(x));
+      // Ikä: "Sopii N-vuotiaalle", jos kohde sopii vain osalle lapsista, muuten ikäsuositus.
+      const badges = [priceBadge(item), ageFitNote(item) || `<span class="badge">${ageLabel(item)}</span>`, newlyOpened(item) ? `<span class="badge new">Uusi</span>` : "",
+        item.booking ? `<span class="badge">Varaa ennakkoon</span>` : "", item.clear ? `<span class="badge">Vain selkeällä säällä</span>` : "", trial ? `<span class="badge">${trial}</span>` : ""].join("");
       return `<article class="card ${S.selected === item.id ? "is-sel" : ""}${!item.ev && longClosed(item) ? " is-dim" : ""}" data-card="${item.id}">
         <button class="card-main" type="button" data-action="open-item" data-id="${item.id}" aria-label="Avaa ${item.name}">
-          ${art(item, badges)}
+          ${itemSquare(item)}
           <span class="body">
-            <span class="title-row"><strong class="title" data-notr>${item.name}</strong></span>
+            <strong class="title" data-notr>${item.name}</strong>
             <span class="meta">${distLine(item)}</span>
+            ${st ? `<span class="status st-card ${st.tone}${st.rel ? " has-rel" : ""}" data-st="${item.id}">${statusInner(st)}</span>` : ""}
             ${S.idea === "stars" && item.stars && !item.ev ? `<span class="idea-note"><span aria-hidden="true">✨ </span>Pimeä taivas, ei näytöksiä</span>` : ""}
             ${waterLine(item)}
-            ${ageFitNote(item)}
-            <span class="tagline">${tagLine(item)}</span>
+            <span class="badges">${badges}</span>
           </span>
         </button>
         ${heartButton(item)}
@@ -3770,8 +3896,8 @@
         const [now, later] = splitNow(CATS, c => catNow(c.id), c => S.cat === c.id);
         const open = S.more.has("cats");
         const tile = (c, when = "") => mini
-          ? `<button class="mini-cat ${when ? "is-later" : ""}" type="button" data-action="set-cat" data-v="${c.id}" aria-pressed="${S.cat === c.id}"><span aria-hidden="true">${c.emoji}</span>${plain(c.label)}${when ? ` · ${when}` : ""}</button>`
-          : `<button class="cat-tile ${when ? "is-later" : ""}" type="button" style="--p:${c.p};--a:${c.a};--s:${c.s}" data-action="set-cat" data-v="${c.id}" aria-pressed="${S.cat === c.id}" aria-label="${plain(c.label)}${when ? `, ${when}` : ""}"><span class="tile" aria-hidden="true">${c.emoji}</span><span aria-hidden="true">${c.label}${when ? `<small class="when">${when}</small>` : ""}</span></button>`;
+          ? `<button class="mini-cat ${when ? "is-later" : ""}" type="button" data-action="set-cat" data-v="${c.id}" aria-pressed="${S.cat === c.id}">${square(c.color, c.icon)}${plain(c.label)}${when ? ` · ${when}` : ""}</button>`
+          : `<button class="cat-tile ${when ? "is-later" : ""}" type="button" data-action="set-cat" data-v="${c.id}" aria-pressed="${S.cat === c.id}" aria-label="${plain(c.label)}${when ? `, ${when}` : ""}">${square(c.color, c.icon, "tile")}<span aria-hidden="true">${c.label}${when ? `<small class="when">${when}</small>` : ""}</span></button>`;
         const more = !later.length ? "" : mini
           ? `<button class="mini-cat more" type="button" data-action="toggle-more" data-v="cats" aria-expanded="${open}">${open ? "− Vähemmän" : `＋ Lisää (${later.length})`}</button>`
           : `<button class="cat-tile more" type="button" data-action="toggle-more" data-v="cats" aria-expanded="${open}" aria-label="${open ? "Näytä vähemmän kategorioita" : `Näytä ${later.length} kategoriaa, jotka eivät ole nyt ajankohtaisia`}"><span class="tile" aria-hidden="true">${open ? "−" : "＋"}</span><span aria-hidden="true">${open ? "Vähemmän" : `Lisää (${later.length})`}</span></button>`;
@@ -3788,7 +3914,7 @@
         const catItems = regionItems().filter(item => inCat(item, S.cat));
         const [now, later] = splitNow(kinds, k => catItems.some(item => k.match(item) && usableNow(item)), k => S.poolKind === k.id);
         const open = S.more.has("kinds");
-        const chip = (k, when = "") => `<button class="chip ${when ? "is-later" : ""}" type="button" data-action="set-pool" data-v="${k.id}" aria-pressed="${S.poolKind === k.id}"><span aria-hidden="true">${k.emoji}</span>${k.label}${when ? ` · ${when}` : ""}</button>`;
+        const chip = (k, when = "") => `<button class="chip ${when ? "is-later" : ""}" type="button" data-action="set-pool" data-v="${k.id}" aria-pressed="${S.poolKind === k.id}">${square(CAT[S.cat].color, SUB_ICON[S.cat][k.id])}${k.label}${when ? ` · ${when}` : ""}</button>`;
         const more = later.length ? `<button class="chip more" type="button" data-action="toggle-more" data-v="kinds" aria-expanded="${open}">${open ? "− Vähemmän" : `＋ Lisää (${later.length})`}</button>` : "";
         const label = { pool: "Uimapaikan tyyppi", nature: "Retkikohteen tyyppi", sport: "Lajin tyyppi", animals: "Eläinkohteen tyyppi", museum: "Museon tyyppi", fun: "Ulkona vai sisällä" }[S.cat];
         el.innerHTML = `<div class="chips" role="group" aria-label="${label}">${now.map(k => chip(k)).join("")}${open ? later.map(k => chip(k, seasonWord(catItems.filter(k.match)))).join("") : ""}${more}</div>${kind ? `<p class="kind-hint">${kind.hint}</p>` : ""}`;
@@ -3870,7 +3996,7 @@
       $("#gps-btn").setAttribute("aria-pressed", String(S.origin === "gps"));
       $("#loc-chip").setAttribute("aria-label", `Vaihda lähtöpaikkaa ja etäisyyttä. Nyt: ${origin().label}, ${city().label}, ${radiusLabel(S.radius)}`);
       $("#stroller-switch").setAttribute("aria-checked", String(S.quick.has("stroller")));
-      $("#car-switch").setAttribute("aria-checked", String(S.car));
+      $$('[data-action="toggle-car"]').forEach(el => el.setAttribute("aria-checked", String(S.car))); // profiili ja aloitusikkuna
       const filterCount = S.quick.size + (S.cat !== "all" ? 1 : 0) + (S.query.trim() ? 1 : 0) + (S.idea ? 1 : 0) + (S.poolKind ? 1 : 0);
       const badge = $("#filter-count");
       badge.hidden = !filterCount;
@@ -3896,13 +4022,13 @@
       const row = $("#active-row");
       const list = activeFilters();
       const n = S.quick.size;
-      const button = `<button class="filter-btn" type="button" data-action="open-filters" aria-label="Suodattimet${n ? `, ${n} käytössä` : ""}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Suodattimet${n ? `<span class="fcount" aria-hidden="true">${n}</span>` : ""}</button>`;
+      const button = `<button class="filter-btn" type="button" data-action="open-filters" aria-label="Suodattimet${n ? `, ${n} käytössä` : ""}">${ico("sliders-horizontal")}Suodattimet${n ? `<span class="fcount" aria-hidden="true">${n}</span>` : ""}</button>`;
       // Lasten iät ovat pysyvä profiilitieto: yksi merkki, joka avaa suodattimet (ei poistoruksia).
       const ages = S.family.on && S.family.kids.length ? S.family.kids.map(age => `${age} v`).join(", ") : AGES.filter(a => S.ages.has(a.id)).map(a => a.label).join(", ");
       const ageBadge = ages
         ? `<button class="age-badge" type="button" data-action="open-filters" id="age-badge" aria-label="Lasten iät: ${ages}. Muuta suodattimista">👶 ${ages}</button>`
         : `<button class="age-badge is-empty" type="button" data-action="open-filters" id="age-badge">👶 Lisää lapsen ikä</button>`;
-      row.innerHTML = button + ageBadge + list.map(f => `<button class="achip" type="button" data-action="remove-filter" data-k="${f.k}" data-v="${f.v}" aria-label="Poista suodatin ${f.label}">${f.label}${IC.close}</button>`).join("")
+      row.innerHTML = button + ageBadge + list.map(f => `<button class="achip" type="button" data-action="remove-filter" data-k="${f.k}" data-v="${f.v}" aria-label="Poista suodatin ${f.label}">${f.label}${ico("x")}</button>`).join("")
         + (list.length > 1 ? `<button class="clear-all" type="button" data-action="reset-filters">Poista kaikki</button>` : "");
     }
 
@@ -3957,7 +4083,7 @@
         const shownNext = new Set(nextEvents.map(item => item.id));
         const later = g.later.filter(item => !shownNext.has(item.id));
         const open = S.more.has("later") || later.some(item => item.id === S.selected);
-        const laterHtml = !later.length ? "" : `<button class="later-toggle" type="button" data-action="toggle-later" aria-expanded="${open}"><span>Myöhemmin <span class="lt-n">${later.length}</span></span>${IC.chevron}</button>${open ? `<div class="later-list">${cards(later, "lt")}</div>` : ""}`;
+        const laterHtml = !later.length ? "" : `<button class="later-toggle" type="button" data-action="toggle-later" aria-expanded="${open}"><span>Myöhemmin <span class="lt-n">${later.length}</span></span>${ico("chevron-right")}</button>${open ? `<div class="later-list">${cards(later, "lt")}</div>` : ""}`;
         html = (note ? `<h3 class="group-title">${eventTitle}</h3>${note}` : "") + evHtml
           + (g.fits.length ? group(FIT_TITLE[S.time], g.fits, "pl") : "")
           + (g.unknown.length ? group("Paikat lähellä", g.unknown, "pl2") : "")
@@ -3966,17 +4092,17 @@
       renderContext();
       const refCard = `<a class="refcard" href="${city().ref[1]}" target="_blank" rel="noopener noreferrer"><span class="rc-e" aria-hidden="true">🗓️</span><span class="rc-t"><strong>Etsitkö lisää ideoita?</strong><small>${city().ref[0]}</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`;
       const hol = nextHoliday();
-      const holCard = hol && hol.days <= 45 ? `<button class="refcard" type="button" data-action="open-holiday" data-v="loma-${hol.from}"><span class="rc-e" aria-hidden="true">🎒</span><span class="rc-t"><strong>${hol.ongoing ? `${hol.name} on nyt` : `${hol.name} alkaa ${hol.days} päivän päästä`}</strong><small>Lomat ja lomaohjelmien järjestäjät</small></span>${IC.chevron}</button>` : "";
+      const holCard = hol && hol.days <= 45 ? `<button class="refcard" type="button" data-action="open-holiday" data-v="loma-${hol.from}"><span class="rc-e" aria-hidden="true">🎒</span><span class="rc-t"><strong>${hol.ongoing ? `${hol.name} on nyt` : `${hol.name} alkaa ${hol.days} päivän päästä`}</strong><small>Lomat ja lomaohjelmien järjestäjät</small></span>${ico("chevron-right")}</button>` : "";
       // Englanniksi "New to Finland?" heti ensimmäisten korttien jälkeen, suomeksi "Lomat ja juhlapyhät" listan lopussa.
       // Lähestyvä juhla (enintään 14 päivää) näkyy omana korttinaan ensimmäisten korttien jälkeen kummallakin kielellä.
       const cultCard = isEN()
-        ? `<button class="refcard" type="button" data-action="open-holidays" data-v="" data-notr><span class="rc-e" aria-hidden="true">🇫🇮</span><span class="rc-t"><strong>New to Finland?</strong><small>Finnish holidays, traditions and what families do</small></span>${IC.chevron}</button>`
-        : `<button class="refcard" type="button" data-action="open-holidays" data-v=""><span class="rc-e" aria-hidden="true">🇫🇮</span><span class="rc-t"><strong>Lomat ja juhlapyhät</strong><small>Koululomat, juhlapyhät ja perinteet</small></span>${IC.chevron}</button>`;
+        ? `<button class="refcard" type="button" data-action="open-holidays" data-v="" data-notr><span class="rc-e" aria-hidden="true">🇫🇮</span><span class="rc-t"><strong>New to Finland?</strong><small>Finnish holidays, traditions and what families do</small></span>${ico("chevron-right")}</button>`
+        : `<button class="refcard" type="button" data-action="open-holidays" data-v=""><span class="rc-e" aria-hidden="true">🇫🇮</span><span class="rc-t"><strong>Lomat ja juhlapyhät</strong><small>Koululomat, juhlapyhät ja perinteet</small></span>${ico("chevron-right")}</button>`;
       // Lähin juhlapyhä tai perinne (ei koululoma eikä kausi) enintään 14 päivän päästä: avaa merkinnän auki.
       const today0 = new Date(); today0.setHours(0, 0, 0, 0);
       const fest = holidayEntries().find(e => !e.range && !e.season && e.from >= today0 && e.from - today0 <= 14 * 864e5);
       const festDays = fest && Math.round((fest.from - today0) / 864e5);
-      const festCard = fest ? `<button class="refcard" type="button" data-action="open-holiday" data-v="${fest.key}" data-notr><span class="rc-e" aria-hidden="true">${fest.emoji}</span><span class="rc-t"><strong>${lx(fest.fi, fest.en)} ${fmtDayW(fest.from)}</strong><small>${festDays === 0 ? lx("Tänään", "Today") : festDays === 1 ? lx("Huomenna", "Tomorrow") : lx(`${festDays} päivän päästä`, `In ${festDays} days`)} · ${lx("Lomat ja juhlapyhät", "Holidays & traditions")}</small></span>${IC.chevron}</button>`
+      const festCard = fest ? `<button class="refcard" type="button" data-action="open-holiday" data-v="${fest.key}" data-notr><span class="rc-e" aria-hidden="true">${fest.emoji}</span><span class="rc-t"><strong>${lx(fest.fi, fest.en)} ${fmtDayW(fest.from)}</strong><small>${festDays === 0 ? lx("Tänään", "Today") : festDays === 1 ? lx("Huomenna", "Tomorrow") : lx(`${festDays} päivän päästä`, `In ${festDays} days`)} · ${lx("Lomat ja juhlapyhät", "Holidays & traditions")}</small></span>${ico("chevron-right")}</button>`
         : "";
       const early = festCard + (isEN() ? cultCard : "");
       $("#find-list").innerHTML = html + holCard + refCard + (isEN() ? "" : cultCard);
@@ -4029,7 +4155,8 @@
 
     /* ---------- Kartta: MapLibre ja OpenFreeMap-pohja; varalla piirretty SVG-kartta ---------- */
     const ML_URL = "https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs";
-    const MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
+    // Karttapohja teeman mukaan: tummassa OpenFreeMapin sininen fiord, vaaleassa positron.
+    const mapStyle = () => `https://tiles.openfreemap.org/styles/${themeNow() === "light" ? "positron" : "fiord"}`;
     // state: idle → loading → ready, tai failed (ei WebGL:ää, kirjasto tai karttapohja ei latautunut → SVG-kartta).
     const ML = { state: "idle", lib: null, map: null, pins: new Map(), clusters: new Map(), byId: new Map(), pinKey: "", pinVersion: 0, me: null, label: null, fitKey: "", nav: null };
     let mapList = [];
@@ -4082,7 +4209,7 @@
       try {
         // Yhden sormen veto siirtää, nipistys zoomaa; kierto ja kallistus pois.
         map = new lib.Map({
-          container: "mlmap", style: MAP_STYLE, center: [o.lon, o.lat], zoom: 13, maxZoom: CLUSTER.maxZoom, attributionControl: false, fadeDuration: reduceMotion() ? 0 : 300,
+          container: "mlmap", style: mapStyle(), center: [o.lon, o.lat], zoom: 13, maxZoom: CLUSTER.maxZoom, attributionControl: false, fadeDuration: reduceMotion() ? 0 : 300,
           dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0,
           // Ohjainten tekstit suomeksi; englanniksi ne vaihtuvat EN-sanaston kautta kuten muukin käyttöliittymä.
           locale: { "NavigationControl.ZoomIn": "Lähennä", "NavigationControl.ZoomOut": "Loitonna", "AttributionControl.ToggleAttribution": "Näytä tai piilota lähdemerkintä", "Map.Title": "Kartta" }
@@ -4128,10 +4255,11 @@
       const map = ML.map;
       map.getStyle().layers.forEach(layer => {
         const src = layer["source-layer"], filter = JSON.stringify(layer.filter || "");
-        if (layer.type === "background") map.setPaintProperty(layer.id, "background-color", "#f4f0e8");
-        else if (layer.type === "fill" && src === "water") map.setPaintProperty(layer.id, "fill-color", "#d6e8f5");
-        else if (layer.type === "line" && src === "waterway") map.setPaintProperty(layer.id, "line-color", "#d6e8f5");
-        else if (layer.type === "fill" && (src === "park" || (src === "landcover" && /"(wood|forest|grass)"/.test(filter)))) map.setPaintProperty(layer.id, "fill-color", "#dcebd3");
+        const bg = cssVar("--map-bg"), water = cssVar("--map-water"), park = cssVar("--map-park");
+        if (layer.type === "background") map.setPaintProperty(layer.id, "background-color", bg);
+        else if (layer.type === "fill" && src === "water") map.setPaintProperty(layer.id, "fill-color", water);
+        else if (layer.type === "line" && src === "waterway") map.setPaintProperty(layer.id, "line-color", water);
+        else if (layer.type === "fill" && (src === "park" || (src === "landcover" && /"(wood|forest|grass)"/.test(filter)))) map.setPaintProperty(layer.id, "fill-color", park);
       });
     }
     // Paikannimet käyttöliittymän kielellä: nimitasot tunnistetaan siitä, että text-field lukee name-kenttää.
@@ -4155,8 +4283,19 @@
       const map = ML.map;
       const firstSymbol = map.getStyle().layers.find(layer => layer.type === "symbol")?.id;
       map.addSource("radius", { type: "geojson", data: radiusData() });
-      map.addLayer({ id: "radius-fill", type: "fill", source: "radius", paint: { "fill-color": "#5b4bf5", "fill-opacity": 0.06 } }, firstSymbol);
-      map.addLayer({ id: "radius-line", type: "line", source: "radius", paint: { "line-color": "#5b4bf5", "line-width": 2, "line-dasharray": [3.5, 3.5] } }, firstSymbol);
+      map.addLayer({ id: "radius-fill", type: "fill", source: "radius", paint: { "fill-color": cssVar("--accent"), "fill-opacity": 0.07 } }, firstSymbol);
+      map.addLayer({ id: "radius-line", type: "line", source: "radius", paint: { "line-color": cssVar("--accent"), "line-width": 2, "line-dasharray": [3.5, 3.5] } }, firstSymbol);
+    }
+    // Teeman vaihtuessa karttapohja vaihdetaan; tyylin mukana poistuneet omat tasot ja lähteet lisätään uudelleen.
+    // SVG-varakartta seuraa teemaa CSS-muuttujien kautta.
+    function restyleMap() {
+      if (ML.state !== "ready") return;
+      const map = ML.map;
+      map.once("style.load", () => {
+        tintBaseMap(); mapLabels(); addRadiusLayers(); addPinLayers();
+        ML.pinKey = ""; syncMap(mapList);
+      });
+      map.setStyle(mapStyle(), { diff: false });
     }
     // Rajaus hakusäteeseen. Tehdään vain kaupungin, lähtöpaikan tai säteen muuttuessa, ei muiden suodattimien.
     function fitRadius(instant) {
@@ -4187,6 +4326,8 @@
       // (queryRenderedFeatures): vain nykyisen zoomin tiilet ja näkyvä alue. querySourceFeatures palauttaisi myös edellisen
       // zoomin tiilien ryhmät, jolloin samoja kohteita näkyisi kahdesti.
       map.addLayer({ id: "pins-load", type: "circle", source: "pins", paint: { "circle-radius": 1, "circle-opacity": 0, "circle-stroke-width": 0 } });
+      if (ML.pinEvents) return; // tapahtumat kiinnitetään vain kerran, vaikka tasot lisätään uudelleen teeman vaihtuessa
+      ML.pinEvents = true;
       let queued = false, timer = 0;
       const frame = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; updatePins(); }); };
       const soon = () => { clearTimeout(timer); timer = setTimeout(updatePins, 40); };
@@ -4200,12 +4341,12 @@
       if (!marker) {
         const el = document.createElement("button");
         el.type = "button"; el.className = "pin"; el.dataset.action = "pin"; el.dataset.id = item.id;
-        el.innerHTML = `<span class="pin-dot" aria-hidden="true">${item.emoji[0]}</span>`;
+        el.innerHTML = `<span class="pin-dot" aria-hidden="true">${ico(iconOf(item), "pin-i")}</span>`;
         marker = new ML.lib.Marker({ element: el }).setLngLat([item.lon, item.lat]);
         ML.pins.set(item.id, marker);
       }
       const el = marker.getElement();
-      el.style.setProperty("--c", CAT[item.cat].s);
+      el.style.setProperty("--c", CAT[item.cat].color);
       el.classList.toggle("is-sel", S.selected === item.id);
       el.classList.toggle("is-later", item.tc === "later");
       if (el.dataset.label !== pinLabel(item)) { el.dataset.label = pinLabel(item); el.setAttribute("aria-label", pinLabel(item)); }
@@ -4218,7 +4359,7 @@
         const top = CATS.reduce((best, c) => (props[clusterKey(c.id)] > (props[clusterKey(best.id)] || 0) ? c : best), CATS[0]);
         const el = document.createElement("button");
         el.type = "button"; el.className = "pin cluster"; el.dataset.action = "cluster"; el.dataset.cid = props.cluster_id; el.dataset.count = props.point_count;
-        el.style.setProperty("--c", top.s);
+        el.style.setProperty("--c", top.color);
         el.classList.toggle("is-later", props.n_later === props.point_count);
         el.setAttribute("aria-label", `${props.point_count} kohdetta, lähennä`);
         el.innerHTML = `<span class="pin-dot" aria-hidden="true">${props.point_count}</span>`;
@@ -4329,11 +4470,11 @@
       };
       const pins = list.map(item => {
         const p = spread(project(item));
-        return `<button class="pin ${S.selected === item.id ? "is-sel" : ""} ${item.tc === "later" ? "is-later" : ""}" type="button" style="left:${p.x}px;top:${p.y}px;--c:${CAT[item.cat].s}" data-action="pin" data-id="${item.id}" aria-label="${pinLabel(item)}"><span aria-hidden="true">${item.emoji[0]}</span></button>`;
+        return `<button class="pin ${S.selected === item.id ? "is-sel" : ""} ${item.tc === "later" ? "is-later" : ""}" type="button" style="left:${p.x}px;top:${p.y}px;--c:${CAT[item.cat].color}" data-action="pin" data-id="${item.id}" aria-label="${pinLabel(item)}">${ico(iconOf(item), "pin-i")}</button>`;
       }).join("");
       $("#canvas").innerHTML = `${MAPS[S.city]}
         <svg viewBox="0 0 390 780" width="390" height="780" style="position:absolute;left:0;top:0;pointer-events:none" aria-hidden="true">
-          <circle cx="${start.x}" cy="${start.y}" r="${radiusPx}" fill="rgba(91,75,245,.06)" stroke="#5b4bf5" stroke-width="2" stroke-dasharray="7 7"/>
+          <circle cx="${start.x}" cy="${start.y}" r="${radiusPx}" style="fill:color-mix(in srgb, var(--accent) 7%, transparent);stroke:var(--accent)" stroke-width="2" stroke-dasharray="7 7"/>
         </svg>
         <span class="me" style="left:${start.x}px;top:${start.y}px" role="img" aria-label="Sinä olet tässä"></span>${pins}`;
       placeSvgPinLabel();
@@ -4421,7 +4562,7 @@
       const onMap = S.tab === "map";
       pill.hidden = isWide() || !(S.tab === "find" || onMap) || layers.length > 0 || (onMap && sheetState === "full");
       pill.dataset.v = onMap ? "find" : "map";
-      pill.innerHTML = onMap ? `<span aria-hidden="true">☰</span>Lista` : `<span aria-hidden="true">🗺</span>Kartta`;
+      pill.innerHTML = onMap ? `${ico("list")}Lista` : `${ico("map")}Kartta`;
       applyLang(pill);
       pill.classList.toggle("no-anim", !animate);
       pill.style.bottom = onMap ? `calc(${Math.max(0, mapH() - snapTop(sheetState))}px + .9rem)` : "";
@@ -4511,7 +4652,7 @@
     function showPane(title, bodyHTML, ctaHTML = "") {
       const pane = $("#pane");
       pane.innerHTML = `
-        <header class="subhead"><button class="back" type="button" data-action="dismiss" aria-label="Takaisin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${title}</h2></header>
+        <header class="subhead"><button class="back" type="button" data-action="dismiss" aria-label="Takaisin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h2>${title}</h2></header>
         <div class="subbody">${bodyHTML}</div>${ctaHTML ? `<div class="cta-bar">${ctaHTML}</div>` : ""}`;
       pane.hidden = false;
       requestAnimationFrame(() => pane.classList.add("open"));
@@ -4557,14 +4698,14 @@
         item.ev ? "" : `<a class="cta ghost" data-track="google-arviot" href="${googleUrl(item)}" target="_blank" rel="noopener noreferrer" aria-label="Arviot Google Mapsissa (avautuu uuteen välilehteen)">Arviot Google Mapsissa ↗</a>`,
         item.web ? `<a class="cta ghost" data-track="kohteen-sivu" href="${item.web}" target="_blank" rel="noopener noreferrer" aria-label="${webLabel} (avautuu uuteen välilehteen)">${webLabel} ↗</a>` : ""
       ].join("");
-      const price = priceBadge(item).replace('class="price', 'style="left:.9rem;top:3rem" class="price');
+      const price = priceBadge(item).replace('class="badge price', 'class="price');
       $('[data-modal="detail"]').innerHTML = `
-        <div class="detail-top"><button class="back-btn" type="button" data-action="dismiss"><span aria-hidden="true">← </span>Takaisin</button><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje kohteen tiedot">${IC.close}</button></div>
+        <div class="detail-top"><button class="back-btn" type="button" data-action="dismiss">${ico("chevron-left")}Takaisin</button><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje kohteen tiedot">${ico("x")}</button></div>
         <div class="detail-scroll">
-          <div style="position:relative" data-dismiss>
-            ${art(item, price)}
+          <div class="dtop" style="--c:${CAT[item.cat].color}" data-dismiss>
+            ${itemSquare(item)}${price}
             <span class="grabber" aria-hidden="true"></span>
-            <button class="close-x art-close" type="button" data-action="dismiss" aria-label="Sulje kohteen tiedot" data-first>${IC.close}</button>
+            <button class="close-x art-close" type="button" data-action="dismiss" aria-label="Sulje kohteen tiedot" data-first>${ico("x")}</button>
           </div>
           <div class="detail-body">
             <h2 id="detail-title" tabindex="-1" data-notr>${item.name}</h2>
@@ -4584,7 +4725,7 @@
               ${item.price == null ? "" : `<div class="fact"><b>HINTA</b>${priceFact}${priceRaw}</div>`}
             </div>
             <div class="tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
-            ${item.price != null && item.price !== 0 ? `<button class="linkrow" type="button" data-action="tickets" data-id="${id}"><span>🎟️ Liput ja hinnat</span>${IC.chevron}</button>` : ""}
+            ${item.price != null && item.price !== 0 ? `<button class="linkrow" type="button" data-action="tickets" data-id="${id}"><span>🎟️ Liput ja hinnat</span>${ico("chevron-right")}</button>` : ""}
             ${poolBlock(item)}
             ${sportBlock(item)}
             ${hubBlock(item)}
@@ -4599,9 +4740,9 @@
         </div>
         <div class="cta-bar">
           ${extLinks ? `<div class="cta-links">${extLinks}</div>` : ""}
-          <button class="cta ghost" type="button" data-action="toggle-save" data-id="${id}" aria-pressed="${saved}">${IC.heart}<span class="lbl">${saved ? "Tallennettu" : "Tallenna"}</span></button>
-          <a class="cta primary" data-track="reitti" href="${routeUrl(item)}" target="_blank" rel="noopener noreferrer" aria-label="Reitti: ${item.name}, Google Mapsissa (avautuu uuteen välilehteen)">${IC.route}Reitti</a>
-          <button class="cta ghost" type="button" data-action="share" data-id="${id}">${IC.share}Jaa</button>
+          <button class="cta ghost" type="button" data-action="toggle-save" data-id="${id}" aria-pressed="${saved}">${ico("heart")}<span class="lbl">${saved ? "Tallennettu" : "Tallenna"}</span></button>
+          <a class="cta primary" data-track="reitti" href="${routeUrl(item)}" target="_blank" rel="noopener noreferrer" aria-label="Reitti: ${item.name}, Google Mapsissa (avautuu uuteen välilehteen)">${ico("navigation")}Reitti</a>
+          <button class="cta ghost" type="button" data-action="share" data-id="${id}">${ico("share")}Jaa</button>
         </div>
         <div class="pane" id="pane" hidden></div>`;
       $('[data-modal="detail"]').setAttribute("aria-labelledby", "detail-title");
@@ -4716,6 +4857,10 @@
           <p class="fine" style="padding-left:.25rem">Lasten iät määräävät lipun hinnan (esim. alle 7-vuotiaat usein ilmaiseksi). Profiilin Lasten iät -valinta taas rajaa, mitkä kohteet sopivat. Osa hinnoista on arvioita, jos lasten hintoja ei ole kerrottu.</p>
           ${f.on ? `<button class="btn ghost" type="button" data-action="fam-clear" style="margin-top:.75rem">Poista perheen tiedot</button>` : ""}` };
       }
+      if (name === "theme") {
+        const pref = themePref();
+        return { title: "Ulkoasu", html: THEMES.map(([v, label]) => `<button class="radio" type="button" role="radio" data-action="set-theme" data-v="${v}" aria-checked="${pref === v}"><span>${label}</span><span aria-hidden="true">${pref === v ? "✓" : ""}</span></button>`).join("") };
+      }
       if (name === "language") {
         return { title: lx("Kieli", "Language"), html: LANGS.map(l => `<button class="radio" type="button" role="radio" data-action="set-lang" data-v="${l}" aria-checked="${S.lang === l}" data-notr><span>${l}</span><span aria-hidden="true">${S.lang === l ? "✓" : ""}</span></button>`).join("") + `<p class="fine" style="padding-left:.25rem" data-notr>${lx("English kääntää käyttöliittymän, ideaohjeet sekä juhlat ja perinteet. Kohteiden kuvaukset ovat suomeksi.", "English translates the interface, idea guides and Finnish traditions. Place descriptions are in Finnish.")}</p>` };
       }
@@ -4725,7 +4870,7 @@
           : `<p>Sivu ei kerää käyttäjätietoja, eikä sillä ole kirjautumista, analytiikkaa tai evästeitä.</p>`;
         return { title: "Tietosuoja", html: `${gc}
           <h3 style="margin-top:1.1rem">Sijainti</h3><p>Jos valitset "Käytä sijaintiani", selain kysyy luvan paikannukseen. Sijaintia käytetään vain selaimessa etäisyyksien laskemiseen ja lähimmän kaupungin valintaan. Sitä ei lähetetä minnekään eikä tallenneta: muistiin jää vain tieto, että valitsit oman sijainnin, ja seuraavalla käynnillä selain kysyy sijainnin uudelleen.</p>
-          <h3 style="margin-top:1.1rem">Tähän selaimeen tallennetut tiedot</h3><p>Tallennetut kohteet, lasten iät, perheen koko ja budjetti, kaupunki ja lähtöpaikka, hakusäde, Rattaat-valinta ja kieli säilyvät vain tämän selaimen muistissa (localStorage). Voit poistaa perheen tiedot Asetuksista ja kaikki tiedot tyhjentämällä sivuston tiedot selaimesta.</p>
+          <h3 style="margin-top:1.1rem">Tähän selaimeen tallennetut tiedot</h3><p>Tallennetut kohteet, lasten iät, perheen koko ja budjetti, kaupunki ja lähtöpaikka, hakusäde, Rattaat-valinta, kieli ja ulkoasu säilyvät vain tämän selaimen muistissa (localStorage). Voit poistaa perheen tiedot Asetuksista ja kaikki tiedot tyhjentämällä sivuston tiedot selaimesta.</p>
           <h3 style="margin-top:1.1rem">Palvelut, joista sivu hakee tietoa</h3><p>Sivu hakee tietoa suoraan näistä avoimista palveluista. Pyynnöissä ei ole sijaintiasi eikä muita tietojasi, mutta palvelin näkee tavalliseen tapaan IP-osoitteesi.</p>
           <ul class="sources">
             <li>Tapahtumat: Helsingin ja Espoon Linked Events -rajapinnat (api.hel.fi, api.espoo.fi)</li>
@@ -4750,7 +4895,8 @@
           events: [["Helsinki: Linked Events", "https://api.hel.fi/linkedevents/v1/"], ["Espoo: Linked Events", "https://api.espoo.fi/events/v1/"], ["Vantaa: tapahtumakalenteri (tilannekuva 6.12.2026)", "https://tapahtumat.vantaa.fi/"]],
           holidays: Object.values(HOLIDAYS).flatMap(h => h.src),
           water: [["UiRaS (Helsingin rannat)", "https://uiras.fvh.io/"]],
-          map: [["OpenFreeMap", "https://openfreemap.org/"], ["MapLibre GL JS", "https://maplibre.org/"]]
+          map: [["OpenFreeMap", "https://openfreemap.org/"], ["MapLibre GL JS", "https://maplibre.org/"]],
+          icons: [["Lucide-kuvakkeet (ISC-lisenssi)", "https://lucide.dev/license"]]
         };
         const seen = new Set();
         const fresh = entries => entries.filter(([, url]) => !seen.has(urlKey(url)) && seen.add(urlKey(url)));
@@ -4766,7 +4912,7 @@
           return `<h3 style="margin-top:1.1rem">${c.label}</h3>${list(own)}${orgs.length ? `<p class="fine" style="padding:0;margin-top:.6rem">Lomaohjelmat aiempina vuosina</p>${list(orgs)}` : ""}`;
         }).join("");
         const sharedHtml = shared.length ? `<h3 style="margin-top:1.1rem">Useamman kaupungin lähteet</h3>${list(shared)}` : "";
-        return { title: "Lähteet", html: `<p>Nämä sivustot ovat palvelun tietolähteitä ja tarkistuspaikkoja. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Vantaan tapahtumakalenterista on mukana tilannekuva 6.12.2026, joka ei päivity itsestään. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.</p>${sharedHtml}${perCity}<h3 style="margin-top:1.1rem">Kohteiden tunnisteet ja osoitteet</h3><p class="fine" style="padding:0">Kohteiden tunnisteet, osoitteet ja nettisivut on tarkistettu 6.12.2026 näistä avoimista lähteistä.</p>${list(fixed.ids)}<h3 style="margin-top:1.1rem">Aukioloajat</h3><p class="fine" style="padding:0">${HOURS.status === "ok" ? `Aukiolot haettu ${HOURS.fetched.getDate()}.${HOURS.fetched.getMonth() + 1}.${HOURS.fetched.getFullYear()}: Haukista päiväkohtaisesti kahdeksi viikoksi ja OpenStreetMapista, jos merkintä on yksiselitteinen viikkoaikataulu.` : HOURS.status === "stale" ? "Aukiolotiedosto on yli 10 päivää vanha, joten sitä ei käytetä. Tarkista aukiolo kohteen sivulta." : "Aukiolotiedostoa ei saatu ladattua. Tarkista aukiolo kohteen sivulta."}</p>${HOURS.status === "ok" && Date.now() - HOURS.fetched > HOURS_LATE ? `<p class="fine hours-late" style="padding:0;margin-top:.4rem">⚠️ Aukiolojen päivitys on myöhässä: tiedot on haettu ${Math.floor((Date.now() - HOURS.fetched) / 864e5)} päivää sitten.</p>` : ""}${list(fixed.hours)}<h3 style="margin-top:1.1rem">Tapahtumat</h3>${list(fixed.events)}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(fixed.holidays)}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list(fixed.water)}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list(fixed.map)}` };
+        return { title: "Lähteet", html: `<p>Nämä sivustot ovat palvelun tietolähteitä ja tarkistuspaikkoja. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Vantaan tapahtumakalenterista on mukana tilannekuva 6.12.2026, joka ei päivity itsestään. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.</p>${sharedHtml}${perCity}<h3 style="margin-top:1.1rem">Kohteiden tunnisteet ja osoitteet</h3><p class="fine" style="padding:0">Kohteiden tunnisteet, osoitteet ja nettisivut on tarkistettu 6.12.2026 näistä avoimista lähteistä.</p>${list(fixed.ids)}<h3 style="margin-top:1.1rem">Aukioloajat</h3><p class="fine" style="padding:0">${HOURS.status === "ok" ? `Aukiolot haettu ${HOURS.fetched.getDate()}.${HOURS.fetched.getMonth() + 1}.${HOURS.fetched.getFullYear()}: Haukista päiväkohtaisesti kahdeksi viikoksi ja OpenStreetMapista, jos merkintä on yksiselitteinen viikkoaikataulu.` : HOURS.status === "stale" ? "Aukiolotiedosto on yli 10 päivää vanha, joten sitä ei käytetä. Tarkista aukiolo kohteen sivulta." : "Aukiolotiedostoa ei saatu ladattua. Tarkista aukiolo kohteen sivulta."}</p>${HOURS.status === "ok" && Date.now() - HOURS.fetched > HOURS_LATE ? `<p class="fine hours-late" style="padding:0;margin-top:.4rem">⚠️ Aukiolojen päivitys on myöhässä: tiedot on haettu ${Math.floor((Date.now() - HOURS.fetched) / 864e5)} päivää sitten.</p>` : ""}${list(fixed.hours)}<h3 style="margin-top:1.1rem">Tapahtumat</h3>${list(fixed.events)}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(fixed.holidays)}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list(fixed.water)}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list(fixed.map)}<h3 style="margin-top:1.1rem">Kuvakkeet</h3>${list(fixed.icons)}` };
       }
       return { title: "", html: "" };
     }
@@ -4950,7 +5096,7 @@
     function mapH() { return $("#mapwrap").clientHeight; }
     function snapTop(state) {
       const H = mapH();
-      return state === "full" ? Math.min(150, H * 0.22) : state === "half" ? Math.round(H * 0.5) : H - 205;
+      return state === "full" ? Math.min(150, H * 0.22) : state === "half" ? Math.round(H * 0.5) : H - 240; // peek: otsikko ja yksi listarivikortti
     }
     function applySheet(state, animate = true) {
       sheetState = state;
@@ -5202,7 +5348,8 @@
           if (car === S.car) break;
           S.car = car; S.radius = reach();
           persist(); refresh();
-          toast(car ? "🚗 Autolla: ehdotukset painottuvat 20 km:n säteelle." : "🚌 Ilman autoa: ehdotukset painottuvat 10 km:n säteelle.");
+          // Aloitusikkunassa kytkimen tila näkyy jo, eikä ilmoitus saa peittää sitä.
+          if ($('[data-modal="onboard"]').hidden) toast(car ? "🚗 Autolla: ehdotukset painottuvat 20 km:n säteelle." : "🚌 Ilman autoa: ehdotukset painottuvat 10 km:n säteelle.");
           break;
         }
         case "open-location": showModal("location"); break;
@@ -5249,6 +5396,8 @@
           else { S.cat = "all"; pickIdea(v); }
           break;
         }
+        case "set-theme":
+          setTheme(v); rerenderSub("theme", `[data-v="${v}"]`); break;
         case "set-lang":
           setLang(v); openSub("language"); break;
         case "quick-lang": setLang(isEN() ? "Suomi" : "English"); toast(isEN() ? "In English · place descriptions stay in Finnish" : "Suomeksi"); break;
@@ -5307,6 +5456,8 @@
        Suomenkieliset tekstit pysyvät lähdekoodissa. Englanniksi käyttöliittymän tekstit käännetään sanaston avulla,
        kun ne ilmestyvät näytölle. Kohteiden kuvaukset (data-notr) jäävät suomeksi. */
     const EN = {
+      "Ulkoasu": "Appearance", "Tumma (oletus)": "Dark (default)", "Vaalea": "Light", "Laitteen mukaan": "Match device", "Tumma": "Dark", "Uusi": "New", "🚗 Minulla on auto käytössä": "🚗 I have a car available", "Varaa ennakkoon": "Book ahead", "Vain selkeällä säällä": "Clear skies only",
+      "Kuvakkeet": "Icons", "Lucide-kuvakkeet (ISC-lisenssi)": "Lucide icons (ISC license)",
       "Kerro, keitä on lähdössä, niin kohteissa näkyy koko perheen hinta. Budjetti ei rajaa tuloksia, ellet valitse sitä suodattimeksi.": "Tell us who is coming and the places show the price for the whole family. The budget does not limit the results unless you choose it as a filter.", "Keitä lähtee?": "Who is coming?", "Aikuiset": "Adults", "+ Lisää lapsi": "+ Add a child", "Budjetti kerralla": "Budget per outing", "Ei rajaa": "No limit", "Poista": "Remove", "Poista perheen tiedot": "Delete family details", "Budjetti": "Budget", "Aikuisten määrä": "Number of adults", "Aikuisten määrä: vähemmän": "Number of adults: fewer", "Aikuisten määrä: enemmän": "Number of adults: more", "Tallennetut tyhjennetty": "Saved places cleared",
       "Mitä tehtäisiin?": "What shall we do?", "Mitä etsit?": "What are you looking for?", "Hae paikkaa tai tapahtumaa": "Search places or events", "Vaihda lähtöpaikkaa ja etäisyyttä": "Change starting point and distance", "Tyhjennä haku": "Clear search",
       "Löydä": "Discover", "Kartta": "Map", "Tallennetut": "Saved", "Profiili": "Profile", "Lista": "List", "Päävalikko": "Main menu", "Näkymä": "View",
@@ -5359,7 +5510,7 @@
       "🚸 Liikun rattaiden kanssa": "🚸 I'm using a stroller", "Kaupunki": "City", "Lähtöpaikka": "Starting point", "Perhe ja budjetti": "Family & budget",
       "Lomat ja juhlapyhät": "Holidays & traditions", "Koululomat, juhlapyhät ja perinteet": "School holidays, public holidays and traditions", "Juhlat ja perinteet": "Finnish traditions", "Mitä suomalaiset tekevät juhlapyhinä ja mitä perheet voivat tehdä": "What Finns do on holidays and what families can do", "Asetukset": "Settings", "Kieli": "Language", "Tietosuoja": "Privacy", "Anna palautetta": "Give feedback", "Anna palautetta (avautuu uuteen välilehteen)": "Give feedback (opens in a new tab)",
       "Ei asetettu": "Not set", "Muu kaupunki…": "Other city…", "Hinta kohteen tiedoista. Tarkista ajantasaiset liput ja alennukset lähteestä.": "Price from the place's details. Check current tickets and discounts at the source.", "Mukana ovat pääkaupunkiseutu, Tampere ja Turku. Kerro palautteessa, minkä kaupungin haluaisit seuraavaksi.": "The Helsinki region, Tampere and Turku are included. Tell us in the feedback which city you'd like next.", "Mukana ovat pääkaupunkiseutu, Tampere ja Turku.": "The Helsinki region, Tampere and Turku are included.", "Lasten iät määräävät lipun hinnan (esim. alle 7-vuotiaat usein ilmaiseksi). Profiilin Lasten iät -valinta taas rajaa, mitkä kohteet sopivat. Osa hinnoista on arvioita, jos lasten hintoja ei ole kerrottu.": "Children's ages determine the ticket price (for example, under-7s often go free). The Children's ages setting in your profile limits which places suit you. Some prices are estimates when children's prices have not been published.", "Linkkiä ei voitu kopioida. Kopioi osoite selaimen osoiteriviltä.": "Couldn't copy the link. Copy the address from the browser's address bar.", "Missä liikutaan?": "Where are you?", "Kuinka kauas?": "How far?", "Miten liikutte?": "How do you travel?",
-      "📍 Käytä sijaintiani": "📍 Use my location", "Sivulla ei ole kirjautumista eikä evästeitä, eikä se kerää henkilötietoja. Käyttöä lasketaan GoatCounterilla ilman evästeitä ja henkilötietoja.": "The site has no login and no cookies, and it does not collect personal data. Usage is counted with GoatCounter without cookies or personal data.", "Laskemme sivulataukset ja klikatut toiminnot: esimerkiksi valitun kategorian, idean, ikäryhmän ja aikavälilehden, avatun kohteen sekä reitti-, jako- ja tallennuspainikkeet. Emme laske hakukenttään kirjoitettua tekstiä, sijaintia, perheen tietoja emmekä lasten tarkkoja ikiä. Tilastot ovat koosteita, eikä yksittäistä kävijää tunnisteta. Jos mainosesto estää laskennan, sivu toimii silti normaalisti.": "We count page loads and the actions people click: for example the chosen category, idea, age group and time tab, the opened place, and the route, share and save buttons. We do not count text typed into the search field, location, family details or children's exact ages. The statistics are aggregates and no individual visitor is identified. If an ad blocker blocks counting, the site still works normally.", "Käyttötilastot": "Usage statistics", "Sivu ei kerää käyttäjätietoja, eikä sillä ole kirjautumista, analytiikkaa tai evästeitä.": "The site does not collect user data and has no login, analytics or cookies.", "Sijainti": "Location", "Jos valitset \"Käytä sijaintiani\", selain kysyy luvan paikannukseen. Sijaintia käytetään vain selaimessa etäisyyksien laskemiseen ja lähimmän kaupungin valintaan. Sitä ei lähetetä minnekään eikä tallenneta: muistiin jää vain tieto, että valitsit oman sijainnin, ja seuraavalla käynnillä selain kysyy sijainnin uudelleen.": "If you choose \"Use my location\", your browser asks for permission. Your location is used only in the browser to calculate distances and pick the nearest city. It is not sent anywhere or stored: only the fact that you chose your own location is remembered, and on your next visit the browser asks for your location again.", "Tähän selaimeen tallennetut tiedot": "Data stored in this browser", "Tallennetut kohteet, lasten iät, perheen koko ja budjetti, kaupunki ja lähtöpaikka, hakusäde, Rattaat-valinta ja kieli säilyvät vain tämän selaimen muistissa (localStorage). Voit poistaa perheen tiedot Asetuksista ja kaikki tiedot tyhjentämällä sivuston tiedot selaimesta.": "Saved places, children's ages, family size and budget, city and starting point, search radius, the stroller setting and language are kept only in this browser's storage (localStorage). You can delete the family details in Settings, and everything by clearing the site data in your browser.", "Palvelut, joista sivu hakee tietoa": "Services the site loads data from", "Sivu hakee tietoa suoraan näistä avoimista palveluista. Pyynnöissä ei ole sijaintiasi eikä muita tietojasi, mutta palvelin näkee tavalliseen tapaan IP-osoitteesi.": "The site loads data directly from these open services. The requests do not include your location or other details, but as usual the server sees your IP address.", "Tapahtumat: Helsingin ja Espoon Linked Events -rajapinnat (api.hel.fi, api.espoo.fi)": "Events: Helsinki and Espoo Linked Events APIs (api.hel.fi, api.espoo.fi)", "Sää: Open-Meteo (api.open-meteo.com), kaupunkien keskipisteille": "Weather: Open-Meteo (api.open-meteo.com), for city centres", "Latujen ja luistelupaikkojen kunto: Helsingin palvelukartan rajapinta (api.hel.fi/servicemap)": "Ski track and skating rink conditions: Helsinki Service Map API (api.hel.fi/servicemap)", "Veden lämpötila: UiRaS (iot.fvh.fi)": "Water temperature: UiRaS (iot.fvh.fi)", "Karttapohja: OpenFreeMap (tiles.openfreemap.org), kun avaat kartan": "Base map: OpenFreeMap (tiles.openfreemap.org), when you open the map", "Karttakirjasto: MapLibre GL JS (unpkg.com)": "Map library: MapLibre GL JS (unpkg.com)", "Aukioloajat luetaan sivun omasta tiedostosta (data/hours.json).": "Opening hours are read from the site's own file (data/hours.json).", "📍 Oma sijainti käytössä · päivitä": "📍 My location in use · refresh", "📍 Haetaan sijaintia…": "📍 Finding your location…", "Sijaintia ei voi käyttää tiedostosta avatulla sivulla. Valitse lähtöpaikka listasta.": "Location can't be used on a page opened from a file. Choose a starting point from the list.", "Selain ei tue paikannusta. Valitse lähtöpaikka listasta.": "Your browser doesn't support location. Choose a starting point from the list.", "Sijaintisi on yli 60 km pääkaupunkiseudulta, Tampereelta ja Turusta. Lähtöpaikka pysyy ennallaan.": "You are more than 60 km from the Helsinki region, Tampere and Turku. Your starting point stays the same.", "Sijaintilupaa ei annettu. Valitse lähtöpaikka listasta.": "Location permission was not given. Choose a starting point from the list.", "Sijaintia ei saatu. Valitse lähtöpaikka listasta.": "Couldn't get your location. Choose a starting point from the list.", "Valmis": "Done", "🚌 Ilman autoa · 10 km": "🚌 No car · 10 km", "🚗 Autolla · 20 km": "🚗 By car · 20 km",
+      "📍 Käytä sijaintiani": "📍 Use my location", "Sivulla ei ole kirjautumista eikä evästeitä, eikä se kerää henkilötietoja. Käyttöä lasketaan GoatCounterilla ilman evästeitä ja henkilötietoja.": "The site has no login and no cookies, and it does not collect personal data. Usage is counted with GoatCounter without cookies or personal data.", "Laskemme sivulataukset ja klikatut toiminnot: esimerkiksi valitun kategorian, idean, ikäryhmän ja aikavälilehden, avatun kohteen sekä reitti-, jako- ja tallennuspainikkeet. Emme laske hakukenttään kirjoitettua tekstiä, sijaintia, perheen tietoja emmekä lasten tarkkoja ikiä. Tilastot ovat koosteita, eikä yksittäistä kävijää tunnisteta. Jos mainosesto estää laskennan, sivu toimii silti normaalisti.": "We count page loads and the actions people click: for example the chosen category, idea, age group and time tab, the opened place, and the route, share and save buttons. We do not count text typed into the search field, location, family details or children's exact ages. The statistics are aggregates and no individual visitor is identified. If an ad blocker blocks counting, the site still works normally.", "Käyttötilastot": "Usage statistics", "Sivu ei kerää käyttäjätietoja, eikä sillä ole kirjautumista, analytiikkaa tai evästeitä.": "The site does not collect user data and has no login, analytics or cookies.", "Sijainti": "Location", "Jos valitset \"Käytä sijaintiani\", selain kysyy luvan paikannukseen. Sijaintia käytetään vain selaimessa etäisyyksien laskemiseen ja lähimmän kaupungin valintaan. Sitä ei lähetetä minnekään eikä tallenneta: muistiin jää vain tieto, että valitsit oman sijainnin, ja seuraavalla käynnillä selain kysyy sijainnin uudelleen.": "If you choose \"Use my location\", your browser asks for permission. Your location is used only in the browser to calculate distances and pick the nearest city. It is not sent anywhere or stored: only the fact that you chose your own location is remembered, and on your next visit the browser asks for your location again.", "Tähän selaimeen tallennetut tiedot": "Data stored in this browser", "Tallennetut kohteet, lasten iät, perheen koko ja budjetti, kaupunki ja lähtöpaikka, hakusäde, Rattaat-valinta, kieli ja ulkoasu säilyvät vain tämän selaimen muistissa (localStorage). Voit poistaa perheen tiedot Asetuksista ja kaikki tiedot tyhjentämällä sivuston tiedot selaimesta.": "Saved places, children's ages, family size and budget, city and starting point, search radius, the stroller setting, language and appearance are kept only in this browser's storage (localStorage). You can delete the family details in Settings, and everything by clearing the site data in your browser.", "Palvelut, joista sivu hakee tietoa": "Services the site loads data from", "Sivu hakee tietoa suoraan näistä avoimista palveluista. Pyynnöissä ei ole sijaintiasi eikä muita tietojasi, mutta palvelin näkee tavalliseen tapaan IP-osoitteesi.": "The site loads data directly from these open services. The requests do not include your location or other details, but as usual the server sees your IP address.", "Tapahtumat: Helsingin ja Espoon Linked Events -rajapinnat (api.hel.fi, api.espoo.fi)": "Events: Helsinki and Espoo Linked Events APIs (api.hel.fi, api.espoo.fi)", "Sää: Open-Meteo (api.open-meteo.com), kaupunkien keskipisteille": "Weather: Open-Meteo (api.open-meteo.com), for city centres", "Latujen ja luistelupaikkojen kunto: Helsingin palvelukartan rajapinta (api.hel.fi/servicemap)": "Ski track and skating rink conditions: Helsinki Service Map API (api.hel.fi/servicemap)", "Veden lämpötila: UiRaS (iot.fvh.fi)": "Water temperature: UiRaS (iot.fvh.fi)", "Karttapohja: OpenFreeMap (tiles.openfreemap.org), kun avaat kartan": "Base map: OpenFreeMap (tiles.openfreemap.org), when you open the map", "Karttakirjasto: MapLibre GL JS (unpkg.com)": "Map library: MapLibre GL JS (unpkg.com)", "Aukioloajat luetaan sivun omasta tiedostosta (data/hours.json).": "Opening hours are read from the site's own file (data/hours.json).", "📍 Oma sijainti käytössä · päivitä": "📍 My location in use · refresh", "📍 Haetaan sijaintia…": "📍 Finding your location…", "Sijaintia ei voi käyttää tiedostosta avatulla sivulla. Valitse lähtöpaikka listasta.": "Location can't be used on a page opened from a file. Choose a starting point from the list.", "Selain ei tue paikannusta. Valitse lähtöpaikka listasta.": "Your browser doesn't support location. Choose a starting point from the list.", "Sijaintisi on yli 60 km pääkaupunkiseudulta, Tampereelta ja Turusta. Lähtöpaikka pysyy ennallaan.": "You are more than 60 km from the Helsinki region, Tampere and Turku. Your starting point stays the same.", "Sijaintilupaa ei annettu. Valitse lähtöpaikka listasta.": "Location permission was not given. Choose a starting point from the list.", "Sijaintia ei saatu. Valitse lähtöpaikka listasta.": "Couldn't get your location. Choose a starting point from the list.", "Valmis": "Done", "🚌 Ilman autoa · 10 km": "🚌 No car · 10 km", "🚗 Autolla · 20 km": "🚗 By car · 20 km",
       "Täällä on vielä tyhjää": "Nothing here yet", "Napauta sydäntä kortissa, niin paikka tallentuu tänne.": "Tap the heart on a card to save a place here.", "Etsi tekemistä": "Find something to do",
       "Tallennettu ♥": "Saved ♥", "Poistettu tallennetuista": "Removed from saved", "Sinä olet tässä": "You are here",
       "Joululoma": "Christmas holiday", "Syysloma": "Autumn holiday", "Talviloma": "Winter holiday", "Kesäloma": "Summer holiday", "Pääsiäisloma": "Easter holiday",
@@ -5613,6 +5764,7 @@
     history.replaceState({ d: 0 }, "", location.href.split("#")[0]);
     refresh();
     renderPill(false);
+    applyTheme();
     if (isWide()) { $("#tabbar").setAttribute("aria-orientation", "vertical"); go("find"); }
     if (isEN()) { document.documentElement.lang = "en"; applyLang(); }
     if (startId) {

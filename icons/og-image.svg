@@ -1,17 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#faf7f2"/>
-  <circle cx="1040" cy="90" r="230" fill="#ece9ff"/>
-  <circle cx="1110" cy="560" r="120" fill="#ece9ff"/>
+  <rect width="1200" height="630" fill="#0e1626"/>
+  <circle cx="1040" cy="90" r="230" fill="#162036"/>
+  <circle cx="1110" cy="560" r="120" fill="#162036"/>
   <g transform="translate(800 150) scale(.66)">
-    <rect width="512" height="512" rx="112" fill="#5b4bf5"/>
-    <path d="M256 92c-70 0-126 54-126 122 0 88 104 186 118 199a12 12 0 0 0 16 0c14-13 118-111 118-199 0-68-56-122-126-122z" fill="#faf7f2"/>
-    <circle cx="256" cy="214" r="54" fill="#ece9ff"/>
-    <path d="M256 180l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#5b4bf5"/>
+    <rect width="512" height="512" rx="112" fill="#1e2a45"/>
+    <path d="M256 92c-70 0-126 54-126 122 0 88 104 186 118 199a12 12 0 0 0 16 0c14-13 118-111 118-199 0-68-56-122-126-122z" fill="#7cc4ff"/>
+    <circle cx="256" cy="214" r="54" fill="#0e1626"/>
+    <path d="M256 180l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#f6c445"/>
   </g>
-  <g font-family="'Avenir Next Rounded','SF Pro Rounded',ui-rounded,system-ui,-apple-system,'Segoe UI',sans-serif" fill="#17151f">
-    <text x="80" y="270" font-size="84" font-weight="800" letter-spacing="-2">Mitä tehtäisiin?</text>
-    <text x="80" y="350" font-size="36" font-weight="600" fill="#6a6577">Lasten ja perheiden tekemistä lähellä</text>
-    <text x="80" y="400" font-size="36" font-weight="600" fill="#6a6577">tänään, huomenna ja viikonloppuna</text>
-    <text x="80" y="520" font-size="30" font-weight="700" fill="#5b4bf5">Helsinki · Espoo · Vantaa · Tampere · Turku</text>
+  <g font-family="'Avenir Next Rounded','SF Pro Rounded',ui-rounded,system-ui,-apple-system,'Segoe UI',sans-serif" fill="#eef3fb">
+    <text x="80" y="250" font-size="84" font-weight="800" letter-spacing="-2">Mitä tehtäisiin?</text>
+    <text x="80" y="325" font-size="36" font-weight="600" fill="#9eabc2">Lasten ja perheiden tekemistä lähellä</text>
+    <text x="80" y="375" font-size="36" font-weight="600" fill="#9eabc2">tänään, huomenna ja viikonloppuna</text>
+    <text x="80" y="560" font-size="30" font-weight="700" fill="#7cc4ff">Helsinki · Espoo · Vantaa · Tampere · Turku</text>
   </g>
+  <g transform="translate(80 436)"><rect width="56" height="56" rx="14" fill="#ff8a73"/><svg x="14" y="14" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e1626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></g><g transform="translate(152 436)"><rect width="56" height="56" rx="14" fill="#f6c445"/><svg x="14" y="14" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e1626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5V3"/><path d="M14 5V3"/><path d="M15 21v-3a3 3 0 0 0-6 0v3"/><path d="M18 3v8"/><path d="M18 5H6"/><path d="M22 11H2"/><path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9"/><path d="M6 3v8"/></svg></g><g transform="translate(224 436)"><rect width="56" height="56" rx="14" fill="#7ccf63"/><svg x="14" y="14" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e1626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg></g><g transform="translate(296 436)"><rect width="56" height="56" rx="14" fill="#5bb8f5"/><svg x="14" y="14" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e1626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/></svg></g><g transform="translate(368 436)"><rect width="56" height="56" rx="14" fill="#4fd1a1"/><svg x="14" y="14" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e1626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/></svg></g><g transform="translate(440 436)"><rect width="56" height="56" rx="14" fill="#f9a8d4"/><svg x="14" y="14" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e1626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></g><g transform="translate(512 436)"><rect width="56" height="56" rx="14" fill="#fb7185"/><svg x="14" y="14" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e1626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 2v4"/><path d="m6.8 15-3.5 2"/><path d="m20.7 7-3.5 2"/><path d="M6.8 9 3.3 7"/><path d="m20.7 17-3.5-2"/><path d="m9 22 3-8 3 8"/><path d="M8 22h8"/><path d="M18 18.7a9 9 0 1 0-12 0"/></svg></g>
 </svg>
