@@ -1,9 +1,111 @@
 # Kohteiden parhaimmillaan-iät (best)
 
-Luotu 6.12.2026. Kenttä ages = kuka pääsee (ennallaan), best = ikä, jolloin kohde on parhaimmillaan. bestGuess = arvo on asetettu kohdetyypin oletuksella tai arviolla, ei kohteen omasta ikätiedosta. Ulkoliikunta.fi-kohteet (luistelu ja ladut, 503 kpl) saavat ajossa best 0–15, bestGuess.
+Päivitetty 7.12.2026 nykyisellä koodilla (kategoriat uudistuksen jälkeen). ages = kuka pääsee, best = ikä, jolloin kohde on parhaimmillaan. bestGuess = arvo on kohdetyypin oletus tai arvio, ei kohteen omasta ikätiedosta.
+
+## Tapiola, 20 km, kaikki kategoriat
+
+| Välilehti | Lasten iät | Kohteita näkyy | Niistä sopii osalle |
+|---|---|---|---|
+| Nyt | ei ikää | 441 | 0 |
+| Nyt | 2 | 386 | 0 |
+| Nyt | 8 ja 12 | 392 | 109 |
+| Nyt | 5 ja 9 | 408 | 119 |
+| Tänään | ei ikää | 441 | 0 |
+| Tänään | 2 | 386 | 0 |
+| Tänään | 8 ja 12 | 392 | 109 |
+| Tänään | 5 ja 9 | 408 | 119 |
+
+## Tämän päivän tapahtumat (7.12.2026)
+
+| Klo | Tapahtuma | Rajapinnan ikä | best | Ratkaisi |
+|---|---|---|---|---|
+| 09.00 | Perheaamu Isonevassa | – | 3–12 | oletus |
+| 09.00 | TÄNÄÄN LEIKITÄÄN! perhetalo Sahramissa | – | 3–12 | oletus |
+| 09.00 | Avoin perheaamu | – | 3–12 | oletus |
+| 09.30 | Temppurata pienille Torpparinmäen leikkipuistossa! | – | 3–12 | oletus |
+| 09.30 | Ministudio | – | 3–12 | oletus |
+| 10.00 | Taaperoaamu | 1–? | 1–3 | sana: taapero (kapeampi kuin rajapinta) |
+| 10.00 | Pikku-Kurren kätköily | – | 3–12 | oletus |
+| 10.00 | Perheiden pihapuuhat/piharastit Etupellossa | – | 3–12 | oletus |
+| 10.00 | Taaperotupa | – | 1–3 | sana: taapero |
+| 10.00 | Iloisesti Liikkuen | – | 3–12 | oletus |
+| 10.00 | Vauvatreffit | – | 0–1 | sana: vauva |
+| 10.00 | Perhekahvila | – | 0–5 | sana: perhekahvila/avoin päiväkoti/perhekerho |
+| 10.00 | Picassot | – | 3–12 | oletus |
+| 10.00 | Taaperoaamu | – | 1–3 | sana: taapero |
+| 10.00 | Perheaamu | – | 3–12 | oletus |
+| 10.00 | Omatoimisia ulko- ja liikuntaleikkejä | – | 3–12 | oletus |
+| 10.00 | Kulttuurikoto – luovan toiminnan perhekahvila | – | 0–5 | sana: perhekahvila/avoin päiväkoti/perhekerho |
+| 10.15 | Vauva- ja taaperoaamu | – | 0–3 | sana: vauva ja taapero |
+| 10.30 | Vikkelät jalat | 1–? | 1–15 | rajapinta |
+| 10.30 | Taideaamu | – | 3–12 | oletus |
+| 10.30 | Leikkipuisto Lorun viikko-ohjelma 7.12.–11.12. | – | 0–3 | sana: loru |
+| 10.30 | Pienten biisit - lauluja ja loruja kaikenikäisille | – | 0–15 | nimen ikä (kaikenikäisille) |
+| 13.00 | LäksyHelppi Vuosaaren kirjastolla | – | 3–12 | oletus |
+| 13.00 | Läksyhelp | – | 3–12 | oletus |
+| 13.30 | Läksyapu | – | 3–12 | oletus |
+| 13.30 | VAUVATREFFIT perhetalo Sahramissa | – | 0–1 | sana: vauva |
+| 14.30 | Manga- ja animeharrastus 3.-6.-luokkalaisille | – | 9–12 | luokka-asteet (3.-6.-luokk) |
+| 14.30 | Minecraft seikkailijat -peliharrastusryhmä 3.-6. luokkalaisille | – | 9–12 | luokka-asteet (3.-6. luokk) |
+| 15.00 | LäksyHelppi | 7–15 | 7–15 | rajapinta |
+| 15.00 | Tasty Snack -välipalaharrastus  3.-6. luokkalaisille | – | 9–12 | luokka-asteet (3.-6. luokk) |
+| 15.30 | Manga- ja animeharrastus 3.-6.-luokkalaisille | – | 9–12 | luokka-asteet (3.-6.-luokk) |
+| 15.30 | Manga- ja animeharrastus 3.-6.-luokkalaisille, Matinkylä | – | 9–12 | luokka-asteet (3.-6.-luokk) |
+| 15.30 | Minecraft seikkailijat -peliharrastusryhmä 3.-6. luokkalaisille | – | 9–12 | luokka-asteet (3.-6. luokk) |
+| 16.00 | Cool Comic Club | – | 3–12 | oletus |
+| 16.30 | Tasty Snack -välipalaharrastus  3.-9. luokkalaisille | – | 9–15 | luokka-asteet (3.-9. luokk) |
+| 17.00 | Läksyhelppi | – | 3–12 | oletus |
+| 17.00 | Perhekerho | – | 0–5 | sana: perhekahvila/avoin päiväkoti/perhekerho |
+| 17.00 | Cuentacuentos | – | 3–7 | avainsana, sana: satutunti/-tuokio/-hetki |
+| 17.30 | Ompun Iltasatu | – | 3–7 | avainsana, sana: satutunti/-tuokio/-hetki |
+| 18.00 | Nukketeatteri Ofelia: Pikku peikon joulu | – | 3–12 | oletus |
+| 18.00 | Iltasatutuokio | – | 3–7 | sana: satutunti/-tuokio/-hetki |
+| 18.00 | Iltasatutuokio | – | 3–7 | sana: satutunti/-tuokio/-hetki |
+| 18.00 | Nuorten Lounge | – | 3–12 | oletus |
+| 18.30 | Kvällssagostund | – | 3–7 | avainsana, sana: satutunti/-tuokio/-hetki |
+| 18.30 | Iltasatutuokio suomeksi | – | 3–7 | sana: satutunti/-tuokio/-hetki |
+
+Vauva-tunniste: kiinteät baby:true 214, false 16, puuttuu 646; tapahtumat baby 8/45
+
+## Kaikki kohteet kategorioittain
+
+Ulkoliikunta.fi-kohteet (luistelu ja ladut): 503 kpl, best 0–15
 
 | Kategoria | Nimi | ages | best | bestGuess |
 |---|---|---|---|---|
+| Eläimet | Doghill Fairytale Farm | 0–10 | 0–15 | kyllä |
+| Eläimet | Fallkullan kotieläintila | 0–10 | 0–15 | kyllä |
+| Eläimet | Glimsin 4H-kotieläinpiha | 0–10 | 0–15 | kyllä |
+| Eläimet | Haltialan kotieläintila | 0–10 | 0–15 | kyllä |
+| Eläimet | Katrinebergin 4H-kotieläinpiha | 0–10 | 0–15 | kyllä |
+| Eläimet | Koiramäen Pajutalli | 0–10 | 0–15 | kyllä |
+| Eläimet | Koivuhaan lammasaitaus | 0–10 | 0–15 | kyllä |
+| Eläimet | Korkeasaari | 0–10 | 0–15 | kyllä |
+| Eläimet | Kormuniityn lammasaitaus | 0–10 | 0–15 | kyllä |
+| Eläimet | Kuralan Kylämäki | 0–10 | 0–15 | kyllä |
+| Eläimet | Nuuksion Poropuisto | 0–10 | 0–15 | kyllä |
+| Eläimet | Sea Life Helsinki | 1–10 | 0–15 | kyllä |
+| Eläimet | Skatan 4H-kotieläinpiha | 2–10 | 0–15 | kyllä |
+| Eläimet | Tallipiha | 0–10 | 0–15 | kyllä |
+| Eläimet | Tropicario | 3–10 | 0–15 | kyllä |
+| Eläimet | Tuomarinkylän kartano ja Tuomarinkartanon ulkoilualue | 0–10 | 0–15 | kyllä |
+| Huvipuistot ja seikkailu | Duudsonit Activity Park Espoo | 1–10 | 6–15 | kyllä |
+| Huvipuistot ja seikkailu | Flowpark Varala | 4–10 | 4–15 | kyllä |
+| Huvipuistot ja seikkailu | Irti Maasta Tampere | 5–10 | 5–15 | kyllä |
+| Huvipuistot ja seikkailu | Laguunin vesipuisto Keilaniemi | 6–10 | 6–15 | kyllä |
+| Huvipuistot ja seikkailu | Laguunin vesipuisto Mustikkamaa | 6–10 | 6–15 | kyllä |
+| Huvipuistot ja seikkailu | Linnanmäki | 2–10 | 3–15 | kyllä |
+| Huvipuistot ja seikkailu | Luolaseikkailu Tampere | 5–10 | 5–15 | kyllä |
+| Huvipuistot ja seikkailu | Matinniityn minigolf | 4–10 | 6–15 | kyllä |
+| Huvipuistot ja seikkailu | Seikkailupuisto Huippu | 5–10 | 5–15 | kyllä |
+| Huvipuistot ja seikkailu | Seikkailupuisto Korkee Mustikkamaa | 4–10 | 3–15 | kyllä |
+| Huvipuistot ja seikkailu | Seikkailupuisto Korkee Paloheinä | 4–10 | 3–15 | kyllä |
+| Huvipuistot ja seikkailu | Seikkailupuisto Zippy | 3–10 | 2–15 | kyllä |
+| Huvipuistot ja seikkailu | SkyWheel Helsinki | 0–10 | 0–15 | kyllä |
+| Huvipuistot ja seikkailu | SuperPark Turku | 3–10 | 6–15 | kyllä |
+| Huvipuistot ja seikkailu | SuperPark Vantaa | 2–10 | 6–15 | kyllä |
+| Huvipuistot ja seikkailu | Särkänniemi | 2–10 | 3–15 | kyllä |
+| Huvipuistot ja seikkailu | Vesipuisto JukuPark Turku | 0–10 | 0–15 | kyllä |
 | Kirjastot | Arabianrannan kirjasto | 0–10 | 0–15 | kyllä |
 | Kirjastot | Jumbon kirjasto | 0–10 | 0–15 | kyllä |
 | Kirjastot | Kallion kirjasto | 0–9 | 0–15 | kyllä |
@@ -15,367 +117,332 @@ Luotu 6.12.2026. Kenttä ages = kuka pääsee (ennallaan), best = ikä, jolloin 
 | Kirjastot | Oodi | 0–10 | 0–15 | kyllä |
 | Kirjastot | Pohjoismaisen kulttuuripisteen kirjasto | 0–10 | 0–15 | kyllä |
 | Kirjastot | Rikhardinkadun kirjasto | 0–8 | 0–15 | kyllä |
+| Kirjastot | Sellon kirjasto | 0–15 | 0–15 | kyllä |
 | Kirjastot | Tapiolan kirjasto | 0–10 | 0–15 | kyllä |
 | Kirjastot | Tikkurilan kirjasto | 0–10 | 0–15 | kyllä |
 | Kirjastot | Turun pääkirjasto | 0–10 | 0–15 | kyllä |
 | Kirjastot | Töölön kirjasto | 0–10 | 0–15 | kyllä |
 | Kirjastot | Veikkolan kirjasto | 0–10 | 0–15 | kyllä |
-| Leikkipaikat | Angry Birds -puisto, Suurpelto | 2–10 | 3–12 | kyllä |
-| Leikkipaikat | Asukaspuisto Fyyri | 0–6 | 0–5 | kyllä |
-| Leikkipaikat | Asukaspuisto Veikonvintti | 0–6 | 0–6 | – |
-| Leikkipaikat | Brygan kattopuisto REDI | 1–10 | 1–7 | kyllä |
-| Leikkipaikat | Emil Aaltosen puiston leikkipaikka | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Kaivopuiston leikkipuisto | 1–9 | 1–7 | kyllä |
-| Leikkipaikat | Kantvikin leikki- ja urheilupuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Kenraalinpuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Kruunuvuorenrannan liikuntapuiston leikkipaikka | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Kupittaan Seikkailupuisto | 1–10 | 1–7 | kyllä |
-| Leikkipaikat | Kvartsijuonenpuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Bäckbynpuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Eugen Schaumanin puisto | 1–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Illenpuisto | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Kurkimäki | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Porthaninpuistikko | 1–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Rikun puisto | 1–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Sinirikonpuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Sähköttäjänpuisto | 1–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Telakanpuistikko | 1–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Varistonniitty | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Viertolanranta | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipaikka Åvik | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Arabia | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Brahe | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Etupelto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Filpus | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Haruspuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Hilleri | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Ida | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Intia | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Iso-Antti | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Isonneva | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Kankarepuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Kannelmäki | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Kesanto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Kiikku | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Kiiltotähti | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Kimmo | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Kipinäpuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Kotinummi | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Kurranummi | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Lahnalahti | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Lampi | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Laurinniitty | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Lehdokki | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Linja | 0–9 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Linnunrata | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Lohikäärmepuisto | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Maasälpä | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Maatulli | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Maunula | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Mellunmäki | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Munkki | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Mustakivi | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Myllynsiipi | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Mäkitorppa | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Nuoli | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Nurkka | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Orava | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Pihlajisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Roihuvuori | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Rudolf | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Ruoholahti | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Rusthollari | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Santahamina | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Seppä | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Strömberg | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Taivallahti | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Torpparinmäki | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Trumpetti | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Tullinpuomi | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Tuorinniemi | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Ulvila | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Viikkari | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Viiri | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leikkipuisto Vähätupa | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Leppävaaran urheilupuiston Angry Birds -puisto | 3–10 | 3–12 | kyllä |
-| Leikkipaikat | Liikennepuisto | 3–10 | 4–12 | – |
-| Leikkipaikat | Mannerheiminpuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Marketanpuisto | 1–10 | 0–15 | kyllä |
-| Leikkipaikat | Matinkylän asukaspuisto | 0–8 | 0–5 | kyllä |
-| Leikkipaikat | Naulatehtaanpuiston leikkipuisto | 0–8 | 1–7 | kyllä |
-| Leikkipaikat | Niittypuiston leikkipaikka | 1–10 | 1–7 | kyllä |
-| Leikkipaikat | Noropuiston leikkipaikka | 1–8 | 1–7 | kyllä |
-| Leikkipaikat | Näyttämönpuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Pikku Kakkosen leikkipuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Ransupuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Sibeliuksen puiston leikkipaikka | 1–10 | 1–7 | kyllä |
-| Leikkipaikat | Sinebrychoffin puiston leikkipaikka | 1–8 | 1–7 | kyllä |
-| Leikkipaikat | Sipulipuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Sorsapuiston leikkipaikka | 1–9 | 1–7 | kyllä |
-| Leikkipaikat | Soukan asukaspuisto | 0–8 | 0–5 | kyllä |
-| Leikkipaikat | Suvelan asukaspuisto | 0–8 | 0–5 | kyllä |
-| Leikkipaikat | Tapiolan asukaspuisto | 0–8 | 0–5 | kyllä |
-| Leikkipaikat | Tiitiäisen satupuisto | 0–10 | 1–7 | kyllä |
-| Leikkipaikat | Tuhkimonpuiston leikkipaikka | 1–10 | 1–7 | kyllä |
-| Leikkipaikat | Töölönlahden puiston leikkipaikka | 1–10 | 1–7 | kyllä |
-| Leikkipaikat | Vennynpuiston leikkipaikka | 1–10 | 1–7 | kyllä |
+| Leikkipuistot | Angry Birds -puisto, Suurpelto | 2–10 | 3–12 | kyllä |
+| Leikkipuistot | Asukaspuisto Fyyri | 0–6 | 0–5 | kyllä |
+| Leikkipuistot | Asukaspuisto Veikonvintti | 0–6 | 0–6 |  |
+| Leikkipuistot | Emil Aaltosen puiston leikkipaikka | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Kaivopuiston leikkipuisto | 1–9 | 1–7 | kyllä |
+| Leikkipuistot | Kantvikin leikki- ja urheilupuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Kenraalinpuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Kruunuvuorenrannan liikuntapuiston leikkipaikka | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Kupittaan Seikkailupuisto | 1–10 | 1–7 | kyllä |
+| Leikkipuistot | Kvartsijuonenpuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Bäckbynpuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Eugen Schaumanin puisto | 1–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Illenpuisto | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Kurkimäki | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Porthaninpuistikko | 1–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Rikun puisto | 1–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Sinirikonpuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Sähköttäjänpuisto | 1–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Telakanpuistikko | 1–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Varistonniitty | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Viertolanranta | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipaikka Åvik | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Arabia | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Brahe | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Etupelto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Filpus | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Haruspuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Hilleri | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Ida | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Intia | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Iso-Antti | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Isonneva | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Kankarepuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Kannelmäki | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Kesanto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Kiikku | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Kiiltotähti | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Kimmo | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Kipinäpuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Kotinummi | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Kurranummi | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Lahnalahti | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Lampi | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Laurinniitty | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Lehdokki | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Linja | 0–9 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Linnunrata | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Lohikäärmepuisto | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Maasälpä | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Maatulli | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Maunula | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Mellunmäki | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Munkki | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Mustakivi | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Myllynsiipi | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Mäkitorppa | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Nuoli | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Nurkka | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Orava | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Pihlajisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Roihuvuori | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Rudolf | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Ruoholahti | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Rusthollari | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Seppä | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Strömberg | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Taivallahti | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Torpparinmäki | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Trumpetti | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Tullinpuomi | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Tuorinniemi | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Ulvila | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Viikkari | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Viiri | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leikkipuisto Vähätupa | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Leppävaaran urheilupuiston Angry Birds -puisto | 3–10 | 3–12 | kyllä |
+| Leikkipuistot | Liikennepuisto | 3–10 | 4–12 |  |
+| Leikkipuistot | Mannerheiminpuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Marketanpuisto | 1–10 | 0–15 | kyllä |
+| Leikkipuistot | Matinkylän asukaspuisto | 0–8 | 0–5 | kyllä |
+| Leikkipuistot | Naulatehtaanpuiston leikkipuisto | 0–8 | 1–7 | kyllä |
+| Leikkipuistot | Niittypuiston leikkipaikka | 1–10 | 1–7 | kyllä |
+| Leikkipuistot | Noropuiston leikkipaikka | 1–8 | 1–7 | kyllä |
+| Leikkipuistot | Näyttämönpuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Pikku Kakkosen leikkipuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Ransupuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Sibeliuksen puiston leikkipaikka | 1–10 | 1–7 | kyllä |
+| Leikkipuistot | Sinebrychoffin puiston leikkipaikka | 1–8 | 1–7 | kyllä |
+| Leikkipuistot | Sipulipuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Sorsapuiston leikkipaikka | 1–9 | 1–7 | kyllä |
+| Leikkipuistot | Soukan asukaspuisto | 0–8 | 0–5 | kyllä |
+| Leikkipuistot | Suvelan asukaspuisto | 0–8 | 0–5 | kyllä |
+| Leikkipuistot | Tapiolan asukaspuisto | 0–8 | 0–5 | kyllä |
+| Leikkipuistot | Tiitiäisen satupuisto | 0–10 | 1–7 | kyllä |
+| Leikkipuistot | Tuhkimonpuiston leikkipaikka | 1–10 | 1–7 | kyllä |
+| Leikkipuistot | Töölönlahden puiston leikkipaikka | 1–10 | 1–7 | kyllä |
+| Leikkipuistot | Vennynpuiston leikkipaikka | 1–10 | 1–7 | kyllä |
 | Liikunta | Impivaara ja Nunnavuoren ladut | 3–10 | 0–15 | kyllä |
 | Liikunta | Iso-Vilusen skeittipuisto | 5–10 | 6–15 | kyllä |
 | Liikunta | Kartanonkosken liikuntapuisto | 4–10 | 0–15 | kyllä |
 | Liikunta | Kaupin urheilupuiston ladut | 4–10 | 0–15 | kyllä |
 | Liikunta | Kupittaan tekojäät ja Luistelumato | 3–10 | 0–15 | kyllä |
-| Liikunta | Leiki ja liiku 5–6-vuotiaille | 5–6 | 5–6 | – |
+| Liikunta | Leiki ja liiku 5–6-vuotiaille | 5–6 | 5–6 |  |
 | Liikunta | Liikuntahulinat | 0–10 | 1–10 | kyllä |
-| Liikunta | Liikuntamaa ja Lapset liikkeelle | 1–10 | 1–12 | – |
+| Liikunta | Liikuntamaa ja Lapset liikkeelle | 1–10 | 1–12 |  |
 | Liikunta | Natura Viva Nuuksion Haukanpesä | 4–10 | 4–15 | kyllä |
 | Liikunta | Natura Viva Vuosaaren melontakeskus | 4–10 | 4–15 | kyllä |
 | Liikunta | Perheliikunta Tampereella | 0–10 | 0–10 | kyllä |
 | Liikunta | Sorsapuiston tekojää | 3–10 | 0–15 | kyllä |
-| Liikunta | Talin esteetön perhepolku | 2–10 | 0–15 | – |
+| Liikunta | Talin esteetön perhepolku | 2–10 | 0–15 |  |
 | Liikunta | Yleisöluistelu Espoonlahden jäähallissa | 3–10 | 0–15 | kyllä |
 | Liikunta | Yleisöluistelu Helsingin jäähallissa | 3–10 | 0–15 | kyllä |
 | Liikunta | Yleisöluistelu Impivaaran ja Varissuon jäähalleissa | 3–10 | 0–15 | kyllä |
-| Luonto | Alakivenpuisto | 4–10 | 6–15 | kyllä |
-| Luonto | Alppikylänhuippu | 4–10 | 6–15 | kyllä |
-| Luonto | Annalan huvila ja puisto | 0–10 | 0–15 | kyllä |
-| Luonto | Doghill Fairytale Farm | 0–10 | 0–15 | kyllä |
-| Luonto | Fallkullan kotieläintila | 0–10 | 0–15 | kyllä |
-| Luonto | Fastholman lintutorni | 4–10 | 2–12 | kyllä |
-| Luonto | Glimsin 4H-kotieläinpiha | 0–10 | 0–15 | kyllä |
-| Luonto | Haagan Alppiruusupuisto | 0–10 | 0–15 | kyllä |
-| Luonto | Haltialan Siimespolku | 4–10 | 5–15 | kyllä |
-| Luonto | Haltialan kotieläintila | 0–10 | 0–15 | kyllä |
-| Luonto | Hanikan luontopolku | 6–10 | 5–15 | kyllä |
-| Luonto | Hatanpään arboretum | 0–10 | 0–15 | kyllä |
-| Luonto | Kaarniaispolku | 7–10 | 7–15 | – |
-| Luonto | Kaisaniemen kasvitieteellinen puutarha | 0–10 | 0–15 | kyllä |
-| Luonto | Kaivopuiston pulkkamäki | 2–10 | 0–15 | kyllä |
-| Luonto | Kalkkikallion luonnonsuojelualue | 4–10 | 2–12 | kyllä |
-| Luonto | Katrinebergin 4H-kotieläinpiha | 0–10 | 0–15 | kyllä |
-| Luonto | Kaupin laavut ja polut | 2–10 | 2–12 | kyllä |
-| Luonto | Kivinokan esteetön luontopolku | 0–10 | 2–12 | kyllä |
-| Luonto | Koiramäen Pajutalli | 0–10 | 0–15 | kyllä |
-| Luonto | Koivuhaan lammasaitaus | 0–10 | 0–15 | kyllä |
-| Luonto | Kontulan kelkkapuisto | 2–10 | 0–15 | kyllä |
-| Luonto | Kormuniityn lammasaitaus | 0–10 | 0–15 | kyllä |
-| Luonto | Kruunuvuorenlampi | 0–10 | 0–15 | kyllä |
-| Luonto | Kuralan Kylämäki | 0–10 | 0–15 | kyllä |
-| Luonto | Kuusijärven ulkoilualue | 0–10 | 0–15 | kyllä |
-| Luonto | Kuusiluoto | 3–10 | 0–15 | kyllä |
-| Luonto | Lammassaaren pitkospuut ja lintutorni | 0–10 | 2–12 | kyllä |
-| Luonto | Lemmenlaakson lehdon luonnonsuojelualue | 5–10 | 8–15 | kyllä |
-| Luonto | Linlon saari | 3–10 | 0–15 | kyllä |
-| Luonto | Longinojan luontopolku | 2–10 | 2–12 | kyllä |
-| Luonto | Luolavuoren ulkoilualue | 2–10 | 0–15 | kyllä |
-| Luonto | Luukin ulkoilualue | 2–10 | 0–15 | kyllä |
-| Luonto | Maahisenkierros | 0–10 | 2–12 | kyllä |
-| Luonto | Malminkartanonhuippu | 3–10 | 0–15 | kyllä |
-| Luonto | Maunulan maja (Maunulan ulkoilumaja) | 0–10 | 0–15 | kyllä |
-| Luonto | Meikon luonnonsuojelualue | 3–10 | 5–15 | kyllä |
-| Luonto | Mustikkamaan grillipaikat | 0–10 | 0–15 | kyllä |
-| Luonto | Myllykoski ja Koskikaran luontopolku | 5–10 | 2–12 | kyllä |
-| Luonto | Niihaman ulkoilumaja | 0–10 | 0–15 | kyllä |
-| Luonto | Niskalan arboretum | 0–10 | 0–15 | kyllä |
-| Luonto | Nuuksio ja luontokeskus Haltia | 2–10 | 0–15 | kyllä |
-| Luonto | Nuuksion Poropuisto | 0–10 | 0–15 | kyllä |
-| Luonto | Oittaan ulkoilukeskus | 0–10 | 0–15 | kyllä |
-| Luonto | Paloheinän grillikota | 2–10 | 0–15 | kyllä |
-| Luonto | Paloheinän pulkkamäki | 2–10 | 0–15 | kyllä |
-| Luonto | Patterimäki | 2–10 | 0–15 | kyllä |
-| Luonto | Pihlajamäen hiidenkirnut | 3–10 | 0–15 | kyllä |
-| Luonto | Pilvijärven luontopolku | 7–10 | 8–15 | kyllä |
-| Luonto | Pirttimäen ulkoilualue | 3–10 | 0–15 | kyllä |
-| Luonto | Porkkalanniemen virkistysalue | 3–10 | 0–15 | kyllä |
-| Luonto | Punaisen sulan salaisuus -lasten luontopolku | 2–8 | 2–8 | kyllä |
-| Luonto | Pyynikin harju ja näkötorni | 0–10 | 0–15 | kyllä |
-| Luonto | Pähkinäpolku | 5–10 | 5–15 | kyllä |
-| Luonto | Roihuvuoren kirsikkapuisto | 0–10 | 0–15 | kyllä |
-| Luonto | Ruissalon luontopolut | 0–10 | 2–12 | kyllä |
-| Luonto | Ruutinkoski | 3–10 | 2–12 | kyllä |
-| Luonto | Salmen ulkoilualue | 2–10 | 0–15 | kyllä |
-| Luonto | Sarvikallion ulkoilualue | 4–10 | 0–15 | kyllä |
-| Luonto | Seurasaari | 0–10 | 0–15 | kyllä |
-| Luonto | Sisä-Hattu | 5–10 | 0–15 | kyllä |
-| Luonto | Skatan 4H-kotieläinpiha | 2–10 | 0–15 | kyllä |
-| Luonto | Soltorpin lasten luontopolku | 2–10 | 2–12 | kyllä |
-| Luonto | Storträsk, Sipoonkorven kansallispuisto | 0–10 | 0–15 | kyllä |
-| Luonto | Strömberginpuisto | 0–10 | 0–15 | kyllä |
-| Luonto | Syötävä puisto | 3–10 | 0–15 | kyllä |
-| Luonto | Särkkäniemen luonnonsuojelualue | 3–10 | 2–12 | kyllä |
-| Luonto | Taivaskallio | 3–10 | 0–15 | kyllä |
-| Luonto | Tallipiha | 0–10 | 0–15 | kyllä |
-| Luonto | Talvipuutarha | 0–10 | 0–15 | kyllä |
-| Luonto | Tammiston luonnonsuojelualue | 3–10 | 2–12 | kyllä |
-| Luonto | Tervasaari | 0–10 | 0–15 | kyllä |
-| Luonto | Tremanskärrin luontopolku | 5–10 | 5–15 | kyllä |
-| Luonto | Tuomarinkylän kartano ja Tuomarinkartanon ulkoilualue | 0–10 | 0–15 | kyllä |
-| Luonto | Uutelan ulkoilualue | 0–10 | 0–15 | kyllä |
-| Luonto | Vaakkoin ulkoilualue ja Saarijärven uimapaikka | 3–10 | 0–15 | kyllä |
-| Luonto | Vanhankaupunginkoski | 0–10 | 0–15 | kyllä |
-| Luonto | Vantaankosken luontopolku | 4–10 | 2–12 | kyllä |
-| Luonto | Villa Elfvikin luontopolku | 0–10 | 2–12 | kyllä |
-| Luonto | Vuosaarenhuippu | 4–10 | 0–15 | kyllä |
-| Luonto | Väransbyn virkistysalue | 0–10 | 0–15 | kyllä |
-| Luonto | Westendin alpit | 3–10 | 0–15 | kyllä |
-| Museot | Amos Rex | 3–10 | 6–15 | kyllä |
-| Museot | Annantalo | 0–10 | 3–15 | kyllä |
-| Museot | Apteekkimuseo ja Qwenselin talo | 4–10 | 4–12 | kyllä |
-| Museot | Artsi – Vantaan taidemuseo | 3–10 | 6–15 | kyllä |
-| Museot | Ateneumin taidemuseo | 3–10 | 6–15 | kyllä |
-| Museot | Biologinen museo | 0–10 | 2–12 | kyllä |
-| Museot | EMMA – Espoon modernin taiteen museo | 4–10 | 6–15 | kyllä |
-| Museot | Forum Marinum | 3–10 | 4–14 | kyllä |
-| Museot | Gallen-Kallelan Museo, Tarvaspää | 3–10 | 6–15 | kyllä |
-| Museot | Korkeasaari | 0–10 | 0–15 | kyllä |
-| Museot | Lasten kaupunki | 3–10 | 3–9 | kyllä |
-| Museot | Lastentarhamuseo | 2–8 | 2–8 | kyllä |
-| Museot | Luonnontieteellinen museo | 3–10 | 3–12 | kyllä |
-| Museot | Luostarinmäen museokortteli | 3–10 | 4–12 | kyllä |
-| Museot | Mauri Kunnas -näyttely | 2–10 | 3–9 | kyllä |
-| Museot | Merkki – median museo | 4–10 | 5–12 | kyllä |
-| Museot | Museo Leikki | 0–10 | 2–10 | kyllä |
-| Museot | Museokeskus Vapriikki | 4–10 | 5–15 | kyllä |
-| Museot | Muumimuseo | 2–10 | 3–10 | kyllä |
-| Museot | Nukketeatteri Sampo | 0–10 | 0–10 | kyllä |
-| Museot | Nykytaiteen museo Kiasma | 3–10 | 6–15 | kyllä |
-| Museot | Palomuseo | 2–10 | 3–10 | kyllä |
-| Museot | Paradox Museum | 5–10 | 5–15 | kyllä |
-| Museot | Poliisimuseo | 3–10 | 4–12 | – |
-| Museot | Ratikkamuseo | 2–10 | 2–10 | kyllä |
-| Museot | Sea Life Helsinki | 1–10 | 0–15 | kyllä |
-| Museot | Suomen Ilmailumuseo | 3–10 | 5–14 | kyllä |
-| Museot | TAHTO-urheilumuseo | 3–10 | 5–14 | kyllä |
-| Museot | Teatterimuseo | 4–10 | 4–12 | kyllä |
-| Museot | Tekniikan museo | 3–10 | 5–14 | kyllä |
-| Museot | Tiedekeskus Heureka | 3–10 | 5–14 | kyllä |
-| Museot | Tropicario | 3–10 | 0–15 | kyllä |
-| Museot | Turun linna | 4–10 | 5–15 | kyllä |
-| Museot | Työväenmuseo Werstas | 2–10 | 5–15 | kyllä |
-| Museot | Vakoilumuseo | 6–10 | 6–15 | kyllä |
-| Museot | Vantaan historian museo | 3–10 | 5–12 | kyllä |
-| Nähtävyydet | Amos Rexin kummut, Lasipalatsin aukio | 3–10 | 2–12 | kyllä |
-| Nähtävyydet | Aurajokiranta ja Föri | 0–10 | 0–15 | kyllä |
-| Nähtävyydet | Fazer Experience -vierailukeskus | 3–10 | 5–15 | kyllä |
-| Nähtävyydet | Flowpark Varala | 4–10 | 4–15 | kyllä |
-| Nähtävyydet | Helsinki-Vantaan näköalaterassi | 2–10 | 0–15 | kyllä |
-| Nähtävyydet | Horisontti-näköalatasanne | 2–10 | 0–15 | kyllä |
-| Nähtävyydet | Kakolan funikulaari (Funi) | 0–10 | 0–15 | kyllä |
-| Nähtävyydet | Laguunin vesipuisto Keilaniemi | 6–10 | 6–15 | kyllä |
-| Nähtävyydet | Laguunin vesipuisto Mustikkamaa | 6–10 | 6–15 | kyllä |
-| Nähtävyydet | Linnanmäki | 2–10 | 3–15 | kyllä |
-| Nähtävyydet | Linnunlaulun silta | 0–10 | 0–15 | kyllä |
-| Nähtävyydet | Matinniityn minigolf | 4–10 | 6–15 | kyllä |
-| Nähtävyydet | MiG-21BIS-hävittäjä Verkkokauppa.comin näköalatasanteella | 3–10 | 0–15 | kyllä |
-| Nähtävyydet | Ombra – soiva valvontatorni | 2–10 | 0–15 | kyllä |
-| Nähtävyydet | Seikkailupuisto Huippu | 5–10 | 5–15 | kyllä |
-| Nähtävyydet | Seikkailupuisto Korkee Mustikkamaa | 4–10 | 3–15 | kyllä |
-| Nähtävyydet | Seikkailupuisto Korkee Paloheinä | 4–10 | 3–15 | kyllä |
-| Nähtävyydet | Seikkailupuisto Zippy | 3–10 | 2–15 | kyllä |
-| Nähtävyydet | SkyWheel Helsinki | 0–10 | 0–15 | kyllä |
-| Nähtävyydet | Stadionin torni | 4–10 | 4–15 | kyllä |
-| Nähtävyydet | Suvilahden graffitiaita ja skeittipuisto | 4–10 | 6–15 | kyllä |
-| Nähtävyydet | Särkänniemi | 2–10 | 3–15 | kyllä |
-| Nähtävyydet | Teurastamo | 0–10 | 0–15 | kyllä |
-| Rannat | Aurinkolahden uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Haukilahden uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Hietaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Ison Kallahden uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Ispoisten uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Kallahdenniemen uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Kivinokan uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Laajasalon uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Lamminjärven uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Lauttasaaren uimaranta (Kasinonranta) | 0–10 | 0–15 | kyllä |
-| Rannat | Leppäkorven uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Marjaniemen uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Munkkiniemen uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Mustikkamaan uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Palettilammen uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Pikkukosken uimaranta | 3–10 | 0–15 | kyllä |
-| Rannat | Pilvijärven uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Pirkkolan Plotti | 1–10 | 0–15 | kyllä |
-| Rannat | Puotilan uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Rauhaniemen uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Siikajärven uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Syväjärven uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Sääksin uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Tapaninvainion uimaranta | 3–10 | 0–15 | kyllä |
-| Rannat | Tuorinniemen uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Uunisaaren ranta | 2–10 | 0–15 | kyllä |
-| Rannat | Veijarivuoren uimaranta | 0–10 | 0–15 | kyllä |
-| Rannat | Vetokannaksen uimaranta | 3–10 | 0–15 | kyllä |
-| Rannat | Westendin uimaranta | 0–10 | 0–15 | kyllä |
-| Saaret | Föri | 0–10 | 0–15 | kyllä |
-| Saaret | Harakan luontokeskus | 2–10 | 0–15 | kyllä |
-| Saaret | Iso Vasikkasaari | 0–10 | 0–15 | kyllä |
-| Saaret | Mustasaari | 0–10 | 0–15 | kyllä |
-| Saaret | Pihlajasaari | 0–10 | 0–15 | kyllä |
-| Saaret | Saaristomuseo Pentala | 0–10 | 0–15 | kyllä |
-| Saaret | Suomenlinna | 0–10 | 0–15 | kyllä |
-| Saaret | Vallisaari | 3–10 | 0–15 | kyllä |
-| Saaret | Viikinsaari | 0–10 | 0–15 | kyllä |
-| Sisäleikki | Albertin olohuone | 0–4 | 0–3 | – |
-| Sisäleikki | Duudsonit Activity Park Espoo | 1–10 | 6–15 | kyllä |
-| Sisäleikki | Funpark by Flamingo Spa | 1–10 | 1–8 | kyllä |
-| Sisäleikki | Irti Maasta Tampere | 5–10 | 5–15 | kyllä |
-| Sisäleikki | Kauppakeskus Kaari, lastenhoito- ja leikkihuone | 0–6 | 0–5 | kyllä |
-| Sisäleikki | Lastenkulttuurikeskus Rulla | 0–10 | 0–10 | kyllä |
-| Sisäleikki | LeikkiKylä | 1–6 | 1–6 | – |
-| Sisäleikki | Leikkiluola | 0–10 | 1–8 | kyllä |
-| Sisäleikki | Leikkipuisto Loru | 0–6 | 0–5 | kyllä |
-| Sisäleikki | Leo's Espoo Laajalahti | 1–10 | 1–8 | kyllä |
-| Sisäleikki | Leo's Espoo Suomenoja | 1–10 | 1–8 | kyllä |
-| Sisäleikki | Leo's Helsinki Outlet | 0–10 | 1–8 | kyllä |
-| Sisäleikki | Leo's Helsinki Tripla | 1–10 | 1–8 | kyllä |
-| Sisäleikki | Leo's Helsinki, Roihupelto | 0–10 | 1–8 | kyllä |
-| Sisäleikki | Leo's Tampere | 1–10 | 1–8 | kyllä |
-| Sisäleikki | Luolaseikkailu Tampere | 5–10 | 5–15 | kyllä |
-| Sisäleikki | Mini-Tripla | 1–8 | 0–5 | kyllä |
-| Sisäleikki | Perhetalo Kajuutta | 0–6 | 0–5 | kyllä |
-| Sisäleikki | Pomppulinnapark REDI | 2–10 | 1–8 | kyllä |
-| Sisäleikki | SuperPark Turku | 3–10 | 6–15 | kyllä |
-| Sisäleikki | SuperPark Vantaa | 2–10 | 6–15 | kyllä |
+| Luonto ja retket | Alakivenpuisto | 4–10 | 6–15 | kyllä |
+| Luonto ja retket | Annalan huvila ja puisto | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Fastholman lintutorni | 4–10 | 2–12 | kyllä |
+| Luonto ja retket | Haagan Alppiruusupuisto | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Haltialan Siimespolku | 4–10 | 5–15 | kyllä |
+| Luonto ja retket | Hanikan luontopolku | 6–10 | 5–15 | kyllä |
+| Luonto ja retket | Hatanpään arboretum | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Kaarniaispolku | 7–10 | 7–15 |  |
+| Luonto ja retket | Kaivopuiston pulkkamäki | 2–10 | 0–15 | kyllä |
+| Luonto ja retket | Kalkkikallion luonnonsuojelualue | 4–10 | 2–12 | kyllä |
+| Luonto ja retket | Kaupin laavut ja polut | 2–10 | 2–12 | kyllä |
+| Luonto ja retket | Kivinokan esteetön luontopolku | 0–10 | 2–12 | kyllä |
+| Luonto ja retket | Kontulan kelkkapuisto | 2–10 | 0–15 | kyllä |
+| Luonto ja retket | Kruunuvuorenlampi | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Kuusijärven ulkoilualue | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Kuusiluoto | 3–10 | 0–15 | kyllä |
+| Luonto ja retket | Lammassaaren pitkospuut ja lintutorni | 0–10 | 2–12 | kyllä |
+| Luonto ja retket | Lemmenlaakson lehdon luonnonsuojelualue | 5–10 | 8–15 | kyllä |
+| Luonto ja retket | Linlon saari | 3–10 | 0–15 | kyllä |
+| Luonto ja retket | Longinojan luontopolku | 2–10 | 2–12 | kyllä |
+| Luonto ja retket | Luolavuoren ulkoilualue | 2–10 | 0–15 | kyllä |
+| Luonto ja retket | Luukin ulkoilualue | 2–10 | 0–15 | kyllä |
+| Luonto ja retket | Maahisenkierros | 0–10 | 2–12 | kyllä |
+| Luonto ja retket | Maunulan maja (Maunulan ulkoilumaja) | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Meikon luonnonsuojelualue | 3–10 | 5–15 | kyllä |
+| Luonto ja retket | Mustikkamaan grillipaikat | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Myllykoski ja Koskikaran luontopolku | 5–10 | 2–12 | kyllä |
+| Luonto ja retket | Niihaman ulkoilumaja | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Niskalan arboretum | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Nuuksio ja luontokeskus Haltia | 2–10 | 0–15 | kyllä |
+| Luonto ja retket | Oittaan ulkoilukeskus | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Paloheinän grillikota | 2–10 | 0–15 | kyllä |
+| Luonto ja retket | Paloheinän pulkkamäki | 2–10 | 0–15 | kyllä |
+| Luonto ja retket | Patterimäki | 2–10 | 0–15 | kyllä |
+| Luonto ja retket | Pihlajamäen hiidenkirnut | 3–10 | 0–15 | kyllä |
+| Luonto ja retket | Pilvijärven luontopolku | 7–10 | 8–15 | kyllä |
+| Luonto ja retket | Pirttimäen ulkoilualue | 3–10 | 0–15 | kyllä |
+| Luonto ja retket | Porkkalanniemen virkistysalue | 3–10 | 0–15 | kyllä |
+| Luonto ja retket | Punaisen sulan salaisuus -lasten luontopolku | 2–8 | 2–8 | kyllä |
+| Luonto ja retket | Pähkinäpolku | 5–10 | 5–15 | kyllä |
+| Luonto ja retket | Roihuvuoren kirsikkapuisto | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Ruissalon luontopolut | 0–10 | 2–12 | kyllä |
+| Luonto ja retket | Ruutinkoski | 3–10 | 2–12 | kyllä |
+| Luonto ja retket | Salmen ulkoilualue | 2–10 | 0–15 | kyllä |
+| Luonto ja retket | Sarvikallion ulkoilualue | 4–10 | 0–15 | kyllä |
+| Luonto ja retket | Seurasaari | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Sisä-Hattu | 5–10 | 0–15 | kyllä |
+| Luonto ja retket | Soltorpin lasten luontopolku | 2–10 | 2–12 | kyllä |
+| Luonto ja retket | Storträsk, Sipoonkorven kansallispuisto | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Strömberginpuisto | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Särkkäniemen luonnonsuojelualue | 3–10 | 2–12 | kyllä |
+| Luonto ja retket | Taivaskallio | 3–10 | 0–15 | kyllä |
+| Luonto ja retket | Tammiston luonnonsuojelualue | 3–10 | 2–12 | kyllä |
+| Luonto ja retket | Tervasaari | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Tremanskärrin luontopolku | 5–10 | 5–15 | kyllä |
+| Luonto ja retket | Uutelan ulkoilualue | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Vaakkoin ulkoilualue ja Saarijärven uimapaikka | 3–10 | 0–15 | kyllä |
+| Luonto ja retket | Vanhankaupunginkoski | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Vantaankosken luontopolku | 4–10 | 2–12 | kyllä |
+| Luonto ja retket | Villa Elfvikin luontopolku | 0–10 | 2–12 | kyllä |
+| Luonto ja retket | Väransbyn virkistysalue | 0–10 | 0–15 | kyllä |
+| Luonto ja retket | Westendin alpit | 3–10 | 0–15 | kyllä |
+| Museot ja tiede | Amos Rex | 3–10 | 6–15 | kyllä |
+| Museot ja tiede | Annantalo | 0–10 | 3–15 | kyllä |
+| Museot ja tiede | Apteekkimuseo ja Qwenselin talo | 4–10 | 4–12 | kyllä |
+| Museot ja tiede | Artsi – Vantaan taidemuseo | 3–10 | 6–15 | kyllä |
+| Museot ja tiede | Ateneumin taidemuseo | 3–10 | 6–15 | kyllä |
+| Museot ja tiede | Biologinen museo | 0–10 | 2–12 | kyllä |
+| Museot ja tiede | EMMA – Espoon modernin taiteen museo | 4–10 | 6–15 | kyllä |
+| Museot ja tiede | Fazer Experience -vierailukeskus | 3–10 | 5–15 | kyllä |
+| Museot ja tiede | Forum Marinum | 3–10 | 4–14 | kyllä |
+| Museot ja tiede | Gallen-Kallelan Museo, Tarvaspää | 3–10 | 6–15 | kyllä |
+| Museot ja tiede | Lasten kaupunki | 3–10 | 3–9 | kyllä |
+| Museot ja tiede | Lastentarhamuseo | 2–8 | 2–8 | kyllä |
+| Museot ja tiede | Luonnontieteellinen museo | 3–10 | 3–12 | kyllä |
+| Museot ja tiede | Luostarinmäen museokortteli | 3–10 | 4–12 | kyllä |
+| Museot ja tiede | Mauri Kunnas -näyttely | 2–10 | 3–9 | kyllä |
+| Museot ja tiede | Merkki – median museo | 4–10 | 5–12 | kyllä |
+| Museot ja tiede | Museo Leikki | 0–10 | 2–10 | kyllä |
+| Museot ja tiede | Museokeskus Vapriikki | 4–10 | 5–15 | kyllä |
+| Museot ja tiede | Muumimuseo | 2–10 | 3–10 | kyllä |
+| Museot ja tiede | Nukketeatteri Sampo | 0–10 | 0–10 | kyllä |
+| Museot ja tiede | Nykytaiteen museo Kiasma | 3–10 | 6–15 | kyllä |
+| Museot ja tiede | Palomuseo | 2–10 | 3–10 | kyllä |
+| Museot ja tiede | Paradox Museum | 5–10 | 5–15 | kyllä |
+| Museot ja tiede | Poliisimuseo | 3–10 | 4–12 |  |
+| Museot ja tiede | Ratikkamuseo | 2–10 | 2–10 | kyllä |
+| Museot ja tiede | Suomen Ilmailumuseo | 3–10 | 5–14 | kyllä |
+| Museot ja tiede | TAHTO-urheilumuseo | 3–10 | 5–14 | kyllä |
+| Museot ja tiede | Teatterimuseo | 4–10 | 4–12 | kyllä |
+| Museot ja tiede | Tekniikan museo | 3–10 | 5–14 | kyllä |
+| Museot ja tiede | Tiedekeskus Heureka | 3–10 | 5–14 | kyllä |
+| Museot ja tiede | Turun linna | 4–10 | 5–15 | kyllä |
+| Museot ja tiede | Työväenmuseo Werstas | 2–10 | 5–15 | kyllä |
+| Museot ja tiede | Vakoilumuseo | 6–10 | 6–15 | kyllä |
+| Museot ja tiede | Vantaan historian museo | 3–10 | 5–12 | kyllä |
+| Näköalat ja kaupunkiretket | Alppikylänhuippu | 4–10 | 6–15 | kyllä |
+| Näköalat ja kaupunkiretket | Amos Rexin kummut, Lasipalatsin aukio | 3–10 | 2–12 | kyllä |
+| Näköalat ja kaupunkiretket | Brygan kattopuisto REDI | 1–10 | 1–7 | kyllä |
+| Näköalat ja kaupunkiretket | Föri | 0–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Helsinki-Vantaan näköalaterassi | 2–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Horisontti-näköalatasanne | 2–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Kaisaniemen kasvitieteellinen puutarha | 0–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Kakolan funikulaari (Funi) | 0–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Linnunlaulun silta | 0–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Malminkartanonhuippu | 3–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | MiG-21BIS-hävittäjä Verkkokauppa.comin näköalatasanteella | 3–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Ombra – soiva valvontatorni | 2–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Pyynikin harju ja näkötorni | 0–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Stadionin torni | 4–10 | 4–15 | kyllä |
+| Näköalat ja kaupunkiretket | Suvilahden graffitiaita ja skeittipuisto | 4–10 | 6–15 | kyllä |
+| Näköalat ja kaupunkiretket | Talvipuutarha | 0–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Teurastamo | 0–10 | 0–15 | kyllä |
+| Näköalat ja kaupunkiretket | Vuosaarenhuippu | 4–10 | 0–15 | kyllä |
+| Saaret ja veneily | Harakan luontokeskus | 2–10 | 0–15 | kyllä |
+| Saaret ja veneily | Iso Vasikkasaari | 0–10 | 0–15 | kyllä |
+| Saaret ja veneily | Mustasaari | 0–10 | 0–15 | kyllä |
+| Saaret ja veneily | Pihlajasaari | 0–10 | 0–15 | kyllä |
+| Saaret ja veneily | Saaristomuseo Pentala | 0–10 | 0–15 | kyllä |
+| Saaret ja veneily | Suomenlinna | 0–10 | 0–15 | kyllä |
+| Saaret ja veneily | Vallisaari | 3–10 | 0–15 | kyllä |
+| Saaret ja veneily | Viikinsaari | 0–10 | 0–15 | kyllä |
+| Sisäleikkipaikat | Albertin olohuone | 0–4 | 0–3 |  |
+| Sisäleikkipaikat | Funpark by Flamingo Spa | 1–10 | 1–8 | kyllä |
+| Sisäleikkipaikat | Kauppakeskus Kaari, lastenhoito- ja leikkihuone | 0–6 | 0–5 | kyllä |
+| Sisäleikkipaikat | Lastenkulttuurikeskus Rulla | 0–10 | 0–10 | kyllä |
+| Sisäleikkipaikat | LeikkiKylä | 1–6 | 1–6 |  |
+| Sisäleikkipaikat | Leikkiluola | 0–10 | 1–8 | kyllä |
+| Sisäleikkipaikat | Leikkipuisto Loru | 0–6 | 0–3 |  |
+| Sisäleikkipaikat | Leo's Espoo Laajalahti | 1–10 | 1–8 | kyllä |
+| Sisäleikkipaikat | Leo's Espoo Suomenoja | 1–10 | 1–8 | kyllä |
+| Sisäleikkipaikat | Leo's Helsinki Outlet | 0–10 | 1–8 | kyllä |
+| Sisäleikkipaikat | Leo's Helsinki Tripla | 1–10 | 1–8 | kyllä |
+| Sisäleikkipaikat | Leo's Helsinki, Roihupelto | 0–10 | 1–8 | kyllä |
+| Sisäleikkipaikat | Leo's Tampere | 1–10 | 1–8 | kyllä |
+| Sisäleikkipaikat | Mini-Tripla | 1–8 | 0–5 | kyllä |
+| Sisäleikkipaikat | Perhetalo Kajuutta | 0–6 | 0–5 | kyllä |
+| Sisäleikkipaikat | Pomppulinnapark REDI | 2–10 | 1–8 | kyllä |
 | Tapahtumat | Kuukauden tähtitaivas planetaariossa | 5–10 | 5–15 | kyllä |
 | Tapahtumat | Tampereen Ursan tähtinäytös | 5–10 | 5–15 | kyllä |
 | Tapahtumat | Tähtinäytös Iso-Heikkilän tähtitornissa | 5–10 | 5–15 | kyllä |
 | Tapahtumat | Tähtinäytös Ursan tähtitornissa | 4–10 | 4–15 | kyllä |
-| Uimahallit | Allas Pool | 3–10 | 0–15 | kyllä |
-| Uimahallit | Espoonlahden uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Flamingo Spa | 0–10 | 0–15 | kyllä |
-| Uimahallit | Hakunilan uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Hervannan uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Holiday Club Tampereen Kehräämön kylpylä | 0–10 | 0–15 | kyllä |
-| Uimahallit | Impivaaran uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Itäkeskuksen uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Jakomäen uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Kallion uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Kauniaisten uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Keski-Espoon uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Kirkkonummen uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Kontulan uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Korson uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Kumpulan maauimala | 0–10 | 0–15 | kyllä |
-| Uimahallit | Kupittaan maauimala | 0–10 | 0–15 | kyllä |
-| Uimahallit | Kylpylä Caribia | 0–10 | 0–15 | kyllä |
-| Uimahallit | Leppävaaran maauimala | 0–10 | 0–15 | kyllä |
-| Uimahallit | Leppävaaran uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Malmin uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Martinlaakson uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Matinkylän uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Myyrmäen uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Mäkelänrinteen uintikeskus | 0–10 | 0–15 | kyllä |
-| Uimahallit | Petreliuksen uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Pirkkolan uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Pyynikin uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Samppalinnan maauimala | 0–10 | 0–15 | kyllä |
-| Uimahallit | Serena-vesipuisto | 0–10 | 0–15 | kyllä |
-| Uimahallit | Siltamäen uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Tampereen uintikeskus (Kalevan uimahalli) | 0–10 | 0–15 | kyllä |
-| Uimahallit | Tesoman uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Tikkurilan uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Töölön uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Uimastadion | 0–10 | 0–15 | kyllä |
-| Uimahallit | Vesipuisto JukuPark Turku | 0–10 | 0–15 | kyllä |
-| Uimahallit | Virkistysuimala Neidonkeidas | 0–10 | 0–15 | kyllä |
-| Uimahallit | Vuosaaren uimahalli | 0–10 | 0–15 | kyllä |
-| Uimahallit | Yrjönkadun uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Allas Pool | 3–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Espoonlahden uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Flamingo Spa | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Hakunilan uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Hervannan uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Holiday Club Tampereen Kehräämön kylpylä | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Impivaaran uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Itäkeskuksen uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Jakomäen uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Kallion uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Kauniaisten uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Keski-Espoon uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Kirkkonummen uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Kontulan uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Korson uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Kumpulan maauimala | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Kupittaan maauimala | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Kylpylä Caribia | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Leppävaaran maauimala | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Leppävaaran uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Malmin uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Martinlaakson uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Matinkylän uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Myyrmäen uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Mäkelänrinteen uintikeskus | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Petreliuksen uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Pirkkolan uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Pyynikin uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Samppalinnan maauimala | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Serena-vesipuisto | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Siltamäen uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Tampereen uintikeskus (Kalevan uimahalli) | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Tesoman uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Tikkurilan uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Töölön uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Uimastadion | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Virkistysuimala Neidonkeidas | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Vuosaaren uimahalli | 0–10 | 0–15 | kyllä |
+| Uimahallit ja kylpylät | Yrjönkadun uimahalli | 0–10 | 0–15 | kyllä |
+| Uimarannat | Aurinkolahden uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Haukilahden uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Hietaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Ison Kallahden uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Ispoisten uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Kallahdenniemen uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Kivinokan uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Laajasalon uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Lamminjärven uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Lauttasaaren uimaranta (Kasinonranta) | 0–10 | 0–15 | kyllä |
+| Uimarannat | Leppäkorven uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Marjaniemen uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Munkkiniemen uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Mustikkamaan uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Palettilammen uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Pikkukosken uimaranta | 3–10 | 0–15 | kyllä |
+| Uimarannat | Pilvijärven uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Pirkkolan Plotti | 1–10 | 0–15 | kyllä |
+| Uimarannat | Puotilan uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Rauhaniemen uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Siikajärven uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Syväjärven uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Sääksin uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Tapaninvainion uimaranta | 3–10 | 0–15 | kyllä |
+| Uimarannat | Tuorinniemen uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Uunisaaren ranta | 2–10 | 0–15 | kyllä |
+| Uimarannat | Veijarivuoren uimaranta | 0–10 | 0–15 | kyllä |
+| Uimarannat | Vetokannaksen uimaranta | 3–10 | 0–15 | kyllä |
+| Uimarannat | Westendin uimaranta | 0–10 | 0–15 | kyllä |
