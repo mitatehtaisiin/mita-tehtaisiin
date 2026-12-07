@@ -779,7 +779,7 @@
           <section class="panel"><h2>Kaupunki</h2><div class="pill-row" data-render="cities"></div><h2 style="margin-top:1rem">Lähtöpaikka</h2><div class="pill-row" data-render="origins"></div></section>
           <section class="panel rows" aria-label="Asetukset ja tiedot">
             <button class="row" type="button" data-action="open-sub" data-v="family"><span class="ri" aria-hidden="true">💶</span><span class="rt">Perhe ja budjetti</span><span class="rv" id="fam-value"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button class="row" type="button" data-action="open-sub" data-v="holidays"><span class="ri" aria-hidden="true">🎒</span><span class="rt">Lomat ja juhlapyhät</span><span class="rv" id="hol-value"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button class="row" type="button" data-action="open-holidays" data-v=""><span class="ri" aria-hidden="true">🎒</span><span class="rt">Lomat ja juhlapyhät</span><span class="rv" id="hol-value" data-notr></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="settings"><span class="ri" aria-hidden="true">⚙️</span><span class="rt">Asetukset</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="language"><span class="ri" aria-hidden="true">🌐</span><span class="rt">Kieli</span><span class="rv" id="lang-value">Suomi</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="privacy"><span class="ri" aria-hidden="true">🔒</span><span class="rt">Tietosuoja</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -2606,11 +2606,13 @@
       }
       return null;
     }
+    // Profiilin rivillä seuraava tai käynnissä oleva loma, pyhä tai juhla (ei kausiperinteitä, kuten pikkujouluja).
     function holidaySummary() {
-      const h = nextHoliday();
-      if (!h) return "";
-      const a = dateOf(h.from);
-      return h.ongoing ? `${h.name} nyt` : `${h.name} ${a.getDate()}.${a.getMonth() + 1}.`;
+      const e = holidayEntries().find(x => !x.season);
+      if (!e) return "";
+      const name = lx(e.fi.split(" · ")[0], e.en.split(" · ")[0]);
+      if (holOngoing(e)) return `${name} ${e.range ? lx("nyt", "now") : lx("tänään", "today")}`;
+      return `${name} ${e.from.getDate()}.${e.from.getMonth() + 1}.`;
     }
     function famSummary() {
       const f = S.family;
