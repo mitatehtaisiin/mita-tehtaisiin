@@ -4,24 +4,26 @@ Tehty 7.12.2026. Mitään ei ole poistettu. Google Places -tähdet ja arvioiden 
 
 ## Nykyiset kohteet (99)
 
-Ohjattu = Helsingin leikkipuisto (nimi alkaa "Leikkipuisto", kaupunki Helsinki). Asukaspuistot ovat Espoon vastine.
+Ohjattu tarkistettu 7.12.2026: Helsingin 59 leikkipuistoa sivulta https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-ja-perhetalotoiminta/leikkipuistot-alueittain-ja-kartalla (pyynnön osoite palauttaa 404) ja Espoon 16 asukaspuistoa sivulta https://www.espoo.fi/fi/kasvatus-ja-opetus/varhaiskasvatus/asukaspuistot. Unit-id:t Palvelukartan palvelusta 475 (ohjattu leikkipuistotoiminta). Sovelluksessa staffed: true 56 kohteella.
+
+Valinta-sarake puuttuu vielä: poistot (vaihe 4) odottavat valintoja. Lisää sarake valinta (pois / ? / jää) tai kerro valinnat.
 
 | id | Nimi | Kaupunki | Ohjattu | Palvelukartta | Erikoista datassa | ★ | Arvioita |
 |---|---|---|---|---|---|---|---|
 | es-p8 | Angry Birds -puisto, Suurpelto | Espoo | ei |  | Suurpellon Landbackan puistossa on Angry Birds -aktiviteettipuisto, jossa on useita liikunnallisia leikkivälin… |  |  |
-| es-k13 | Asukaspuisto Fyyri | Espoo | asukaspuisto (Espoo) |  | huomio: Pe 11.12.2026 klo 9–12. |  |  |
-| es-k10 | Asukaspuisto Veikonvintti | Espoo | asukaspuisto (Espoo) |  | huomio: Pe 11.12.2026 klo 9–12. |  |  |
+| es-k13 | Asukaspuisto Fyyri | Espoo | ei |  | huomio: Pe 11.12.2026 klo 9–12. |  |  |
+| es-k10 | Asukaspuisto Veikonvintti | Espoo | ei |  | huomio: Pe 11.12.2026 klo 9–12. |  |  |
 | es-k7 | Kantvikin leikki- ja urheilupuisto | Espoo | ei |  | Leikki- ja urheilupuisto Kantvikissa. |  |  |
-| pk2-6 | Leppävaaran urheilupuiston Angry Birds -puisto | Espoo | ei | 46348 | Angry Birds -aktiviteettipuisto Leppävaaran urheilupuistossa, jossa on useita liikunnallisia leikkivälineitä. … |  |  |
+| pk2-6 | Leppävaaran urheilupuiston Angry Birds -puisto | Espoo | ei · 💎 helmi | 46348 | Angry Birds -aktiviteettipuisto Leppävaaran urheilupuistossa, jossa on useita liikunnallisia leikkivälineitä. … |  |  |
 | es-p11 | Marketanpuisto | Espoo | ei | 27536 | Suomen vanhin ja suurin piha- ja puistorakentamisen näyttelypuisto. Kahdeksan hehtaarin alueella on eri valmis… |  |  |
-| es-p12 | Matinkylän asukaspuisto | Espoo | ei | 20267 | Kaupungin asukaspuisto kävelymatkan päässä Matinkylän metroasemalta. Pihalla on keinuja, kiipeilytelineitä, ka… |  |  |
+| es-p12 | Matinkylän asukaspuisto | Espoo | kyllä (Espoon asukaspuisto) | 20267 | Kaupungin asukaspuisto kävelymatkan päässä Matinkylän metroasemalta. Pihalla on keinuja, kiipeilytelineitä, ka… |  |  |
 | es-p9 | Niittypuiston leikkipaikka | Espoo | ei | 57262 | Leikkipaikka Niittykummun metroaseman lähellä. Keinuja (myös pesäkeinu), kiipeilyseinä ja -telineitä sekä usei… |  |  |
 | es-p10 | Noropuiston leikkipaikka | Espoo | ei | 55921 | Kaupungin leikkipaikka, jossa on keinuja, kiipeilyteline ja liukumäki. Kulkureitti on tasainen ja valaistu, mu… |  |  |
-| es-p13 | Soukan asukaspuisto | Espoo | ei | 20355 | Asukaspuisto metsän ja pienen puron vieressä. Pihalla on köysikiipeilyteline, hämähäkkikeinu, keinuva leikkila… |  |  |
-| es-p14 | Suvelan asukaspuisto | Espoo | ei | 20379 | Asukaspuisto Espoon keskuksessa. Pihalla on kiipeilytelineitä, liukumäkiä, palloilukenttä ja grillillinen vihe… |  |  |
-| es-p6 | Tapiolan asukaspuisto | Espoo | ei | 20235 | Kaupungin asukaspuisto, jonka pihalla saa leikkiä myös aukioloaikojen ulkopuolella. Ohjattua toimintaa ja sisä… |  |  |
+| es-p13 | Soukan asukaspuisto | Espoo | kyllä (Espoon asukaspuisto) | 20355 | Asukaspuisto metsän ja pienen puron vieressä. Pihalla on köysikiipeilyteline, hämähäkkikeinu, keinuva leikkila… |  |  |
+| es-p14 | Suvelan asukaspuisto | Espoo | kyllä (Espoon asukaspuisto) | 20379 | Asukaspuisto Espoon keskuksessa. Pihalla on kiipeilytelineitä, liukumäkiä, palloilukenttä ja grillillinen vihe… |  |  |
+| es-p6 | Tapiolan asukaspuisto | Espoo | kyllä (Espoon asukaspuisto) | 20235 | Kaupungin asukaspuisto, jonka pihalla saa leikkiä myös aukioloaikojen ulkopuolella. Ohjattua toimintaa ja sisä… |  |  |
 | p12 | Kaivopuiston leikkipuisto | Helsinki | ei |  | Meren läheinen puisto, jossa on tilaa juosta. |  |  |
-| x31 | Kruunuvuorenrannan liikuntapuiston leikkipaikka | Helsinki | ei |  | Iso liikuntapuisto, jossa on aidattu leikkipaikka sekä paikat kiipeilyyn, keinumiseen, skeittaukseen ja skuutt… |  |  |
+| x31 | Kruunuvuorenrannan liikuntapuiston leikkipaikka | Helsinki | ei · 💎 helmi |  | Iso liikuntapuisto, jossa on aidattu leikkipaikka sekä paikat kiipeilyyn, keinumiseen, skeittaukseen ja skuutt… |  |  |
 | h-lk1 | Lasten liikennekaupunki | Helsinki | ei |  | 🚲 Omat pyörät ja potkulaudat mukaan |  |  |
 | hp1-2 | Leikkipaikka Eugen Schaumanin puisto | Helsinki | ei | 25828 | Kaupungin ylläpitämä leikkipaikka Kulosaaren Eugen Schaumanin puistossa. Leikkipaikalla ei ole ohjattua toimin… |  |  |
 | hp2-20 | Leikkipaikka Kurkimäki | Helsinki | ei | 75959 | 💦 Kahluuallas kesällä |  |  |
@@ -33,8 +35,8 @@ Ohjattu = Helsingin leikkipuisto (nimi alkaa "Leikkipuisto", kaupunki Helsinki).
 | hp1-6 | Leikkipuisto Brahe | Helsinki | kyllä (Helsingin leikkipuisto) | 132 | ⛸️ Luistelukenttä talvella; 💦 Kahluuallas kesällä; 🛹 Skeittipiste; huomio: Suljettu koululaisten joululomalla 21.12.2026–7.1.2027. |  |  |
 | hp1-1 | Leikkipuisto Etupelto | Helsinki | kyllä (Helsingin leikkipuisto) | 500 | ⛸️ Luistelukenttä talvella; 💦 Kahluuallas kesällä; 🏓 Pingispöytä |  |  |
 | hp1-7 | Leikkipuisto Filpus | Helsinki | kyllä (Helsingin leikkipuisto) | 287 | huomio: Koululaisten joululomalla 21.12.2026–5.1.2027 avoinna klo 9–16. |  |  |
-| hp1-8 | Leikkipuisto Haruspuisto | Helsinki | kyllä (Helsingin leikkipuisto) | 242 | 🛹 Skeittipaikka; ⛸️ Luistelukenttä talvella; 🏀 Koripallokenttä; kahluuallas (wading); huomio: Leikkipuiston ohjattu toiminta on määräaikaisesti tauolla 31.12.2028 asti, mutta piha-alue on asukkaiden käytössä. |  |  |
-| hp1-9 | Leikkipuisto Hilleri | Helsinki | kyllä (Helsingin leikkipuisto) | 199 | 🛹 Skeittipiste; ⛸️ Luistinrata talvella; 💦 Vesileikki kesällä |  |  |
+| hp1-8 | Leikkipuisto Haruspuisto | Helsinki | ei: suljettu 1.11.2023–31.12.2028 (Palvelukartta), piha auki | 242 | 🛹 Skeittipaikka; ⛸️ Luistelukenttä talvella; 🏀 Koripallokenttä; kahluuallas (wading); huomio: Leikkipuiston ohjattu toiminta on määräaikaisesti tauolla 31.12.2028 asti, mutta piha-alue on asukkaiden käytössä. |  |  |
+| hp1-9 | Leikkipuisto Hilleri | Helsinki | kyllä (Helsingin leikkipuisto) · 💎 helmi | 199 | 🛹 Skeittipiste; ⛸️ Luistinrata talvella; 💦 Vesileikki kesällä |  |  |
 | hp1-10 | Leikkipuisto Ida | Helsinki | kyllä (Helsingin leikkipuisto) | 62050 | ⛸️ Luistinrata talvella; 💦 Vesileikki kesällä; huomio: Joululomalla avoinna 21.–23.12.2026 klo 9–16 ja suljettu 28.12.2026–6.1.2027. |  |  |
 | hp1-11 | Leikkipuisto Intia | Helsinki | kyllä (Helsingin leikkipuisto) | 136 | 🛷 Pulkkamäet; ⛸️ Luistelukenttä talvella; 💦 Kahluuallas kesällä; pulkkamäki (sled) |  |  |
 | hp1-12 | Leikkipuisto Iso-Antti | Helsinki | kyllä (Helsingin leikkipuisto) | 233 | 🤸 Motoriikkarata; 💦 Vesileikki kesällä; 🏓 Pingispöytä |  |  |
@@ -57,8 +59,8 @@ Ohjattu = Helsingin leikkipuisto (nimi alkaa "Leikkipuisto", kaupunki Helsinki).
 | hp2-8 | Leikkipuisto Lohikäärmepuisto | Helsinki | kyllä (Helsingin leikkipuisto) | 358 | 🐄 Puiset eläimet navetassa; 💦 Kahluuallas kesällä |  |  |
 | hp2-9 | Leikkipuisto Maasälpä | Helsinki | kyllä (Helsingin leikkipuisto) | 289 | 💦 Kahluuallas kesällä; huomio: Avoinna joululomalla 21.12.2026–5.1.2027 klo 9–16. |  |  |
 | hp2-10 | Leikkipuisto Maatulli | Helsinki | kyllä (Helsingin leikkipuisto) | 76061 | 🚲 Ajorata pyörille; 🦔 Siili-kiipeilyteline; huomio: Joululomalla 21.12.2026–5.1.2027 puisto on avoinna klo 9–16. |  |  |
-| x34 | Leikkipuisto Maunula | Helsinki | kyllä (Helsingin leikkipuisto) | 30 | kahluuallas (wading) |  |  |
-| x32 | Leikkipuisto Mellunmäki | Helsinki | kyllä (Helsingin leikkipuisto) | 239 | kahluuallas (wading) |  |  |
+| x34 | Leikkipuisto Maunula | Helsinki | kyllä (Helsingin leikkipuisto) · 💎 helmi | 30 | kahluuallas (wading) |  |  |
+| x32 | Leikkipuisto Mellunmäki | Helsinki | kyllä (Helsingin leikkipuisto) · 💎 helmi | 239 | kahluuallas (wading) |  |  |
 | hp2-11 | Leikkipuisto Munkki | Helsinki | kyllä (Helsingin leikkipuisto) | 334 | ⛸️ Luistelukenttä talvella; 🛹 Skeittipiste; kahluuallas (wading); huomio: Avoinna joululomalla 21.12.2026–5.1.2027 klo 9–16. |  |  |
 | hp2-12 | Leikkipuisto Mustakivi | Helsinki | kyllä (Helsingin leikkipuisto) | 243 | ⛸️ Luistelupaikka talvella; 💦 Kahluuallas kesällä |  |  |
 | hp2-13 | Leikkipuisto Myllynsiipi | Helsinki | kyllä (Helsingin leikkipuisto) | 232 | huomio: Suljettu joululomalla 21.12.2026–7.1.2027. |  |  |
@@ -69,25 +71,25 @@ Ohjattu = Helsingin leikkipuisto (nimi alkaa "Leikkipuisto", kaupunki Helsinki).
 | hp3-2 | Leikkipuisto Pihlajisto | Helsinki | kyllä (Helsingin leikkipuisto) | 290 | 💦 Kahluuallas kesällä; 🚼 Vauvan hoitopöytä |  |  |
 | hp2-18 | Leikkipuisto Roihuvuori | Helsinki | kyllä (Helsingin leikkipuisto) | 201 | Roihuvuoren kirkon vieressä sijaitseva leikkipuisto, jonka tilat ovat nuorisotalon kanssa yhteiskäytössä. Piha… |  |  |
 | hp3-1 | Leikkipuisto Rudolf | Helsinki | kyllä (Helsingin leikkipuisto) | 203 | 🛷 Pulkkamäki talvella; 💦 Kahluuallas kesällä; 🚼 Vauvan hoitopöytä; pulkkamäki (sled) |  |  |
-| x28 | Leikkipuisto Ruoholahti | Helsinki | kyllä (Helsingin leikkipuisto) | 85 | Maailman ensimmäinen tietokoneteemainen leikkipuisto: kiipeillään prosessorissa, hypitään näppäimistöllä ja le… |  |  |
+| x28 | Leikkipuisto Ruoholahti | Helsinki | kyllä (Helsingin leikkipuisto) · 💎 helmi | 85 | Maailman ensimmäinen tietokoneteemainen leikkipuisto: kiipeillään prosessorissa, hypitään näppäimistöllä ja le… |  |  |
 | hp3-11 | Leikkipuisto Rusthollari | Helsinki | kyllä (Helsingin leikkipuisto) | 231 | 🧸 Aidattu piha pienille; 💦 Vesileikit kesällä; ⛸️ Luistelukenttä talvella; 🚼 Vauvan hoitopöytä |  |  |
 | hp3-4 | Leikkipuisto Seppä | Helsinki | kyllä (Helsingin leikkipuisto) | 166 | 💦 Vesileikit kesällä |  |  |
 | hp3-5 | Leikkipuisto Strömberg | Helsinki | kyllä (Helsingin leikkipuisto) | 332 | 🧸 Aidattu alapiha pienille; 🚼 Vauvan hoitopöytä |  |  |
 | hp3-6 | Leikkipuisto Taivallahti | Helsinki | kyllä (Helsingin leikkipuisto) | 161 | 🧸 Aidattu piha pienille; 💦 Vesileikit kesällä; 🚼 Vauvan hoitopöytä |  |  |
 | hp3-9 | Leikkipuisto Torpparinmäki | Helsinki | kyllä (Helsingin leikkipuisto) | 70 | 🚼 Vauvan hoitopöytä |  |  |
-| hp3-12 | Leikkipuisto Trumpetti | Helsinki | kyllä (Helsingin leikkipuisto) | 12 | ⛸️ Luistelukenttä talvella |  |  |
+| hp3-12 | Leikkipuisto Trumpetti | Helsinki | kyllä (Helsingin leikkipuisto) · 💎 helmi | 12 | ⛸️ Luistelukenttä talvella |  |  |
 | hp3-13 | Leikkipuisto Tullinpuomi | Helsinki | kyllä (Helsingin leikkipuisto) | 346 | ⛸️ Luistelukenttä talvella |  |  |
-| hp3-14 | Leikkipuisto Tuorinniemi | Helsinki | kyllä (Helsingin leikkipuisto) | 189 | 🧸 Aidattu piha pienille; 💦 Vesileikit kesällä; 🚼 Vauvan hoitopöytä |  |  |
+| hp3-14 | Leikkipuisto Tuorinniemi | Helsinki | kyllä (Helsingin leikkipuisto) · 💎 helmi | 189 | 🧸 Aidattu piha pienille; 💦 Vesileikit kesällä; 🚼 Vauvan hoitopöytä |  |  |
 | hp3-15 | Leikkipuisto Ulvila | Helsinki | kyllä (Helsingin leikkipuisto) | 327 | 💦 Kahluuallas kesällä; ⛸️ Luistelukenttä talvella; 🚼 Vauvan hoitopöytä |  |  |
 | hp3-7 | Leikkipuisto Viikkari | Helsinki | kyllä (Helsingin leikkipuisto) | 503 | 💦 Kahluuallas kesällä; 🧸 Aidattu piha pienille; 🚼 Vauvan hoitopöytä |  |  |
 | hp3-16 | Leikkipuisto Viiri | Helsinki | kyllä (Helsingin leikkipuisto) | 330 | 🧸 Aidattu piha pienille; 🛹 Skeittipiste; ⛸️ Luistelukenttä talvella; 🚼 Vauvan hoitopöytä |  |  |
 | hp3-8 | Leikkipuisto Vähätupa | Helsinki | kyllä (Helsingin leikkipuisto) | 322 | 🌳 Kiipeilypuumajat; 💦 Kahluuallas kesällä; ⛸️ Luistelukenttä talvella; 🚼 Vauvan hoitopöytä |  |  |
 | h-n1 | Pihlajamäen nuorisopuisto | Helsinki | ei | 10722 | 🛹 Skeittipuisto ja pumptrack; 🥏 Frisbeegolf; ☕ Kesäkahvila Linnunpesä |  |  |
-| x29 | Sibeliuksen puiston leikkipaikka | Helsinki | ei |  | Vuonna 2024 uudistettu leikkipaikka, jonka iso kiipeilyteline aaltoilee kuin soinnut. Lähellä Sibelius-monumen… |  |  |
+| x29 | Sibeliuksen puiston leikkipaikka | Helsinki | ei · 💎 helmi |  | Vuonna 2024 uudistettu leikkipaikka, jonka iso kiipeilyteline aaltoilee kuin soinnut. Lähellä Sibelius-monumen… |  |  |
 | p10 | Sinebrychoffin puiston leikkipaikka | Helsinki | ei |  | Keskustan vehreä leikkipaikka. |  |  |
-| x33 | Tuhkimonpuiston leikkipaikka | Helsinki | ei |  | Satuaiheinen leikkipaikka Roihuvuoren vesitornin juurella, uusittu 2024 luontoa säästäen. Lähellä on japanilai… |  |  |
-| x38 | Töölönlahden puiston leikkipaikka | Helsinki | ei |  | Kiipeilytelineitä, köysikiipeilyrata ja kiipeilyseinäkuutio Oodin ja Finlandia-talon lähellä. Kesäisin Töölönl… |  |  |
-| x30 | Vennynpuiston leikkipaikka | Helsinki | ei |  | Kiipeilyyn suunniteltu leikkipaikka, jota moni pitää Helsingin parhaana. Lisäksi liukumäkiä, keinuja ja oma al… |  |  |
+| x33 | Tuhkimonpuiston leikkipaikka | Helsinki | ei · 💎 helmi |  | Satuaiheinen leikkipaikka Roihuvuoren vesitornin juurella, uusittu 2024 luontoa säästäen. Lähellä on japanilai… |  |  |
+| x38 | Töölönlahden puiston leikkipaikka | Helsinki | ei · 💎 helmi |  | Kiipeilytelineitä, köysikiipeilyrata ja kiipeilyseinäkuutio Oodin ja Finlandia-talon lähellä. Kesäisin Töölönl… |  |  |
+| x30 | Vennynpuiston leikkipaikka | Helsinki | ei · 💎 helmi |  | Kiipeilyyn suunniteltu leikkipaikka, jota moni pitää Helsingin parhaana. Lisäksi liukumäkiä, keinuja ja oma al… |  |  |
 | tre-1 | Emil Aaltosen puiston leikkipaikka | Tampere | ei |  | ♿ Kaupungin esteettömin leikkipaikka; 🏪 Toriteemainen leikkialue |  |  |
 | tre-6 | Liikennepuisto | Tampere | ei |  | 🚗 Polkuautot 6–12-v. (4–5-v. aikuisen kanssa); 🚦 Liikennevalot päällä 7–22; 🛴 Lainakontti |  |  |
 | tre-9 | Näyttämönpuisto | Tampere | ei |  | 🥏 9-väyläinen frisbeegolfrata; ⚽ Pelikentät |  |  |
@@ -102,10 +104,10 @@ Ohjattu = Helsingin leikkipuisto (nimi alkaa "Leikkipuisto", kaupunki Helsinki).
 | v9 | Kvartsijuonenpuisto | Vantaa | ei |  | Entiseen hiekkakuoppaan rakennettu leikkipuisto, jossa on kolme teema-aluetta: keidas matalalla kahlausaltaall… |  |  |
 | pk1-2 | Leikkipaikka Bäckbynpuisto | Vantaa | ei | 44378 | Tilava ja valoisa leikkipaikka vehreässä puistossa Keravanjoen ja Kylmäojan lähellä. Leikkivälineitä on eri-ik… |  |  |
 | v8 | Leikkipaikka Illenpuisto | Vantaa | ei | 44264 | Aidattu, valoisa ja avara leikkipaikka Kartanonkosken pientaloalueen puistossa. Keinuja ja turvakeinu, liukumä… |  |  |
-| pk1-3 | Leikkipaikka Sinirikonpuisto | Vantaa | ei | 44299 | Vantaan ensimmäinen esteettömyyden erikoistason puisto Tikkurilan keskustan tuntumassa. Leikki-, peli- ja oles… |  |  |
+| pk1-3 | Leikkipaikka Sinirikonpuisto | Vantaa | ei · 💎 helmi | 44299 | Vantaan ensimmäinen esteettömyyden erikoistason puisto Tikkurilan keskustan tuntumassa. Leikki-, peli- ja oles… |  |  |
 | pk1-4 | Leikkipaikka Varistonniitty | Vantaa | ei | 44217 | Aidattu leikkipaikka Varistossa Varistonniityn päiväkodin lähellä. Välineitä on sekä pienille että isommille l… |  |  |
 | pk1-5 | Leikkipaikka Viertolanranta | Vantaa | ei | 44295 | Laajahko, aidattu ja puolivarjoisa leikkipaikka Keravanjoen lähellä Viertolassa. Leikkivälineitä on monipuolis… |  |  |
-| v7 | Leikkipaikka Åvik | Vantaa | ei | 63919 | kahluuallas (wading) |  |  |
+| v7 | Leikkipaikka Åvik | Vantaa | ei · 💎 helmi | 63919 | kahluuallas (wading) |  |  |
 | v10 | Sipulipuisto | Vantaa | ei |  | Aidattu ja laaja leikkipaikka eri-ikäisille muutaman sadan metrin päässä Hiekkaharjun asemalta. Erikoisuutena … |  |  |
 
 ## Helmiehdokkaat (23)
@@ -152,3 +154,10 @@ Lähteet: MyHelsinki = https://www.myhelsinki.fi/fi/vieraile/7-x-helsingin-parha
 - Espoosta ei löytynyt espoo.fi-esittelyä teemaleikkipaikoista, vesileikeistä tai liikennepuistosta. Tapiolan kahluuallas (62213) on suljettu, ja espoo.fi:n mukaan se avautuu 2028.
 - Vantaalta ei löytynyt teemaleikkipaikkojen listasivua. Vantaan ehdokkaat ovat palveluhakemiston yksittäisiltä sivuilta.
 - Lasten liikennekaupunki on sovelluksessa (h-lk1) mutta suljettu 2028 asti.
+
+## Vaihe 2 (7.12.2026)
+
+- Helmet: 22 kohdetta (gem: true, why, why_en). Uusina lisätty 8: lp-g1–lp-g8 (Loviseholminpuisto, Oittaan Angry Birds -puisto, Syvänsalmenpuisto, Matinkylän uimarannan leikkipaikka, Tuohisniitty, Timanttikiteenpuisto, Kuusijärven leikkipaikka, Delfiiniaukio). Lasten liikennekaupunki ei ole helmi, koska se on suljettu 2028 asti.
+- Ohjatut leikkipuistot: 56 sovelluksessa (Helsinki 54, Espoo 2). Haruspuisto (hp1-8) ei ole ohjattu: Palvelukartan mukaan suljettu 31.12.2028 asti.
+- Ohjattuja, joita ei ole sovelluksessa (19): Hiirisuon asukaspuisto, Järvenperän asukaspuisto, Karakallion asukaspuisto, Kivenlahden asukaspuisto, Kylätalo Palttinan asukaspuisto, Latokasken asukaspuisto, Leikkipuisto Loru, Leikkipuisto Piika, Leikkipuisto Puuskakulma, Leikkipuisto Rusettipuisto, Leikkipuisto Sanna, Leikkipuisto Santahamina, Leikkipuisto Traktori, Leppävaaran asukaspuisto, Mankkaan asukaspuisto, Olarin asukaspuisto, Perkkaan asukaspuisto, Pisan asukaspuisto, Viherkallion asukaspuisto.
+- Asukaspuisto Veikonvintti ja Asukaspuisto Fyyri ovat Kirkkonummella, eivät Espoon asukaspuistoja.
