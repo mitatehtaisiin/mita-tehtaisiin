@@ -49,6 +49,16 @@ Lähteet-sivua ei ylläpidetä käsin. Se kootaan sivua avattaessa:
 - Täytä julkinen osoite yhteen paikkaan: `const SITE_URL = "https://…/";` `index.html`:n skriptin alussa. Aja sitten `python3 tools/set-site-url.py`, joka kirjoittaa osoitteen `og:url`- ja `og:image`-tageihin. Jakopalvelut eivät aja JavaScriptiä, joten tagien osoitteiden on oltava HTML:ssä valmiina. Sovellus käyttää samaa vakiota kohteiden jakolinkeissä.
 - Kuvakkeet ja esikatselukuva on piirretty sovelluksen väreillä SVG:nä (`icons/*.svg`). PNG-versiot (192, 512, maskable 512, apple-touch 180 ja 1200×630) on renderöity niistä selaimella. Jos muutat SVG:tä, renderöi PNG:t uudelleen.
 
+## Käyttötilastot (GoatCounter)
+
+Käyttöä voi laskea [GoatCounterilla](https://www.goatcounter.com/) ilman evästeitä ja henkilötietoja.
+
+1. Luo tili osoitteessa https://www.goatcounter.com/signup ja valitse sivuston koodi (esim. `mitatehtaisiin` → tilastot osoitteessa `https://mitatehtaisiin.goatcounter.com`).
+2. Kirjoita koodi `index.html`:n skriptin alkuun: `const GOATCOUNTER_CODE = "mitatehtaisiin";`. Tyhjä arvo = seurantaa ei ladata lainkaan, ja Tietosuoja-sivu kertoo, ettei analytiikkaa ole. Kun koodi on asetettu, Tietosuoja-sivu kertoo laskennasta ja listaa GoatCounterin palveluissa.
+3. Tilastot näkyvät kirjautumalla osoitteeseen `https://<koodi>.goatcounter.com`: sivulataukset (Pages) ja toiminnot (Events, polut kuten `kategoria/sport`, `idea/skate`, `kohde/p1`, `reitti`).
+
+Seurantaa ei ladata `file://`- eikä localhost-osoitteista. Kaikki kutsut kulkevat `track(polku)`-funktion kautta: se ei tee mitään, jos GoatCounter ei latautunut (esim. mainosesto), ja lähettää saman polun enintään kerran 10 sekunnissa. Polkuihin ei laiteta hakusanoja, koordinaatteja, perheen tietoja eikä lasten tarkkoja ikiä (ikäsuodattimesta vain ryhmä, esim. `ika/3-5`; tapahtumista vain `kohde/tapahtuma`).
+
 ## Aukioloajat (data/hours.json)
 
 Sovellus lataa käynnistyessään oikeat aukioloajat tiedostosta `data/hours.json`. Tiedosto tehdään skriptillä:
