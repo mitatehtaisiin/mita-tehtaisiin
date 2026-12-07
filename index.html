@@ -140,11 +140,17 @@
     .hello { padding: .9rem 1.25rem 0; }
     .hello-row { display: flex; align-items: center; gap: .5rem; }
 
-    /* Hakukenttä: suurennuslasi, syöte, tyhjennys ja lähtöpaikka samassa kentässä. */
+    /* Haku: suurennuslasi headerissa avaa kentän headerin alle (sulkemisrasti tyhjentää haun). */
     .search {
-      position: relative; flex: 1; min-width: 0; display: flex; align-items: center; min-height: 3rem; padding-left: 2.8rem; border-radius: 1rem;
-      background: var(--surface-2); box-shadow: var(--edge);
+      position: relative; display: flex; align-items: center; min-height: 3rem; margin-top: .6rem; padding-left: 2.8rem; border-radius: 1rem;
+      background: var(--surface-2); box-shadow: var(--edge); animation: search-in .16s ease-out;
     }
+    .search[hidden] { display: none; }
+    @keyframes search-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .search { animation: none; } }
+    .search-btn { flex: none; width: var(--touch); height: var(--touch); display: grid; place-items: center; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-s); color: var(--ink); }
+    .search-btn .i { width: 1.25rem; height: 1.25rem; }
+    .search-btn.is-active { color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
     .search:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
     .search > .i { position: absolute; left: .95rem; top: 50%; width: 1.25rem; height: 1.25rem; margin-top: -.625rem; color: var(--muted); pointer-events: none; }
     .search input {
@@ -157,10 +163,9 @@
     .search .clear { flex: none; width: var(--touch); height: var(--touch); display: grid; place-items: center; color: var(--muted); }
     .search .clear .i { width: 1.15rem; height: 1.15rem; }
     .loc-chip {
-      position: relative; flex: 0 1 auto; max-width: calc((100% + 2.8rem) * .45); min-height: var(--touch); display: inline-flex; align-items: center; gap: .2rem;
-      padding: 0 .55rem 0 .5rem; border-radius: 0 1rem 1rem 0; font-size: .8125rem; font-weight: 700; white-space: nowrap;
+      position: relative; flex: 1; min-width: 0; min-height: 3rem; display: inline-flex; align-items: center; gap: .35rem;
+      padding: 0 .9rem; border-radius: 1rem; background: var(--surface-2); box-shadow: var(--edge); font-size: .9375rem; font-weight: 700; white-space: nowrap;
     }
-    .loc-chip::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 1px; background: var(--line); }
     .loc-chip:active { transform: scale(.96); }
     .loc-chip .loc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .loc-chip .loc-caret { flex: none; opacity: .55; }
@@ -750,14 +755,15 @@
           <header class="hello">
             <h1 class="sr-only">Mitä tehtäisiin?</h1>
             <div class="hello-row">
-              <form class="search" id="search-form" role="search">
-                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-                <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Mitä tehtäisiin?" aria-label="Hae paikkaa tai tapahtumaa">
-                <button class="clear" id="q-clear" type="button" aria-label="Tyhjennä haku" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-                <button class="loc-chip" id="loc-chip" type="button" data-action="open-location" aria-label="Vaihda lähtöpaikkaa ja etäisyyttä"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="loc-name" id="loc-label"></span><span aria-hidden="true" class="loc-caret">⌄</span></button>
-              </form>
+              <button class="loc-chip" id="loc-chip" type="button" data-action="open-location" aria-label="Vaihda lähtöpaikkaa ja etäisyyttä"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="loc-name" id="loc-label"></span><span aria-hidden="true" class="loc-caret">⌄</span></button>
+              <button class="search-btn" id="search-btn" type="button" aria-label="Hae paikkaa tai tapahtumaa" aria-expanded="false" aria-controls="search-form"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
               <button class="lang-chip" type="button" data-action="quick-lang" id="lang-chip" data-notr aria-label="Vaihda kieli / Change language">EN</button>
             </div>
+            <form class="search" id="search-form" role="search" hidden>
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+              <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Hae paikkaa, kaupunginosaa tai ideaa" aria-label="Hae paikkaa tai tapahtumaa">
+              <button class="clear" id="q-clear" type="button" aria-label="Sulje haku"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </form>
           </header>
           <div class="time-bar" data-render="time"></div>
           <p class="wx-hint" id="wx-hint" hidden></p>
@@ -3455,9 +3461,30 @@
     function ideaOk(item, idea = S.idea) { return !idea || !!ideaOf(idea).anywhere || !!ideaOf(idea).match(item); }
     function poolOk(item) { const kind = S.poolKind && subKind(S.poolKind); return !kind || kind.match(item); }
     function ageOk(item) { return ageFit(item) !== "none"; }
+    // Haku: nimi, kuvaus, osoite, kaupunginosa, kaupunki, kategoria, lisätiedot, perustelu (why) ja ideat, joihin kohde sopii.
+    // Ei kirjainkoko- eikä diakriittiherkkä (paasiainen = pääsiäinen). Vähintään 6-kirjaimisista sanoista verrataan alkua,
+    // jotta taivutus löytyy (laskiainen → laskiaisen, tapiola → Tapiolan). Englanniksi mukana myös EN-tekstit.
+    const fold = text => text.toLocaleLowerCase("fi").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const queryStems = q => fold(q).split(/\s+/).filter(Boolean).map(w => (w.length >= 6 ? w.slice(0, Math.max(5, w.length - 3)) : w));
+    const SEARCH_TEXT = new Map();
+    function searchText(item) {
+      const key = `${item.id}|${S.lang}|${item.name}`;
+      if (SEARCH_TEXT.has(key)) return SEARCH_TEXT.get(key);
+      const ideas = IDEAS.filter(idea => { try { return !idea.anywhere && idea.match(item); } catch { return false; } }).map(idea => idea.label);
+      const cat = plain(CAT[item.cat].label);
+      const kinds = (SUBKINDS[item.cat] || []).filter(kind => { try { return kind.match(item); } catch { return false; } }).map(kind => kind.label);
+      if (item.gem) kinds.push("Helmi");
+      const parts = [item.name, item.blurb, item.area, item.district, itemCity(item), cat, ...kinds, ...(item.extras || []), ...(item.poolNotes || []), item.why, ...ideas];
+      if (isEN()) parts.push(trEN(cat), ...kinds.map(trEN), item.gem ? "Gem" : "", item.why_en, ...ideas.map(trEN));
+      const text = fold(parts.filter(Boolean).join(" "));
+      SEARCH_TEXT.set(key, text);
+      return text;
+    }
     function queryOk(item) {
-      const q = norm(S.query.trim());
-      return !q || norm(`${item.name} ${item.area} ${plain(CAT[item.cat].label)} ${(item.extras || []).join(" ")} ${(item.poolNotes || []).join(" ")}`).includes(q);
+      const stems = queryStems(S.query.trim());
+      if (!stems.length) return true;
+      const text = searchText(item);
+      return stems.every(w => text.includes(w));
     }
     function withDist(list) {
       return list.map(item => ({ ...item, dist: meters(origin(), item) }));
@@ -5654,14 +5681,14 @@
           const { k } = el.dataset;
           if (k === "cat") { S.cat = "all"; S.poolKind = null; }
           if (k === "quick") { S.quick.delete(v); if (v === "stroller") persist(); }
-          if (k === "q") { S.query = ""; $("#q").value = ""; $("#q-clear").hidden = true; }
+          if (k === "q") { S.query = ""; $("#q").value = ""; syncSearch(); }
           if (k === "idea") S.idea = null;
           if (k === "pool") S.poolKind = null;
           if (k === "ageall") S.ageAll = false;
           refresh(); break;
         }
         case "reset-filters": case "reset":
-          S.quick.clear(); S.cat = "all"; S.query = ""; S.idea = null; S.poolKind = null; $("#q").value = ""; $("#q-clear").hidden = true;
+          S.quick.clear(); S.cat = "all"; S.query = ""; S.idea = null; S.poolKind = null; $("#q").value = ""; syncSearch();
           if (action === "reset") { S.time = "today"; S.radius = Math.max(reach(), 20000); }
           persist(); refresh(); break;
         case "open-sort": showModal("sort"); break;
@@ -5730,7 +5757,7 @@
         case "hol-retry": loadHolEvents(v); break;
         case "hol-pick": {
           go("find");
-          S.query = ""; $("#q").value = ""; $("#q-clear").hidden = true; S.poolKind = null; S.idea = null;
+          S.query = ""; $("#q").value = ""; syncSearch(); S.poolKind = null; S.idea = null;
           if (v.startsWith("cat:")) { S.cat = v.slice(4); refresh(); }
           else { S.cat = "all"; pickIdea(v); }
           break;
@@ -5752,14 +5779,30 @@
       }
     });
 
+    // Haku ikonin takana: ikoni avaa kentän headerin alle ja kohdistaa siihen. Rasti tai Esc sulkee ja tyhjentää haun.
+    // Kun kentässä on tekstiä, ikoni on aktiivinen. track("search") kerran istunnossa ensimmäisestä kirjoituksesta, ilman hakusanaa.
+    function syncSearch() {
+      const btn = $("#search-btn"), open = !$("#search-form").hidden;
+      btn.classList.toggle("is-active", !!S.query.trim());
+      btn.setAttribute("aria-expanded", String(open));
+    }
+    function openSearch() { $("#search-form").hidden = false; syncSearch(); $("#q").focus({ preventScroll: true }); }
+    function closeSearch() {
+      const had = !!S.query;
+      S.query = ""; $("#q").value = ""; $("#search-form").hidden = true; syncSearch(); $("#search-btn").focus({ preventScroll: true });
+      if (had) { renderControls(); renderResults(); applyLang(); }
+    }
+    $("#search-btn").addEventListener("click", () => { if ($("#search-form").hidden) openSearch(); else if (!S.query) closeSearch(); else $("#q").focus(); });
     $("#q").addEventListener("input", event => {
       S.query = event.target.value;
-      $("#q-clear").hidden = !S.query;
+      if (S.query.trim()) { try { if (!sessionStorage.getItem("pp-searched")) { sessionStorage.setItem("pp-searched", "1"); track("search"); } } catch { /* yksityinen tila */ } }
+      syncSearch();
       $("#filter-count").hidden = true;
       renderControls();
       renderResults();
     });
-    $("#q-clear").addEventListener("click", () => { S.query = ""; $("#q").value = ""; $("#q-clear").hidden = true; $("#q").focus(); renderControls(); renderResults(); });
+    $("#q").addEventListener("keydown", event => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); closeSearch(); } });
+    $("#q-clear").addEventListener("click", closeSearch);
     $("#search-form").addEventListener("submit", event => { event.preventDefault(); $("#q").blur(); });
 
     document.addEventListener("keydown", event => {
@@ -5805,6 +5848,7 @@
       "Saaret ja veneily": "Islands & boats", "Uimahallit ja kylpylät": "Pools & spas", "Uimarannat": "Beaches", "Kirjastot": "Libraries",
       "Eläimet": "Animals", "Museot ja tiede": "Museums & science", "Huvipuistot ja seikkailu": "Amusement & adventure", "Näköalat ja kaupunkiretket": "Views & city outings", "Sisäleikkipaikat": "Indoor play",
       "Lastenallas": "Kids' pool", "Liukumäet": "Water slides", "Kylpylät": "Spas", "Maauimalat": "Outdoor pools", "Liukumäki": "Water slide", "Kylpylä": "Spa", "Maauimala": "Outdoor pool",
+      "Hae paikkaa tai tapahtumaa": "Search for a place or event", "Hae paikkaa, kaupunginosaa tai ideaa": "Search places, districts or ideas", "Sulje haku": "Close search",
       "Helmet": "Gems", "Leikkipaikan tyyppi": "Playground type", "Ohjatut leikkipuistot": "Staffed playgrounds", "Ulkoilukeskukset": "Outdoor centres",
       "Erityisen hyviä leikkipaikkoja: teema, vesileikit, iso kiipeilyteline tai uimaranta vieressä.": "Especially good playgrounds: a theme, water play, a big climbing frame or a beach next door.",
       "Helsingin leikkipuistot ja Espoon asukaspuistot: ohjattua toimintaa arkisin, usein myös vessa ja sisätila.": "Helsinki's playparks and Espoo's resident parks: supervised activities on weekdays, often with a toilet and indoor space.", "Ulkoilukeskus": "Outdoor centre", "Kotieläimet": "Farm animals", "Tulipaikat": "Fire sites", "Luontopolut": "Nature trails", "Ladut ja mäet": "Ski tracks & hills",
