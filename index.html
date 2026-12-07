@@ -563,6 +563,7 @@
     .hol-entry .he-row strong { font-size: .9rem; font-weight: 800; }
     .hol-entry .he-row small { font-size: .78rem; font-weight: 600; color: var(--muted); }
     .hol-entry .he-idea { margin-top: .8rem; }
+    .hol-entry .fine { padding: .3rem 0 0; }
     .hol-entry .he-idea-t { font-weight: 800; }
     .hol-entry .he-pick, .hol-entry .he-link { min-height: var(--touch); margin-top: .3rem; padding: 0 .1rem; color: var(--accent); font-size: .875rem; font-weight: 800; text-align: left; }
     .hol-entry .he-warn { margin-top: 1rem; padding: .55rem .75rem; border-radius: .8rem; background: #fff3c4; font-weight: 700; }
@@ -4683,7 +4684,7 @@
     // Supistettu merkintä: emoji, nimi, päivä tai aikaväli ja montako päivää on jäljellä.
     function holEntryHTML(e, list) {
       const kinds = e.kinds.map(k => lx(...HOL_KIND[k])).join(lx(" ja ", " and ")).toLowerCase();
-      return `<details class="hol-entry ${holOngoing(e) ? "is-now" : ""}" id="hol-${e.key}" data-hol="${e.key}" ${holOngoing(e) ? "open" : ""}><summary><span class="he-e" aria-hidden="true">${e.emoji}</span><span class="he-t"><strong>${lx(e.fi, e.en)}</strong><small>${holWhen(e)} · ${kinds}</small></span><span class="he-d">${holLeft(e)}</span></summary><div class="he-body">${holBodyHTML(e, list)}</div></details>`;
+      return `<details class="hol-entry ${holOngoing(e) ? "is-now" : ""}" id="hol-${e.key}" data-hol="${e.key}" ${holOngoing(e) && !e.season ? "open" : ""}><summary><span class="he-e" aria-hidden="true">${e.emoji}</span><span class="he-t"><strong>${lx(e.fi, e.en)}</strong><small>${holWhen(e)} · ${kinds}</small></span><span class="he-d">${holLeft(e)}</span></summary><div class="he-body">${holBodyHTML(e, list)}</div></details>`;
     }
     const escH = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
     const NEW_TAB = () => lx("avautuu uuteen välilehteen", "opens in a new tab");
@@ -4757,7 +4758,8 @@
       if (st.status === "error") return `<p class="fine">${lx("Tapahtumia ei saatu ladattua.", "Couldn't load events.")} <button class="he-link" type="button" data-action="hol-retry" data-v="${key}">${lx("Yritä uudelleen", "Try again")}</button></p>`;
       if (!st.items.length) return `<p class="fine">${lx("Lasten tapahtumia ei ole vielä kalentereissa näille päiville.", "No children's events in the calendars for these days yet.")}</p>`;
       const rows = st.items.map(i => `<a class="he-row" href="${escH(i.web)}" target="_blank" rel="noopener noreferrer" aria-label="${escH(i.name)} (${NEW_TAB()})"><span aria-hidden="true">${i.emoji[0]}</span><span><strong>${escH(i.name)}</strong><small>${lx(i.ev.when, trEN(i.ev.when))} · ${escH(i.area)} · ${fmtDist(i.dist)}</small></span><span aria-hidden="true">↗</span></a>`).join("");
-      return `<p class="fine">${st.total > st.items.length ? lx(`${st.items.length} lähintä ${st.total} tapahtumasta`, `${st.items.length} nearest of ${st.total} events`) : lx(`${st.total} tapahtumaa`, `${st.total} events`)}</p>${rows}`;
+      const span = st.days ? lx(` seuraavien ${st.days} päivän ajalta`, ` in the next ${st.days} days`) : "";
+      return `<p class="fine">${st.total > st.items.length ? lx(`${st.items.length} lähintä ${st.total} tapahtumasta`, `${st.items.length} nearest of ${st.total} events`) : lx(`${st.total} tapahtumaa`, `${st.total} events`)}${span}</p>${rows}`;
     }
     async function loadHolEvents(key) {
       if (HOLEV[key] && HOLEV[key].status !== "error") return;
@@ -4768,7 +4770,9 @@
       if (!apis.length && !vantaa) { HOLEV[key] = { status: "none" }; return paintHolEvents(key); }
       HOLEV[key] = { status: "loading" }; paintHolEvents(key);
       const now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), todayEnd = new Date(day0.getTime() + 864e5 - 1);
-      const from = e.from < day0 ? day0 : e.from, w = `start=${isoDay(from)}&end=${isoDay(e.to)}`;
+      const from = e.from < day0 ? day0 : e.from;
+      const to = e.season ? new Date(Math.min(e.to, from.getTime() + 13 * 864e5)) : e.to;
+      const w = `start=${isoDay(from)}&end=${isoDay(to)}`;
       const capped = EVENTS.capped.length;
       const results = await Promise.allSettled(apis.map(api => fetchPages(`${api.base}/event/?${api.kw}&${w}&super_event_type=none&include=location,keywords&sort=start_time&page_size=100`).then(json => ({ api, json }))));
       const extra = EVENTS.capped.splice(capped);
@@ -4777,15 +4781,15 @@
       const push = (ev, api) => {
         if (skipEvent(ev)) return;
         const item = eventItem(ev, api, now, todayEnd);
-        if (!item || !regionCities().includes(item.city)) return;
+        if (!item || !regionCities().includes(item.city) || /^internet$/i.test(item.area)) return;
         const dup = `${item.name}|${item.area}|${item.ev.when}`.toLowerCase();
         if (seen.has(ev.id) || seen.has(dup)) return;
         seen.add(ev.id); seen.add(dup); items.push(item);
       };
       results.filter(r => r.status === "fulfilled").forEach(({ value: { api, json } }) => json.data.forEach(ev => push(ev, api)));
-      if (vantaa) VANTAA_EVENTS.filter(row => { const d = dateOf(row[2].slice(0, 10)); return d >= from && d <= e.to; }).forEach(row => push(vantaaEvent(row), EVENT_APIS[0]));
+      if (vantaa) VANTAA_EVENTS.filter(row => { const d = dateOf(row[2].slice(0, 10)); return d >= from && d <= to; }).forEach(row => push(vantaaEvent(row), EVENT_APIS[0]));
       const near = withDist(items).sort((a, b) => a.dist - b.dist);
-      HOLEV[key] = { status: "ok", items: near.slice(0, 10), total: near.length, capped: extra.length > 0, failed: results.filter(r => r.status === "rejected").length };
+      HOLEV[key] = { status: "ok", items: near.slice(0, 10), total: near.length, days: e.season ? Math.round((to - from) / 864e5) + 1 : 0, capped: extra.length > 0, failed: results.filter(r => r.status === "rejected").length };
       paintHolEvents(key);
     }
     function paintHolEvents(key) {
