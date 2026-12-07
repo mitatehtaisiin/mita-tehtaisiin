@@ -913,6 +913,7 @@
       { id: "out", label: "Ulkona", emoji: "☀️", hint: "Huvipuistot, seikkailupuistot, vesipuistot ja minigolf. Useimmat ovat auki vain kesäkaudella.", match: i => !i.indoor },
       { id: "in", label: "Sisällä", emoji: "🏢", hint: "Trampoliini- ja seikkailupuistot sekä maailmanpyörä. Auki ympäri vuoden, sopii sadepäivään.", match: i => !!i.indoor }
     ];
+    const IDEA_CATS = ["all", "nature", "animals"]; // kategoriat, joissa Ideoita tekemiseen -rivi näkyy
     const SUBKINDS = { pool: POOL_KINDS, nature: NATURE_KINDS, sport: SPORT_KINDS, animals: ANIMAL_KINDS, museum: MUSEUM_KINDS, fun: FUN_KINDS };
     const subKind = id => (SUBKINDS[S.cat] || []).find(kind => kind.id === id);
     // Tekemisen ideat: jokainen idea johtaa sopiviin kohteisiin.
@@ -3636,7 +3637,7 @@
       ideas(el) {
         const list = IDEAS.map(idea => ({ idea, items: idea.anywhere ? [] : ideaItems(idea.id) }))
           .filter(entry => entry.idea.anywhere || entry.items.length || S.idea === entry.idea.id);
-        if (!(S.cat === "all" || S.cat === "nature") || !list.length) { el.innerHTML = ""; return; }
+        if (!IDEA_CATS.includes(S.cat) || !list.length) { el.innerHTML = ""; return; }
         // Ajankohtaisuus: 0 = lähellä nyt, 1 = auki kauempana, 2 = myöhemmin tänään tai viikonloppuna, 3 = ei nyt (kausi tai suljettu).
         const rated = list.map(({ idea, items }) => {
           if (idea.anywhere) {
