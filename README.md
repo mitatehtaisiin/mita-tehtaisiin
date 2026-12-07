@@ -108,8 +108,11 @@ Ajon raportti näkyy ajon yhteenvedossa (Summary). Mikään ajo ei muokkaa `inde
 | Kohdetiedot (nimi, osoite, verkkosivu …) | Kuun 1. päivä 4.23 | Tarkista kohdetiedot -ajo avaa pull requestin eroista; korjaukset käsin |
 | Kaudet, sulut ja huomiot (`season`, `opens`, `closedUntil`, `notes`) | 1.2., 1.4., 1.8., 1.10. klo 5.11 | Kausitarkistus-ajo avaa issuen; korjaukset käsin tai agentilla |
 | Koulujen loma-ajat (`HOLIDAYS`) | Huhtikuun kausitarkistuksessa | Issue kertoo, onko seuraava lukuvuosi julkaistu lähteissä |
+| Lomaohjelmat (`HOLIDAY_ORGS`) | Maanantaisin 6.41 | Lomavahti-ajo etsii uutisista ja lomasivuilta uusia lasten lomaohjelmia ja avaa issuen vain, jos uutta löytyy; lisäykset käsin tai agentilla |
 
 **Kun kausitarkistus-issue tulee:** kopioi issuen sisältö agentille (esim. Claude Code tässä repositoriossa) ja pyydä: "Päivitä index.html:n kohteet tämän kausitarkistuksen löydösten perusteella. Tarkista jokainen kohta kohteen sivulta, älä keksi tietoja: jos sivulla ei ole uutta tietoa, jätä kohde ennalleen ja kerro se. Poista vanhentuneet notes-huomiot ja päivitä season/opens/closedUntil vain sivulla näkyvän tiedon mukaan. Tee yksi commit ja listaa muutokset." Ruksi issuen kohdat sitä mukaa kuin ne on käsitelty ja sulje issue lopuksi, jotta seuraava ajo avaa uuden.
+
+**Kun lomavahti-issue tulee:** anna issue agentille ja pyydä: "Käy läpi tämän lomavahti-issuen linkit. Lisää index.html:n HOLIDAY_ORGS-vinkkeihin vain lapsille sopivat lomaohjelmat, jotka ovat yhä tulossa, ja merkitse päivätyt tiedot notes-huomioiksi until-päivällä. Älä keksi tietoja, ja poista vinkit, joiden ainoa lähde on mennyt loma." Lomavahti ei näe sivuja, jotka latautuvat vain JavaScriptillä (Helsingin seurakunnat sekä Tampereen ja Turun kaupunkien uutislistat), joten tarkista ne käsin ennen lomia.
 
 Selaimet eivät salli tiedoston lataamista, kun `index.html` avataan suoraan levyltä (`file://`). Aukiolot näkyvät, kun sivu avataan verkkopalvelimelta, esimerkiksi `python3 -m http.server` projektikansiossa ja osoite http://localhost:8000/. Ilman palvelinta sovellus toimii muuten normaalisti.
 

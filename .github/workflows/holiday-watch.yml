@@ -1,0 +1,60 @@
+# Lomavahti kerran viikossa (tools/holiday-watch.py): etsii kaupunkien ja seurakuntien uutisista ja lomasivuilta uusia
+# lasten lomaohjelmia, joita lomasivun vinkeissä (HOLIDAY_ORGS) ei vielä ole. Skripti ei muuta index.html:ää.
+# Jos uutta löytyy, tulos tulee issueksi "Lomavahti"; jos lomavahti-issue on yhä auki, tulos lisätään siihen
+# kommenttina. Aiemmissa lomavahti-issueissa jo mainittuja linkkejä ei raportoida uudelleen.
+# Käsin ajo: Actions → Lomavahti → Run workflow.
+name: Lomavahti
+
+on:
+  schedule:
+    - cron: "41 3 * * 1" # maanantaisin 3.41 UTC = 6.41 Suomen kesäaikaa, 5.41 talviaikaa
+  workflow_dispatch:
+
+permissions:
+  contents: read # koodin luku
+  issues: write # issuen avaaminen tai kommentointi
+
+concurrency:
+  group: holiday-watch
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kerää aiemmin raportoidut linkit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          : > "$RUNNER_TEMP/seen.txt"
+          for n in $(gh issue list --state all --limit 30 --search "Lomavahti in:title" --json number --jq '.[].number'); do
+            gh issue view "$n" --comments >> "$RUNNER_TEMP/seen.txt"
+          done
+
+      - name: Etsi uusia lomaohjelmia
+        run: python3 tools/holiday-watch.py --seen "$RUNNER_TEMP/seen.txt" --out "$RUNNER_TEMP/issue.md"
+
+      - name: Avaa issue tai kommentoi avointa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/issue.md" ]; then echo "Ei uusia lomaohjelmia." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          cat "$RUNNER_TEMP/issue.md" >> "$GITHUB_STEP_SUMMARY"
+          open="$(gh issue list --state open --search "Lomavahti in:title" --json number,title \
+            --jq '[.[] | select(.title | startswith("Lomavahti"))][0].number // empty')"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "Lomavahti: uusia lomaohjelmia" --body-file "$RUNNER_TEMP/issue.md"
+          fi
