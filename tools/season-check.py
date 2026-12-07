@@ -59,6 +59,11 @@ REMINDERS = [
     ("2027-02-01", "Gräsa taitojen talo, Luomanportti 6, Espoo (palvelukartta 20037)",
      "Tarkista, onko perheille tai alle 12-vuotiaille avoimia kädentaitopajoja.",
      "https://palvelukartta.hel.fi/fi/unit/20037"),
+    ("2027-06-01", "Juhannustapahtumat (CULTURE `midsummer`, past)",
+     "Tarkista juhannustapahtumien päivät ja kellonajat: leikkipuistot, Mustasaari, Pyhän Laurin kirkkopuisto, Kivenlahti, "
+     "Pentala, Villa Salmela, Marjaniemi, Seurasaaren juhannusvalkeat (25.6.2027) ja Kaivopuisto. Päivitä lista, jos jokin on "
+     "muuttunut tai jäänyt pois.",
+     "https://www.juhannusvalkeat.fi/"),
 ]
 MONTH_NAMES = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
 
