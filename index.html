@@ -577,7 +577,7 @@
     .cult .g-src { margin-top: .4rem; font-size: .78rem; color: var(--muted); }
     .cult .g-src a { color: var(--accent); text-decoration: none; font-weight: 700; }
     .en-note { margin-top: .6rem; padding: .5rem .75rem; border-radius: .8rem; background: var(--soft); font-size: .82rem; font-weight: 600; color: var(--muted); }
-    .guide { margin: 0 1.25rem .9rem; padding: 1rem 1.1rem 1.05rem; border-radius: 1.4rem; background: linear-gradient(135deg, #f1f8e9, #e8f3fb); box-shadow: var(--shadow-s); }
+    .guide { scroll-margin-top: .25rem; margin: 0 1.25rem .9rem; padding: 1rem 1.1rem 1.05rem; border-radius: 1.4rem; background: linear-gradient(135deg, #f1f8e9, #e8f3fb); box-shadow: var(--shadow-s); }
     .guide .g-head { display: flex; gap: .75rem; align-items: flex-start; }
     .guide .g-head .ie { flex: none; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border-radius: .9rem; background: rgba(255, 255, 255, .8); font-size: 1.4rem; }
     .guide h3 { font-size: 1.0625rem; font-weight: 800; }
@@ -595,6 +595,8 @@
     .guide details[open] summary::after { content: "⌃"; }
     .guide ul { margin: 0; padding: 0 .9rem .8rem 2rem; display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; line-height: 1.45; }
     .guide .g-src { margin-top: .6rem; font-size: .78rem; font-weight: 600; line-height: 1.5; color: var(--muted); }
+    .guide .g-facts.clamp span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* koko teksti Lue lisää -painikkeella */
+    .guide .g-src-in { margin: 0; padding: 0 .9rem .8rem; }
     .guide .g-src a { color: var(--accent); text-decoration: none; font-weight: 700; }
     .kind-hint { padding: 0 1.25rem .75rem; margin-top: -.35rem; font-size: .84rem; font-weight: 600; color: var(--muted); }
     .price.over { background: rgba(253, 236, 239, .94); color: var(--danger); }
@@ -1116,11 +1118,10 @@
       return `<section class="guide" data-notr aria-label="Idea: ${label}">
         <div class="g-head"><span class="ie" aria-hidden="true">${idea.emoji}</span><div><h3>${label}</h3><p class="${S.guideMore ? "" : "clamp"}" id="g-desc">${g.desc}</p><button class="g-more" type="button" data-action="guide-more" aria-expanded="${S.guideMore}" aria-controls="g-desc" hidden>${S.guideMore ? lx("Näytä vähemmän", "Show less") : lx("Lue lisää", "Read more")}</button></div>
           <button class="g-close" type="button" data-action="set-idea" data-v="${idea.id}" aria-label="${lx("Sulje idea", "Close idea")} ${label}">${IC.close}</button></div>
-        <div class="g-facts"><span>⏱ ${g.time}</span><span>👧 ${lx("Kivointa", "Best for")}: ${g.age}</span></div>
+        <div class="g-facts ${S.guideMore ? "" : "clamp"}"><span>⏱ ${g.time}</span><span>👧 ${lx("Kivointa", "Best for")}: ${g.age}</span></div>
         <details><summary>${lx("Mitä mukaan", "What to bring")}</summary>${list(g.gear)}</details>
-        <details><summary>${lx("Näin onnistutte", "Tips for success")}</summary>${list(g.tips)}</details>
+        <details><summary>${lx("Näin onnistutte", "Tips for success")}</summary>${list(g.tips)}<p class="g-src g-src-in">${lx("Vinkit perustuvat vanhempien kokemuksiin ja järjestöjen ohjeisiin", "Tips are based on parents' experiences and organisations' advice")}: ${g.src.map(key => `<a href="${S_[key][1]}" target="_blank" rel="noopener noreferrer">${S_[key][0]} ↗</a>`).join(" · ")}</p></details>
         ${rentTypes ? rentalsHTML(rentTypes) : ""}
-        <p class="g-src">${lx("Vinkit perustuvat vanhempien kokemuksiin ja järjestöjen ohjeisiin", "Tips are based on parents' experiences and organisations' advice")}: ${g.src.map(key => `<a href="${S_[key][1]}" target="_blank" rel="noopener noreferrer">${S_[key][0]} ↗</a>`).join(" · ")}</p>
       </section>`;
     }
     const BUDGETS = [0, 20, 40, 60, 100];
@@ -2666,6 +2667,7 @@
     // Jos lataus epäonnistuu tai tiedosto on yli 10 päivää vanha, tietoja ei käytetä (tila "Tarkista aukiolo").
     const HOURS = { status: "loading", items: {}, fetched: null };
     const HOURS_MAX_AGE = 10 * 864e5;
+    const HOURS_LATE = 3 * 864e5; // yli 3 päivää vanha tiedosto: päivitysajo on luultavasti pysähtynyt (Lähteet-sivun huomautus)
     async function loadHours() {
       try {
         const res = await fetch("data/hours.json", { cache: "no-cache" });
@@ -3946,8 +3948,9 @@
       const early = festCard + (isEN() ? cultCard : "");
       $("#find-list").innerHTML = html + holCard + refCard + (isEN() ? "" : cultCard);
       if (early) {
-        const anchor = $$("#find-list > .card")[EARLY_AFTER - 1];
-        if (anchor) anchor.insertAdjacentHTML("afterend", early); else $("#find-list").insertAdjacentHTML("afterbegin", early);
+        // Lyhyessäkin listassa vähintään yksi kohdekortti ennen ajankohtaisia kortteja; jos kortteja ei ole, ne tulevat loppuun.
+        const cards = $$("#find-list > .card"), anchor = cards[Math.min(EARLY_AFTER, cards.length) - 1];
+        if (anchor) anchor.insertAdjacentHTML("afterend", early); else $("#find-list").insertAdjacentHTML("beforeend", early);
       }
       $("#sheet-list").innerHTML = `<div class="cards compact" style="padding:0">${html}</div>`;
       renderMap(list);
@@ -3983,7 +3986,9 @@
       if (S.cat === "sport" && regionRentals().length) parts.push(`<div data-notr>🎿 ${lx("Välineitä voi vuokrata", "Equipment rental")}: ${regionRentals().map(r => `${r.name} (${lx(...r.what).split(",")[0].toLowerCase()})`).join(", ")}</div>`);
       $("#idea-guide").innerHTML = ideaGuideHTML();
       const gDesc = $("#g-desc"), gMore = $("#idea-guide .g-more");
-      if (gDesc && gMore) gMore.hidden = !S.guideMore && gDesc.scrollHeight <= gDesc.clientHeight + 1;
+      // Lue lisää näkyy, jos kuvaus tai jokin faktoista (aika, ikä) on katkaistu.
+      const cut = el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
+      if (gDesc && gMore) gMore.hidden = !S.guideMore && !cut(gDesc) && !$$("#idea-guide .g-facts span").some(cut);
       const note = $("#context-note");
       note.hidden = !parts.length;
       note.innerHTML = parts.join("");
@@ -4720,7 +4725,7 @@
           return `<h3 style="margin-top:1.1rem">${c.label}</h3>${list(own)}${orgs.length ? `<p class="fine" style="padding:0;margin-top:.6rem">Lomaohjelmat aiempina vuosina</p>${list(orgs)}` : ""}`;
         }).join("");
         const sharedHtml = shared.length ? `<h3 style="margin-top:1.1rem">Useamman kaupungin lähteet</h3>${list(shared)}` : "";
-        return { title: "Lähteet", html: `<p>Nämä sivustot ovat palvelun tietolähteitä ja tarkistuspaikkoja. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Vantaan tapahtumakalenterista on mukana tilannekuva 6.12.2026, joka ei päivity itsestään. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.</p>${sharedHtml}${perCity}<h3 style="margin-top:1.1rem">Kohteiden tunnisteet ja osoitteet</h3><p class="fine" style="padding:0">Kohteiden tunnisteet, osoitteet ja nettisivut on tarkistettu 6.12.2026 näistä avoimista lähteistä.</p>${list(fixed.ids)}<h3 style="margin-top:1.1rem">Aukioloajat</h3><p class="fine" style="padding:0">${HOURS.status === "ok" ? `Aukiolot haettu ${HOURS.fetched.getDate()}.${HOURS.fetched.getMonth() + 1}.${HOURS.fetched.getFullYear()}: Haukista päiväkohtaisesti kahdeksi viikoksi ja OpenStreetMapista, jos merkintä on yksiselitteinen viikkoaikataulu.` : HOURS.status === "stale" ? "Aukiolotiedosto on yli 10 päivää vanha, joten sitä ei käytetä. Tarkista aukiolo kohteen sivulta." : "Aukiolotiedostoa ei saatu ladattua. Tarkista aukiolo kohteen sivulta."}</p>${list(fixed.hours)}<h3 style="margin-top:1.1rem">Tapahtumat</h3>${list(fixed.events)}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(fixed.holidays)}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list(fixed.water)}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list(fixed.map)}` };
+        return { title: "Lähteet", html: `<p>Nämä sivustot ovat palvelun tietolähteitä ja tarkistuspaikkoja. Tapahtumat haetaan suoraan Helsingin ja Espoon tapahtumarajapinnoista. Vantaan tapahtumakalenterista on mukana tilannekuva 6.12.2026, joka ei päivity itsestään. Aukioloajat ja hinnat voivat muuttua, joten tarkista ne aina lähteestä.</p>${sharedHtml}${perCity}<h3 style="margin-top:1.1rem">Kohteiden tunnisteet ja osoitteet</h3><p class="fine" style="padding:0">Kohteiden tunnisteet, osoitteet ja nettisivut on tarkistettu 6.12.2026 näistä avoimista lähteistä.</p>${list(fixed.ids)}<h3 style="margin-top:1.1rem">Aukioloajat</h3><p class="fine" style="padding:0">${HOURS.status === "ok" ? `Aukiolot haettu ${HOURS.fetched.getDate()}.${HOURS.fetched.getMonth() + 1}.${HOURS.fetched.getFullYear()}: Haukista päiväkohtaisesti kahdeksi viikoksi ja OpenStreetMapista, jos merkintä on yksiselitteinen viikkoaikataulu.` : HOURS.status === "stale" ? "Aukiolotiedosto on yli 10 päivää vanha, joten sitä ei käytetä. Tarkista aukiolo kohteen sivulta." : "Aukiolotiedostoa ei saatu ladattua. Tarkista aukiolo kohteen sivulta."}</p>${HOURS.status === "ok" && Date.now() - HOURS.fetched > HOURS_LATE ? `<p class="fine hours-late" style="padding:0;margin-top:.4rem">⚠️ Aukiolojen päivitys on myöhässä: tiedot on haettu ${Math.floor((Date.now() - HOURS.fetched) / 864e5)} päivää sitten.</p>` : ""}${list(fixed.hours)}<h3 style="margin-top:1.1rem">Tapahtumat</h3>${list(fixed.events)}<h3 style="margin-top:1.1rem">Koululomat</h3>${list(fixed.holidays)}<h3 style="margin-top:1.1rem">Veden lämpötila</h3>${list(fixed.water)}<h3 style="margin-top:1.1rem">Kartta</h3><p class="fine" style="padding:0;margin-top:.4rem" data-notr>${lx("Karttapohja ladataan OpenFreeMapin palvelimelta. Aineisto © OpenStreetMapin tekijät. Ei evästeitä.", "The base map is loaded from OpenFreeMap's server. Data © OpenStreetMap contributors. No cookies.")}</p>${list(fixed.map)}` };
       }
       return { title: "", html: "" };
     }
@@ -4851,7 +4856,7 @@
     function pickIdea(v) {
       S.guideMore = false; // uusi idea alkaa tiivistettynä
       S.idea = v;
-      if (ideaOf(v).anywhere) { refresh(); return; }
+      if (ideaOf(v).anywhere) { refresh(); showGuide(); return; }
       // Aika ei piilota idean kohteita (myöhemmät näkyvät listassa). Jos hakualueella ei ole yhtään idean kohdetta,
       // laajennetaan alue lähimpään, ensisijaisesti sopivaan.
       const items = ideaItems(v), nearest = items.find(item => item.tc !== "later") || items[0];
@@ -4860,6 +4865,14 @@
         toast(`Hakualue laajennettu: ${radiusLabel(S.radius)}`);
       }
       refresh();
+      showGuide();
+    }
+    // Idean valinnan jälkeen ohjekortti vieritetään näkymän yläosaan, jotta sen alla oleva ensimmäinen kohdekortti näkyy.
+    function showGuide() {
+      requestAnimationFrame(() => {
+        const g = $("#idea-guide .guide");
+        if (g) g.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
+      });
     }
     // Käyttäjän avaama merkintä hakee tapahtumansa.
     $("#sub-body").addEventListener("toggle", ev => { const d = ev.target; if (d.open && d.dataset && d.dataset.hol) loadHolEvents(d.dataset.hol); }, true);
@@ -5307,6 +5320,7 @@
     const trEN = s => trPhrase(s);
     const WHEN_EN = { nyt: "now", "tänään": "today", huomenna: "tomorrow", viikonloppuna: "the weekend", "ensi viikonloppuna": "next weekend" };
     const EN_RE = [
+      [/^⚠️ Aukiolojen päivitys on myöhässä: tiedot on haettu (\d+) päivää sitten\.$/, "⚠️ The opening-hours update is late: the data was fetched $1 days ago."],
       [/^🧪 Kokeilukerta (\d+(?:,\d+)?) €$/, "🧪 Trial session $1 €"],
       [/^\+ (\d+) muuta tapahtumaa$/, "+ $1 more events"],
       [/^(🚶|🚌|🚗) n\. (\d+) min$/, "$1 approx. $2 min"],
@@ -5539,7 +5553,7 @@
     function rentalsHTML(types) {
       const list = regionRentals().filter(r => r.t.some(t => types.includes(t)));
       if (!list.length) return "";
-      return `<details open><summary>${regionOf(S.city) === "pks" ? lx("Vuokraa välineet pääkaupunkiseudulla", "Rent equipment in the Helsinki region") : lx(`Vuokraa välineet ${city().in}`, `Rent equipment in ${city().label}`)}</summary><ul>${list.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name} ↗</a> – ${lx(...r.what)}</li>`).join("")}</ul></details>`;
+      return `<details><summary>${regionOf(S.city) === "pks" ? lx("Vuokraa välineet pääkaupunkiseudulla", "Rent equipment in the Helsinki region") : lx(`Vuokraa välineet ${city().in}`, `Rent equipment in ${city().label}`)}</summary><ul>${list.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.name} ↗</a> – ${lx(...r.what)}</li>`).join("")}</ul></details>`;
     }
 
     $("#canvas").addEventListener("click", event => { if (colMode() && !event.target.closest(".pin")) dismiss(); });
