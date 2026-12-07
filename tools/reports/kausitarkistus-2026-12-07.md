@@ -1,0 +1,279 @@
+Tarkistusjakso 7.12.2026–15.2.2027 (10 viikkoa). Skripti `tools/season-check.py` ei muuta kohteita: päivitä index.html käsin tai anna tämä lista agentille (ks. README, Päivitysrytmi).
+
+## Kohteet (80)
+
+- [ ] **Albertin olohuone** (`hm1-2`)
+  - Nyt: huomio vanhenee 12.1.2027: "Joulutauko 17.12.2026–12.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…n ja hengähtämään Albertinkadulle. Albertin olohuone on joulutauolla 17.12.2026-12.1.2027. Liity Olkkarin Facebook-ryhmään Tervetuloa Albertin olohuoneelle Albertin olohuoneessa sukupolvet kohtaavat j…" · [sivu](https://www.helsinkimissio.fi/hae-apua/perheille/albertin-olohuone/)
+- [ ] **Amos Rex** (`hm1-4`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu 6.12., 24.–25.12. ja 31.12.2026; 1.1. ja 6.1.2027 klo 11–18."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…it Different: En Route Ennen museon avautumista Vuoren toisella puolen lauantai 9.1.2027 klo 10:00 + 2 muuta päivämäärää Hitaat aamut Maksuton Studio Rex Vuoren toisella puolen torstai 21.1.2027 klo 1…" · [sivu](https://amosrex.fi/)
+- [ ] **Apteekkimuseo ja Qwenselin talo** (`tku-1`)
+  - Nyt: huomio vanhenee 31.12.2026: "6.12. suljettu, 23.12. 10–15, 24.–25.12. suljettu, 31.12. 10–15."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ippu Verkkokauppa Medialle Aukioloajat Aukioloajat Suljettu tänään 31.08.2026 - 31.12.2026 ti–su 10:00 – 17:00 Aukioloajat Pääsyliput Pääsyliput Aikuiset 7 € Lapset 7–15-vuotiaat 2,50 € Alennettu pääs…" · [sivu](https://qwensel.fi/)
+- [ ] **Arabianrannan kirjasto** (`pk1-6`)
+  - Nyt: huomio vanhenee 10.1.2027: "21.12.2026–10.1.2027 poikkeavat, viikoittain vaihtuvat ajat."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](http://www.helmet.fi/arabianrannankirjasto)
+- [ ] **Artsi – Vantaan taidemuseo** (`v2`)
+  - Nyt: huomio vanhenee 6.1.2027: "23.12. ja 31.12. klo 16 asti, suljettu 24.–26.12., 1.1. ja 6.1."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…2 – la 26.12. Joulu | suljettu to 31.12. uudenvuoden aatto | suljetaan 16:00 pe 01.01.2027 uudenvuodenpäivä | suljettu ke 06.01.2027 loppiainen | suljettu   Saapuminen Artsiin Myyrmäkeen Artsi, Myyrmä…" · [sivu](https://www.artsimuseo.com/aukiolo-ja-saapuminen)
+- [ ] **Asukaspuisto Fyyri** (`es-k13`)
+  - Nyt: huomio vanhenee 11.12.2026: "Pe 11.12.2026 klo 9–12."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…i avoinna klo 9-12 tiistaina 8.9.2026, keskiviikkona 7.10.2026 sekä perjantaina 11.12.2026 Kaikki puistot ovat poikkeuksellisesti avoinna ma 23.11. klo 8.30 – 14. Osoite : Kirkkotori 1 02400 Kirkkonum…" · [sivu](https://kirkkonummi.fi/asukaspuistot_1/asukaspuisto-fyyri/)
+- [ ] **Asukaspuisto Veikonvintti** (`es-k10`)
+  - Nyt: huomio vanhenee 11.12.2026: "Pe 11.12.2026 klo 9–12."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…i avoinna klo 9-12 tiistaina 8.9.2026, keskiviikkona 7.10.2026 sekä perjantaina 11.12.2026 Kaikki puistot ovat poikkeuksellisesti avoinna ma 23.11. klo 8.30 – 14. Kirkkonummella on kolme asukaspuistoa…" · [sivu](https://www.kirkkonummi.fi/asukaspuistot_1)
+- [ ] **Ateneumin taidemuseo** (`pk1-7`)
+  - Nyt: huomio vanhenee 1.1.2027: "Suljettu 24.–25.12. ja 1.1., 26.12. ja 31.12. auki 10–17."
+  - Sivulta: robots.txt kieltää haun · [sivu](https://ateneum.fi/lasten-kanssa/)
+- [ ] **Biologinen museo** (`tku-2`)
+  - Nyt: huomio vanhenee 31.12.2026: "6.12. suljettu, 23.12. 9–15, 24.–25.12. suljettu, 31.12. 9–15."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ippu Verkkokauppa Medialle Aukioloajat Aukioloajat Suljettu tänään 31.08.2026 - 31.12.2026 ti–su 09:00 – 16:00 Aukioloajat Pääsyliput Pääsyliput Aikuiset 7 € Lapset 7–15-vuotiaat 2,50 € Alennettu pääs…" · [sivu](https://biologinenmuseo.fi/)
+- [ ] **Doghill Christmas Särkänniemessä (lomasivu, tampere)** (`lomavinkki/tampere`)
+  - Nyt: huomio vanhenee 20.12.2026: "Koiramäen jouluinen tapahtuma kahtena viikonloppuna: pe–su 11.–13.12. ja 18.–20.12.2026 klo 15–19. Liput Särkänniemen verkkokaupasta."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://sarkanniemi.fi/en/doghill)
+- [ ] **Funpark by Flamingo Spa** (`v5`)
+  - Nyt: huomio vanhenee 25.12.2026: "Suljettu 24.–25.12."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…psi Aukioloajat 🕑 ma-la klo 11.00-20.00 su klo 11.00-18.00 6.12. klo 11-18.00 & 24.12.-25.12. suljettu. Yhteystiedot ✉️ Kauppakeskus Jumbo, 1. kerros Viihdekorttelin pääty Tasetie 8, 01510 Vantaa Lisä…" · [sivu](https://www.flamingospa.fi/funpark/)
+- [ ] **Gallen-Kallelan Museo, Tarvaspää** (`es-x9`)
+  - Nyt: huomio vanhenee 20.12.2026: "31.10.–20.12.2026 ti–pe 11–16, la–su 11–17."
+  - Nyt: huomio vanhenee 25.12.2026: "Suljettu 21.–25.12."
+  - Nyt: huomio vanhenee 6.1.2027: "26.12.2026–6.1.2027 ti–su 11–18."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ry sisältöön Ihmeestä ihmeeseen – Akseli Gallen-Kallela keräilijänä (31.10.2026–28.2.2027) Etusivu Vieraile Museovierailu Äänioppaat ja taloesitteet Esteettömyys ja ohjeita museovierailulle Turvallise…" · [sivu](https://gallen-kallela.fi/museovierailu/)
+- [ ] **Helsinki-Vantaan näköalaterassi** (`x1`)
+  - Nyt: huomio vanhenee 18.12.2026: "Esteetön reitti on suljettu 9.11.–18.12.2026."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…olella klo 9-13. HUOM! Esteetön kulkureitti katseluterassille on suljettu 9.11.-18.12.2026 rakennuksen edustan muutostöiden vuoksi. Lähimmät pysäköintialueet ovat P1 Premium, P2 ja P5. Busseista ja ju…" · [sivu](https://www.finavia.fi/fi/lentoasemat/helsinki-vantaa/lentoasemalla/palvelut-ja-toiminnot/katseluterassi)
+- [ ] **Impivaaran uimahalli** (`tu-p4`)
+  - Nyt: huomio vanhenee 31.12.2026: "Hinnat muuttuvat 1.1.2027: aikuiset 8,60 €, alennusryhmät 4,30 €, perhelippu 17 € ennallaan."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.turku.fi/en/places/impivaara-swimming-centre)
+- [ ] **Irti Maasta Tampere** (`tre-4`)
+  - Nyt: huomio vanhenee 26.12.2026: "Joulu: la 19.12. 10–18.30, 20.–23.12. 12–18, 24.–25.12. suljettu, la 26.12. 12–18."
+  - Sivulta: päivämäärä tulevalta kaudelta: "Kiipeily Tampere | Irti Maasta Tullintori Siirry sisältöön Joulukalenteri 1.–24.12. joka päivä uusi luukku ja uusi tarjous. Tilaa päivän luukku sähköpostiisi. Päivän luukku on auki – katso tämän päivä…" · [sivu](https://irtimaasta.fi/tampere/)
+- [ ] **Joulukaupungin avajaiset la 28.11. (lomasivu, turku)** (`lomavinkki/turku`)
+  - Nyt: huomio vanheni 28.11.2026: "koko vinkki piilotetaan tämän jälkeen"
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.joulukaupunkiturku.fi/en/)
+- [ ] **Joulun perinteet (lomasivu, helsinki)** (`lomavinkki/helsinki`)
+  - Nyt: huomio vanhenee 22.12.2026: "Tuomaan markkinat ovat Senaatintorilla 27.11.–22.12.2026, su–to klo 11–19 ja pe–la klo 11–20."
+  - Nyt: huomio vanhenee 31.12.2026: "Seurasaaren joulupolkua ei järjestetä vuonna 2026."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ona 18.11. klo 9. Tuomaan Markkinat on avoinna Helsingin Senaatintorilla 27.11.–22.12.2026 su–to klo 11–19 ja pe–la klo 11–20. Markkinoille on vapaa pääsy. Tuomaan Markkinoiden yhteistyökumppani on Sa…" · [sivu](https://www.hel.fi/fi/uutiset/tuomaan-markkinat-tarjoaa-jouluisia-elamyksia-kaikille-aisteille)
+- [ ] **Joulun tapahtumat lapsiperheille 2026 (lomasivu, espoo)** (`lomavinkki/espoo`)
+  - Nyt: huomio vanhenee 20.12.2026: "Joulukuussa on mm. Tonttuparaati Aurorassa 10.12., WeeGeen jouluhulinat 12.12., Glimsin joulutunnelmaa 12.–13. ja 19.–20.12. sekä Lapsuuden joulu Museo Leikissä (tarkista päivä)."
+  - Nyt: huomio vanhenee 13.1.2027: "Muumien Kuusi-näytelmä on Teatteri Hevosenkengässä 19.11.2026–13.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…htumissa. EMMA Art, Design Fair järjestetään 28.-29.11. ja WeeGeen jouluhulinat 12.12. Teatteri Hevosenkengässä uppoudutaan Muumilaakson Talviseen tarinaan ja Talomuseo Glimsissä pääsee tutustumaan en…" · [sivu](https://www.sttinfo.fi/tiedote/72498311/espoossa-jarjestetaan-ennatysmaara-joulukonsertteja-tana-vuonna?lang=fi)
+- [ ] **Joulunpyhinä (lomasivu, helsinki)** (`lomavinkki/helsinki`)
+  - Nyt: huomio vanhenee 12.12.2026: "Kulttuurikeskuksissa on maksuttomia joulutapahtumia: Malmitalon joulun perhepäivä la 5.12. (työpajat, elokuvat ja joulupukki), Maunula-talon joulukarnevaali la 12.12. ja Vuotalon joulujuhla pe 11.12."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ssa sijaitsevan, Helsingin vanhimman puutalon joulukausi alkaa 25.11. ja jatkuu 3.1.2027 asti. Ohjelmassa on muun muassa Topeliuksen joulusatuja, perinteisten kuusenkaramellien askartelua sekä 13.12.…" · [sivu](https://www.sttinfo.fi/tiedote/72512804/joulu-tuo-helsingin-kirjastoihin-museoihin-ja-kulttuurikeskuksiin-talven-taikaa-ja-yhteista-tekemista?lang=fi)
+- [ ] **Kauppakeskus Kaari, lastenhoito- ja leikkihuone** (`hm1-15`)
+  - Nyt: huomio vanhenee 25.12.2026: "Kauppakeskus suljettu 25.12., jouluaattona auki 7–16."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://kauppakeskuskaari.fi/lapsiperheet/)
+- [ ] **Kupittaan maauimala** (`tku-7`)
+  - Nyt: huomio vanhenee 31.12.2026: "Hinnat muuttuvat 1.1.2027: aikuiset 8,60 €, alennus 4,30 €."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.turku.fi/kupittaan-maauimala)
+- [ ] **Lastenkulttuurikeskus Rulla** (`tre-7`)
+  - Nyt: huomio vanhenee 6.1.2027: "Joulutauko 21.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…Avaa Sulje itsenäisyyspäivä 6.12.2026 10.00–16.00 Rullan joulutauko 21.12.2026—6.1.2027 maanantai suljettu, tiistai suljettu, keskiviikko suljettu, torstai suljettu, perjantai suljettu, lauantai sulj…" · [sivu](https://www.tampere.fi/rulla)
+- [ ] **Lastentarhamuseo** (`x18`)
+  - Nyt: huomio vanhenee 8.1.2027: "Suljettu 21.12.2026–8.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…nee joulun ja uudenvuoden vaihteen ajaksi ollen yleisöltä suljettuna 21.12.2026–8.1.2027 Lue lisää Ebeneser-säätiön vuoden 2026 tunnustuspalkinto Fröbelin palikat -yhtyeelle Ebeneser-säätiön hallitus…" · [sivu](https://lastentarhamuseo.fi/)
+- [ ] **Leikkipuisto Arabia** (`hp1-5`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu koululaisten joululomalla 21.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…umamme   Leikkipuisto Arabia on suljettuna koululaisten joululomalla 21.12.2026-6.1.2027. Lähimmät avoinna olevat leikkipuistot ovat Lehdokki (Pasilassa) ja Linja (Kalliossa). Avaa kaikki Toimintaa va…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-arabia)
+- [ ] **Leikkipuisto Brahe** (`hp1-6`)
+  - Nyt: huomio vanhenee 7.1.2027: "Suljettu koululaisten joululomalla 21.12.2026–7.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…toiminta Leikkipuisto Brahe on suljettuna koululaisten joululomalla 21.12.2026-7.1.2027. Lähimmät avoinna olevat leikkipuistot ovat Linja ja Lehdokki.   Katso tulevat tapahtumamme   Leikkipuisto Brah…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-brahe)
+- [ ] **Leikkipuisto Filpus** (`hp1-7`)
+  - Nyt: huomio vanhenee 5.1.2027: "Koululaisten joululomalla 21.12.2026–5.1.2027 avoinna klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…on toiminta Leikkipuisto Filpus on avoinna koululaisten joululomalla 21.12.2026-5.1.2027 kello 9–16. Joululoman ohjelma 21.23.12 Joulun odotusta Ma Joulu kuvasuunnistus ulkona Ti Laulutuokio klo 10.30…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-filpus)
+- [ ] **Leikkipuisto Ida** (`hp1-10`)
+  - Nyt: huomio vanhenee 6.1.2027: "Joululomalla avoinna 21.–23.12.2026 klo 9–16 ja suljettu 28.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…a koululaisten joululomalla 21.-23.12.2026 kello 9–16 ja suljettuna 28.12. 2026-6.1.2027. Lähin koko koululaisten joululoman avoinna oleva leikkipuisto on Leikkipuisto Isonneva. Katso tulevat tapahtum…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-ida)
+- [ ] **Leikkipuisto Isonneva** (`hp1-13`)
+  - Nyt: huomio vanhenee 5.1.2027: "Joululomalla 21.12.2026–5.1.2027 avoinna klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…n toiminta Leikkipuisto Isoneva on avoinna koululaisten joululomalla 21.12.2026-5.1.2027 kello 9–16. Leikkipuisto Isoneva sijaitsee Etelä-Haagassa rauhallisella puistoalueella. Leikkipuiston sisätilat…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-isoneva)
+- [ ] **Leikkipuisto Kankarepuisto** (`hp1-14`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu koululaisten joululomalla 21.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…t tapahtumamme Leikkipuisto on suljettuna koululaisten joululomalla 21.12. 2026-6.1.2027. Lähimmät avoinna olevat leikkipuistot joululomalla ovat Maatullin leikkipuisto. Avaa kaikki Toimintaa vauva- j…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kankarepuisto)
+- [ ] **Leikkipuisto Kannelmäki** (`hp1-15`)
+  - Nyt: huomio vanhenee 6.1.2027: "Joululomalla avoinna 21.–23.12. klo 9–16 ja suljettu 28.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…6 Leikkipuisto Kannelmäki on avoinna 21.12-23.12 kello 9-16 ja suljettuna 28.12-6.1.2027. Lähin koko koululaisten joululoman auki oleva leikkipuisto on LP Nuoli -> https://www.hel.fi/fi/kasvatus-ja-ko…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kannelmaki)
+- [ ] **Leikkipuisto Kesanto** (`hp1-16`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu 21.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…edot Sulje Leikkipuiston toiminta Leikkipuisto Kesanto on suljettuna 21.12.2026-6.1.2027 Leikkipuisto Maatulli on avoinna 21.12.- 23.12.26 ja 28.12.26-5.1.27 osoite: Maatullinkuja 8 K, 00750 Helsinki…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kesanto)
+- [ ] **Leikkipuisto Kiikku** (`hp1-17`)
+  - Nyt: huomio vanhenee 5.1.2027: "Joululomalla 21.12.2026–5.1.2027 avoinna klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…on toiminta Leikkipuisto Kiikku on avoinna koululaisten joululomalla 21.12.2026–5.1.2027 kello 9–16. 🎄❄️ Joululoman ohjelma  Lapsiperheille: 21.–23.12.2026 Joulun odotusta Ma klo 10: Pienille pallomer…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kiikku)
+- [ ] **Leikkipuisto Kiiltotähti** (`hp1-18`)
+  - Nyt: huomio vanhenee 5.1.2027: "Joululomalla 21.12.2026–5.1.2027 avoinna klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…otähti Leikkipuisto Kiiltotähti on avoinna koululaisten joululomalla 21.12.2026-5.1.2027 kello 9–16. Kuva: Kasvatus ja koulutus Yhteystiedot Käyntiosoite: Ilomäentie 8 , 00840 Helsinki Näytä esteettöm…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kiiltotahti)
+- [ ] **Leikkipuisto Kimmo** (`hp1-19`)
+  - Nyt: huomio vanhenee 7.1.2027: "Suljettu koululaisten joululomalla 21.12.2026–7.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…toiminta Leikkipuisto Kimmo on suljettuna koululaisten joululomalla 21.12. 2026-7.1.2027. Lähimmät avoinna olevat leikkipuistot ovat Lehdokki ja Linja. Avaa kaikki Toimintaa vauva- ja lapsiperheille L…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kimmo)
+- [ ] **Leikkipuisto Kipinäpuisto** (`hp1-20`)
+  - Nyt: huomio vanhenee 7.1.2027: "Suljettu koululaisten joululomalla 21.12.2026–7.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…a Leikkipuisto Kipinäpuisto on suljettuna koululaisten joululomalla 21.12. 2026-7.1.2027. Lähimmät avoinna olevat leikkipuistot ovat Leikkipuisto Kiikku ja Leikkipuisto Mellunmäki. Katso tulevat tapah…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kipinapuisto)
+- [ ] **Leikkipuisto Kotinummi** (`hp2-1`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu joululomalla 21.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…Kotinummi Leikkipuisto Kotinummi Leikkipuisto Kotinummi suljettuna 21.12.2026 - 6.1.2027 Leikkipuisto Kotinummi sijaitsee Ylä-Malmilla. Leikkipuisto on leikin, liikkumisen ja kohtaamisen paikka vauva-…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kotinummi)
+- [ ] **Leikkipuisto Kurranummi** (`hp2-2`)
+  - Nyt: huomio vanhenee 7.1.2027: "Suljettu joululomalla 21.12.2026–7.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…nta Leikkipuisto Kurranummi on suljettuna koululaisten joululomalla 21.12. 2026-7.1.2027. Lähimmät avoinna olevat leikkipuistot ovat Leikkipuisto Maatulli ja Leikkipuisto Filpus. Leikkipuisto Kurranum…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kurranummi)
+- [ ] **Leikkipuisto Lahnalahti** (`hp2-3`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu joululomalla 21.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…Leikkipuisto Lahnalahti on suljettuna koululaisten joululomalla 21.12.2026 - 6.1.2027. Lähimmät avoinna olevat leikkipuistot ovat Seppä Punavuoressa ja Loru Keskustakirjasto Oodissa. Näiden leikkip…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-lahnalahti)
+- [ ] **Leikkipuisto Lampi** (`hp2-4`)
+  - Nyt: huomio vanhenee 7.1.2027: "Suljettu joululomalla 21.12.2026–7.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…toiminta Leikkipuisto Lampi on suljettuna koululaisten joululomalla 21.12. 2026-7.1.2027. Lähimmät avoinna olevat leikkipuistot ovat Leikkipuisto Mellunmäki (Auki 21.12.2026-5.1.2027 kello 9-16) sekä…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-lampi)
+- [ ] **Leikkipuisto Laurinniitty** (`hp2-5`)
+  - Nyt: huomio vanhenee 7.1.2027: "Suljettu joululomalla 21.12.2026–7.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…a Leikkipuisto Laurinniitty on suljettuna koululaisten joululomalla 21.12. 2026-7.1.2027. Lähimmät avoinna olevat leikkipuistot ovat leikkipuisto Isoneva. Leikkipuisto Ida on auki 21.-23.12.2026. Leik…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-laurinniitty)
+- [ ] **Leikkipuisto Lehdokki** (`hp2-6`)
+  - Nyt: huomio vanhenee 5.1.2027: "Avoinna joululomalla 21.12.2026–5.1.2027 klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…toiminta Leikkipuisto Lehdokki on avoinna koululaisten joululomalla 21.12.2026-5.1.2027 kello 9–16. Katso tulevat tapahtumamme Avaa kaikki Toimintaa vauva- ja lapsiperheille Vauva- ja lapsiperheet ov…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-lehdokki)
+- [ ] **Leikkipuisto Linnunrata** (`hp2-7`)
+  - Nyt: huomio vanhenee 5.1.2027: "Suljettu joululomalla 21.12.2026–5.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…- 17 Leikkipuisto Linnunrata on suljettuna koululaisten joululomalla 21.12.2026-5.1.2027. Lähimmät avoinna olevat leikkipuistot joululomalla:  Maatulli, Filpus ja Maasälpä   Katso tulevat tapahtumamme…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-linnunrata)
+- [ ] **Leikkipuisto Loru** (`hp2-19`)
+  - Nyt: huomio vanhenee 5.1.2027: "Joululomalla 21.12.2026–5.1.2027 avoinna klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ston toiminta Leikkipuisto Loru on avoinna koululaisten joululomalla 21.12.2026-5.1.2027 kello 9–16. Viikko-ohjelma julkaistaan aina viimeistään edellisenä perjantaina. Löydät ohjelman kokonaisuudessa…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-loru)
+- [ ] **Leikkipuisto Maasälpä** (`hp2-9`)
+  - Nyt: huomio vanhenee 5.1.2027: "Avoinna joululomalla 21.12.2026–5.1.2027 klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…lo 9-17 . Leikkipuisto Maasälpä on avoinna koululaisten joululomalla 21.12.2026-5.1.2027 kello 9–16 . Joululoman ohjelma Ma 21.12. Joululauluja klo 10-11 (kaiken ikäisille) & tonttudisko klo 13-14 (ko…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-maasalpa)
+- [ ] **Leikkipuisto Maatulli** (`hp2-10`)
+  - Nyt: huomio vanhenee 5.1.2027: "Joululomalla 21.12.2026–5.1.2027 puisto on avoinna klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…toiminta Leikkipuisto Maatulli on avoinna koululaisten joululomalla 21.12.2026-5.1.2027 kello 9–16. Ohjatun lomatoiminnan lisäksi käytössä ovat leikkipuiston lelut ja pelit. Tervetuloa leikkimään! Pi…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-maatulli)
+- [ ] **Leikkipuisto Munkki** (`hp2-11`)
+  - Nyt: huomio vanhenee 5.1.2027: "Avoinna joululomalla 21.12.2026–5.1.2027 klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…on toiminta Leikkipuisto Munkki on avoinna koululaisten joululomalla 21.12.2026-5.1.2027 kello 9–16. Joululoman ohjelma Aamupäivisin on vaihtuvaa ohjattua toimintaa lapsiperheille klo 10, ja iltapäivä…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-munkki)
+- [ ] **Leikkipuisto Myllynsiipi** (`hp2-13`)
+  - Nyt: huomio vanhenee 7.1.2027: "Suljettu joululomalla 21.12.2026–7.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ta Leikkipuisto Myllynsiipi on suljettuna koululaisten joululomalla 21.12. 2026-7.1.2027   Katso tulevat tapahtumamme Avaa kaikki Toimintaa vauva- ja lapsiperheille   Leikkipuisto Myllynsiipi järjestä…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-myllynsiipi)
+- [ ] **Leikkipuisto Nuoli** (`hp2-15`)
+  - Nyt: huomio vanhenee 5.1.2027: "Avoinna joululomalla 21.12.2026–5.1.2027 klo 9–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ton toiminta Leikkipuisto Nuoli on avoinna koululaisten joululomalla 21.12.2026-5.1.2027 kello 9-16. Leikkipuisto Nuolen uusi rakennus on valmistunut. Olemme avoinna arkipäivisin kello 9 - 17.00. Lelu…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-nuoli)
+- [ ] **Leikkipuisto Nurkka** (`hp2-16`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu joululomalla 21.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…iminta   Leikkipuisto Nurkka on suljettuna koululaisten joululomalla 21.12.2026-6.1.2027. Lähimmät avoinna olevat leikkipuistot ovat Leikkipuisto Maatulli   Perheiden avoimen varhaiskasvatuksen ohjatt…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-nurkka)
+- [ ] **Leikkipuisto Orava** (`hp2-17`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu joululomalla 21.12.2026–6.1.2027."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…eiksi. Leikkipuisto Orava on suljettuna koululaisten joululomalla 21.12. 2026 - 6.1.2027. Lähimmät avoinna olevat leikkipuistot ovat leikkipuisto Hilleri ja leikkipuisto Kiiltotähti. Katso tulevat tap…" · [sivu](https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-orava)
+- [ ] **Leo's Espoo Laajalahti** (`es-p7`)
+  - Nyt: huomio vanhenee 13.12.2026: "Viikolla 7.–13.12.2026 ma–pe 10–20, la–su 9–20."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.leos.fi/en/our-playcenters/espoo/laajalahti)
+- [ ] **Leo's Espoo Suomenoja** (`es-x6`)
+  - Nyt: huomio vanhenee 13.12.2026: "Viikolla 7.–13.12.2026 ma–pe 10–20, la–su 9–20."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.leos.fi/en/our-playcenters/espoo/suomenoja)
+- [ ] **Leo's Helsinki Outlet** (`v19`)
+  - Nyt: huomio vanhenee 13.12.2026: "Viikolla 7.–13.12.2026 ma–pe 10–20, la–su 9–20."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…avinkit! Osta lippu & varaa leikkiaika Tutustu Jungle Raceen Aukioloajat Tänään 7.12. 10:00 – 20:00 Huomenna 8.12. 10:00 – 20:00 keskiviikko 9.12. 10:00 – 20:00 torstai 10.12. 10:00 – 20:00 perjantai…" · [sivu](https://www.leosleikkimaa.fi/sisaleikkipuistot/helsinki/outlet)
+- [ ] **Lumiukko-elokuvakonsertti Tampere-talossa (lomasivu, tampere)** (`lomavinkki/tampere`)
+  - Nyt: huomio vanheni 28.11.2026: "La 28.11.2026 klo 11 ja 12.30 Tampere-talossa. Tampereen Akateeminen Sinfoniaorkesteri soittaa elävänä Howard Blaken musiikin elokuvaan. Kesto noin 30 min, suositusikä 3+. Aikuiset 16 €, lapset 12 €, perhelippu 42 €."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.tampere-talo.fi/en/events/the-snowman-film-concert-3/)
+- [ ] **Luolaseikkailu Tampere** (`tre-8`)
+  - Nyt: huomio vanhenee 26.12.2026: "Joulu: la 19.12. 10–18.30, 20.–23.12. 12–18, 24.–25.12. suljettu, la 26.12. 12–18."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…pere – lasten synttärit ja seikkailu sisällä Siirry sisältöön Joulukalenteri 1.–24.12. joka päivä uusi luukku ja uusi tarjous. Tilaa päivän luukku sähköpostiisi. Päivän luukku on auki – katso tämän pä…" · [sivu](https://luolaseikkailu.fi/)
+- [ ] **Luostarinmäen museokortteli** (`tku-3`)
+  - Nyt: sulku päättyy 8.12.2026 (closedUntil)
+  - Nyt: huomio vanhenee 1.1.2027: "8.–22.12. ti–su 10–17, 23.12. 10–15, 24.–25.12. suljettu, 26.–30.12. 10–17 (ma suljettu), 31.12. 10–15, 1.1.2027 suljettu."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…Varaa opastus Vuokrattava tila Medialle Aukioloajat Aukioloajat Suljettu tänään 08.12.2026 - 22.12.2026 ti–su 10:00 – 17:00 23.12.2026 ke 10:00 – 15:00 26.12.2026 - 30.12.2026 ti–ke 10:00 – 17:00 la–s…" · [sivu](https://luostarinmaki.fi/)
+- [ ] **Merkki – median museo** (`x6`)
+  - Nyt: huomio vanhenee 30.12.2026: "Perheille on 30.12. asti Saapasjalkakissa-satuseikkailu tehtävineen."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…oikkeusaukiolojat: 2.12.2026 - - 11.00–17.00 3.12.2026 - Perheaamu - 9.00–17.00 24.12.2026 - - Suljettu 25.12.2026 - - Suljettu 31.12.2026 - - Suljettu 1.1.2027 - - Suljettu Arkisto Ma  10.00–16.00 Ti…" · [sivu](https://merkkiin.fi/vierailu/)
+- [ ] **MiG-21BIS-hävittäjä Verkkokauppa.comin näköalatasanteella** (`hm2-6`)
+  - Nyt: sulku alkaa 1.11.2026 (mennyt) (closedFrom)
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.verkkokauppa.com/fi/myymalat/helsinki)
+- [ ] **Museo Leikki** (`es-p2`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu 21.–25.12. ja 1.1., 26.12.–6.1. auki joka päivä 10–17."
+  - Sivulta: vuosi 2027: "…atteria museossa klo 17.30 Lue lisää Ysäricorner-pienoisnäyttely 2.12.2026–11.4.2027 Lue lisää Suomenlinnan lelumuseon suomalaiset lelut Museo Leikkiin Lue lisää Museo Leikki 30 vuotta! Lue lisää 21.1…" · [sivu](https://www.museoleikki.fi/)
+- [ ] **Nuuksion Poropuisto** (`es-x5`)
+  - Nyt: huomio vanhenee 20.12.2026: "Joulupukki vierailee 12.–13. ja 19.–20.12."
+  - Nyt: huomio vanhenee 31.12.2026: "Joulukuussa poikkeavat ajat, 24.–25.12. suljettu."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.nuuksioreindeerpark.fi/)
+- [ ] **Nykytaiteen museo Kiasma** (`hm2-12`)
+  - Nyt: huomio vanhenee 1.1.2027: "6.12. suljettu, 23.12. 10–17, 24.–25.12. suljettu, 26.12. ja 31.12. 10–17, 1.1. suljettu."
+  - Sivulta: robots.txt kieltää haun · [sivu](https://kiasma.fi/liput-aukiolo-ja-saapuminen/)
+- [ ] **Petreliuksen uimahalli** (`tu-u5`)
+  - Nyt: huomio vanhenee 31.12.2026: "Hinnat muuttuvat 1.1.2027: aikuiset 8,60 €, alennusryhmät 4,30 €, perhelippu 17 € ennallaan."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.turku.fi/kulttuuri-ja-liikunta/liikunta/liikuntapaikat/uimapaikat-ja-vesiliikunta/petreliuksen-uimahalli)
+- [ ] **Pohjoismaisen kulttuuripisteen kirjasto** (`x19`)
+  - Nyt: huomio vanhenee 11.1.2027: "Suljettu juhlapyhien ajan 18.12.2026–11.1.2027."
+  - Sivulta: ei verkkosivua kohteessa
+- [ ] **Poliisimuseo** (`tre-11`)
+  - Nyt: huomio vanhenee 17.1.2027: "Joulutauko 14.12.2026–17.1.2027."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://poliisimuseo.fi/)
+- [ ] **Samppalinnan maauimala** (`tku-8`)
+  - Nyt: huomio vanhenee 31.12.2026: "Hinnat muuttuvat 1.1.2027: aikuiset 8,60 €, alennus 4,30 €."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.turku.fi/samppalinnan-maauimala)
+- [ ] **Serena-vesipuisto** (`es-s4`)
+  - Nyt: huomio vanhenee 6.1.2027: "Joululomalla 26.12.–6.1. joka päivä klo 11–19."
+  - Nyt: huomio vanhenee 20.12.2026: "Joulukuun nettilippu 32,50 € 20.12. asti."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…u klo 11-19. Poikkeukset alla: Lomasesonkeina avoinna laajennetusti: Joululomat 26.12.26-6.1.27: avoinna joka päivä klo 11-19 Talvilomaviikot 8-9 : avoinna joka päivä 20.2.-7.3.27 klo 11-19 Pääsiäinen…" · [sivu](https://serena.fi/vesipuisto/vesipuiston-aukioloajat/)
+- [ ] **Suomen Ilmailumuseo** (`v4`)
+  - Nyt: huomio vanhenee 1.1.2027: "Suljettu 24.–26.12. ja 31.12.–1.1."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…10-17 Suljettu: Itsenäisyyspäivä (6.12.), Joulu (24-26.12.), Uusi vuosi (31.12.-1.1.), Vappupäivä 1.5. Kesäaikataulu (1.6.-31.8.): Ma 10-17 Ti 10-17 Ke-Pe 10-20 La-Su 10-17 Suljettu: Juhannus (pe-su)…" · [sivu](https://ilmailumuseo.fi/info/)
+- [ ] **SuperPark Vantaa** (`v6`)
+  - Nyt: huomio vanhenee 6.1.2027: "Joululomalla 21.12.–6.1. poikkeavat ajat, 24.–25.12. suljettu."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://superpark.fi/park/vantaa/)
+- [ ] **TAHTO-urheilumuseo** (`hm3-3`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu 6.12. ja 23.–25.12., 31.12. klo 10–16, suljettu 1.1., 6.1. klo 10–16."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ljettu Poikkeavat aukioloajat Näyttelyt 23.12.-25.12. suljettu 31.12. klo 10-16 1.1. suljettu 6.1. klo 10-16 Olympiastadionin vierailijakeskuksen, tornin ja Bistron aukioloajat poikkeavat TAHDON aukio…" · [sivu](https://tahto.com/tule-meille/)
+- [ ] **Tampereen joulutori (lomasivu, tampere)** (`lomavinkki/tampere`)
+  - Nyt: huomio vanhenee 22.12.2026: "Glögiravintola, munkkikahvila ja osa mökeistä avautuvat la 21.11., ja kaikki mökit ovat auki 28.11.–22.12. joka päivä klo 11–19, myös itsenäisyyspäivänä."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://joulutori.tampere.fi/en/info/)
+- [ ] **Tampereen museot (lomasivu, tampere)** (`lomavinkki/tampere`)
+  - Nyt: huomio vanhenee 17.12.2026: "Joulukuussa: Vapriikin perheaamu ti 1.12. klo 9–10 (yli 7-vuotiaat 4 €), taidemuseon vauvaopastus ke 9.12. klo 11 ja Muumimuseon taaperopäivä to 17.12."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.tampere.fi/en/culture-and-museums/culture-children-and-families-children/baby-and-family-days-tampere-city-museums)
+- [ ] **Teatterimuseo** (`x7`)
+  - Nyt: huomio vanhenee 10.1.2027: "Sirkusnäyttely Huimaa! on esillä 10.1.2027 asti."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://teatterimuseo.fi/info/aukioloajat/)
+- [ ] **Tekniikan museo** (`hm3-6`)
+  - Nyt: huomio vanhenee 1.1.2027: "Suljettu 11.12. ja 21.12.2026–1.1.2027."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.tekniikanmuseo.fi/aukioloajat-ja-liput/)
+- [ ] **Teurastamo** (`x21`)
+  - Nyt: huomio vanhenee 20.12.2026: "Joulumarkkinat 19.–20.12.2026."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://teurastamo.com/aukioloajat/)
+- [ ] **Turun linna (lomasivu, turku)** (`lomavinkki/turku`)
+  - Nyt: huomio vanhenee 31.12.2026: "Linna on joulukuussa auki ti–su klo 10–17."
+  - Nyt: huomio vanheni 27.11.2026: "Pe 27.11. klo 14–17 sisäänpääsy on maksuton."
+  - Nyt: huomio vanhenee 31.12.2026: "6.12. linna on kiinni, ja 23.12. ja 31.12. se on auki klo 10–15."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…s Shop Book a venue Press Opening times Opening times Closed today 31.08.2026 - 31.12.2026 Tue–Sun 10:00 – 17:00 Opening times Tickets Tickets Adults 18 € Children 7–15 yrs 8 € Concessions 9 € Last ad…" · [sivu](https://turunlinna.fi/en/opening-times-and-prices/)
+- [ ] **Töölön kirjasto** (`hm3-10`)
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu 6.12. ja 24.–26.12.; 23.12. 8–18, 31.12. 8–16, suljettu 1.1., 5.1. 8–18, suljettu 6.1."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.helmet.fi/toolonkirjasto)
+- [ ] **Vakoilumuseo** (`tre-15`)
+  - Nyt: huomio vanhenee 26.12.2026: "Suljettu 22.–26.12."
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.vakoilumuseo.fi/aukioloajat-tampere-finlayson-nahtavyys-avoinna/)
+- [ ] **Valon polku 3.–6.12. (lomasivu, turku)** (`lomavinkki/turku`)
+  - Nyt: huomio vanheni 6.12.2026: "koko vinkki piilotetaan tämän jälkeen"
+  - Sivulta: sivulta ei löytynyt tulevan kauden tietoa · [sivu](https://www.joulukaupunkiturku.fi/en/path-of-light/)
+- [ ] **Vantaan historian museo** (`v1`)
+  - Nyt: huomio vanhenee 8.1.2027: "1.12.2026–8.1.2027 esillä on karkeista rakennettu joulukaupunki."
+  - Nyt: huomio vanhenee 6.1.2027: "Suljettu 24.–26.12., 31.12., 1.1. ja 6.1."
+  - Sivulta: päivämäärä tulevalta kaudelta: "…ä): 26.12.2026 suljettu Uudenvuodenaatto: 31.12.2026 suljettu Uudenvuodenpäivä: 1.1.2027 suljettu Loppiainen: 6.1.2027 suljettu Phone Näyttelytila ja Pieni museopuoti +358 40 708 4551 Phone Kaupunginm…" · [sivu](https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vantaan-historian-museo)
+- [ ] **Vuosaaren uimahalli** (`h-u9`)
+  - Nyt: huomio vanhenee 24.1.2027: "Allasalue 1, jossa ovat liukumäki ja lastenaltaat, on peruskorjauksessa ja avautuu 25.1.2027. Nyt auki on harjoitusallas ja matala opetusallas."
+  - Sivulta: ei verkkosivua kohteessa
+
+## Käsittely 7.12.2026
+
+- Lomasivun vanhentuneet vinkit (Joulukaupungin avajaiset, Lumiukko-konsertti, Valon polku, Turun linnan maksuton perjantai) olivat jo piilossa sovelluksessa (`orgEntry` + `activeNotes`); ne listautuivat, koska tarkistus lukee lähdekoodia. Poistettu lähdekoodista. "Joulurauhan julistus 24.12." sai `until: "2026-12-24"`, koska ilman sitä se olisi näkynyt kaikkien lomien sivuilla.
+- Luostarinmäki: sivun "Suljettu tänään" koskee vain tarkistuspäivää; 08.12.2026–22.12.2026 on aukiolojakso ti–su 10–17. Kohteen tiedot vastaavat jo sivua, ei muutosta.
+- MiG-21: sivu kertoo vain sulkemisen lokakuun lopussa, ei avautumiskuukautta. `closedFrom` pidetään (kohde on kauden ulkopuolella), season-kenttää ei lisätty, jottei avautumiskuukautta keksitä.
+
+| Kohde | Poistettu / pidetty | Syy |
+|---|---|---|
+| Arabianrannan kirjasto | pidetty | 21.12.–10.1. löytyy palvelukartasta |
+| Kauppakeskus Kaari | pidetty | 25.12. ja aattoajat kauppakeskuksen aukiolosivulla |
+| Nuuksion Poropuisto | pidetty | joulupukki- ja 24.–25.12.-tiedot aukiolosivulla |
+| Poliisimuseo | pidetty | joulutauko 14.12.–17.1. aukiolosivulla |
+| Tekniikan museo | pidetty | 11.12. ja 21.12.–1.1. aukiolo- ja poikkeussivuilla |
+| Töölön kirjasto | pidetty | kaikki päivät palvelukartassa |
+| Vakoilumuseo | pidetty | sivulla "suljettuna … 22-26/12" (muoto, jota tarkistus ei tunnistanut) |
+| Teurastamo | pidetty | joulumarkkinat 19.–20.12.2026 etusivulla; lähde lisätty |
+| SuperPark Vantaa | osin poistettu | "Joululoma 21.12.–6.1." aukiolosivulla (lähde lisätty); "24.–25.12. suljettu" ei löytynyt lähteestä → poistettu |
+| Doghill (lomasivu) | pidetty | 11–13 ja 18–20 December 2026 englanninkielisellä sivulla |
+| Tampereen joulutori (lomasivu) | pidetty | 21.11. ja 28.11.–22.12. englanninkielisellä sivulla |
+| Tampereen museot (lomasivu) | pidetty | 1.12., 9.12. ja 17.12. englanninkielisellä sivulla |
+| Leo's Laajalahti ja Suomenoja | pidetty | viikon 7.–13.12. aukiolo, ei joulupoikkeus; vanhenee 13.12. |
+| Impivaara, Petrelius, Kupittaa, Samppalinna | pidetty | hintamuutos 1.1.2027, ei joulupoikkeus |
+| Teatterimuseo | pidetty | näyttelyn päättyminen, ei joulupoikkeus |
+| MiG-21, Joulukaupunki, Lumiukko, Valon polku | – | käsitelty yllä |
