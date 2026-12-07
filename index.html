@@ -545,6 +545,21 @@
     .hello-row .lang-chip { flex: none; width: var(--touch); height: var(--touch); padding: 0; display: grid; place-items: center; border-radius: 50%; }
     .hol-list li.is-past { opacity: .5; }
     .hol-list li button { flex: none; color: var(--accent); font-size: .84rem; font-weight: 700; }
+    .hol-entry { margin-top: .6rem; border-radius: 1.1rem; background: var(--surface); box-shadow: var(--shadow-s); scroll-margin-top: 1rem; }
+    .hol-entry summary { display: flex; gap: .7rem; align-items: center; min-height: var(--touch); padding: .7rem .9rem; cursor: pointer; list-style: none; }
+    .hol-entry summary::-webkit-details-marker { display: none; }
+    .hol-entry .he-e { flex: none; width: 2.2rem; font-size: 1.45rem; text-align: center; }
+    .hol-entry .he-t { flex: 1; display: grid; gap: .1rem; }
+    .hol-entry .he-t strong { font-size: 1rem; font-weight: 800; }
+    .hol-entry .he-t small { font-size: .8rem; font-weight: 600; color: var(--muted); }
+    .hol-entry .he-d { flex: none; font-size: .8rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+    .hol-entry.is-now .he-d { color: var(--accent); }
+    .hol-entry .he-body { padding: 0 1rem 1rem; }
+    .hol-entry .he-body p { margin-top: .4rem; font-size: .9rem; line-height: 1.5; }
+    .hol-entry .he-body h4 { margin-top: 1rem; font-size: .9375rem; font-weight: 800; }
+    .hol-entry .kids { padding: .55rem .75rem; border-radius: .8rem; background: #eef7e8; font-weight: 600; }
+    .hol-entry .g-src { margin-top: .6rem; font-size: .78rem; color: var(--muted); }
+    .hol-entry .g-src a { color: var(--accent); text-decoration: none; font-weight: 700; }
     .cult { margin-top: .75rem; padding: .9rem 1rem; border-radius: 1.1rem; background: var(--surface); box-shadow: var(--shadow-s); scroll-margin-top: 1rem; }
     .cult h3 { display: flex; gap: .5rem; align-items: baseline; font-size: 1.0625rem; font-weight: 800; }
     .cult h3 small { margin-left: auto; font-size: .8rem; font-weight: 700; color: var(--muted); }
@@ -757,7 +772,6 @@
           <section class="panel rows" aria-label="Asetukset ja tiedot">
             <button class="row" type="button" data-action="open-sub" data-v="family"><span class="ri" aria-hidden="true">💶</span><span class="rt">Perhe ja budjetti</span><span class="rv" id="fam-value"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="holidays"><span class="ri" aria-hidden="true">🎒</span><span class="rt">Lomat ja juhlapyhät</span><span class="rv" id="hol-value"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-            <button class="row" type="button" data-action="open-sub" data-v="culture"><span class="ri" aria-hidden="true">🇫🇮</span><span class="rt">Juhlat ja perinteet</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="settings"><span class="ri" aria-hidden="true">⚙️</span><span class="rt">Asetukset</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="language"><span class="ri" aria-hidden="true">🌐</span><span class="rt">Kieli</span><span class="rv" id="lang-value">Suomi</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             <button class="row" type="button" data-action="open-sub" data-v="privacy"><span class="ri" aria-hidden="true">🔒</span><span class="rt">Tietosuoja</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -2515,6 +2529,60 @@
       if (a.getMonth() !== b.getMonth()) return `${a.getDate()}.${a.getMonth() + 1}.–${b.getDate()}.${b.getMonth() + 1}.${b.getFullYear()}`;
       return `${a.getDate()}.–${b.getDate()}.${b.getMonth() + 1}.${b.getFullYear()}`;
     }
+    // Lomat ja juhlapyhät -sivun merkinnät seuraaville 12 kuukaudelle, lähin ensin: koululomat (HOLIDAYS), pyhät ja vapaapäivät
+    // (publicHolidays) sekä perinteet (CULTURE). Saman päivän pyhä ja perinne yhdistetään yhdeksi merkinnäksi.
+    // { key, kinds: ["loma" | "pyha" | "perinne"], emoji, fi, en, from, to, range?: [from, to] (iso), parts, cult }
+    function holidayEntries(cityId = S.city) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const until = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
+      const out = [];
+      for (const [, list] of HOLIDAYS[cityId].years) for (const [emoji, name, from, to] of list) {
+        const a = dateOf(from), b = holidayEnd(from, to);
+        if (b < today || a > until) continue;
+        out.push({ key: `loma-${from}`, kinds: ["loma"], emoji, fi: name, en: trEN(name), from: a, to: b, range: [from, to], parts: [], cult: null });
+      }
+      const byDay = new Map();
+      const add = (d, part) => {
+        if (!d || d < today || d > until) return;
+        const k = isoDay(d), e = byDay.get(k) || { key: `d-${k}`, kinds: [], from: d, to: d, parts: [] };
+        e.parts.push(part); if (!e.kinds.includes(part.kind)) e.kinds.push(part.kind);
+        byDay.set(k, e);
+      };
+      [today.getFullYear(), today.getFullYear() + 1].forEach(year => {
+        publicHolidays(year).forEach(([d, fi, en, key]) => add(d, { kind: "pyha", fi, en, cult: CULTURE.find(c => c.key === key) }));
+        CULTURE.filter(c => c.date && !c.season).forEach(c => add(c.date(year), { kind: "perinne", fi: c.fi, en: c.en, cult: c, own: true }));
+        // Kausiperinne (season: [alkukuukausi, loppukuukausi]) on aikaväli, ei päivä: se näkyy käynnissä koko kauden.
+        CULTURE.filter(c => c.season).forEach(c => {
+          const a = new Date(year, c.season[0], 1), b = new Date(year, c.season[1] + 1, 0);
+          if (b >= today && a <= until) out.push({ key: `c-${c.key}-${year}`, kinds: ["perinne"], emoji: c.emoji, fi: c.fi, en: c.en, from: a, to: b, season: true, cult: c, parts: [{ kind: "perinne", fi: c.fi, en: c.en, cult: c, own: true }] });
+        });
+      });
+      byDay.forEach(e => {
+        const names = [];
+        e.parts.forEach(p => { if (!names.some(n => n[0] === p.fi)) names.push([p.fi, p.en]); });
+        const own = e.parts.find(p => p.own);
+        e.cult = (own || e.parts[0]).cult;
+        e.emoji = e.cult ? e.cult.emoji : "📅";
+        e.fi = names.map(n => n[0]).join(" · "); e.en = names.map(n => n[1]).join(" · ");
+        e.kinds.sort((a, b) => ["pyha", "perinne"].indexOf(a) - ["pyha", "perinne"].indexOf(b));
+        out.push(e);
+      });
+      return out.sort((a, b) => a.from - b.from || (a.kinds[0] === "loma" ? -1 : 1));
+    }
+    const HOL_KIND = { loma: ["Koululoma", "School holiday"], pyha: ["Pyhä", "Public holiday"], perinne: ["Perinne", "Tradition"] };
+    function holWhen(e) {
+      if (e.range) return fmtRange(...e.range);
+      if (e.season) return lx(...e.cult.when);
+      return `${fmtDayW(e.from)}${e.from.getFullYear() !== new Date().getFullYear() ? e.from.getFullYear() : ""}`;
+    }
+    function holLeft(e) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const days = Math.round((e.from - today) / 864e5);
+      if (days <= 0 && e.to >= today) return e.range || e.season ? lx("Nyt", "Now") : lx("Tänään", "Today");
+      if (days === 1) return lx("Huomenna", "Tomorrow");
+      return lx(`${days} pv`, `${days} days`);
+    }
+    const holOngoing = e => { const t = new Date(); t.setHours(0, 0, 0, 0); return e.from <= t && e.to >= t; };
     // Seuraava tai käynnissä oleva loma valitussa kaupungissa.
     function nextHoliday(cityId = S.city) {
       const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -4512,47 +4580,18 @@
         return { title: "Asetukset", html: `
           <button class="btn danger" type="button" data-action="clear-saved" id="clear-saved">Tyhjennä tallennetut (${S.saved.size})</button>` };
       }
-      if (name === "holidays") {
-        const h = HOLIDAYS[S.city], next = nextHoliday();
-        const nextBox = next ? `<div class="hol-next"><b>${next.ongoing ? lx("LOMA ON NYT", "HOLIDAY NOW") : lx("SEURAAVA LOMA", "NEXT HOLIDAY")}</b><strong>${next.emoji} ${lx(next.name, trEN(next.name))}</strong><span>${fmtRange(next.from, next.to)}${next.ongoing ? "" : ` · ${lx(`alkaa ${next.days === 1 ? "huomenna" : `${next.days} päivän päästä`}`, `starts ${next.days === 1 ? "tomorrow" : `in ${next.days} days`}`)}`}</span></div>` : "";
-        const today = new Date(); today.setHours(0, 0, 0, 0);
-        const years = h.years.map(([year, list]) => {
-          const rows = list.filter(([, , from, to]) => holidayEnd(from, to) >= today)
-            .map(([emoji, name, from, to]) => `<li class="${next && next.from === from ? "is-next" : ""}"><span>${emoji} ${lx(name, trEN(name))}</span><span>${fmtRange(from, to)}</span></li>`).join("");
-          return rows ? `<h3 style="margin-top:1.1rem">${lx("Lukuvuosi", "School year")} ${year}</h3><ul class="hol-list">${rows}</ul>` : "";
-        }).join("");
-        const orgs = HOLIDAY_ORGS[S.city].map(orgEntry).filter(Boolean).map(({ who, what, links, notes }) => `<li><strong>${who}</strong>${what ? `<p>${what}</p>` : ""}${notes.map(n => `<p>📌 ${n.text}</p>`).join("")}${links.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join("<br>")}</li>`).join("");
+      if (name === "holidays" || name === "culture") {
+        const h = HOLIDAYS[S.city], list = holidayEntries();
+        const everyday = CULTURE.find(c => c.key === "everyday");
         const srcLinks = h.src.map(([label, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join("");
-        const today0 = new Date(); today0.setHours(0, 0, 0, 0);
-        const yearNow = today0.getFullYear();
-        const pubYears = [yearNow, yearNow + 1].map(year => {
-          const rows = weekdayHolidays(year).map(([d, fi, en, key]) => `<li class="${d < today0 ? "is-past" : ""}"><span>${fmtDayW(d)} ${lx(fi, en)}</span><button type="button" data-action="open-culture" data-v="${key}">${lx("Mitä silloin tehdään?", "What do Finns do?")}</button></li>`).join("");
-          return `<h3 style="margin-top:1.1rem">${lx("Arkivapaat", "Weekday public holidays")} ${year} (${weekdayHolidays(year).length})</h3><ul class="hol-list">${rows}</ul>`;
-        }).join("");
-        return { title: `${lx("Lomat ja juhlapyhät", "Holidays")} · ${city().label}`, html: `<div data-notr>
-          <p>${lx(`Peruskoulujen lomat ${city().in}. Kaupunki vaihtuu Profiilin kaupunkivalinnasta.`, `School holidays in ${city().label} (comprehensive schools). Change the city in your Profile.`)}</p>
-          ${nextBox}
-          ${years}
+        return { title: lx("Lomat ja juhlapyhät", "Holidays & traditions"), html: `<div data-notr>
+          <p>${lx(`Koululomat ${city().in}, juhlapyhät ja perinteet seuraavat 12 kuukautta. Avaa merkintä, niin näet, mitä silloin tehdään ja mitä tekemistä on lähellä.`, `School holidays in ${city().label}, public holidays and traditions for the next 12 months. Open an entry to see what Finns do and what there is to do nearby.`)}</p>
+          ${list.map(holEntryHTML).join("")}
+          ${everyday ? `<details class="hol-entry" id="hol-everyday"><summary><span class="he-e" aria-hidden="true">${everyday.emoji}</span><span class="he-t"><strong>${lx(everyday.fi, everyday.en)}</strong><small>${lx("Ympäri vuoden", "All year round")}</small></span></summary><div class="he-body"><p>${lx(...everyday.text)}</p><p class="kids">👨‍👩‍👧 ${lx(...everyday.kids)}</p>${cultSrcHTML(everyday)}</div></details>` : ""}
           ${h.missing ? `<p class="fine" style="padding-left:.25rem">${h.missing}</p>` : ""}
-          ${pubYears}
-          <p class="fine" style="padding-left:.25rem">${lx("Arkivapaat ovat maanantaista perjantaihin osuvia pyhiä. Mukana ovat myös juhannusaatto ja jouluaatto, jotka ovat yleisesti vapaapäiviä.", "Weekday public holidays fall on Monday–Friday. Midsummer Eve and Christmas Eve are included as they are commonly days off.")}</p>
-          <h3 style="margin-top:1.4rem">${lx("Kuka järjestää lomaohjelmaa?", "Who organises holiday programmes?")}</h3>
-          <p class="fine" style="padding:0">${lx("Aiempien vuosien perusteella. Kaupungit julkaisevat lomaohjelman yleensä 1–2 viikkoa ennen lomaa, ja leireille ilmoittaudutaan usein jo aiemmin.", "Based on previous years. Cities usually publish holiday programmes 1–2 weeks before; camps often need earlier registration. Descriptions below are in Finnish.")}</p>
-          <ul class="org-list">${orgs}</ul>
           <h3 style="margin-top:1.4rem">${lx("Loma-aikojen lähteet", "Sources for holiday dates")}</h3>
           <ul class="sources">${srcLinks}</ul>
           <p class="fine" style="padding-left:.25rem">${lx("Lukiot, esiopetus ja yksittäiset koulut voivat poiketa näistä. Kesäloma alkaa lukuvuoden viimeisen koulupäivän jälkeen.", "Upper secondary schools, pre-school and individual schools may differ. Summer holiday starts after the last school day.")}</p></div>` };
-      }
-      if (name === "culture") {
-        const entries = CULTURE.map(c => {
-          const d = nextCultureDate(c);
-          return `<article class="cult" id="cult-${c.key}"><h3><span aria-hidden="true">${c.emoji}</span>${lx(c.fi, c.en)}${d ? `<small>${lx("seuraavaksi", "next")} ${fmtDayW(d)}${d.getFullYear()}</small>` : ""}</h3>
-            <p>${lx(...c.text)}</p><p class="kids">👨‍👩‍👧 ${lx(...c.kids)}</p>
-            <p class="g-src">${c.src.map(key => `<a href="${CULT_SRC[key][1]}" target="_blank" rel="noopener noreferrer">${CULT_SRC[key][0]} ↗</a>`).join(" · ")}</p></article>`;
-        }).join("");
-        return { title: lx("Juhlat ja perinteet", "Finnish traditions"), html: `<div data-notr>
-          <p>${lx("Mitä suomalaiset tekevät juhlapyhinä, ja mitä perheet voivat tehdä yhdessä. Hyödyllinen myös Suomeen muuttaneille ja vierailijoille.", "What Finns do on holidays and what families can enjoy together – handy for newcomers and visitors.")}</p>
-          ${entries}</div>` };
       }
       if (name === "family") {
         const f = S.family;
@@ -4623,6 +4662,23 @@
       }
       return { title: "", html: "" };
     }
+    const cultSrcHTML = c => c && c.src.length ? `<p class="g-src">${c.src.map(key => `<a href="${CULT_SRC[key][1]}" target="_blank" rel="noopener noreferrer">${CULT_SRC[key][0]} ↗</a>`).join(" · ")}</p>` : "";
+    // Supistettu merkintä: emoji, nimi, päivä tai aikaväli ja montako päivää on jäljellä.
+    function holEntryHTML(e) {
+      const kinds = e.kinds.map(k => lx(...HOL_KIND[k])).join(lx(" ja ", " and ")).toLowerCase();
+      return `<details class="hol-entry ${holOngoing(e) ? "is-now" : ""}" id="hol-${e.key}" data-hol="${e.key}"><summary><span class="he-e" aria-hidden="true">${e.emoji}</span><span class="he-t"><strong>${lx(e.fi, e.en)}</strong><small>${holWhen(e)} · ${kinds}</small></span><span class="he-d">${holLeft(e)}</span></summary><div class="he-body">${holBodyHTML(e)}</div></details>`;
+    }
+    function holBodyHTML(e) {
+      return e.cult ? `<p>${lx(...e.cult.text)}</p><p class="kids">👨‍👩‍👧 ${lx(...e.cult.kids)}</p>${cultSrcHTML(e.cult)}` : "";
+    }
+    // Avaa Lomat ja juhlapyhät -sivun; key = merkintä, joka avataan ja vieritetään näkyviin (tyhjä = sivun alku).
+    function openHolidays(key) {
+      go("profile"); openSub("holidays");
+      const el = key && $(`#hol-${CSS.escape(key)}`);
+      if (el) { el.open = true; requestAnimationFrame(() => el.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" })); }
+    }
+    // Perinteen avain (CULTURE.key) → lähin merkintä, jossa se on.
+    const holKeyForCult = cultKey => (holidayEntries().find(e => e.parts.some(p => p.cult && p.cult.key === cultKey)) || {}).key;
     function openSub(name) {
       const sub = subContent(name);
       $("#sub-title").textContent = sub.title;
@@ -4949,15 +5005,11 @@
           break;
         }
         case "open-sub": openSub(v); break;
-        case "open-holidays": go("profile"); openSub("holidays"); break;
+        case "open-holidays": openHolidays(v); break;
         case "set-lang":
           setLang(v); openSub("language"); break;
         case "quick-lang": setLang(isEN() ? "Suomi" : "English"); toast(isEN() ? "In English · place descriptions stay in Finnish" : "Suomeksi"); break;
-        case "open-culture": {
-          go("profile"); openSub("culture");
-          if (v) requestAnimationFrame(() => $(`#cult-${v}`)?.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" }));
-          break;
-        }
+        case "open-culture": openHolidays(v ? holKeyForCult(v) : ""); break;
         case "clear-saved":
           if (!confirmClear) {
             confirmClear = true;
@@ -5062,7 +5114,7 @@
       "Kerro perheestä, niin ehdotukset sopivat paremmin.": "Tell us about your family for better suggestions.", "Lasten iät": "Children's ages",
       "🚗 Minulla on auto": "🚗 I have a car", "Ehdotukset painottuvat 20 km:n säteelle, ilman autoa 10 km:n.": "Suggestions focus on a 20 km radius (10 km without a car).",
       "🚸 Liikun rattaiden kanssa": "🚸 I'm using a stroller", "Kaupunki": "City", "Lähtöpaikka": "Starting point", "Perhe ja budjetti": "Family & budget",
-      "Lomat ja juhlapyhät": "Holidays & public holidays", "Juhlat ja perinteet": "Finnish traditions", "Mitä suomalaiset tekevät juhlapyhinä ja mitä perheet voivat tehdä": "What Finns do on holidays and what families can do", "Asetukset": "Settings", "Kieli": "Language", "Tietosuoja": "Privacy", "Anna palautetta": "Give feedback", "Anna palautetta (avautuu uuteen välilehteen)": "Give feedback (opens in a new tab)",
+      "Lomat ja juhlapyhät": "Holidays & traditions", "Juhlat ja perinteet": "Finnish traditions", "Mitä suomalaiset tekevät juhlapyhinä ja mitä perheet voivat tehdä": "What Finns do on holidays and what families can do", "Asetukset": "Settings", "Kieli": "Language", "Tietosuoja": "Privacy", "Anna palautetta": "Give feedback", "Anna palautetta (avautuu uuteen välilehteen)": "Give feedback (opens in a new tab)",
       "Ei asetettu": "Not set", "Muu kaupunki…": "Other city…", "Hinta kohteen tiedoista. Tarkista ajantasaiset liput ja alennukset lähteestä.": "Price from the place's details. Check current tickets and discounts at the source.", "Mukana ovat pääkaupunkiseutu, Tampere ja Turku. Kerro palautteessa, minkä kaupungin haluaisit seuraavaksi.": "The Helsinki region, Tampere and Turku are included. Tell us in the feedback which city you'd like next.", "Mukana ovat pääkaupunkiseutu, Tampere ja Turku.": "The Helsinki region, Tampere and Turku are included.", "Lasten iät määräävät lipun hinnan (esim. alle 7-vuotiaat usein ilmaiseksi). Profiilin Lasten iät -valinta taas rajaa, mitkä kohteet sopivat. Osa hinnoista on arvioita, jos lasten hintoja ei ole kerrottu.": "Children's ages determine the ticket price (for example, under-7s often go free). The Children's ages setting in your profile limits which places suit you. Some prices are estimates when children's prices have not been published.", "Linkkiä ei voitu kopioida. Kopioi osoite selaimen osoiteriviltä.": "Couldn't copy the link. Copy the address from the browser's address bar.", "Missä liikutaan?": "Where are you?", "Kuinka kauas?": "How far?", "Miten liikutte?": "How do you travel?",
       "📍 Käytä sijaintiani": "📍 Use my location", "Sivu ei kerää käyttäjätietoja, eikä sillä ole kirjautumista, analytiikkaa tai evästeitä.": "The site does not collect user data and has no login, analytics or cookies.", "Sijainti": "Location", "Jos valitset \"Käytä sijaintiani\", selain kysyy luvan paikannukseen. Sijaintia käytetään vain selaimessa etäisyyksien laskemiseen ja lähimmän kaupungin valintaan. Sitä ei lähetetä minnekään eikä tallenneta: muistiin jää vain tieto, että valitsit oman sijainnin, ja seuraavalla käynnillä selain kysyy sijainnin uudelleen.": "If you choose \"Use my location\", your browser asks for permission. Your location is used only in the browser to calculate distances and pick the nearest city. It is not sent anywhere or stored: only the fact that you chose your own location is remembered, and on your next visit the browser asks for your location again.", "Tähän selaimeen tallennetut tiedot": "Data stored in this browser", "Tallennetut kohteet, lasten iät, perheen koko ja budjetti, kaupunki ja lähtöpaikka, hakusäde, Rattaat-valinta ja kieli säilyvät vain tämän selaimen muistissa (localStorage). Voit poistaa perheen tiedot Asetuksista ja kaikki tiedot tyhjentämällä sivuston tiedot selaimesta.": "Saved places, children's ages, family size and budget, city and starting point, search radius, the stroller setting and language are kept only in this browser's storage (localStorage). You can delete the family details in Settings, and everything by clearing the site data in your browser.", "Palvelut, joista sivu hakee tietoa": "Services the site loads data from", "Sivu hakee tietoa suoraan näistä avoimista palveluista. Pyynnöissä ei ole sijaintiasi eikä muita tietojasi, mutta palvelin näkee tavalliseen tapaan IP-osoitteesi.": "The site loads data directly from these open services. The requests do not include your location or other details, but as usual the server sees your IP address.", "Tapahtumat: Helsingin ja Espoon Linked Events -rajapinnat (api.hel.fi, api.espoo.fi)": "Events: Helsinki and Espoo Linked Events APIs (api.hel.fi, api.espoo.fi)", "Sää: Open-Meteo (api.open-meteo.com), kaupunkien keskipisteille": "Weather: Open-Meteo (api.open-meteo.com), for city centres", "Latujen ja luistelupaikkojen kunto: Helsingin palvelukartan rajapinta (api.hel.fi/servicemap)": "Ski track and skating rink conditions: Helsinki Service Map API (api.hel.fi/servicemap)", "Veden lämpötila: UiRaS (iot.fvh.fi)": "Water temperature: UiRaS (iot.fvh.fi)", "Karttapohja: OpenFreeMap (tiles.openfreemap.org), kun avaat kartan": "Base map: OpenFreeMap (tiles.openfreemap.org), when you open the map", "Karttakirjasto: MapLibre GL JS (unpkg.com)": "Map library: MapLibre GL JS (unpkg.com)", "Aukioloajat luetaan sivun omasta tiedostosta (data/hours.json).": "Opening hours are read from the site's own file (data/hours.json).", "📍 Oma sijainti käytössä · päivitä": "📍 My location in use · refresh", "📍 Haetaan sijaintia…": "📍 Finding your location…", "Sijaintia ei voi käyttää tiedostosta avatulla sivulla. Valitse lähtöpaikka listasta.": "Location can't be used on a page opened from a file. Choose a starting point from the list.", "Selain ei tue paikannusta. Valitse lähtöpaikka listasta.": "Your browser doesn't support location. Choose a starting point from the list.", "Sijaintisi on yli 60 km pääkaupunkiseudulta, Tampereelta ja Turusta. Lähtöpaikka pysyy ennallaan.": "You are more than 60 km from the Helsinki region, Tampere and Turku. Your starting point stays the same.", "Sijaintilupaa ei annettu. Valitse lähtöpaikka listasta.": "Location permission was not given. Choose a starting point from the list.", "Sijaintia ei saatu. Valitse lähtöpaikka listasta.": "Couldn't get your location. Choose a starting point from the list.", "Valmis": "Done", "🚌 Ilman autoa · 10 km": "🚌 No car · 10 km", "🚗 Autolla · 20 km": "🚗 By car · 20 km",
       "Täällä on vielä tyhjää": "Nothing here yet", "Napauta sydäntä kortissa, niin paikka tallentuu tänne.": "Tap the heart on a card to save a place here.", "Etsi tekemistä": "Find something to do",
@@ -5271,13 +5323,13 @@
       { key: "midsummer", emoji: "🔥", fi: "Juhannus", en: "Midsummer", date: y => [19, 20, 21, 22, 23, 24, 25].map(d => new Date(y, 5, d)).find(d => d.getDay() === 5),
         text: ["Keskikesän juhla. Moni lähtee mökille, joten kaupungit hiljenevät. Poltetaan kokkoja, saunotaan ja ovien pieliin tuodaan koivunoksat. Yötöntä yötä juhlitaan, ja juhannusaattona kaupat ovat kiinni.", "Midsummer celebration. Many Finns head to cottages, so cities go quiet. Bonfires are lit, saunas heated and birch branches placed by the door to welcome visitors – a celebration of the nightless night. Shops are closed on Midsummer Eve."],
         kids: ["Kaupungeissa järjestetään juhannuskokkoja, esimerkiksi Helsingin Seurasaaressa.", "Cities hold Midsummer bonfires, for example on Seurasaari in Helsinki."], src: ["infofinland", "visitfinland"] },
-      { key: "crayfish", emoji: "🦞", fi: "Rapujuhlat", en: "Crayfish parties", date: y => new Date(y, 7, 1),
+      { key: "crayfish", emoji: "🦞", fi: "Rapujuhlat", en: "Crayfish parties", date: y => new Date(y, 7, 1), when: ["Elokuussa", "In August"], season: [7, 7],
         text: ["Loppukesän herkku heinäkuun lopusta syyskuun alkuun. Ravut keitetään tillin kanssa ja syödään ulkona lyhtyjen valossa, ruokalappu kaulassa ja laulaen.", "A late-summer treat from late July to early September: crayfish boiled with dill, eaten outdoors by lantern light, with bibs and songs."],
         kids: ["Lapsille paperihatut, lyhdyt ja ravunkuoret ovat hauskaa puuhaa, ja pöytään kuuluu myös piiraita ja leipää.", "Kids enjoy the paper hats and lanterns; there are pies and bread on the table too."], src: ["visitfinland"] },
-      { key: "forage", emoji: "🫐", fi: "Mökkeily, marjastus ja sienestys", en: "Cottages, berries and mushrooms", date: y => new Date(y, 7, 1),
+      { key: "forage", emoji: "🫐", fi: "Mökkeily, marjastus ja sienestys", en: "Cottages, berries and mushrooms", date: y => new Date(y, 7, 1), when: ["Elo–syyskuussa", "August–September"], season: [7, 8],
         text: ["Kesällä moni lähtee mökille saunomaan, uimaan ja hiljentymään. Loppukesällä metsät täyttyvät mustikoista ja puolukoista, ja jokaisenoikeudet sallivat poimimisen kenelle tahansa. Noin puolet suomalaisista poimii marjoja joka vuosi.", "In summer many Finns go to their cottage for sauna, swimming and quiet. In late summer the forests fill with blueberries and lingonberries, and everyman's rights let anyone pick them – about half of Finns pick berries every year."],
         kids: ["Katso idea Marjaan ja sieneen. Pienelle jo muutama mustikka suoraan suuhun on elämys.", "See the Berries and mushrooms idea – for little ones a few blueberries straight into the mouth is an adventure."], src: ["foraging", "summer", "everyman"] },
-      { key: "pikkujoulu", emoji: "🎅", fi: "Pikkujoulut", en: "Pre-Christmas parties", date: y => new Date(y, 10, 1),
+      { key: "pikkujoulu", emoji: "🎅", fi: "Pikkujoulut", en: "Pre-Christmas parties", date: y => new Date(y, 10, 1), when: ["Marras–joulukuussa", "November–December"], season: [10, 11],
         text: ["Marraskuun alusta alkaen vietetään pikkujouluja valoineen, musiikkeineen ja glögeineen, ja usein joulupukkikin käy.", "From early November Finns hold pre-Christmas parties with lights, music and glögi (mulled drink) – often Santa drops by."],
         kids: ["Päiväkotien, kerhojen ja seurakuntien pikkujoulut ovat lapsille vuoden kohokohtia.", "Pre-Christmas parties at day-care, clubs and parishes are highlights of the year for kids."], src: ["visitfinland"] },
       { key: "allsaints", emoji: "🕯️", fi: "Pyhäinpäivä", en: "All Saints' Day", date: y => [31, 32, 33, 34, 35, 36, 37].map(d => new Date(y, 9, d)).find(d => d.getDay() === 6),
