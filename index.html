@@ -877,7 +877,7 @@
     const SITE_URL = "https://mitatehtaisiin.github.io/mita-tehtaisiin/";
     // GoatCounter-käyttötilastot (ei evästeitä, ei henkilötietoja): sivuston koodi, esim. "mitatehtaisiin" →
     // https://mitatehtaisiin.goatcounter.com. Tyhjä = seurantaa ei ladata lainkaan. Ei ladata file://- eikä localhost-osoitteista.
-    const GOATCOUNTER_CODE = "";
+    const GOATCOUNTER_CODE = "mitatehtaisiin";
     const GC_ON = !!GOATCOUNTER_CODE && /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(location.hostname);
     if (GC_ON) {
       const gc = document.createElement("script");
