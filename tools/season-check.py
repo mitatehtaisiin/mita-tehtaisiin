@@ -59,6 +59,9 @@ REMINDERS = [
     ("2027-02-01", "Gräsa taitojen talo, Luomanportti 6, Espoo (palvelukartta 20037)",
      "Tarkista, onko perheille tai alle 12-vuotiaille avoimia kädentaitopajoja.",
      "https://palvelukartta.hel.fi/fi/unit/20037"),
+    ("2027-02-01", "Laskiainen ja talviloma (CULTURE `shrove`, past)",
+     "Tarkista laskiaisen ja talviloman tapahtumat (Winter Bash, Backas, nuorten.hel.fi/talviloma) ja päivitä shrove-teksti.",
+     "https://liikunta.hel.fi/en/pages/target-groups/children-and-families/helsinki-winter-bash"),
     ("2027-03-01", "Pääsiäinen (CULTURE `easter`, past ja hours)",
      "Tarkista Seurasaaren pääsiäiskokon ja Fallkullan pääsiäisaukiolon tiedot sekä Via Crucis, Teurastamon markkinat ja "
      "museoiden ja kirjastojen pyhäaukiolot. Pääsiäinen 2027 on 28.3., palmusunnuntai 21.3.",

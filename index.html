@@ -1721,6 +1721,12 @@
     SOURCES.pk3vaakkoi = ["hel.fi: Vaakkoin ulkoilualue", "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/vaakkoin-ulkoilualue"];
     SOURCES.pk3vantaankoski = ["vantaa.fi: Vantaankosken opastuspiste", "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vantaankosken-opastuspiste"];
     SOURCES.pk3vetokannas = ["vantaa.fi: Vetokannaksen uimaranta", "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vetokannaksen-uimaranta"];
+    SOURCES.myhelpulkka = ["MyHelsinki: Helsingin parhaat pulkkamäet", "https://www.myhelsinki.fi/fi/vieraile/helsingin-parhaat-pulkkamaet/"];
+    SOURCES.pkoittaa = ["Palvelukartta: Oittaan pulkkamäki", "https://palvelukartta.hel.fi/fi/unit/79591"];
+    SOURCES.pkleppavaara = ["Palvelukartta: Leppävaaran pulkkamäki", "https://palvelukartta.hel.fi/fi/unit/79627"];
+    SOURCES.pkkuusijarvi = ["Vantaa: Kuusijärven pulkkamäki", "https://www.vantaa.fi/en/services/unit/kuusijarvi-sledging-slope"];
+    SOURCES.pkkenraali = ["Palvelukartta: Kenraalinpuiston pulkkamäki", "https://palvelukartta.hel.fi/fi/unit/59978"];
+    SOURCES.osm = ["OpenStreetMap", "https://www.openstreetmap.org/"];
     SOURCES.pk3visitespoopulkka = ["Visit Espoo: Pulkkamäet (Sledding hills)", "https://visitespoo.fi/en/visitor/see-do/activities/sledding-hills"];
     SOURCES.pk3westendportaat = ["Palvelukartta: Westendin kuntoportaat", "https://palvelukartta.hel.fi/fi/unit/57092"];
     SOURCES.pk3westend = ["Palvelukartta: Westendin uimaranta", "https://palvelukartta.hel.fi/fi/unit/52959"];
@@ -2038,6 +2044,14 @@
       { id: "n5", cat: "animals", animal: "farm", animals: true, name: "Haltialan kotieläintila", area: "Laamannintie 17, Haltiala", lat: 60.2690, lon: 24.9500, emoji: ["🐐", "🐄"], price: 0, ages: [0, 10], best: [0, 15], bestGuess: true, indoor: false, baby: true, stroller: true, wc: true, extras: ["🐐 Kotieläintila", "🦙 Alpakoita ja poneja", "🅿️ Maksuton pysäköinti"], blurb: "Poneja, alpakoita, vuohia, kanoja, sikoja, lampaita ja lehmiä. Sisäänpääsy, pysäköinti ja silityseläintarha ovat maksuttomia, ja vieressä on Haltialan metsäpolkuja.", src: ["haltiala", "helretki"] },
       { id: "n6", cat: "nature", sled: true, season: [12, 3], name: "Kaivopuiston pulkkamäki", area: "Kaivopuisto", lat: 60.1580, lon: 24.9530, emoji: ["🛷", "❄️"], price: 0, ages: [2, 10], best: [0, 15], bestGuess: true, indoor: false, stroller: true, extras: ["🛷 Pulkkamäki"], always: true, open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, blurb: "Yksi keskustan tunnetuimmista pulkkamäistä.", src: ["myhel"] },
       { id: "n7", unitId: 41884, web: "https://liikunta.hel.fi/fi/paikat/tprek:41884", cat: "nature", sled: true, season: [12, 3], name: "Paloheinän pulkkamäki", area: "Paloheinän ulkoilualue", lat: 60.2539, lon: 24.9138, emoji: ["🛷", "☕"], price: 0, ages: [2, 10], best: [0, 15], bestGuess: true, indoor: false, stroller: true, wc: true, extras: ["🛷 Iso pulkkamäki", "🛷 Pulkkavuokraus"], always: true, open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, blurb: "Iso pulkkamäki, joka on valaistu klo 22 asti. Lähellä ulkoilumaja, kahvila, grillikota ja kymmenien kilometrien ladut.", src: ["myhel"] },
+      { id: "sl1", cat: "nature", sled: true, season: [12, 3], open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, emoji: ["🛷", "❄️"], price: 0, ages: [2, 12], best: [3, 10], indoor: false, always: true, extras: ["🛷 Pulkkamäki"], notes: [{ text: "Ei kaupungin huoltoa, valaistusta tai valvontaa." }], name: "Tähtitorninvuoren pulkkamäki", area: "Tähtitorninvuori, Ullanlinna", lat: 60.1621, lon: 24.9525, stroller: true, blurb: "Kaivopuiston lähellä oleva Tähtitornimäki on Ullanlinnanmäen ohella keskustan suosittuja pulkkamäkiä.", web: "https://www.myhelsinki.fi/fi/vieraile/helsingin-parhaat-pulkkamaet/", src: ["myhelpulkka"] },
+      { id: "sl2", cat: "nature", sled: true, season: [12, 3], open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, emoji: ["🛷", "❄️"], price: 0, ages: [2, 12], best: [3, 10], indoor: false, always: true, extras: ["🛷 Pulkkamäki"], notes: [{ text: "Ei kaupungin huoltoa, valaistusta tai valvontaa." }], name: "Sinebrychoffin puiston pulkkamäki", area: "Bulevardin länsipää, Punavuori", lat: 60.1621, lon: 24.9327, stroller: true, blurb: "Koffin puistossa on talvisin suosittu pulkkamäki. Mäen jälkeen voi käydä Hietalahden kauppahallissa.", web: "https://www.myhelsinki.fi/fi/vieraile/helsingin-parhaat-pulkkamaet/", src: ["myhelpulkka"] },
+      { id: "sl3", city: "espoo", cat: "nature", sled: true, season: [12, 3], open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, emoji: ["🛷", "❄️"], price: 0, ages: [2, 12], best: [3, 10], indoor: false, always: true, extras: ["🛷 Pulkkamäki"], notes: [{ text: "Ei kaupungin huoltoa, valaistusta tai valvontaa." }], name: "Olarin pulkkamäki", area: "Olarin koulun lähellä, Ylismäentie / Olarinniityntie", lat: 60.1792, lon: 24.7374, stroller: false, blurb: "Pulkkamäki Olarin koulun lähellä. Kaupunki ei kunnossapidä pulkkamäkiä, joten mäessä lasketaan omalla vastuulla.", web: "https://visitespoo.fi/en/visitor/see-do/activities/sledding-hills", src: ["pk3visitespoopulkka", "osm"] },
+      { id: "sl4", city: "espoo", cat: "nature", sled: true, season: [12, 3], open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, emoji: ["🛷", "❄️"], price: 0, ages: [2, 12], best: [3, 10], indoor: false, always: true, extras: ["🛷 Pulkkamäki"], notes: [{ text: "Ei kaupungin huoltoa, valaistusta tai valvontaa." }], name: "Matinkylän jätemäki", area: "Matinlahden puisto, Matinlahdentie / Rantaharju", lat: 60.1544, lon: 24.7578, stroller: false, blurb: "Matinlahden puiston pulkkamäki. Kaupunki ei kunnossapidä pulkkamäkiä, joten mäessä lasketaan omalla vastuulla.", web: "https://visitespoo.fi/en/visitor/see-do/activities/sledding-hills", src: ["pk3visitespoopulkka", "osm"] },
+      { id: "sl5", unitId: 79591, checked: "2026-12-07", city: "espoo", cat: "nature", sled: true, season: [12, 3], open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, emoji: ["🛷", "❄️"], price: 0, ages: [2, 12], best: [3, 10], indoor: false, always: true, extras: ["🛷 Pulkkamäki"], notes: [{ text: "Ei kaupungin huoltoa, valaistusta tai valvontaa." }], name: "Oittaan pulkkamäki", area: "Oittaan ulkoilualue, Kunnarlantie 33–39", lat: 60.2399, lon: 24.6629, stroller: false, blurb: "Pulkkamäki Bodominjärven eteläpäässä Oittaan ulkoilualueella. Kaupunki ei kunnossapidä pulkkamäkiä.", web: "https://visitespoo.fi/en/visitor/see-do/activities/sledding-hills", src: ["pk3visitespoopulkka", "pkoittaa"] },
+      { id: "sl6", unitId: 79627, checked: "2026-12-07", city: "espoo", cat: "nature", sled: true, season: [12, 3], open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, emoji: ["🛷", "❄️"], price: 0, ages: [2, 12], best: [3, 10], indoor: false, always: true, extras: ["🛷 Pulkkamäki"], notes: [{ text: "Ei kaupungin huoltoa, valaistusta tai valvontaa." }], name: "Leppävaaran pulkkamäki", area: "Leppävaara", lat: 60.2289, lon: 24.7933, stroller: false, blurb: "Palvelukartan pulkkamäki Leppävaarassa. Kaupunki ei kunnossapidä pulkkamäkiä.", web: "https://palvelukartta.hel.fi/fi/unit/79627", src: ["pkleppavaara", "pk3visitespoopulkka"] },
+      { id: "sl7", unitId: 72553, checked: "2026-12-07", muni: "Vantaa", cat: "nature", sled: true, season: [12, 3], open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, emoji: ["🛷", "❄️"], price: 0, ages: [2, 12], best: [3, 10], indoor: false, always: true, name: "Kuusijärven pulkkamäki", area: "Kuusijärventie 3, Vantaa", lat: 60.3142, lon: 25.1159, stroller: true, extras: ["🛷 Valaistu pulkkamäki"], blurb: "Valaistu, 70 metriä pitkä ja 35 metriä leveä pulkkamäki pysäköintialueen lähellä. Kuusijärvellä on myös savusaunat ja kahvila.", web: "https://www.vantaa.fi/en/services/unit/kuusijarvi-sledging-slope", src: ["pkkuusijarvi"] },
+      { id: "sl8", unitId: 59978, checked: "2026-12-07", muni: "Vantaa", cat: "nature", sled: true, season: [12, 3], open: { now: false, text: "Käytössä, kun lunta on", tone: "info" }, emoji: ["🛷", "❄️"], price: 0, ages: [2, 12], best: [3, 10], indoor: false, always: true, extras: ["🛷 Pulkkamäki"], notes: [{ text: "Valaistuksesta ja kunnossapidosta ei ole tietoa." }], name: "Kenraalinpuiston pulkkamäki", area: "Kenraalintie 6, Kannisto", lat: 60.3253, lon: 24.8589, stroller: false, blurb: "Kenraalinpuiston lähiliikuntapaikan pulkkamäki. Autolla kannattaa tulla Kanniston päiväkodin tai koulun kautta.", web: "https://palvelukartta.hel.fi/fi/unit/59978", src: ["pkkenraali"] },
       { id: "s1", unitId: 41835, checked: "2026-12-06", cat: "pool", pool: ["kids", "slide"], poolNotes: ["Lastenallas", "Vesiliukumäki", "Kalliouimala"], fee: { a: 6, c: 3.3, free: 7, checked: "hel.fi liikuntapalvelujen hinnasto, kertakäynti, tarkistettu 21.11.2026" }, name: "Itäkeskuksen uimahalli", area: "Olavinlinnantie 6", lat: 60.2128, lon: 25.0763, emoji: ["🌀", "💦"], price: "6 €", ages: [0, 10], best: [0, 15], bestGuess: true, indoor: true, baby: true, stroller: true, wc: true, blurb: "Kallion sisään rakennettu uimahalli, jossa on lastenallas ja liukumäki.", src: ["heluinti"] },
       { id: "s2", osmId: "way/4252923", checked: "2026-12-06", cat: "pool", pool: ["outdoor", "kids", "slide"], poolNotes: ["Lasten kahluuallas", "Liukumäki", "Ulkoaltaat"], fee: { a: 6, c: 3.3, free: 7, checked: "hel.fi maauimalat 2026, tarkistettu 21.11.2026" }, season: [5, 9], name: "Uimastadion", area: "Hammarskjöldintie 5", lat: 60.1887, lon: 24.9309, emoji: ["☀️", "🏊"], price: "6 €", ages: [0, 10], best: [0, 15], bestGuess: true, indoor: false, baby: true, stroller: true, wc: true, open: { now: false, text: "Kausi 2026 oli 10.5.–11.9.", tone: "closed" }, blurb: "Iso maauimala, jossa on erilliset altaat lapsille.", src: ["helmaa"] },
       { id: "s3", cat: "pool", pool: ["spa", "slide", "kids"], poolNotes: ["Vesipuisto", "Liukumäkiä", "Lasten seikkailuallas", "Erillinen aikuisten kylpylä"], fee: { a: 26, c: 22, free: 3, cMax: 9, checked: "flamingospa.fi, vesipuisto ma–to paikan päältä (verkossa alk. 17 €/9 €), tarkistettu 21.11.2026" }, name: "Flamingo Spa", area: "Jumbo, Tasku 1, Vantaa", lat: 60.2915, lon: 24.9625, emoji: ["🌴", "🌀"], price: "26 €", ages: [0, 10], best: [0, 15], bestGuess: true, indoor: true, baby: true, stroller: true, wc: true, blurb: "Vesipuisto liukumäkineen ja viidakkoaiheinen seikkailuallas. Aikuisten kylpylä on lapsilta rajattu.", web: "https://www.flamingospa.fi/", src: ["flamingo", "visitvantaa"] },
@@ -2859,7 +2873,7 @@
     }
     const dateOf = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
     // Päivätty huomio { text, until } on voimassa until-päivän loppuun asti.
-    const activeNotes = list => (list || []).filter(n => new Date() < new Date(dateOf(n.until).getTime() + 864e5));
+    const activeNotes = list => (list || []).filter(n => !n.until || new Date() < new Date(dateOf(n.until).getTime() + 864e5));
     const notesHTML = list => activeNotes(list).map(n => `<p class="ev-range note-row" data-notr><span aria-hidden="true">📌 </span>${n.text}</p>`).join("");
     // HOLIDAY_ORGS-merkintä osiin; null = vanhentunut.
     function orgEntry([who, what, ...rest]) {
@@ -5153,6 +5167,10 @@
     }
     const holRefLabel = ref => { const cat = ref.startsWith("cat:") && CAT[ref.slice(4)], label = cat ? plain(cat.label) : ideaOf(ref).label; return [cat ? cat.emoji : ideaOf(ref).emoji, lx(label, trEN(label))]; };
     // Merkinnän perinteet: saman päivän omat perinteet (esim. Pyhäinpäivä ja Kekri), muuten merkinnän pääperinne.
+    // Perinteen tapahtumahaku vain sen omalle merkinnälle; aukiolot ja aiemmat tapahtumat myös saman viikon pyhille
+    // (pääsiäinen → pitkäperjantai ja 2. pääsiäispäivä, ei helatorstai).
+    const cultOwn = (e, c) => e.parts.some(p => p.own && p.cult === c);
+    const cultNear = (e, c) => cultOwn(e, c) || (!!c.date && Math.abs(e.from - c.date(e.from.getFullYear())) <= 9 * 864e5);
     function holCults(e) {
       const own = [...new Set(e.parts.filter(p => p.own && p.cult).map(p => p.cult))];
       return own.length ? own : e.cult ? [e.cult] : [];
@@ -5215,7 +5233,7 @@
       parts.push(holIdeasHTML(e));
       if (e.kinds.includes("loma")) parts.push(holOrgsHTML());
       if (e.kinds.includes("pyha")) parts.push(holOpenHTML(e));
-      if (e.cult && !home) holCults(e).forEach(c => { parts.push(cultHoursHTML(c)); parts.push(cultPastHTML(c)); parts.push(cultSrcHTML(c)); });
+      if (e.cult && !home) holCults(e).forEach(c => { if (cultNear(e, c)) { parts.push(cultHoursHTML(c)); parts.push(cultPastHTML(c)); } parts.push(cultSrcHTML(c)); });
       if (e.range) parts.push(`<p class="g-src">${HOLIDAYS[S.city].src.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label} (${NEW_TAB()})">${label} ↗</a>`).join(" · ")}</p>`);
       return parts.join("");
     }
@@ -5236,13 +5254,13 @@
       const e = holidayEntries().find(x => x.key === key);
       if (!e) return;
       const apis = [...new Set(regionCities().map(id => EVENT_CITY[id]).filter(Boolean))];
-      const vantaa = regionCities().includes("vantaa");
+      const vantaa = regionOf(S.city) === regionOf("helsinki"); // Vantaan tilannekuva kuuluu pääkaupunkiseutuun (Vantaa ei ole CITIES-kaupunki)
       if (!apis.length && !vantaa) { HOLEV[key] = { status: "none" }; return paintHolEvents(key); }
       HOLEV[key] = { status: "loading" }; paintHolEvents(key);
       const now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), todayEnd = new Date(day0.getTime() + 864e5 - 1);
       // evText = perinteen tapahtumat haetaan tekstihaulla evDays päivää ennen merkintää (esim. kekri), ilman lapsiavainsanoja.
       // evEnd = haku jatkuu näin monta päivää merkinnän jälkeen (esim. pääsiäinen palmusunnuntaista 2. pääsiäispäivään).
-      const tc = holCults(e).find(c => c.evText);
+      const tc = holCults(e).find(c => c.evText && cultOwn(e, c));
       const start = tc ? addDays(e.from, -(tc.evDays ?? 14)) : e.from;
       const from = start < day0 ? day0 : start;
       const to = tc && tc.evEnd != null ? addDays(e.from, tc.evEnd) : e.season ? new Date(Math.min(e.to, from.getTime() + 13 * 864e5)) : e.to;
@@ -5262,7 +5280,8 @@
         seen.add(ev.id); seen.add(dup); items.push(item);
       };
       results.filter(r => r.status === "fulfilled").forEach(({ value: { api, json } }) => json.data.forEach(ev => push(ev, api)));
-      if (vantaa) VANTAA_EVENTS.filter(row => { const d = dateOf(row[2].slice(0, 10)); return d >= from && d <= to; }).forEach(row => push(vantaaEvent(row), EVENT_APIS[0]));
+      const stem = tc && tc.evText.toLowerCase().slice(0, 6);
+      if (vantaa) VANTAA_EVENTS.filter(row => { const d = dateOf(row[2].slice(0, 10)); return d >= from && d <= to && (!stem || row[1].toLowerCase().includes(stem)); }).forEach(row => push(vantaaEvent(row), EVENT_APIS[0]));
       const near = withDist(items).sort((a, b) => a.dist - b.dist);
       HOLEV[key] = { status: "ok", items: near.slice(0, 10), total: near.length, days: e.season ? Math.round((to - from) / 864e5) + 1 : 0, capped: extra.length > 0, failed: results.filter(r => r.status === "rejected").length };
       paintHolEvents(key);
@@ -5978,8 +5997,14 @@
         text: ["Suomessa 14.2. on ystävien päivä, ei vain rakastavaisten. Kortteja, kukkia ja suklaata annetaan ystäville, naapureille ja perheelle.", "In Finland 14 February is Friend's Day, not only for sweethearts: cards, flowers and chocolate go to friends, neighbours and family."],
         kids: ["Askarrelkaa ystävänpäiväkortit kavereille ja isovanhemmille.", "Make Friend's Day cards for friends and grandparents."], src: ["visitfinland"] },
       { key: "shrove", ideas: ["sled"], emoji: "🛷", fi: "Laskiainen", en: "Shrovetide", date: y => addDays(easter(y), -47),
-        text: ["Laskiaistiistaina lasketaan mäkeä ja syödään laskiaispullia (kerma ja hillo tai mantelimassa) ja usein hernekeittoa.", "On Shrove Tuesday Finns go sledding and eat shrove buns with whipped cream and jam or almond paste, often with pea soup."],
-        kids: ["Mäenlaskutapahtumia on monissa puistoissa. Katso Pulkkamäki-idea.", "Many parks host sledding events. See the Sledding idea."], src: ["infofinland"] },
+        text: ["Laskiaistiistaina lasketaan mäkeä ja syödään laskiaispullia (kerma ja hillo tai mantelimassa) ja usein hernekeittoa.", "Shrove Tuesday – Finns go sledding and eat laskiaispulla (cream bun) and pea soup."],
+        kids: ["Mäenlaskutapahtumia on monissa puistoissa. Katso Pulkkamäki-idea.", "Many parks host sledding events. See the Sledding idea."], evText: "laskiainen", evDays: 7,
+        pastNote: ["Aiempien vuosien esimerkkejä. Ajankohta tarkistetaan vuosittain järjestäjältä.", "Examples from previous years. Check the dates with the organiser each year."],
+        past: { pks: [
+          ["Helsinki Winter Bash, Paloheinä", ["Talvilomaviikolla Paloheinän ulkoilualueella (2026 to 19.2. klo 15.30–18.30): lasten hiihtokisa, luistelua, lumikenkäilyä, lumiukkojen rakentamista, työkoneita ja pulkkamäki. Maksuton.", "During the winter break at Paloheinä outdoor area (2026: Thu 19 Feb 15:30–18:30): a children's ski race, skating, snowshoeing, snowman building, work machines and the sledding hill. Free."], ["Liikunta.hel.fi: Helsinki Winter Bash", "https://liikunta.hel.fi/en/pages/target-groups/children-and-families/helsinki-winter-bash"]],
+          ["Backaksen laskiaisrieha, Vantaa", ["Backaksen kartanossa (Ylästöntie 28) laskiaisen alla lauantaiaamupäivänä: pulkkailua, poniajelua, keppihevosrata, VPK:n paloauto, alpakoita ja koiravaljakkoajelua, kahviossa puurobaari. Pysäköintiä on vähän. Vuonna 2027 la 6.2. klo 10–13.", "At Backas manor (Ylästöntie 28) on a Saturday morning around Shrovetide: sledding, pony rides, a hobby horse course, a fire engine, alpacas and dog sled rides, with a porridge bar in the café. Parking is limited. In 2027 on Sat 6 Feb 10–13."], ["Ravintola Backas: Laskiaisrieha", "https://ravintolabackas.fi/tapahtuma/laskiaisrieha-2026/"]]
+        ] },
+        src: ["infofinland"] },
       { key: "easter", ideas: ["animals", "picnic", "bingo"], emoji: "🐣", fi: "Pääsiäinen ja virpominen", en: "Easter and the witches", date: y => addDays(easter(y), -7),
         text: ["Palmusunnuntaina lapset pukeutuvat noidiksi ja kiertävät naapureissa koristeltujen pajunoksien kanssa lorua lausuen. Vastineeksi annetaan karkkia. Pääsiäisenä syödään mämmiä, lammasta ja suklaamunia, ja kotona kasvatetaan rairuohoa.", "On Palm Sunday children dress up as witches and visit neighbours with decorated willow twigs, reciting a rhyme; they get sweets in return. At Easter Finns eat mämmi, lamb and chocolate eggs and grow ryegrass at home."],
 evText: "pääsiäinen", evDays: 0, evEnd: 8,
