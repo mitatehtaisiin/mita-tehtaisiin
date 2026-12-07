@@ -1,13 +1,15 @@
 # Kaupunginosat (district)
 
-Täytetty tools/fill-area.py:llä. Kohteita 317, epävarmoja 77. Lähteet: Palvelukartan aluejako (api.hel.fi/servicemap, osa-alue ennen kaupunginosaa) unit-id:llisille ja Nominatim (© OpenStreetMap-tekijät) muille.
+Täytetty tools/fill-area.py:llä. Kohteita 317, alun perin epävarmoja 77.
+
+Päivitetty 7.12.2026 tools/resolve-area.py:llä: 55 monitulkintaista (useita ehdokkaita) on ratkaistu. Valittu on ehdokas, joka vastaa Palvelukartan osa-aluetta (tai kaupunginosaa) kohteen koordinaateissa, muuten Nominatimin pienin alue. Kauniaisten uimahalli näytetään kuntana. Muutoksia dataan 27, muut ehdokkaat olivat jo valittuina. Epävarmoiksi jäävät vain pk-seudun ulkopuoliset kohteet, joilla näytetään kunnan nimi (muni). Rivin viimeisessä sarakkeessa lukee "ratkaistu: syy (oli X); ehdokkaat". Lähteet: Palvelukartan aluejako (api.hel.fi/servicemap, osa-alue ennen kaupunginosaa) unit-id:llisille ja Nominatim (© OpenStreetMap-tekijät) muille.
 
 Epävarma = tyhjä tulos, tulos sama kuin kaupunki, useita ehdokkaita (Nominatimin suburb / neighbourhood / quarter eroavat) tai kohde pk-seudun ulkopuolella (kunta kenttään muni, kaupunginosaa ei näytetä). Palvelukartan osa-alue ja kaupunginosa (esim. Ala-Malmi / Malmi) ovat sisäkkäisiä, eivät kilpailevia: valittu on osa-alue, ja pari näkyy sulkeissa.
 
 | id | Kohde | district | Kunta | Lähde | Epävarma |
 |---|---|---|---|---|---|
 | a1 | Fallkullan kotieläintila | Malmin lentokenttä | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Malmi / Malmin lentokenttä) |
-| a2 | Katrinebergin 4H-kotieläinpiha | Piispankylä | Vantaa | Nominatim | useita ehdokkaita: Piispankylä / Vantaanpuisto |
+| a2 | Katrinebergin 4H-kotieläinpiha | Piispankylä | Vantaa | Nominatim | ratkaistu: Palvelukartan kaupunginosa; ehdokkaat: Piispankylä / Vantaanpuisto |
 | es-k1 | Kirkkonummen uimahalli |  | Kirkkonummi | Nominatim (Palvelukartta tyhjä) | pk-seudun ulkopuolella (Kirkkonummi): kunta kenttään muni; useita ehdokkaita: Keskinen Kirkkonummi / Keskusta / Kirkkolaakso |
 | es-k10 | Asukaspuisto Veikonvintti |  | Kirkkonummi | Nominatim | pk-seudun ulkopuolella (Kirkkonummi): kunta kenttään muni; useita ehdokkaita: Lillberga / Pohjoinen Kirkkonummi / Veikkola |
 | es-k11 | Veikkolan kirjasto |  | Kirkkonummi | Nominatim | pk-seudun ulkopuolella (Kirkkonummi): kunta kenttään muni; useita ehdokkaita: Kuusela / Pohjoinen Kirkkonummi / Veikkola |
@@ -22,8 +24,8 @@ Epävarma = tyhjä tulos, tulos sama kuin kaupunki, useita ehdokkaita (Nominatim
 | es-k7 | Kantvikin leikki- ja urheilupuisto |  | Kirkkonummi | Nominatim | pk-seudun ulkopuolella (Kirkkonummi): kunta kenttään muni; useita ehdokkaita: Eteläinen Kirkkonummi / Kantvik |
 | es-k8 | Kaarniaispolku |  | Kirkkonummi | Nominatim (Palvelukartta tyhjä) | pk-seudun ulkopuolella (Kirkkonummi): kunta kenttään muni; useita ehdokkaita: Kuusela / Pohjoinen Kirkkonummi / Veikkola |
 | es-k9 | Syväjärven uimaranta |  | Kirkkonummi | Nominatim (Palvelukartta tyhjä) | pk-seudun ulkopuolella (Kirkkonummi): kunta kenttään muni; useita ehdokkaita: Eteläinen Kirkkonummi / Kantvik |
-| es-n1 | Villa Elfvikin luontopolku | Laajalahti | Espoo | Nominatim | useita ehdokkaita: Elfvik / Laajalahti / Ruukinranta |
-| es-n2 | Nuuksio ja luontokeskus Haltia | Nuuksio | Espoo | Nominatim | useita ehdokkaita: Nuuksio / Nuuksionpää / Vanha-Espoo |
+| es-n1 | Villa Elfvikin luontopolku | Ruukinranta | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Laajalahti); ehdokkaat: Elfvik / Laajalahti / Ruukinranta |
+| es-n2 | Nuuksio ja luontokeskus Haltia | Nuuksionpää | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Nuuksio); ehdokkaat: Nuuksio / Nuuksionpää / Vanha-Espoo |
 | es-n3 | Hanikan luontopolku | Soukanniemi | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Soukanniemi / Soukka) |
 | es-n4 | Maahisenkierros | Nuuksionpää | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Nuuksio / Nuuksionpää) |
 | es-p1 | Tapiolan kirjasto | Tapiolan Keskus | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Tapiola / Tapiolan Keskus) |
@@ -34,65 +36,65 @@ Epävarma = tyhjä tulos, tulos sama kuin kaupunki, useita ehdokkaita (Nominatim
 | es-p2 | Museo Leikki | Länsikorkee | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Länsikorkee / Tapiola) |
 | es-p3 | Näyttelykeskus WeeGee (EMMA ja KAMU) | Länsikorkee | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Länsikorkee / Tapiola) |
 | es-p4 | Matinkylän uimahalli | Matinkylän Keskus | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Matinkylä / Matinkylän Keskus) |
-| es-p7 | Leo's Espoo Laajalahti | Laajalahti | Espoo | Nominatim | useita ehdokkaita: Laajalahti / Pohjois-Laajalahti |
-| es-p8 | Angry Birds -puisto, Suurpelto | Henttaa | Espoo | Nominatim | useita ehdokkaita: Henttaa / Klaris |
+| es-p7 | Leo's Espoo Laajalahti | Pohjois-Laajalahti | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Laajalahti); ehdokkaat: Laajalahti / Pohjois-Laajalahti |
+| es-p8 | Angry Birds -puisto, Suurpelto | Henttaa | Espoo | Nominatim | ratkaistu: Palvelukartan kaupunginosa; ehdokkaat: Henttaa / Klaris |
 | es-s1 | Leppävaaran uimahalli | Pohjois-Leppävaara | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Leppävaara / Pohjois-Leppävaara) |
 | es-s2 | Leppävaaran maauimala | Pohjois-Leppävaara | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Leppävaara / Pohjois-Leppävaara) |
 | es-s3 | Virkistysuimala Neidonkeidas |  | Lohja | Nominatim | pk-seudun ulkopuolella (Lohja): kunta kenttään muni; useita ehdokkaita: Liikekeskusta / Lohja |
-| es-s4 | Serena-vesipuisto | Lahnus | Espoo | Nominatim | useita ehdokkaita: Lahnus / Pohjois-Espoo |
-| es-sp1 | Yleisöluistelu Espoonlahden jäähallissa | Espoonlahti | Espoo | Nominatim | useita ehdokkaita: Espoonlahden keskus / Espoonlahti |
-| es-sp2 | Leiki ja liiku 5–6-vuotiaille | Tapiola | Espoo | Nominatim | useita ehdokkaita: Ahertaja / Länsikorkee / Tapiola |
+| es-s4 | Serena-vesipuisto | Lahnus | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Lahnus / Pohjois-Espoo |
+| es-sp1 | Yleisöluistelu Espoonlahden jäähallissa | Espoonlahden keskus | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Espoonlahti); ehdokkaat: Espoonlahden keskus / Espoonlahti |
+| es-sp2 | Leiki ja liiku 5–6-vuotiaille | Länsikorkee | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Tapiola); ehdokkaat: Ahertaja / Länsikorkee / Tapiola |
 | es-u5 | Keski-Espoon uimahalli | Kirkkojärvi | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Espoon Keskus / Kirkkojärvi) |
 | es-u6 | Espoonlahden uimahalli | Espoonlahden Keskus | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Espoonlahden Keskus / Espoonlahti) |
-| es-u7 | Kauniaisten uimahalli |  | Kauniainen | Nominatim | useita ehdokkaita: 4. kaupunginosa / Mäntymäki; Kauniainen näytetään kuntana (muni) |
-| es-x1 | Laguunin vesipuisto Keilaniemi | Otaniemi | Espoo | Nominatim | useita ehdokkaita: Keilaniemi / Otaniemi |
-| es-x10 | Matinniityn minigolf | Matinkylä | Espoo | Nominatim | useita ehdokkaita: Matinkylä / Matinlaakso |
+| es-u7 | Kauniaisten uimahalli |  | Kauniainen | Nominatim | ratkaistu: Kauniainen näytetään kuntana (muni); ehdokkaat: 4. kaupunginosa / Mäntymäki |
+| es-x1 | Laguunin vesipuisto Keilaniemi | Otaniemi | Espoo | Nominatim | ratkaistu: pienempi alue (OSM neighbourhood); ehdokkaat: Keilaniemi / Otaniemi |
+| es-x10 | Matinniityn minigolf | Matinkylä | Espoo | Nominatim | ratkaistu: Palvelukartan kaupunginosa; ehdokkaat: Matinkylä / Matinlaakso |
 | es-x2 | Seikkailupuisto Huippu | Pohjois-Leppävaara | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Leppävaara / Pohjois-Leppävaara) |
 | es-x3 | Natura Viva Nuuksion Haukanpesä | Nuuksionpää | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Nuuksio / Nuuksionpää) |
-| es-x4 | Mauri Kunnas -näyttely | Tapiola | Espoo | Nominatim | useita ehdokkaita: Ahertaja / Länsikorkee / Tapiola |
+| es-x4 | Mauri Kunnas -näyttely | Länsikorkee | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Tapiola); ehdokkaat: Ahertaja / Länsikorkee / Tapiola |
 | es-x5 | Nuuksion Poropuisto | Nuuksionpää | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Nuuksio / Nuuksionpää) |
-| es-x6 | Leo's Espoo Suomenoja | Nöykkiö | Espoo | Nominatim | useita ehdokkaita: Eestinmalmi / Nöykkiö |
+| es-x6 | Leo's Espoo Suomenoja | Eestinmalmi | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Nöykkiö); ehdokkaat: Eestinmalmi / Nöykkiö |
 | es-x7 | Duudsonit Activity Park Espoo | Matinkylän Keskus | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Matinkylä / Matinkylän Keskus) |
-| es-x8 | LeikkiKylä | Leppävaara | Espoo | Nominatim | useita ehdokkaita: Gransinmäki / Leppävaara / Pohjois-Leppävaara |
+| es-x8 | LeikkiKylä | Pohjois-Leppävaara | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Leppävaara); ehdokkaat: Gransinmäki / Leppävaara / Pohjois-Leppävaara |
 | es-x9 | Gallen-Kallelan Museo, Tarvaspää | Ruukinranta | Espoo | Palvelukartta | (osa-alue / kaupunginosa: Laajalahti / Ruukinranta) |
 | h-n1 | Pihlajamäen nuorisopuisto | Pihlajisto | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Malmi / Pihlajisto) |
 | h-n3 | Luuppi skeittihalli | Kontula | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kontula / Mellunkylä) |
 | h-u2 | Jakomäen uimahalli | Jakomäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Jakomäki / Suurmetsä) |
-| h-u5 | Kallion uimahalli | Alppiharju | Helsinki | Nominatim | useita ehdokkaita: Alppiharju / Harju / Kurvi |
+| h-u5 | Kallion uimahalli | Harju | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Alppiharju); ehdokkaat: Alppiharju / Harju / Kurvi |
 | h-u6 | Malmin uimahalli | Ala-Malmi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Ala-Malmi / Malmi) |
 | h-u7 | Kontulan uimahalli | Kontula | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kontula / Mellunkylä) |
 | h-u8 | Siltamäen uimahalli | Siltamäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Siltamäki / Suutarila) |
-| h-u9 | Vuosaaren uimahalli | Vuosaari | Helsinki | Nominatim | useita ehdokkaita: Keski-Vuosaari / Vuosaari |
-| hm1-1 | Alakivenpuisto | Vartiokylä | Helsinki | Nominatim | useita ehdokkaita: Puu-Myllypuro / Vartiokylä |
+| h-u9 | Vuosaaren uimahalli | Keski-Vuosaari | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Vuosaari); ehdokkaat: Keski-Vuosaari / Vuosaari |
+| hm1-1 | Alakivenpuisto | Vartiokylä | Helsinki | Nominatim | ratkaistu: Palvelukartan kaupunginosa; ehdokkaat: Puu-Myllypuro / Vartiokylä |
 | hm1-10 | Haagan Alppiruusupuisto | Pohjois-Haaga | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Haaga / Pohjois-Haaga) |
 | hm1-13 | Kanneltalo | Kannelmäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kaarela / Kannelmäki) |
 | hm1-14 | Lauttasaaren uimaranta (Kasinonranta) | Myllykallio | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Lauttasaari / Myllykallio) |
 | hm1-16 | Linnunlaulun silta | Linjat | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kallio / Linjat) |
-| hm1-3 | Alppikylänhuippu | Suurmetsä | Helsinki | Nominatim | useita ehdokkaita: Alppikylä / Suurmetsä |
+| hm1-3 | Alppikylänhuippu | Alppikylä | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Suurmetsä); ehdokkaat: Alppikylä / Suurmetsä |
 | hm1-8 | Aurinkolahden uimaranta | Aurinkolahti | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Aurinkolahti / Vuosaari) |
 | hm1-9 | Fastholman lintutorni | Länsi-Herttoniemi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Herttoniemi / Länsi-Herttoniemi) |
 | hm2-1 | Longinojan luontopolku | Ala-Malmi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Ala-Malmi / Malmi) |
-| hm2-13 | Patterimäki | Pitäjänmäki | Helsinki | Nominatim | useita ehdokkaita: Pajamäki / Pitäjänmäki |
+| hm2-13 | Patterimäki | Pajamäki | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Pitäjänmäki); ehdokkaat: Pajamäki / Pitäjänmäki |
 | hm2-14 | Pihlajamäen hiidenkirnut | Pihlajamäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Malmi / Pihlajamäki) |
 | hm2-16 | Puotilan uimaranta | Puotila | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Puotila / Vartiokylä) |
 | hm2-17 | Roihuvuoren kirsikkapuisto | Roihuvuori | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Herttoniemi / Roihuvuori) |
 | hm2-3 | Malmitalo | Ala-Malmi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Ala-Malmi / Malmi) |
-| hm2-4 | Maunulan maja (Maunulan ulkoilumaja) | Oulunkylä | Helsinki | Nominatim | useita ehdokkaita: Maunulanpuisto / Oulunkylä |
+| hm2-4 | Maunulan maja (Maunulan ulkoilumaja) | Maunulanpuisto | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Oulunkylä); ehdokkaat: Maunulanpuisto / Oulunkylä |
 | hm2-5 | Maunula-talo | Maunula | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Maunula / Oulunkylä) |
-| hm2-6 | MiG-21BIS-hävittäjä Verkkokauppa.comin näköalatasanteella | Jätkäsaari | Helsinki | Nominatim | useita ehdokkaita: Jätkäsaari / Saukonpaasi |
-| hm2-7 | Mini-Tripla | Pasila | Helsinki | Nominatim | useita ehdokkaita: Keski-Pasila / Pasila |
+| hm2-6 | MiG-21BIS-hävittäjä Verkkokauppa.comin näköalatasanteella | Jätkäsaari | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Jätkäsaari / Saukonpaasi |
+| hm2-7 | Mini-Tripla | Keski-Pasila | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Pasila); ehdokkaat: Keski-Pasila / Pasila |
 | hm2-8 | Munkkiniemen uimaranta | Vanha Munkkiniemi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Munkkiniemi / Vanha Munkkiniemi) |
-| hm2-9 | Mustasaari | Lauttasaari | Helsinki | Nominatim | useita ehdokkaita: Lauttasaari / Lehtisaari |
+| hm2-9 | Mustasaari | Lehtisaari | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Lauttasaari); ehdokkaat: Lauttasaari / Lehtisaari |
 | hm3-12 | Veijarivuoren uimaranta | Vattuniemi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Lauttasaari / Vattuniemi) |
-| hm3-13 | Vuosaarenhuippu | Vuosaari | Helsinki | Nominatim | useita ehdokkaita: Niinisaari / Vuosaari |
-| hm3-3 | TAHTO-urheilumuseo | Taka-Töölö | Helsinki | Nominatim | useita ehdokkaita: Eläintarha / Taka-Töölö |
+| hm3-13 | Vuosaarenhuippu | Niinisaari | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Vuosaari); ehdokkaat: Niinisaari / Vuosaari |
+| hm3-3 | TAHTO-urheilumuseo | Taka-Töölö | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Eläintarha / Taka-Töölö |
 | hm3-5 | Talin esteetön perhepolku | Munkkivuori | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Munkkiniemi / Munkkivuori) |
 | hm3-8 | Tuomarinkylän kartano ja Tuomarinkartanon ulkoilualue | Tuomarinkartano | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Tuomarinkartano / Tuomarinkylä) |
 | hm3-9 | Tuorinniemen uimaranta | Herttoniemenranta | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Herttoniemenranta / Herttoniemi) |
 | hp1-1 | Leikkipuisto Etupelto | Itä-Pakila | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Itä-Pakila / Pakila) |
 | hp1-10 | Leikkipuisto Ida | Pohjois-Haaga | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Haaga / Pohjois-Haaga) |
 | hp1-12 | Leikkipuisto Iso-Antti | Itäkeskus | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Itäkeskus / Vartiokylä) |
-| hp1-13 | Leikkipuisto Isonneva | Haaga | Helsinki | Nominatim | useita ehdokkaita: Etelä-Haaga / Haaga |
+| hp1-13 | Leikkipuisto Isonneva | Etelä-Haaga | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Haaga); ehdokkaat: Etelä-Haaga / Haaga |
 | hp1-14 | Leikkipuisto Kankarepuisto | Jakomäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Jakomäki / Suurmetsä) |
 | hp1-15 | Leikkipuisto Kannelmäki | Kannelmäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kaarela / Kannelmäki) |
 | hp1-16 | Leikkipuisto Kesanto | Töyrynummi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Suutarila / Töyrynummi) |
@@ -134,17 +136,17 @@ Epävarma = tyhjä tulos, tulos sama kuin kaupunki, useita ehdokkaita (Nominatim
 | hp3-5 | Leikkipuisto Strömberg | Pitäjänmäen yritysalue | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Pitäjänmäen yritysalue / Pitäjänmäki) |
 | hp3-7 | Leikkipuisto Viikkari | Latokartano | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Latokartano / Viikki) |
 | hp3-9 | Leikkipuisto Torpparinmäki | Torpparinmäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Torpparinmäki / Tuomarinkylä) |
-| n2 | Lammassaaren pitkospuut ja lintutorni | Viikki | Helsinki | Nominatim | useita ehdokkaita: Viikinranta / Viikki |
-| n3 | Kivinokan esteetön luontopolku | Herttoniemi | Helsinki | Nominatim | useita ehdokkaita: Herttoniemi / Länsi-Herttoniemi |
-| n4 | Paloheinän grillikota | Tuomarinkylä | Helsinki | Nominatim | useita ehdokkaita: Haltiala / Tuomarinkylä |
-| n5 | Haltialan kotieläintila | Tuomarinkylä | Helsinki | Nominatim | useita ehdokkaita: Haltiala / Tuomarinkylä |
+| n2 | Lammassaaren pitkospuut ja lintutorni | Viikinranta | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Viikki); ehdokkaat: Viikinranta / Viikki |
+| n3 | Kivinokan esteetön luontopolku | Länsi-Herttoniemi | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Herttoniemi); ehdokkaat: Herttoniemi / Länsi-Herttoniemi |
+| n4 | Paloheinän grillikota | Haltiala | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Tuomarinkylä); ehdokkaat: Haltiala / Tuomarinkylä |
+| n5 | Haltialan kotieläintila | Haltiala | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Tuomarinkylä); ehdokkaat: Haltiala / Tuomarinkylä |
 | n7 | Paloheinän pulkkamäki | Haltiala | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Haltiala / Tuomarinkylä) |
-| p10 | Sinebrychoffin puiston leikkipaikka | Punavuori | Helsinki | Nominatim | useita ehdokkaita: Hietalahti / Punavuori / Telakkaranta |
+| p10 | Sinebrychoffin puiston leikkipaikka | Punavuori | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Hietalahti / Punavuori / Telakkaranta |
 | p11 | Leikkipuisto Linja | Linjat | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kallio / Linjat) |
-| p13 | Leo's Helsinki Tripla | Pasila | Helsinki | Nominatim | useita ehdokkaita: Keski-Pasila / Pasila |
-| p14 | Pomppulinnapark REDI | Kalasatama | Helsinki | Nominatim | useita ehdokkaita: Kalasatama / Verkkosaari |
+| p13 | Leo's Helsinki Tripla | Keski-Pasila | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Pasila); ehdokkaat: Keski-Pasila / Pasila |
+| p14 | Pomppulinnapark REDI | Kalasatama | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Kalasatama / Verkkosaari |
 | p3 | Kallion kirjasto | Torkkelinmäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kallio / Torkkelinmäki) |
-| p8 | Hietaranta | Etu-Töölö | Helsinki | Nominatim | useita ehdokkaita: Etu-Töölö / Leppäsuo |
+| p8 | Hietaranta | Etu-Töölö | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Etu-Töölö / Leppäsuo |
 | pk1-11 | Kivinokan uimaranta | Länsi-Herttoniemi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kulosaari / Länsi-Herttoniemi) |
 | pk1-12 | Kontulan kelkkapuisto | Kontula | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kontula / Mellunkylä) |
 | pk1-16 | Kuusiluoto | Viikinranta | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Viikinranta / Viikki) |
@@ -156,7 +158,7 @@ Epävarma = tyhjä tulos, tulos sama kuin kaupunki, useita ehdokkaita (Nominatim
 | pk2-10 | Pikkukosken uimaranta | Veräjämäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Oulunkylä / Veräjämäki) |
 | pk2-11 | Pilvijärven luontopolku |  | Sipoo | Nominatim | pk-seudun ulkopuolella (Sipoo): kunta kenttään muni |
 | pk2-12 | Pilvijärven uimaranta |  | Sipoo | Nominatim | pk-seudun ulkopuolella (Sipoo): kunta kenttään muni |
-| pk2-14 | Punaisen sulan salaisuus -lasten luontopolku | Nuuksio | Espoo | Nominatim | useita ehdokkaita: Nuuksio / Nuuksionpää / Vanha-Espoo |
+| pk2-14 | Punaisen sulan salaisuus -lasten luontopolku | Nuuksionpää | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Nuuksio); ehdokkaat: Nuuksio / Nuuksionpää / Vanha-Espoo |
 | pk2-15 | Salmen ulkoilualue |  | Vihti | Nominatim (Palvelukartta tyhjä) | pk-seudun ulkopuolella (Vihti): kunta kenttään muni |
 | pk2-16 | Sarvikallion ulkoilualue |  | Tuusula | Nominatim | pk-seudun ulkopuolella (Tuusula): kunta kenttään muni |
 | pk2-2 | Leikkipaikka Rikun puisto | Töyrynummi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Suutarila / Töyrynummi) |
@@ -170,38 +172,38 @@ Epävarma = tyhjä tulos, tulos sama kuin kaupunki, useita ehdokkaita (Nominatim
 | pk3-3 | Haltialan Siimespolku | Haltiala | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Haltiala / Tuomarinkylä) |
 | pk3-4 | Skatan 4H-kotieläinpiha | Uutela | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Uutela / Vuosaari) |
 | pk3-7 | Strömberginpuisto | Pitäjänmäen yritysalue | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Pitäjänmäen yritysalue / Pitäjänmäki) |
-| pk3-8 | Särkkäniemen luonnonsuojelualue | Vuosaari | Helsinki | Nominatim | useita ehdokkaita: Uutela / Vuosaari |
+| pk3-8 | Särkkäniemen luonnonsuojelualue | Uutela | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Vuosaari); ehdokkaat: Uutela / Vuosaari |
 | pk3-9 | Sääksin uimaranta |  | Nurmijärvi | Nominatim | pk-seudun ulkopuolella (Nurmijärvi): kunta kenttään muni |
 | s1 | Itäkeskuksen uimahalli | Puotinharju | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Puotinharju / Vartiokylä) |
-| s2 | Uimastadion | Taka-Töölö | Helsinki | Nominatim | useita ehdokkaita: Eläintarha / Taka-Töölö |
-| sl2 | Sinebrychoffin puiston pulkkamäki | Punavuori | Helsinki | Nominatim | useita ehdokkaita: Hietalahti / Punavuori / Telakkaranta |
-| sl4 | Matinkylän jätemäki | Matinkylä | Espoo | Nominatim | useita ehdokkaita: Matinkylä / Matinlahti |
-| sp1 | Liikuntahulinat | Vartiokylä | Helsinki | Nominatim | useita ehdokkaita: Puu-Myllypuro / Vartiokylä |
-| sp2 | Yleisöluistelu Helsingin jäähallissa | Taka-Töölö | Helsinki | Nominatim | useita ehdokkaita: Eläintarha / Taka-Töölö |
-| v17 | Ombra – soiva valvontatorni | Keimola | Vantaa | Nominatim | useita ehdokkaita: Keimola / Keimolanmäki |
+| s2 | Uimastadion | Taka-Töölö | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Eläintarha / Taka-Töölö |
+| sl2 | Sinebrychoffin puiston pulkkamäki | Punavuori | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Hietalahti / Punavuori / Telakkaranta |
+| sl4 | Matinkylän jätemäki | Matinlahti | Espoo | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Matinkylä); ehdokkaat: Matinkylä / Matinlahti |
+| sp1 | Liikuntahulinat | Vartiokylä | Helsinki | Nominatim | ratkaistu: Palvelukartan kaupunginosa; ehdokkaat: Puu-Myllypuro / Vartiokylä |
+| sp2 | Yleisöluistelu Helsingin jäähallissa | Taka-Töölö | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Eläintarha / Taka-Töölö |
+| v17 | Ombra – soiva valvontatorni | Keimola | Vantaa | Nominatim | ratkaistu: Palvelukartan kaupunginosa; ehdokkaat: Keimola / Keimolanmäki |
 | v18 | Koiramäen Pajutalli |  | Tuusula | Nominatim | pk-seudun ulkopuolella (Tuusula): kunta kenttään muni |
-| v2 | Artsi – Vantaan taidemuseo | Myyrmäki | Vantaa | Nominatim | useita ehdokkaita: Kilterinmäki / Myyrmäki |
+| v2 | Artsi – Vantaan taidemuseo | Myyrmäki | Vantaa | Nominatim | ratkaistu: Palvelukartan kaupunginosa; ehdokkaat: Kilterinmäki / Myyrmäki |
 | v20 | Niskalan arboretum | Haltiala | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Haltiala / Tuomarinkylä) |
-| v21 | Ruutinkoski | Ylästö | Vantaa | Nominatim | useita ehdokkaita: Tolkinkylä / Ylästö |
+| v21 | Ruutinkoski | Ylästö | Vantaa | Nominatim | ratkaistu: Palvelukartan kaupunginosa; ehdokkaat: Tolkinkylä / Ylästö |
 | x11 | Seikkailupuisto Korkee Paloheinä | Haltiala | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Haltiala / Tuomarinkylä) |
 | x13 | Natura Viva Vuosaaren melontakeskus | Meri-Rastila | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Meri-Rastila / Vuosaari) |
-| x14 | Tropicario | Vallila | Helsinki | Nominatim | useita ehdokkaita: Puu-Vallila / Vallila / Vallilan teollisuusalue |
+| x14 | Tropicario | Vallila | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Puu-Vallila / Vallila / Vallilan teollisuusalue |
 | x18 | Lastentarhamuseo | Harju | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Alppiharju / Harju) |
-| x19 | Pohjoismaisen kulttuuripisteen kirjasto | Kluuvi | Helsinki | Nominatim | useita ehdokkaita: Kaisaniemi / Kluuvi |
-| x2 | Tiedekeskus Heureka | Tikkurila | Vantaa | Nominatim | useita ehdokkaita: Kukkaketo / Tikkurila |
+| x19 | Pohjoismaisen kulttuuripisteen kirjasto | Kluuvi | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Kaisaniemi / Kluuvi |
+| x2 | Tiedekeskus Heureka | Tikkurila | Vantaa | Nominatim | ratkaistu: Palvelukartan kaupunginosa; ehdokkaat: Kukkaketo / Tikkurila |
 | x20 | Suvilahden graffitiaita ja skeittipuisto | Kalasatama | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kalasatama / Sörnäinen) |
 | x21 | Teurastamo | Hermanninmäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Hermanni / Hermanninmäki) |
-| x22 | Brygan kattopuisto REDI | Kalasatama | Helsinki | Nominatim | useita ehdokkaita: Kalasatama / Verkkosaari |
+| x22 | Brygan kattopuisto REDI | Kalasatama | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Kalasatama / Verkkosaari |
 | x23 | Sisä-Hattu | Vattuniemi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Lauttasaari / Vattuniemi) |
-| x24 | Horisontti-näköalatasanne | Vuosaari | Helsinki | Nominatim | useita ehdokkaita: Niinisaari / Vuosaari |
-| x25 | Uutelan ulkoilualue | Vuosaari | Helsinki | Nominatim | useita ehdokkaita: Aurinkolahti / Vuosaari |
-| x26 | Kruunuvuorenlampi | Kruunuvuorenranta | Helsinki | Nominatim | useita ehdokkaita: Kruunuvuorenranta / Uusikylä |
+| x24 | Horisontti-näköalatasanne | Niinisaari | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Vuosaari); ehdokkaat: Niinisaari / Vuosaari |
+| x25 | Uutelan ulkoilualue | Aurinkolahti | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue (oli Vuosaari); ehdokkaat: Aurinkolahti / Vuosaari |
+| x26 | Kruunuvuorenlampi | Kruunuvuorenranta | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Kruunuvuorenranta / Uusikylä |
 | x27 | Leikkiluola | Siltasaari | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kallio / Siltasaari) |
 | x28 | Leikkipuisto Ruoholahti | Jätkäsaari | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Jätkäsaari / Länsisatama) |
-| x29 | Sibeliuksen puiston leikkipaikka | Taka-Töölö | Helsinki | Nominatim | useita ehdokkaita: Eläintarha / Taka-Töölö |
+| x29 | Sibeliuksen puiston leikkipaikka | Taka-Töölö | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Eläintarha / Taka-Töölö |
 | x3 | Sea Life Helsinki | Alppila | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Alppiharju / Alppila) |
-| x30 | Vennynpuiston leikkipaikka | Kuninkaantammi | Helsinki | Nominatim | useita ehdokkaita: Kuninkaantammi / Lammenranta |
-| x31 | Kruunuvuorenrannan liikuntapuiston leikkipaikka | Kruunuvuorenranta | Helsinki | Nominatim | useita ehdokkaita: Kruunuvuorenranta / Uusikylä |
+| x30 | Vennynpuiston leikkipaikka | Kuninkaantammi | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Kuninkaantammi / Lammenranta |
+| x31 | Kruunuvuorenrannan liikuntapuiston leikkipaikka | Kruunuvuorenranta | Helsinki | Nominatim | ratkaistu: Palvelukartan osa-alue; ehdokkaat: Kruunuvuorenranta / Uusikylä |
 | x32 | Leikkipuisto Mellunmäki | Mellunmäki | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Mellunkylä / Mellunmäki) |
 | x34 | Leikkipuisto Maunula | Maunula | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Maunula / Oulunkylä) |
 | x35 | Palettilammen uimaranta | Kuninkaantammi | Helsinki | Palvelukartta | (osa-alue / kaupunginosa: Kaarela / Kuninkaantammi) |
