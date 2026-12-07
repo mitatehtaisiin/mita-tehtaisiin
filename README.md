@@ -6,7 +6,7 @@
 - `BRIEF.md` — tavoite, käyttäjätarve ja prototyyppipolku.
 - `DESIGN.md` — nykyinen visuaalinen suunta.
 - `wireframes.html` — kolme vaihtoehtoista rautalankapolkua.
-- `archive/` — aiemmat versiot vertailua varten: `index-v1.html`–`index-v3.html`, ensimmäinen visuaalinen suunta `DESIGN-v1.md` sekä erillinen HTML-esimerkki `hello.html`.
+- `archive/` — aiemmat versiot vertailua varten: `index-v1.html`–`index-v3.html`, ensimmäinen visuaalinen suunta `DESIGN-v1.md`.
 
 ## Avaaminen
 Avaa `index.html` suoraan selaimessa (esimerkiksi kaksoisnapsauttamalla tiedostoa). Paketteja tai verkkopalvelinta ei tarvita. Mobiilinäkymä on suunniteltu 390 px:n leveydelle; työpöydällä se näkyy puhelinkehyksessä.
