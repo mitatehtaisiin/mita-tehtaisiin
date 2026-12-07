@@ -43,6 +43,11 @@ REMINDERS = [
      "piti olla viimeistään syksyllä 2026. Tarkista, onko auki, osoite, aukiolot ja onko vapaa käyttö omilla pyörillä. Lisää "
      "kohteeksi, jos auki.",
      "https://www.hel.fi/fi/uutiset/uusi-lasten-liikennekaupunki-vuosaareen-2026"),
+    ("2027-04-01", "Suomen kansallismuseo, Mannerheimintie 34, Helsinki",
+     "Avautuu huhtikuussa 2027 peruskorjauksen ja uudisosan jälkeen. Tarkista avautumispäivä, aukiolot, hinta (aiemmin alle "
+     "18-vuotiaat ilmaiseksi) ja onko museossa lasten tila Vintin tapaan tai perhepajoja. Lisää kohteeksi Museot ja tiede "
+     "-kategoriaan, best 4–12.",
+     "https://www.sttinfo.fi/tiedote/72119040/"),
     ("2027-01-15", "HALO, Hosantie 2, Vantaa",
      "Nuorten katukulttuurikeskus, avautuminen marras–joulukuu 2026. Tarkista avoimet vuorot, ikärajat ja hinta. Jos skuuttaus- "
      "tai koripallovuoroja on avoinna alle 13-vuotiaille, lisää kohteeksi (sport/try).",
