@@ -2684,6 +2684,23 @@
       const worse = isRain(b.code) && !isRain(a.code) ? b : isRain(a.code) ? a : a.temp <= b.temp ? a : b;
       return { ...worse, temp: Math.min(a.temp, b.temp), label: `la ${a.label}, su ${b.label}`, both: [a, b] };
     }
+    // Lumitilanne pulkkamäille (sled): Open-Meteon lumensyvyys kaupungin keskipisteessä. snowOverride "ok" | "none" ohittaa arvion
+    // (esim. tykkilumi). Palauttaa null, jos kohde ei ole lumikohde tai lumitietoa ei saatu.
+    const SNOW_FLAGS = ["sled"];
+    const snowCm = () => { const fc = WX.data[S.city]; return fc && fc.snow != null ? fc.snow : null; };
+    function snowState(item) {
+      // Varsinainen pulkkamäki (luontokohde, jolla talvikausi) aina; muut sled-kohteet (leikkipuistot, Malminkartanonhuippu) vain Pulkkamäki-idean listassa.
+      if (item.ev || !SNOW_FLAGS.some(f => item[f])) return null;
+      if (!(item.cat === "nature" && item.season) && S.idea !== "sled") return null;
+      if (item.snowOverride) return { state: item.snowOverride === "none" ? "none" : "ok", manual: true };
+      const cm = snowCm();
+      if (cm == null) return null;
+      return { state: cm >= 5 ? "ok" : cm >= 1 ? "low" : "none", cm: Math.round(cm) };
+    }
+    function snowLine(item) {
+      const sn = snowState(item);
+      return sn && sn.state === "ok" && !sn.manual ? `<span class="meta snow">❄️ Lunta n. ${sn.cm} cm (arvio)</span>` : "";
+    }
     const isRain = code => code >= 51 && code <= 67 || code >= 80 && code <= 82 || code >= 95;
     const weather = () => weatherFor(S.city, S.time);
     const isCold = () => { const w = weather(); return !!w && w.temp <= 5; };
@@ -2700,14 +2717,17 @@
       const keys = Object.keys(CITIES);
       const pts = keys.map(k => CITIES[k].center || Object.values(CITIES[k].origins)[0]);
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${pts.map(p => p.lat).join(",")}&longitude=${pts.map(p => p.lon).join(",")}`
-        + "&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,precipitation_probability_max&timezone=Europe%2FHelsinki&forecast_days=8";
+        + "&current=temperature_2m,weather_code&hourly=snow_depth&daily=weather_code,temperature_2m_max,precipitation_probability_max&timezone=Europe%2FHelsinki&forecast_days=8";
       try {
         const response = await fetch(url);
         if (!response.ok) throw new Error(String(response.status));
         const json = await response.json();
         [].concat(json).forEach((r, i) => {
+          const hour = (r.current.time || "").slice(0, 13), hi = r.hourly ? r.hourly.time.findIndex(t => t.slice(0, 13) === hour) : -1;
+          const depth = hi >= 0 ? r.hourly.snow_depth[hi] : null;
           WX.data[keys[i]] = {
             current: { temp: r.current.temperature_2m, code: r.current.weather_code },
+            snow: depth == null ? null : Math.round(depth * 1000) / 10, // cm, Open-Meteon arvio kaupungin keskipisteelle
             days: r.daily.time.map((date, j) => ({ date, code: r.daily.weather_code[j], max: r.daily.temperature_2m_max[j], pop: r.daily.precipitation_probability_max[j] }))
           };
         });
@@ -3124,6 +3144,9 @@
       if (!item.ev) {
         if (item.live) return item.open;
         if (longClosed(item)) return { now: false, text: `Suljettu, aukeaa ${reopenPhrase(item)}`, tone: "closed" };
+        const sn = inSeason(item) && snowState(item);
+        if (sn && sn.state === "none") return { now: false, text: "Ei lunta – pulkkamäki ei ole käytössä", tone: "closed" };
+        if (sn && sn.state === "low") return { now: null, text: `Lunta vain vähän (n. ${sn.cm} cm) – mäki voi olla huonossa kunnossa`, tone: "info" };
         if (S.time !== "now" && inSeason(item) && hasHours(item)) { const ws = windowStatus(item); if (ws) return ws; }
         const state = openState(item);
         const w = hasHours(item) && inSeason(item) && weekState(item);
@@ -3239,6 +3262,9 @@
       if (item.ev) return evSoon(item, t) ? "soon" : evPast(item) ? null : "later";
       if (item.live) return item.open.now ? "fits" : "later";
       if (!inSeason(item)) return "later";
+      const sn = snowState(item);
+      if (sn && sn.state === "none") return "later";
+      if (sn && sn.state === "low") return "unknown";
       const open = openIn(item, t);
       return open === true ? "fits" : open === false ? "later" : "unknown";
     }
@@ -3247,6 +3273,7 @@
       if (item.ev) { const start = evStart(item); return start ? start.getTime() : 9e15; }
       // Järjestys: seuraava ajankohta tiedossa, ei tiedossa, rajapinnan mukaan suljettu, pitkä sulku viimeisenä.
       if (item.live) return 6e15;
+      if ((snowState(item) || {}).state === "none") return 6.5e15; // ei lunta: listan loppuun
       if (longClosed(item)) return 7e15 + reopenDate(item).getTime();
       if (!inSeason(item)) { const d = reopenDate(item); return d ? d.getTime() : 5e15; }
       const next = nextOpening(item, S.time === "now" ? new Date() : timeWindow(S.time)[0]);
@@ -4060,7 +4087,7 @@
             <span class="meta">${distLine(item)}</span>
             ${st ? `<span class="status st-card ${st.tone}${st.rel ? " has-rel" : ""}" data-st="${item.id}">${statusInner(st)}</span>` : ""}
             ${S.idea === "stars" && item.stars && !item.ev ? `<span class="idea-note"><span aria-hidden="true">✨ </span>Pimeä taivas, ei näytöksiä</span>` : ""}
-            ${waterLine(item)}
+            ${waterLine(item)}${snowLine(item)}
             <span class="badges">${badges}</span>
           </span>
         </button>
@@ -4148,6 +4175,7 @@
           if (near.length) {
             const first = groupByTime(near).later[0];
             if (first.ev) { const st = statusOf(first); return { idea, note: `Seuraava ${lowerFirst(st.text.replace(/ klo .*/, ""))}`, rank: 2 }; }
+            if (near.every(item => (snowState(item) || {}).state === "none")) return { idea, note: "Ei lunta", rank: 3 };
             if (near.every(item => !inSeason(item))) return { idea, note: seasonWord(near) === "Kesällä" ? "Kesällä" : "Ei nyt kausi", rank: 3 };
             return { idea, note: `Ei auki ${WHEN_LOW[S.time]}`, rank: 3 };
           }
@@ -4934,7 +4962,7 @@
           <div class="detail-body">
             <h2 id="detail-title" tabindex="-1" data-notr>${item.name}</h2>
             <p class="meta" data-notr>${item.area}</p>
-            ${st ? `<span class="status ${st.tone}" data-st="${item.id}">${statusInner(st)}</span>` : ""}
+            ${st ? `<span class="status ${st.tone}" data-st="${item.id}">${statusInner(st)}</span>` : ""}${snowLine(item) ? `<p class="fine" style="padding:0;margin-top:.3rem">${snowLine(item)}</p>` : ""}
             ${item.hours ? `<p class="ev-range" data-notr>🕒 ${item.hours}</p>` : ""}
             ${item.program ? `<p class="ev-range"><span aria-hidden="true">🗓️ </span>Ohjelma: <a href="${item.program[1]}" target="_blank" rel="noopener noreferrer" data-notr>${item.program[0]} ↗</a></p><p class="ev-range note-row"><span aria-hidden="true">ℹ️ </span>Tapahtumat eivät päivity sovellukseen automaattisesti.</p>` : ""}
             ${notesHTML(item.notes)}
@@ -5727,6 +5755,7 @@
       "Ulkoilukeskukset": "Outdoor centres", "Ulkoilukeskus": "Outdoor centre", "Kotieläimet": "Farm animals", "Tulipaikat": "Fire sites", "Luontopolut": "Nature trails", "Ladut ja mäet": "Ski tracks & hills",
       "Luistelu": "Skating", "Hiihto": "Skiing", "Lajikokeilut": "Try a sport", "Perusuimahalli": "Basic pool",
       "Uimapaikan tyyppi": "Pool type", "Eläinkohteen tyyppi": "Animal place type", "Museon tyyppi": "Museum type", "Ulkona vai sisällä": "Outdoors or indoors", "Eläintarhat ja akvaariot": "Zoos & aquariums", "Kotieläintilat": "Farms", "Laidunlampaat": "Grazing sheep", "Lapsille tehdyt": "Made for kids", "Taide": "Art", "Historia ja tekniikka": "History & technology", "Eläintarha, akvaario ja trooppinen eläintalo. Auki ympäri vuoden, ja sisätiloissa on lämmintä myös talvella.": "Zoo, aquarium and tropical animal house. Open all year, and warm indoors in winter too.", "Kotieläintilat, 4H-kotieläinpihat, tallit ja poropuisto. Moni on maksuton, ja osa on auki vain kesällä.": "Farms, 4H animal yards, stables and a reindeer park. Many are free, and some open only in summer.", "Kaupungin laitumet, joilla lampaat ovat kesällä. Lampaita katsotaan aidan takaa, ja käynti on maksuton.": "City pastures with sheep in summer. You watch them from behind the fence, and it is free.", "Museot ja keskukset, joissa on oma lastennäyttely tai -osasto: saa koskea, kokeilla ja leikkiä.": "Museums and centres with their own children's exhibition or section: touch, try and play.", "Taidemuseot. Alaikäiset pääsevät usein ilmaiseksi, ja monessa on perhepäiviä ja työpajoja.": "Art museums. Under-18s often get in free, and many have family days and workshops.", "Historian, luonnontieteen ja tekniikan museot: koneita, kulkuneuvoja, eläinnäyttelyitä ja vanhan ajan elämää.": "History, natural history and technology museums: machines, vehicles, animal exhibits and life in the old days.", "Huvipuistot, seikkailupuistot, vesipuistot ja minigolf. Useimmat ovat auki vain kesäkaudella.": "Amusement parks, adventure parks, water parks and mini golf. Most are open only in summer.", "Trampoliini- ja seikkailupuistot sekä maailmanpyörä. Auki ympäri vuoden, sopii sadepäivään.": "Trampoline and adventure parks and a big wheel. Open all year, good for a rainy day.", "Retkikohteen tyyppi": "Outing type", "Lajin tyyppi": "Sport type",
+      "Ei lunta – pulkkamäki ei ole käytössä": "No snow – the sledding hill is not in use", "Ei lunta": "No snow",
       "Ideoita tekemiseen": "Ideas", "Makkaranpaisto": "Sausage grilling", "Eväsretki": "Picnic outing", "Luontobingo": "Nature bingo", "Lintutornille": "Bird watching",
       "Eläimiä katsomaan": "See animals", "Saareen veneellä": "Boat to an island", "Tähtien katselu": "Stargazing", "Luistelemaan": "Ice skating", "Hiihtämään": "Skiing",
       "Lajikokeilu": "Try a sport", "Pulkkamäki": "Sledding", "Lentokoneita katsomaan": "Plane spotting", "Kotipäivä": "Day at home",
@@ -5777,6 +5806,8 @@
     const trEN = s => trPhrase(s);
     const WHEN_EN = { nyt: "now", "tänään": "today", huomenna: "tomorrow", viikonloppuna: "the weekend", "ensi viikonloppuna": "next weekend" };
     const EN_RE = [
+      [/^❄️ Lunta n\. (\d+) cm \(arvio\)$/, "❄️ About $1 cm of snow (estimate)"], [/^Lunta n\. (\d+) cm \(arvio\)$/, "About $1 cm of snow (estimate)"],
+      [/^Lunta vain vähän \(n\. (\d+) cm\) – mäki voi olla huonossa kunnossa$/, "Only a little snow (about $1 cm) – the hill may be in poor condition"],
       [/^Tyhjennä tallennetut \((\d+)\)$/, "Clear saved places ($1)"], [/^Vahvista: poista kaikki \((\d+)\)$/, "Confirm: delete all ($1)"],
       [/^Lapsi (\d+)$/, "Child $1"], [/^Lapsen (\d+) ikä(?:: (vähemmän|enemmän))?$/, (m, n, d) => `Age of child ${n}${d ? `: ${d === "vähemmän" ? "younger" : "older"}` : ""}`], [/^Poista lapsi (\d+)$/, "Remove child $1"],
       [/^⚠️ Aukiolojen päivitys on myöhässä: tiedot on haettu (\d+) päivää sitten\.$/, "⚠️ The opening-hours update is late: the data was fetched $1 days ago."],
