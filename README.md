@@ -79,12 +79,13 @@ Tilan päättely sovelluksessa:
 
 ### Automaattiset päivitykset (GitHub Actions)
 
-Kaksi ajoa, kumpikin ilman salaisuuksia tai API-avaimia (ne käyttävät vain ajon omaa `GITHUB_TOKEN`-tunnistetta):
+Kolme ajoa, kaikki ilman salaisuuksia tai API-avaimia (ne käyttävät vain ajon omaa `GITHUB_TOKEN`-tunnistetta):
 
 - **Päivitä aukiolot** (`.github/workflows/update-hours.yml`): joka yö 0.17 UTC (3.17 Suomen kesäaikaa, 2.17 talviaikaa). Ajaa `tools/update-hours.py`:n ja commitoi `data/hours.json`:n suoraan, jos se muuttui. Pelkkä hakuaika ei ole muutos, ellei tiedosto ole jo kaksi päivää vanha (sivu näyttää Lähteet-sivulla huomautuksen yli 3 päivää vanhasta ja hylkää yli 10 päivää vanhan). Jos haku epäonnistuu tai Haukista tulee alle puolet edellisen tiedoston kohteista, ajo päättyy virheeseen eikä tiedostoa kirjoiteta: vanha jää voimaan. Oikeudet: `contents: write`.
 - **Tarkista kohdetiedot** (`.github/workflows/update-sources.yml`): kuun 1. päivänä 1.23 UTC (4.23 kesäaikaa, 3.23 talviaikaa). Ajaa `tools/update-sources.py`:n ja vertaa tulosta edelliseen tarkistukseen (`data/source-check.json`). Jos uusia tai muuttuneita eroja on, ajo avaa pull requestin haarasta `kohdetiedot-VVVV-KK`; kuvauksessa on taulukko (kohde, kenttä, vanha arvo = index.html, uusi arvo = lähde). Skripti ei muuta `index.html`:ää: korjaukset tehdään käsin PR:n haaraan, ja yhdistäminen päivittää vertailutiedoston. Ei eroja → ei pull requestia. Oikeudet: `contents: write`, `pull-requests: write`.
+- **Kausitarkistus** (`.github/workflows/season-check.yml`): 1.2., 1.4., 1.8. ja 1.10. klo 2.11 UTC (5.11 kesäaikaa, 4.11 talviaikaa). Ajaa `tools/season-check.py`:n, joka listaa kohteet, joiden kausi (`season`, `opens`, `closedUntil`/`closedFrom`, open-teksti) alkaa tai päättyy 10 viikon sisällä, sekä `notes`-huomiot, joiden `until` on mennyt tai menee 10 viikon sisällä. Jokaisen kohteen sivu haetaan (robots.txt:tä noudattaen, yksi haku sekunnissa) ja siitä poimitaan enintään 200 merkin pätkä, jos sivulla on tulevan kauden päivämäärä, seuraava vuosi tai sana kuten "avautuu" tai "kausi alkaa". Huhtikuussa tarkistetaan myös, onko seuraavan lukuvuoden loma-ajat julkaistu `HOLIDAYS`-lähteissä. Tulos avataan issueksi "Kausitarkistus <kuukausi vuosi>" tarkistuslistana; jos edellinen kausitarkistus-issue on yhä auki, tulos lisätään siihen kommenttina. Kohteita ei muuteta. Oikeudet: `contents: read`, `issues: write`.
 
-Ajon raportti näkyy ajon yhteenvedossa (Summary). Kumpikaan ajo ei muokkaa `index.html`:ää; jos se muuttuisi, ajo keskeytyy.
+Ajon raportti näkyy ajon yhteenvedossa (Summary). Mikään ajo ei muokkaa `index.html`:ää; jos se muuttuisi, ajo keskeytyy.
 
 **Päälle laittaminen**
 
@@ -92,11 +93,24 @@ Ajon raportti näkyy ajon yhteenvedossa (Summary). Kumpikaan ajo ei muokkaa `ind
 2. Settings → Actions → General → Workflow permissions: valitse **Read and write permissions** ja ruksi **Allow GitHub Actions to create and approve pull requests** (ilman sitä kohdetietojen ajo ei voi avata pull requestia).
 3. Pages: Settings → Pages → Source: *Deploy from a branch*, haara `main`, kansio `/ (root)`. Aukiolojen commit päivittää sivuston automaattisesti.
 
-**Käsin ajo:** Actions → Päivitä aukiolot (tai Tarkista kohdetiedot) → Run workflow. Komentorivillä `gh workflow run update-hours.yml` tai `gh workflow run update-sources.yml`.
+**Käsin ajo:** Actions → Päivitä aukiolot (tai Tarkista kohdetiedot, Kausitarkistus) → Run workflow. Komentorivillä `gh workflow run update-hours.yml`, `gh workflow run update-sources.yml` tai `gh workflow run season-check.yml`. Kausitarkistuksen voi ajaa myös paikallisesti: `python3 tools/season-check.py` (lisäksi `--date 2027-04-01` muulle päivälle, `--holidays` loma-ajat, `--no-fetch` ilman sivuhakuja).
 
 **Jos GitHub on pysäyttänyt ajastuksen:** julkisessa repositoriossa ajastetut työt kytketään pois, jos repositoriossa ei ole ollut toimintaa 60 päivään (Actions-välilehdellä näkyy ilmoitus). Avaa Actions → työ → **Enable workflow** (tai `gh workflow enable update-hours.yml`) ja aja se kerran käsin. Myös Lähteet-sivun huomautus "Aukiolojen päivitys on myöhässä" kertoo, että ajo ei ole kulkenut.
 
 **Pois kytkentä:** Actions → työ → ⋯ → Disable workflow, tai `gh workflow disable update-hours.yml`. Pysyvästi: poista tiedosto.
+
+### Päivitysrytmi
+
+| Mitä | Milloin | Miten |
+|---|---|---|
+| Tapahtumat (Linked Events), sää, liikuntapaikkojen tila (palvelukartta), veden lämpötila | Sivua avattaessa ja sivun ollessa auki ajastimella; kun sovellus tuodaan takaisin esiin ja tiedot ovat yli 15 min vanhoja | Selain hakee livenä; piilossa oleva sivu ei hae |
+| Aukioloajat (`data/hours.json`) | Joka yö 3.17 (kesäaikaa); sivulla lisäksi päivän vaihtuessa | Päivitä aukiolot -ajo commitoi; sovellus lataa tiedoston uudelleen, kun päivä vaihtuu |
+| Valittu aika (Nyt / Tänään …) | Päivän vaihtuessa | Palautuu oletukseen, ellei aikaa ole valittu itse samana päivänä |
+| Kohdetiedot (nimi, osoite, verkkosivu …) | Kuun 1. päivä 4.23 | Tarkista kohdetiedot -ajo avaa pull requestin eroista; korjaukset käsin |
+| Kaudet, sulut ja huomiot (`season`, `opens`, `closedUntil`, `notes`) | 1.2., 1.4., 1.8., 1.10. klo 5.11 | Kausitarkistus-ajo avaa issuen; korjaukset käsin tai agentilla |
+| Koulujen loma-ajat (`HOLIDAYS`) | Huhtikuun kausitarkistuksessa | Issue kertoo, onko seuraava lukuvuosi julkaistu lähteissä |
+
+**Kun kausitarkistus-issue tulee:** kopioi issuen sisältö agentille (esim. Claude Code tässä repositoriossa) ja pyydä: "Päivitä index.html:n kohteet tämän kausitarkistuksen löydösten perusteella. Tarkista jokainen kohta kohteen sivulta, älä keksi tietoja: jos sivulla ei ole uutta tietoa, jätä kohde ennalleen ja kerro se. Poista vanhentuneet notes-huomiot ja päivitä season/opens/closedUntil vain sivulla näkyvän tiedon mukaan. Tee yksi commit ja listaa muutokset." Ruksi issuen kohdat sitä mukaa kuin ne on käsitelty ja sulje issue lopuksi, jotta seuraava ajo avaa uuden.
 
 Selaimet eivät salli tiedoston lataamista, kun `index.html` avataan suoraan levyltä (`file://`). Aukiolot näkyvät, kun sivu avataan verkkopalvelimelta, esimerkiksi `python3 -m http.server` projektikansiossa ja osoite http://localhost:8000/. Ilman palvelinta sovellus toimii muuten normaalisti.
 
