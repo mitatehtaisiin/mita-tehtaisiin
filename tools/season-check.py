@@ -35,6 +35,11 @@ SEASON_WORDS = {"keväällä": [3, 4, 5], "kesällä": [6, 7, 8], "syksyllä": [
 # Muistiot: tarkistettava asia, joka ei näy kohteen kaudesta tai huomioista. Näkyy issuessa, kun päivä on
 # tarkistusjaksolla tai jo mennyt. Poista rivi, kun asia on tarkistettu.
 REMINDERS = [
+    ("2027-05-01", "Leikkipuistojen kesäruokailu (Helsinki ja Espoo)",
+     "Tarkista leikkipuistoruokailun päivämäärät (Helsinki) ja Espoon puistolounaan puistot ja ajankohta. Päivitä notes.until ja "
+     "lunch-kentät: index.html LUNCH-taulukon from/until, ohjattujen puistojen lunch sekä lunchFrom/lunchUntil puistoille, jotka "
+     "ovat kesällä auki vain osan aikaa (Helsingin kesäaukiolot). Kesä 2026: Helsinki 1.6.–7.8. klo 12, Espoo 1.–31.7. klo 11.30.",
+     "https://www.hel.fi/fi/uutiset/kahluualtaita-ja-kavereita-leikkipuistoissa-nautitaan-kesasta"),
     ("2027-08-01", "Lasten liikennekaupunki (Laakso, `h-lk1`)",
      "Sivun mukaan \"Lasten liikennekaupunki pois käytöstä lukuvuosina 2025–2027\" (leipätekstissä \"suljettu lukuvuoden 2026-2027\"), ja toiminnan on tarkoitus jatkua Laaksossa vuoden 2028 aikana. Tarkista tilanne ja päivitä kohde.",
      "https://nuorten.hel.fi/nuorisotalot/lasten-liikennekaupunki/"),
