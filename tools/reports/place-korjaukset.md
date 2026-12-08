@@ -259,3 +259,13 @@ Osuma = vartalo, joka löytyi nimestä. Silmäile erityisesti kuntien nimet (Hel
 | Yleisöluistelu Helsingin jäähallissa (sp2) | helsin | Taka-Töölö |
 
 Ulkoliikunta.fi:n dynaamisia kohteita testihetkellä 503. Niistä paikannimi piilotettiin 286:lta (esim. "Myyrmäen urheilupuiston luistelukenttä"), ja paikannimi näkyy 216:llä.
+
+## Viimeistely (8.12.2026)
+
+Tämä osio korvaa yllä olevan sääntö 1:n kuvauksen. Piilotuslista yllä on ennen viimeistelyä ajettu.
+
+- Sääntö 1: kuntien nimet eivät enää ole vertailunimiä. Vartaloa ei lyhennetä alle 5 kirjaimen: Malmi → "malmi" osuu "Malmin uimahalliin", ja alle 5 kirjaimen nimet (Tali, Kilo) jäävät pois. Kieltolista PLACE_STEM_SKIP: puisto, linja, valli, alppi, sipo, vanh.
+- PLACE_NAMES_EXTRA: Oittaa, Kuusijärvi, Luukki, Pirttimäki ja Kartanonkoski.
+- PLACE_FIX: Aviapolis (s3, v5, v13, v6, v4, x1), Laajasalo (hp3-1), Kivikko (hp1-20), Ylästö (v21), Järvenperä (es-x11) ja Henttaa (es-p8, koska Suurpelto-osuma piilottaisi sen). Pelkkä matka: hm1-11.
+- PAAVO_CLEAN: Helsinki keskusta → Keskusta, Pitäjänmäen yritysalue → Pitäjänmäki, Nupuri → Nuuksio. Siivous koskee myös ulkoliikunta.fi:n kohteita, ja aiemmat id-korjaukset hp3-5, pk3-7, pk2-14 ja es-n4 poistettiin tarpeettomina.
+- Muutos edelliseen ajoon: kiinteistä kohteista 22 tuli näkyviin ja 6 piiloutui. Ulkoliikunta.fi:n kohteista 15 tuli näkyviin ja 11 piiloutui. Kiinteitä piilotettuja on nyt 125.
