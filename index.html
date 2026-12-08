@@ -3031,9 +3031,221 @@
       return { total: deal ? deal.p : separate, separate, lines, deal, fee };
     }
     const dateOf = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+    /* ---------- Lisätietojen (extras) ja huomioiden (notes) käännökset EN-näkymään ---------- */
+    // EXTRAS_EN: tarkka vastaavuus ilman alun emojia (emoji säilyy). Sanasto: tools/reports/extras-sanasto.md.
+    const EXTRAS_EN = {
+      "Kahluuallas kesällä": "Paddling pool in summer", "Luistelukenttä talvella": "Skating rink in winter", "Vauvan hoitopöytä": "Baby changing table",
+      "Leikkipaikka": "Playground", "Pulkkamäki": "Sledding hill", "Vesileikki kesällä": "Water play in summer",
+      "Nuotiopaikkoja": "Campfire sites", "Pingispöytä": "Table tennis", "Vesileikit kesällä": "Water play in summer",
+      "Aidattu piha pienille": "Fenced yard for little ones", "Pulkkamäki talvella": "Sledding hill in winter", "Aidattu alue pienille": "Fenced area for little ones",
+      "Lintutorni": "Bird-watching tower", "Skeittipiste": "Small skate spot", "Sisäjää": "Indoor ice",
+      "Trampoliinit": "Trampolines", "Koripallokori": "Basketball hoop", "Ladut talvella": "Ski trails in winter",
+      "Kaukoputket": "Telescopes", "Kotieläintila": "Petting farm", "Ulkoilukeskus": "Outdoor recreation centre",
+      "Ohjattua perheliikuntaa": "Guided family exercise", "Planetaario": "Planetarium", "Vaijeriliuku": "Zip line",
+      "Vesibussi kesällä": "Waterbus in summer", "Grillipaikkoja": "Barbecue spots", "Pukusuoja ja suihku": "Changing room and shower",
+      "Kotieläimiä kesällä": "Farm animals in summer", "Skeittipaikka": "Skate spot", "Luistinrata talvella": "Skating rink in winter",
+      "Ulkoilualue ja maja": "Outdoor area and lodge", "Uimaranta": "Swimming beach", "Luontopolkuja": "Nature trails",
+      "Maksuton": "Free", "Ullanlinnanmäen pulkkamäki talvella": "Ullanlinnanmäki sledding hill in winter", "Vain selkeällä säällä": "Clear weather only",
+      "Lomaleirejä 9–17-v.": "Holiday camps for ages 9–17", "Laidunvierailut kesällä": "Pasture visits in summer", "Vapaaehtoinen maksu": "Pay what you like",
+      "Kahvila ympäri vuoden": "Café open all year", "Savusaunat": "Smoke saunas", "Alle 9 v ilmaiseksi": "Free for under-9s",
+      "Yleisövuorot": "Public skating sessions", "Kiitotiet ja asemataso näkyvät": "View of the runways and apron", "Lämmin sisäterassi": "Warm indoor terrace",
+      "Itse kokeiltavaa": "Hands-on exhibits", "Akvaario": "Aquarium", "Kanootteja ja soutuveneitä vuokralle (kesä)": "Canoes and rowing boats for hire (summer)",
+      "Yleiset saunavuorot ympäri vuoden": "Public sauna sessions all year", "Fatbike-omatoimivuokraus talvella": "Self-service fat bike rental in winter", "Cafe Harbö": "Cafe Harbö",
+      "Jättiläiskäärmeitä ja varaaneja": "Giant snakes and monitor lizards", "Katettu terassi": "Covered terrace", "Metsäinen piha": "Wooded yard",
+      "Pyöräilyalue": "Cycling area", "Monitoimikenttä": "Multi-sport court", "Esteetön kulku": "Step-free access",
+      "Ritari Tuomon linna": "Knight Tuomo's castle", "Karuselli": "Merry-go-round", "Kiikkuva auto ja kissa": "Rocking car and cat",
+      "Pyöriä lainaan": "Bikes to borrow", "Rantapelastajat kesällä klo 10–18": "Lifeguards in summer 10–18", "Pukusuoja ja ulkosuihku": "Changing room and outdoor shower",
+      "Lautta ympäri vuoden": "Ferry all year", "Linnoitus ja vallit": "Fortress and ramparts", "Suomenlinna-museo auki ympäri vuoden": "Suomenlinna Museum open all year",
+      "Sukellusvene Vesikko ja Lelumuseo kesällä": "Submarine Vesikko and Toy Museum in summer", "Vanhoja linnoituksia": "Old fortifications", "Vesibussi 16.5.–30.8.": "Waterbus 16 May – 30 Aug",
+      "Hiekkaranta": "Sandy beach", "Rantametsää": "Shoreline forest", "Pitkospuut n. 2 km": "Boardwalk approx. 2 km",
+      "Lankkupolku": "Plank path", "Esteetön": "Accessible", "Grillikota": "Barbecue hut",
+      "Ota omat puut mukaan": "Bring your own firewood", "Alpakoita ja poneja": "Alpacas and ponies", "Maksuton pysäköinti": "Free parking",
+      "Iso pulkkamäki": "Big sledding hill", "Pulkkavuokraus": "Sled rental", "Valaistu pulkkamäki": "Lit sledding hill",
+      "Skeittipaikka ja parkour": "Skate spot and parkour", "Valaistu skeittipuisto": "Lit skate park", "Tekojää talvella, valot klo 8–22": "Artificial ice in winter, lights 8–22",
+      "Multigolf": "Multigolf", "Kesälampaat": "Summer sheep", "Tunne puut -luontopolku": "Know-your-trees nature trail",
+      "Puukirjasto (suljettu talvella)": "Tree library (closed in winter)", "Kuikankierros 3,2 km": "Kuikankierros loop 3.2 km", "Kotokierros 4,4 km, lyhennettynä n. 2,5 km": "Kotokierros loop 4.4 km, shortcut approx. 2.5 km",
+      "Meikonkierros 8,3 km": "Meikonkierros loop 8.3 km", "Kävelysilta saareen": "Footbridge to the island", "Pampskatin pisto 1,4 km suuntaansa": "Pampskatin pisto trail 1.4 km each way",
+      "Vetokankaan taival 2,1 km suuntaansa": "Vetokangas trail 2.1 km each way", "Telebergetin lenkki 2,2 km": "Telebergets loop 2.2 km", "Haahkan näköalatasanne, esteetön, n. 100 m pysäköinnistä": "Haahka viewing platform, accessible, approx. 100 m from parking",
+      "Jyrkkiä kallioita": "Steep rocks", "Polku 4,4 km, 2–4 h": "Trail 4.4 km, 2–4 h", "Portaita ja jyrkkiä kohtia": "Stairs and steep sections",
+      "Rengasreitti 2,7 km": "Loop trail 2.7 km", "7 tehtävärastia": "7 activity checkpoints", "Rantavalvoja kesäkaudella": "Beach supervisor in summer season",
+      "Kuntoportaat 160 ja 226 askelmaa": "Exercise stairs, 160 and 226 steps", "Kuntoportaat 182 askelmaa": "Exercise stairs, 182 steps", "Omat pyörät ja potkulaudat mukaan": "Bring your own bikes and scooters",
+      "Skeittipuisto ja pumptrack": "Skate park and pump track", "Frisbeegolf": "Disc golf", "Kesäkahvila Linnunpesä": "Summer café Linnunpesä",
+      "Kesäkahvila Café Raparperimeri": "Summer café Café Raparperimeri", "Kypärä toimistosta": "Helmets from the office", "Sisäpelikengät lainaksi": "Indoor shoes to borrow",
+      "Bussipysäkiltä 1,5 km": "1.5 km from the bus stop", "Akvaariotalo": "Aquarium house", "Satutalo Vellamo": "Fairy-tale house Vellamo",
+      "Polku 2 km": "Trail 2 km", "Esteetön Kehä I:n kohtaa lukuun ottamatta": "Accessible except at the Ring Road I crossing", "Helsingin korkein kohta, n. 91 m mpy": "Highest point in Helsinki, approx. 91 m above sea level",
+      "Kuntoportaat huipulle": "Exercise stairs to the top", "Valaistu ulkoilureitti 5 km": "Lit outdoor trail 5 km", "Malmin kirjasto": "Malmi library",
+      "Galleria vapaa pääsy": "Gallery, free entry", "Kino Helios 9 €": "Kino Helios cinema €9", "Kahvila": "Café",
+      "Maunulan luontopolku 3,3 km": "Maunula nature trail 3.3 km", "Ladut talvella, kun lunta on": "Ski trails in winter when there's snow", "Kuntorata 1,5 km": "Fitness trail 1.5 km",
+      "MiG-21BIS-hävittäjä": "MiG-21BIS fighter jet", "Näköalatasanne 7. kerroksessa": "Viewing deck on the 7th floor", "Jäätelökioski": "Ice-cream kiosk",
+      "Matala uimaranta": "Shallow swimming beach", "Leikkikenttä": "Playground", "Luontopolku 0,6 km": "Nature trail 0.6 km",
+      "Kioskikontti": "Kiosk", "Nukkeja maailmalta -näyttely, vapaa pääsy": "Dolls from around the world exhibition, free entry", "Esityksissä elävä musiikki": "Live music in the shows",
+      "Sampon Satumainen kahvila": "Sampo's fairy-tale café", "Ilmainen kuukauden 1. perjantaina": "Free on the first Friday of the month", "Hoitopöydät ja pottia wc:issä": "Changing tables and potties in the toilets",
+      "Hissit kaikkiin kerroksiin": "Lifts to all floors", "1. maailmansodan tykkiasemat ja juoksuhaudat": "WWI gun emplacements and trenches", "Aurinkokuntamallin Aurinko": "The Sun of the solar system model",
+      "Aarnipata, syvyys 8,45 m": "Giant's kettle, 8.45 m deep", "Katselutasanne": "Viewing platform", "Vesiliukumäki": "Water slide",
+      "Suihkulähde": "Fountain", "Kiipeilyverkko": "Climbing net", "Lentopallokenttä": "Volleyball court",
+      "Yli 250 kirsikkapuuta": "Over 250 cherry trees", "Puusillat ja laituri": "Wooden bridges and a jetty", "Saaren kierros n. 3,1 km": "Island loop approx. 3.1 km",
+      "Yhteinen grillipaikka": "Shared barbecue spot", "Ulkomuseo 15.5.–15.9.": "Open-air museum 15 May – 15 Sep", "Liikuntaseikkailu": "Movement adventure",
+      "Hoitotaso esteettömässä wc:ssä": "Changing table in the accessible toilet", "Mäenlasku laskiaisena": "Sledding on Shrove Tuesday", "Vanhoja ilmatorjunta-asemia": "Old anti-aircraft positions",
+      "Esteetön reitti 0,55 km": "Accessible route 0.55 km", "Kaksi leikkipaikkaa": "Two playgrounds", "Kummituksen keksintökoje -lastennäyttely": "The Ghost's Invention Machine children's exhibition",
+      "To: maksa mitä haluat": "Thu: pay what you like", "Amfiteatteri": "Amphitheatre", "Ratsastuskeskus ja tallit": "Riding centre and stables",
+      "Rantapelastajat uimakaudella": "Lifeguards in swimming season", "Lautapelit ja ulkopelit": "Board games and outdoor games", "Pirjon polku 1,1 km": "Pirjo's trail 1.1 km",
+      "Jukan jäljillä 1,3 km": "Jukka's trail 1.3 km", "Näkymät merelle": "Sea views", "Pöytäjalkapallo": "Table football",
+      "Koripallokenttä": "Basketball court", "Pulkkamäet": "Sledding hills", "Motoriikkarata": "Motor skills course",
+      "Pelikaukalo": "Ball-game rink", "Tekonurmikenttä": "Artificial turf pitch", "Kiipeilyseinä": "Climbing wall",
+      "Puiset eläimet navetassa": "Wooden animals in a barn", "Ajorata pyörille": "Track for bikes", "Siili-kiipeilyteline": "Hedgehog climbing frame",
+      "Luistelupaikka talvella": "Skating spot in winter", "Pulkkamäkikukkulat": "Sledding mounds", "Liikennekaupunki (ei talvella)": "Traffic park (not in winter)",
+      "Aidattu alapiha pienille": "Fenced lower yard for little ones", "Kiipeilypuumajat": "Climbing tree houses", "Rattailla kaikkiin kerroksiin": "Stroller access to all floors",
+      "Lasten Ateneum -kierrokset la 12 ja 13": "Children's Ateneum tours Sat 12 and 13", "Pulkkamäki täyttömäellä": "Sledding hill on a landfill mound", "Pitkospuut Lammassaaren kautta": "Boardwalk via Lammassaari",
+      "Lampaita kesällä": "Sheep in summer", "Luontopolku 5,7 km": "Nature trail 5.7 km", "9 rastitaulua": "9 checkpoint signs",
+      "Laavu": "Lean-to shelter", "Volcano Climb ja Volcano Slide": "Volcano Climb and Volcano Slide", "Mini World pienimmille": "Mini World for the youngest",
+      "Koskikaran luontopolku n. 2 km": "Koskikara nature trail approx. 2 km", "Maksuton sauna ke ja la": "Free sauna Wed and Sat", "Beachvolley- ja koripallokenttä": "Beach volleyball and basketball court",
+      "Polku 10 km": "Trail 10 km", "Siniset merkit": "Blue markers", "Lasten leikkipaikka": "Children's playground",
+      "Kaksi beachvolleykenttää": "Two beach volleyball courts", "Polku 0,2 km": "Trail 0.2 km", "Leppäkertuiksi maalatut kivet": "Stones painted as ladybirds",
+      "Haltian kota ja nuotiopaikka": "Haltia hut and campfire site", "Kartanotontun kierros 1,5 km": "Manor elf loop 1.5 km", "Paavon polku 1,6 km": "Paavo's trail 1.6 km",
+      "2 leikkipaikkaa": "2 playgrounds", "Ladut 3–10 km": "Ski trails 3–10 km", "Seittelinreitti 3,7 km": "Seitteli trail 3.7 km",
+      "2 tulipaikkaa": "2 fire pits", "Pieni laituri": "Small jetty", "18 rataa, joista 6 lastenrataa": "18 courses, 6 of them for children",
+      "Verkkoseikkailu 2+ v": "Net adventure 2+ y", "Rengasreitti 2,4 km": "Loop trail 2.4 km", "6 opastaulua": "6 information boards",
+      "Polku n. 600 m": "Trail approx. 600 m", "Tehtäviä lapsille": "Activities for children", "Esteetön reitti 2,2 km": "Accessible route 2.2 km",
+      "Tulipaikka ja keittokatos": "Fire pit and cooking shelter", "Esteetön kuivakäymälä": "Accessible dry toilet", "Leikkipuisto Strömberg vieressä": "Strömberg playground next door",
+      "Herppipolku 1,4 km": "Herp trail 1.4 km", "Uutelan kota ja keittokatokset": "Uutela hut and cooking shelters", "Vesipuisto 1.6.–15.8.": "Water park 1 Jun – 15 Aug",
+      "Rantakahvila": "Beach café", "Saarijärven uimapaikka": "Saarijärvi swimming spot", "Laavu Kämmenlammella": "Lean-to shelter at Kämmenlampi",
+      "Polku n. 1 km": "Trail approx. 1 km", "Piknikpöytiä": "Picnic tables", "Uinninvalvonta kesällä": "Lifeguard in summer",
+      "Talviuintipaikka": "Winter swimming spot", "Kiipeilyteline / leikkipaikka": "Climbing frame / playground", "Talviuintipaikka lähellä": "Winter swimming spot nearby",
+      "Katetut joulupöydät -näyttely 28.11.2026–6.1.2027": "Laid Christmas tables exhibition 28 Nov 2026 – 6 Jan 2027", "Lasten apteekki kesäisin": "Children's pharmacy in summer", "13 luontodioraamaa": "13 nature dioramas",
+      "Ulkonäyttely ja eväspöydät pihalla": "Outdoor exhibition and picnic tables in the yard", "Kun joulu on -näyttely 8.–31.12.2026": "When Christmas Comes exhibition 8–31 Dec 2026", "Lasten Luostarinmäki": "Children's Luostarinmäki",
+      "Matka noin minuutti": "The ride takes about a minute", "Rata 130 m, nousu 30 m": "Track 130 m, 30 m climb", "16 vesiliukumäkeä": "16 water slides",
+      "Lastenhoitohuoneet": "Baby care rooms", "Valaistu kuntorata 1,7 km": "Lit fitness trail 1.7 km", "Kuntoportaat": "Exercise stairs",
+      "Kaupungin esteettömin leikkipaikka": "The city's most accessible playground", "Toriteemainen leikkialue": "Market-square-themed play area", "Seikkailuradat puissa": "Tree-top adventure courses",
+      "Päivälippu min. 120 cm": "Day ticket min. 120 cm", "Alle 10-v. kanssa aikuinen radalle": "Under-10s need an adult on the course", "Ruusutarha": "Rose garden",
+      "Kivikkopuutarha": "Rock garden", "Lampi ja puro": "Pond and brook", "19 automaattivarmistettua seinää": "19 auto-belay walls",
+      "Käynti 1 h 15 min": "Visit 1 h 15 min", "Betoniskeittipuisto": "Concrete skate park", "BMX-rata 270 m": "BMX track 270 m",
+      "Trial-puisto": "Bike trial park", "Kypärä pakollinen radoilla": "Helmet required on the tracks", "Polkuautot 6–12-v. (4–5-v. aikuisen kanssa)": "Pedal cars for ages 6–12 (4–5 with an adult)",
+      "Liikennevalot päällä 7–22": "Traffic lights on 7–22", "Lainakontti": "Loan container", "Vaihtuvat lasten näyttelyt": "Changing children's exhibitions",
+      "Elämystila Terra pienimmille": "Terra sensory space for the youngest", "Asiakaskeittiö eväille": "Kitchen for your own food", "Kypärä ja otsalamppu": "Helmet and headlamp",
+      "Noin 60 min": "About 60 min", "Juna ja Ransun Puskii-laiva": "Train and Ransu's tugboat", "Köysirata ja kiipeilymasto": "Rope course and climbing mast",
+      "Peruskorjaus 2027": "Renovation in 2027", "Lastenosasto Pokela": "Children's section Pokela", "Poliisihaalarit lapsille": "Police overalls for kids",
+      "Tehtävävihko": "Activity booklet", "Lukunurkkaus jättituoleineen": "Reading nook with giant chairs", "Vesipiste ja kivipuro": "Water point and stone brook",
+      "Erikoisvalaistus": "Special lighting", "Lasten leikkikauppa Vekara": "Vekara children's play shop", "Höyrykonemuseo": "Steam engine museum",
+      "Agenttitesti 5 €": "Agent test €5", "Kokeiltavia vakoiluvälineitä": "Spy gadgets to try", "Rengasreitti hieman yli 1 km, tasaista hiekkatietä": "Loop trail just over 1 km on flat gravel",
+      "Kolme keittokatosta": "Three cooking shelters", "Luonnonranta": "Natural shore", "Pelipiste Lastenmaassa": "Gaming corner in the children's area",
+      "3D-tulostin ja Paja": "3D printer and makerspace", "Soittohuoneet ja lainattavat soittimet": "Music rooms and instruments to borrow", "Perjantaileffa klo 18": "Friday film at 18",
+      "EMMAn avoimet taidepajat": "EMMA's drop-in art workshops", "Vauvojen taideleikki": "Art play for babies", "Maksuton pysäköinti Träskändanristi 4": "Free parking at Träskändanristi 4",
+      "Polku 5–6,5 km": "Trail 5–6.5 km", "Rengasreitti 2 km": "Loop trail 2 km", "Myös lastenvaunuille": "Pram-friendly too",
+      "Polku 2,5 km": "Trail 2.5 km", "Pitkospuita": "Boardwalks", "Luontopolut 6 ja 9 km": "Nature trails 6 and 9 km",
+      "Keittokatoksia": "Cooking shelters", "Saaristovene kesällä": "Archipelago boat in summer", "Museoalue vapaa pääsy": "Museum area, free entry",
+      "Luontopolku Diksandin hiekkarannalle": "Nature trail to Diksand sandy beach", "Kahvila Lilla Villa": "Café Lilla Villa", "Polku 0,8 km": "Trail 0.8 km",
+      "Pimeä taivas tähtien katseluun": "Dark skies for stargazing", "Haltian näyttely (maksullinen)": "Haltia exhibition (paid)", "Angry Birds -leikkipuisto": "Angry Birds playground",
+      "Luontopolku 2,2 km": "Nature trail 2.2 km", "Luontopolkuja 5 km": "Nature trails 5 km", "Talomuseo": "House museum",
+      "Kotieläimiä kesäisin": "Farm animals in summer", "Joulutapahtumat": "Christmas events", "La ilman mailoja, su mailojen kanssa": "Sat without sticks, Sun with sticks",
+      "Monta lajia": "Many sports", "Seurojen ohjaamana": "Run by sports clubs", "Keittopaikkoja": "Cooking spots",
+      "Luontopolku saaren ympäri": "Nature trail around the island", "Kesäravintola Gula Villan": "Summer restaurant Gula Villan", "Kanootteja ja soutuveneitä Haukkalammella": "Canoes and rowing boats at Haukkalampi",
+      "Lumikengät omatoimivuokrauksena talvella": "Self-service snowshoe rental in winter", "Ennakkovaraus": "Advance booking", "Sopii myös pilviselle päivälle": "Good on a cloudy day too",
+      "Polkuja": "Trails", "Harjupolkuja": "Ridge trails", "Näkötorni": "Observation tower",
+      "Ulkoilumaja ja kahvila": "Outdoor lodge and café", "Kaneja ja karitsoja kesällä": "Rabbits and lambs in summer", "Kaneja ja kanoja": "Rabbits and hens",
+      "Poneja": "Ponies", "Silityseläimiä": "Animals to pet", "Särkänniemen kesäkausi": "Särkänniemi summer season",
+      "Tekojää": "Artificial ice", "Säilölumilatu": "Stored-snow ski trail", "Valaistuja latuja": "Lit ski trails",
+      "Laiva kesällä": "Boat in summer", "Rantoja": "Beaches", "Ravintola": "Restaurant",
+      "15 cm:n linssikaukoputki": "15 cm refracting telescope", "Vain kirkkaalla säällä": "Clear weather only", "Ilmainen lautta, ylitys noin 3 min": "Free ferry, crossing about 3 min",
+      "Käytössä vuodesta 1904": "In use since 1904", "Myös pyörille": "Bikes too", "Lasten naperolenkki 300 m": "Toddler loop 300 m",
+      "Suksivuokraamo": "Ski rental", "Valaistu": "Lit", "Luistelumato (yhteen suuntaan)": "Skating path (one way)",
+      "Tekojääkentät": "Artificial ice rinks", "Ei mailoja": "No sticks", "Liikuntamaa 1–12 v": "Activity land 1–12 y",
+      "Lapset liikkeelle 5–12 v": "Kids on the move 5–12 y"
+    };
+    // Avainsanakorvaus uusille teksteille: käytetään vain, jos jokainen sana kääntyy; muuten teksti näkyy suomeksi.
+    const EXTRAS_KW = [[/kahluuallas/gi, "paddling pool"], [/luistelukenttä|luistinrata|luistelupaikka/gi, "skating rink"], [/pulkkamäki/gi, "sledding hill"], [/pulkkamäet/gi, "sledding hills"],
+      [/vesileikit|vesileikki/gi, "water play"], [/kesäkahvila/gi, "summer café"], [/aidattu piha/gi, "fenced yard"], [/aidattu alue/gi, "fenced area"], [/vauvan hoitopöytä|hoitopöytä/gi, "baby changing table"],
+      [/leikkipaikka/gi, "playground"], [/luontopolku/gi, "nature trail"], [/luontopolkuja/gi, "nature trails"], [/rengasreitti/gi, "loop trail"], [/polku/gi, "trail"], [/ladut/gi, "ski trails"], [/latu/gi, "ski trail"],
+      [/tekojää/gi, "artificial ice"], [/skeittipaikka/gi, "skate spot"], [/skeittipuisto/gi, "skate park"], [/kiipeilyteline/gi, "climbing frame"], [/koripallokenttä/gi, "basketball court"], [/uimaranta/gi, "swimming beach"],
+      [/nuotiopaikka/gi, "campfire site"], [/grillipaikka/gi, "barbecue spot"], [/keittokatos/gi, "cooking shelter"], [/laavu/gi, "lean-to shelter"], [/kahvila/gi, "café"], [/esteetön/gi, "accessible"], [/valaistu/gi, "lit"],
+      [/maksuton|ilmainen/gi, "free"], [/pienille/gi, "for little ones"], [/talvella/gi, "in winter"], [/kesällä|kesäisin/gi, "in summer"], [/ympäri vuoden/gi, "all year"], [/\bja\b/gi, "and"], [/\bn\. /g, "approx. "]];
+    function extraEN(s) {
+      const m = s.match(/^(\S+)\s+(.+)$/), [emoji, text] = m && !/[\p{L}\d]/u.test(m[1]) ? [m[1] + " ", m[2]] : ["", s];
+      if (EXTRAS_EN[text] !== undefined) return emoji + EXTRAS_EN[text];
+      if (!emoji) return null; // avainsanat vain lisätietoriveille (alkavat emojilla), ei muuhun käyttöliittymätekstiin
+      const parts = [];
+      let t = EXTRAS_KW.reduce((x, [re, en]) => x.replace(re, () => `\u0001${parts.push(en) - 1}\u0001`), text);
+      if (!parts.length || /\p{Ll}{2,}/u.test(t.replace(/\u0001\d+\u0001/g, ""))) return null; // suomea jäi: ei käännöstä
+      t = t.replace(/\u0001(\d+)\u0001/g, (x, i) => parts[i]).replace(/(\d),(\d)/g, "$1.$2");
+      return emoji + t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    // NOTES_EN: tarkka käännös; vakiomuotoiset (joululomat, sulut, kauden alku, aukioloajat) NOTE_RULES-säännöillä.
+    const NOTES_EN = {
+      "Pulkkamäki (Bulevardin länsipää): ei kaupungin huoltoa, valaistusta tai valvontaa.": "Sledding hill (west end of Bulevardi): not maintained, lit or supervised by the city.",
+      "Esteetön reitti on suljettu 9.11.–18.12.2026.": "The accessible route is closed 9 Nov – 18 Dec 2026.",
+      "Perheille on 30.12. asti Saapasjalkakissa-satuseikkailu tehtävineen.": "Until 30 Dec there's a Puss in Boots fairy-tale adventure with activities for families.",
+      "Sirkusnäyttely Huimaa! on esillä 10.1.2027 asti.": "The circus exhibition Huimaa! is on until 10 Jan 2027.",
+      "Vesivälineiden kausi 2027 alkaa 15.5.": "The 2027 season for water equipment starts 15 May.",
+      "Suljettu juhlapyhien ajan 18.12.2026–11.1.2027.": "Closed over the holidays 18 Dec 2026 – 11 Jan 2027.",
+      "Joulumarkkinat 19.–20.12.2026.": "Christmas market 19–20 Dec 2026.",
+      "Remontissa, aukeaa 8/2027. Piha-alue on osittain käytössä. Toimintaa vauva- ja lapsiperheille to ja pe Malminkartanon nuorisotalolla (Piianpolku 3–5), ei koululaisten loma-aikoina.": "Under renovation, reopens in August 2027. The yard is partly in use. Activities for babies and families Thu and Fri at Malminkartano youth centre (Piianpolku 3–5), not during school holidays.",
+      "1.12.2026–8.1.2027 esillä on karkeista rakennettu joulukaupunki.": "1 Dec 2026 – 8 Jan 2027: a Christmas town built of sweets is on display.",
+      "Hauras pinta -näyttelyn aikana (18.11.2026–30.5.2027) lapsiperheille on avoin paja, jossa voi osallistua pehmolelujen mielenosoitukseen, sekä näyttelybingo, josta saa kassalta pienen palkinnon.": "During the Hauras pinta exhibition (18 Nov 2026 – 30 May 2027) families can drop in to a workshop and join a soft-toy protest march, and play exhibition bingo for a small prize at the ticket desk.",
+      "Nykyinen museo on auki 31.3.2027 asti, ja uusi museo valmistuu viereen arviolta loppuvuodesta 2027.": "The current museum is open until 31 Mar 2027; the new museum next door is due to be finished in late 2027.",
+      "Joululomalla 21.12.–6.1. poikkeavat ajat.": "Different opening hours during the Christmas holiday 21 Dec – 6 Jan.",
+      "Pulkkamäki: valaistuksesta ja kunnossapidosta ei ole tietoa. Autolla kannattaa tulla Kanniston päiväkodin tai koulun kautta (Kenraalintie 6).": "Sledding hill: no information on lighting or maintenance. By car, come via Kannisto daycare or school (Kenraalintie 6).",
+      "Kirjasto suljettu 24.–27.12., 1.1. ja 6.1.; 23.12. ja 31.12. klo 10–16.": "Library closed 24–27 Dec, 1 Jan and 6 Jan; 23 Dec and 31 Dec 10–16.",
+      "14.10.2026–21.3.2027 esillä on Vuoren toisella puolen -näyttely, jossa on 11 nykytaiteilijan teoksia.": "14 Oct 2026 – 21 Mar 2027: the exhibition Vuoren toisella puolen (The Other Side of the Mountain) with works by 11 contemporary artists.",
+      "Spektri-näyttely on avoinna 10.12.2026–27.2.2027 maksutta, ja osa esityksistä maksaa 6–8 €.": "The Spektri exhibition is open free of charge 10 Dec 2026 – 27 Feb 2027; some shows cost €6–8.",
+      "Kauppakeskus suljettu 25.12., jouluaattona auki 7–16.": "Shopping centre closed 25 Dec, open 7–16 on Christmas Eve.",
+      "Ulkomuseo avataan seuraavan kerran 15.5.2027.": "The open-air museum reopens 15 May 2027.",
+      "Ohjattu toiminta tauolla 31.12.2028 asti, piha käytössä.": "Staffed activities paused until 31 Dec 2028; the yard is open.",
+      "21.12.2026–10.1.2027 poikkeavat, viikoittain vaihtuvat ajat.": "21 Dec 2026 – 10 Jan 2027: different opening hours that change weekly.",
+      "8.–22.12. ti–su 10–17, 23.12. 10–15, 24.–25.12. suljettu, 26.–30.12. 10–17 (ma suljettu), 31.12. 10–15, 1.1.2027 suljettu.": "8–22 Dec Tue–Sun 10–17, 23 Dec 10–15, 24–25 Dec closed, 26–30 Dec 10–17 (closed Mon), 31 Dec 10–15, 1 Jan 2027 closed.",
+      "Hinnat muuttuvat 1.1.2027: aikuiset 8,60 €, alennus 4,30 €.": "Prices change on 1 Jan 2027: adults €8.60, reduced €4.30.",
+      "Puisto peruskorjataan vuonna 2027.": "The park will be renovated in 2027.",
+      "2.12.2026–11.4.2027 esillä on 90-luvun nurkkaus.": "2 Dec 2026 – 11 Apr 2027: a 1990s corner is on display.",
+      "Suljettu 21.–25.12. ja 1.1., 26.12.–6.1. auki joka päivä 10–17.": "Closed 21–25 Dec and 1 Jan; 26 Dec – 6 Jan open daily 10–17.",
+      "EMMAn vauvojen taideleikki ti 8.12. klo 13.30–15.30 ja avoin taidepaja koko perheelle la 12.12. klo 13–15, museolipulla.": "EMMA's art play for babies Tue 8 Dec 13.30–15.30 and a drop-in art workshop for the whole family Sat 12 Dec 13–15, with a museum ticket.",
+      "Joulupukki vierailee 12.–13. ja 19.–20.12.": "Santa visits 12–13 and 19–20 Dec.",
+      "Joulukuussa poikkeavat ajat, 24.–25.12. suljettu.": "Different opening hours in December; closed 24–25 Dec.",
+      "Kausi 2026 on päättynyt, ja rata avautuu taas toukokuussa 2027.": "The 2026 season has ended; the track reopens in May 2027.",
+      "Joulukortteli 1.–19.12.2026: maksuttomia non-stop-työpajoja lapsille aikuisen kanssa ti ja ke klo 17–19 sekä la 12.12. klo 10–13. Konserttien liput 10 € Lippupisteestä, osa on loppuunmyyty.": "Christmas block 1–19 Dec 2026: free drop-in workshops for children with an adult Tue and Wed 17–19 and Sat 12 Dec 10–13. Concert tickets €10 from Lippupiste; some are sold out.",
+      "Joulutunnelmaa Glimsissä la–su 12.–13.12. ja 19.–20.12. klo 10–16: esimerkiksi kynttilänvalantaa, alpakoita pihalla ja työpajoja museolipulla. Ke 23.12. klo 11.30–13.30 työpaja.": "Christmas at Glims Sat–Sun 12–13 Dec and 19–20 Dec 10–16: candle making, alpacas in the yard and workshops with a museum ticket. Workshop Wed 23 Dec 11.30–13.30.",
+      "Joululomalla 26.12.–6.1. joka päivä klo 11–19.": "Christmas holiday 26 Dec – 6 Jan: daily 11–19.",
+      "Joulukuun nettilippu 32,50 € 20.12. asti.": "December online ticket €32.50 until 20 Dec.",
+      "Hinnat muuttuvat 1.1.2027: aikuiset 8,60 €, alennusryhmät 4,30 €, perhelippu 17 € ennallaan.": "Prices change on 1 Jan 2027: adults €8.60, reduced €4.30; the family ticket stays at €17.",
+      "Allasalue 1, jossa ovat liukumäki ja lastenaltaat, on peruskorjauksessa ja avautuu 25.1.2027. Nyt auki on harjoitusallas ja matala opetusallas.": "Pool area 1, with the slide and children's pools, is being renovated and reopens 25 Jan 2027. The training pool and the shallow teaching pool are open now."
+    };
+    const MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const WD_FI_EN = { ma: "Mon", ti: "Tue", ke: "Wed", to: "Thu", pe: "Fri", la: "Sat", su: "Sun" };
+    // Suomalaiset päivämäärät englantilaiseen muotoon: 21.12.2026 → 21 Dec 2026, 24.–26.12. → 24–26 Dec. Kellonajat (9–16, 18.30) säilyvät.
+    const datesEN = t => t.replace(/(\d{1,2}\.\d{1,2}\.(?:\d{4})?)(?= [A-ZÅÄÖ])/g, "$1§") // virkkeen loppu säilyy
+      .replace(/(?<![\d.])(\d{1,2})\.–(\d{1,2})\.(\d{1,2})\.(\d{4})?/g, (m, a, b, mo, y) => (+mo >= 1 && +mo <= 12 ? `${a}–${b} ${MON_EN[mo - 1]}${y ? ` ${y}` : ""}` : m))
+      .replace(/(?<![\d.])(\d{1,2})\.(\d{1,2})\.(\d{4})?/g, (m, d, mo, y) => (+mo >= 1 && +mo <= 12 ? `${d} ${MON_EN[mo - 1]}${y ? ` ${y}` : ""}` : m))
+      .replace(/(\d{4}|\b[A-Z][a-z]{2})–(\d)/g, "$1 – $2").replace(/§/g, ".");
+    const wordsEN = t => t
+      .replace(/\b(ma|ti|ke|to|pe|la|su)–(ma|ti|ke|to|pe|la|su)\b/g, (m, a, b) => `${WD_FI_EN[a]}–${WD_FI_EN[b]}`)
+      .replace(/\b(ma|ti|ke|to|pe|la|su)\b(?= \d)/gi, m => WD_FI_EN[m.toLowerCase()])
+      .replace(/ ja /g, " and ").replace(/\bklo (\d+) asti\b/g, "until $1").replace(/\bklo /g, "");
+    // Pelkät aukioloajat ("6.12. suljettu, 23.12. 10–17, …"): käännetään sanat; jos suomea jää, ei käännöstä.
+    const HOURS_FI = [[/^Viikolla /, "Week of "], [/^Joululomalla /, "Christmas holiday "], [/^Joulu: /, "Christmas: "], [/\bSuljettu\b/g, "Closed"], [/\bsuljettu\b/g, "closed"], [/\bAuki\b/g, "Open"], [/\bauki\b/g, "open"], [/\bjoka päivä\b/g, "daily"], [/\bmyös\b/g, "also"]];
+    const EN_OK = /^(Closed|closed|Open|open|daily|also|until|Week|of|Christmas|holiday|and|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/;
+    function hoursEN(t) {
+      const out = wordsEN(HOURS_FI.reduce((x, [re, en]) => x.replace(re, en), t));
+      return (out.match(/[A-Za-zÅÄÖåäö]+/g) || []).every(w => EN_OK.test(w)) ? out : null;
+    }
+    // Vakiomuotoiset huomiot (joululomat, sulut, kauden alku); muut NOTES_EN-taulukosta, muuten suomeksi.
+    const NOTE_RULES = [
+      [/^Suljettu koululaisten joululomalla (.+)\.$/, "Closed during the school Christmas holiday $1."],
+      [/^Suljettu joululomalla (.+)\.$/, "Closed during the Christmas holiday $1."],
+      [/^Koululaisten joululomalla (.+) avoinna klo (\S+)\.$/, "Open $2 during the school Christmas holiday $1."],
+      [/^Joululomalla (.+?) (?:puisto on )?avoinna klo (\S+)\.$/, "Open $2 during the Christmas holiday $1."],
+      [/^Avoinna joululomalla (.+) klo (\S+)\.$/, "Open $2 during the Christmas holiday $1."],
+      [/^Joululomalla avoinna (.+?) klo (\S+) ja suljettu (.+)\.$/, "Christmas holiday: open $1 $2, closed $3."],
+      [/^Joulutauko (.+)\.$/, "Christmas break $1."],
+      [/^Kausi (\d{4}) alkaa (.+?)\.?$/, "The $1 season starts $2."],
+      [/^(Ma|Ti|Ke|To|Pe|La|Su) (.+) klo (\S+)\.$/, (m, wd, d, t) => `${WD_FI_EN[wd.toLowerCase()]} ${d} ${t}.`],
+      [/^Suljettu ((?:\d{1,2}(?:–\d{1,2})? [A-Z][a-z]{2}(?: \d{4})?(?: – \d{1,2} [A-Z][a-z]{2}(?: \d{4})?)?(?:, | ja |$|\.$))+)$/, m => "Closed " + m.slice(9)],
+      [/^Ei kaupungin huoltoa, valaistusta tai valvontaa\.$/, "Not maintained, lit or supervised by the city."]
+    ];
+    function noteEN(text) {
+      if (NOTES_EN[text]) return NOTES_EN[text];
+      const t = datesEN(text), rule = NOTE_RULES.find(([re]) => re.test(t));
+      return rule ? wordsEN(t.replace(rule[0], rule[1])) : hoursEN(t);
+    }
     // Päivätty huomio { text, until } on voimassa until-päivän loppuun asti; season: [alku, loppu] = näytetään vain näinä kuukausina.
     const activeNotes = list => (list || []).filter(n => (!n.until || new Date() < new Date(dateOf(n.until).getTime() + 864e5)) && (!n.season || inSeason({ season: n.season })));
-    const notesHTML = list => activeNotes(list).map(n => `<p class="ev-range note-row" data-notr><span aria-hidden="true">📌 </span>${n.text}</p>`).join("");
+    const notesHTML = list => activeNotes(list).map(n => `<p class="ev-range note-row" data-notr><span aria-hidden="true">📌 </span>${isEN() ? noteEN(n.text) || n.text : n.text}</p>`).join("");
     // HOLIDAY_ORGS-merkintä osiin; null = vanhentunut.
     function orgEntry([who, what, ...rest]) {
       const meta = rest.find(x => !Array.isArray(x)) || {};
@@ -6066,6 +6278,8 @@
     ];
     function trPhrase(s) {
       if (EN[s] !== undefined) return EN[s];
+      const ex = extraEN(s);
+      if (ex) return ex;
       for (const [re, rep] of EN_RE) if (re.test(s)) return s.replace(re, rep);
       if (s.includes(" · ")) {
         const parts = s.split(" · "), out = parts.map(trPhrase);
