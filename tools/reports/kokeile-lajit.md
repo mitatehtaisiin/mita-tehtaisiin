@@ -17,7 +17,7 @@
   - viaIdea-paikoilla tämä pätee aina. Muilla (Pihlajamäen nuorisopuisto, Kartanonkosken liikuntapuisto, leikkipaikat) vain, kun Kokeile-idea on valittu, koska puiston muu käyttö ei riipu lumesta.
 - Vanha idea "Skeittaamaan ja pumptrackille" ohjeineen poistettiin. Sen tilalle tulivat pumptrack- ja skeitti-ideat.
 
-## Pumptrack (7 + Tampere)
+## Pumptrack (8 + Tampere)
 
 Haku Palvelukartasta hakusanoilla pumptrack, pump track, bmx ja pyöräkrossi.
 
@@ -29,6 +29,7 @@ Haku Palvelukartasta hakusanoilla pumptrack, pump track, bmx ja pyöräkrossi.
 | tp-4 | Espoonlahden pumptrack (n. 750 m) | Espoo | Palvelukartta 46188 |
 | tp-5 | Puolarmaarin pumptrack | Espoo | Palvelukartta 63079 |
 | tp-6 | Matinkylän BMX-rata | Espoo | Palvelukartta 57289 |
+| tp-7 | Kannelmäen pumptrack ja skeittipaikka (betoni, auki 8–22) | Helsinki | Palvelukartta 68849, lisätty 8.12. |
 | h-n1 | Pihlajamäen nuorisopuisto (pump: true, ei viaIdea) | Helsinki | olemassa oleva kohde |
 | tre-5 | Iso-Vilusen skeittipuisto, BMX-rata (viaIdea: skate, pump: true) | Tampere | olemassa oleva kohde |
 
@@ -39,9 +40,10 @@ Tarkennuksia:
 
 Pois jääneet:
 
+- Kannelmäki lisättiin jälkikäteen (tp-7). Palvelukartassa ei ole erillistä pumptrack-yksikköä, mutta yksikön 68849 "Kannelmäen liikuntapuisto / Skeittipaikka" kuvauksessa lukee: "Betoninen pumptrack-rata on vapaassa käytössä liikuntapuiston aukioloaikoina." Aukioloaika on liikuntapuiston yksiköstä 79912 (ma–su 8–22). Ensimmäinen haku jäi ilman tulosta, koska haettiin yksikön nimestä. Kohde näkyy myös skeitti-ideassa.
+- Pumptrack-kortissa on lisälause Kivikon pyöräkrossiparkista ja Bmx Helsingin lajikokeilusta (FI ja EN) sekä linkki bmxhelsinki.net.
 - Pyöräkrossiparkki Kivikko (Palvelukartta 41008) jätettiin pois, toisin kuin pyynnössä ehdotettiin. bmxhelsinki.net: "Radalla ei ole enää vuokraamotoimintaa eikä yleisiä aukioloaikoja." Rata on seuran käytössä. Lajia voi kokeilla Bmx Helsingin harjoituksissa, joihin tullaan ennen treenien alkua.
 - OmaStadi "Pumptrack Länsi-Helsinkiin" (2023): ei vahvistusta rakentamisesta, eikä se ole Palvelukartassa.
-- Kannelmäen liikuntapuiston pumptrack: suomi.fi:ssä on palvelupistemerkintä, ja OmaStadi 2025:ssä on suunnitelma, mutta Palvelukartassa sitä ei ole. Rakentamista ei voitu vahvistaa.
 - Vantaa: Palvelukartta ei löytänyt Vantaalta pumptrack- tai BMX-rataa.
 
 ## Frisbeegolf (6 uutta + 2 olemassa olevaa = 8)
@@ -96,7 +98,7 @@ Pois jääneet:
 
 Lisätyt lähteet:
 
-- helmalmikatu (hel.fi 14.7.2025)
+- helmalmikatu (hel.fi 14.7.2025), pkpump68849, pkkannelmaki, bmxhelsinki
 - pkpump54450, pkpump78583, pkpump78809, pkpump46188, pkpump63079, pkpump57289
 - pkdisc68830, pkdisc41022, pkdisc68854, pkdisc81039, pkdisc45367
 - fgrtali, fgrmunkki, fgrvuosaari, fgroittaa, fgrpuolari, fgrmalminiitty, fgrkartanonkoski, fgrsavela, fgrluokat
