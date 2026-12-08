@@ -2781,7 +2781,7 @@
     const navTab = tab => (tab === "map" ? "find" : tab);
     const SORTS = ["fit", "distance"];
     const SORT_LABELS = { fit: "✨ Sopivimmat", distance: "🚶 Lähimmät" };
-    const sortLabel = () => SORT_LABELS[searching() ? "distance" : S.sort];
+    const sortLabel = () => SORT_LABELS[nearestFirst() ? "distance" : S.sort];
     const city = () => CITIES[S.city];
     // Oma sijainti: S.origin === "gps" ja koordinaatit vain muistissa (S.geo), niitä ei tallenneta eikä lähetetä minnekään.
     // S.fixed = viimeisin kiinteä lähtöpaikka "kaupunki:lähtöpaikka", johon palataan, jos sijaintia ei saada.
@@ -3571,6 +3571,8 @@
     function ageOk(item) { return ageFit(item) !== "none"; }
     // Kun hakukentässä on tekstiä, haetaan kaikista kohteista: säde ja seutu ohitetaan, ja tulokset järjestetään etäisyyden mukaan.
     const searching = () => !!S.query.trim();
+    // Haku ja Helmet-suodatin ohittavat etäisyyssäteen: tulokset lähin ensin.
+    const nearestFirst = () => searching() || S.poolKind === "gem";
     // Haku: nimi (myös englanniksi, nimet ovat suomeksi), kuvaus, osoite, kaupunginosa ja osa-alue, kaupunki, kategoria, lisätiedot, perustelu (why) ja ideat, joihin kohde sopii.
     // Ei kirjainkoko- eikä diakriittiherkkä (paasiainen = pääsiäinen). Vähintään 6-kirjaimisista sanoista verrataan alkua,
     // jotta taivutus löytyy (laskiainen → laskiaisen, tapiola → Tapiolan). Englanniksi mukana myös EN-tekstit.
@@ -3615,7 +3617,7 @@
       if (S.spot.key !== spotKeyNow()) { S.spot = null; return true; }
       return S.spot.ids.has(item.id);
     }
-    function matches(item) { return (item.dist <= S.radius || searching()) && baseOk(item) && spotOk(item); }
+    function matches(item) { return (item.dist <= S.radius || nearestFirst()) && baseOk(item) && spotOk(item); }
     // Idean kohteet nykyisillä suodattimilla säteestä riippumatta, lähin ensin, aikaluokan kanssa (tc).
     // Sama joukko kuin listassa idean valinnan jälkeen (säteen sisällä): ideakortin teksti ja lista eivät voi erota.
     function ideaItems(id) {
@@ -3626,7 +3628,7 @@
       const limited = restricted();
       const list = withDist(ITEMS).filter(item => matches(item) && seasonOk(item) && (limited || !longClosed(item))).sort(SORT_FN[S.sort]);
       list.forEach(item => { item.tc = timeClass(item); });
-      if (searching()) return list.sort((a, b) => a.dist - b.dist);
+      if (nearestFirst()) return list.sort((a, b) => a.dist - b.dist);
       const g = groupByTime(list);
       return [...g.soon, ...g.fits, ...g.unknown, ...g.later];
     }
@@ -4255,6 +4257,8 @@
       const c = itemCity(item), place = item.district || c;
       const showCity = !!item.district && userCity() !== c;
       const dist = fmtDist(item.dist); // matka-aika näkyy avatussa kortissa (MATKA) ja kartalla
+      // Dynaamisilla kohteilla (ulkoliikunta.fi) ei vielä ole kaupunginosaa: omassa kaupungissa paikka jätetään pois.
+      if (item.live && !item.district && userCity() === c) return `<span class="m-dist">${dist}</span>`;
       return `<span class="m-place" data-notr><span class="m-area">${place}</span>${showCity ? `<span class="m-city">, ${c}</span>` : ""}</span><span class="m-dist">&nbsp;· ${dist}</span>`;
     }
     function fitMeta(root = document) {
