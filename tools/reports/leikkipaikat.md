@@ -6,7 +6,7 @@ Tehty 7.12.2026. Mitään ei ole poistettu. Google Places -tähdet ja arvioiden 
 
 Ohjattu tarkistettu 7.12.2026: Helsingin 59 leikkipuistoa sivulta https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-ja-perhetalotoiminta/leikkipuistot-alueittain-ja-kartalla (pyynnön osoite palauttaa 404) ja Espoon 16 asukaspuistoa sivulta https://www.espoo.fi/fi/kasvatus-ja-opetus/varhaiskasvatus/asukaspuistot. Unit-id:t Palvelukartan palvelusta 475 (ohjattu leikkipuistotoiminta). Sovelluksessa staffed: true 56 kohteella.
 
-Valinta-sarake on lisätty raportin loppuun (Muut leikkipaikat: valinta). Poistot odottavat valintoja.
+Valinta-sarake on raportin loppuosassa (Muut leikkipaikat: valinta). Valinnat toteutettiin 8.12.2026.
 
 | id | Nimi | Kaupunki | Ohjattu | Palvelukartta | Erikoista datassa | ★ | Arvioita |
 |---|---|---|---|---|---|---|---|
@@ -164,45 +164,61 @@ Lähteet: MyHelsinki = https://www.myhelsinki.fi/fi/vieraile/7-x-helsingin-parha
 
 ## Muut leikkipaikat: valinta (7.12.2026)
 
-Leikkipaikat, jotka eivät ole helmiä eivätkä ohjattuja (35). Valinta-sarakkeen oletus on "pois". Muuta arvoksi "jää" ne, jotka pidetään, tai "?", jos et ole varma. Mitään ei ole vielä poistettu. Erikoisuudet ovat datan lisätiedoista (extras) tai, jos niitä ei ole, kuvauksen ensimmäisestä virkkeestä.
+Leikkipaikat, jotka eivät ole helmiä eivätkä ohjattuja (35). Valinnat päivitetty ja toteutettu 8.12.2026 (ks. Tehdyt toimet). Erikoisuudet ovat datan lisätiedoista (extras) tai, jos niitä ei ole, kuvauksen ensimmäisestä virkkeestä.
 
 | id | Nimi | Kaupunginosa | Erikoisuudet | valinta |
 |---|---|---|---|---|
-| p12 | Kaivopuiston leikkipuisto | Kaivopuisto, Helsinki | Meren läheinen puisto, jossa on tilaa juosta | pois |
-| h-lk1 | Lasten liikennekaupunki | Laakso, Helsinki | 🚲 Omat pyörät ja potkulaudat mukaan; suljettu | pois |
+| p12 | Kaivopuiston leikkipuisto | Kaivopuisto, Helsinki | Meren läheinen puisto, jossa on tilaa juosta | yhdistetty (← n6) |
+| h-lk1 | Lasten liikennekaupunki | Laakso, Helsinki | 🚲 Omat pyörät ja potkulaudat mukaan; suljettu | jää |
 | hp1-2 | Leikkipaikka Eugen Schaumanin puisto | Kulosaari, Helsinki | Kaupungin ylläpitämä leikkipaikka Kulosaaren Eugen Schaumanin puistossa | pois |
-| hp2-20 | Leikkipaikka Kurkimäki | Kurkimäki, Helsinki | 💦 Kahluuallas kesällä | pois |
+| hp2-20 | Leikkipaikka Kurkimäki | Kurkimäki, Helsinki | 💦 Kahluuallas kesällä | pois (allas ei vahvistettu) |
 | pk2-1 | Leikkipaikka Porthaninpuistikko | Linjat, Helsinki | Helsingin kaupungin leikkipaikka Porthaninpuistikossa Kalliossa | pois |
 | pk2-2 | Leikkipaikka Rikun puisto | Töyrynummi, Helsinki | Helsingin kaupungin leikkipaikka Rikun puistossa Koillis-Helsingissä | pois |
 | hp1-3 | Leikkipaikka Sähköttäjänpuisto | Itä-Pasila, Helsinki | 🏐 Lentopallokenttä; 💪 Ulkokuntoilupaikka | pois |
 | hp1-4 | Leikkipaikka Telakanpuistikko | Punavuori, Helsinki | Kaupungin ylläpitämä leikkipaikka Telakanpuistikossa Punavuoressa | pois |
-| hp1-8 | Leikkipuisto Haruspuisto | Meri-Rastila, Helsinki | 🛹 Skeittipaikka; ⛸️ Luistelukenttä talvella; 🏀 Koripallokenttä; kahluuallas | pois |
-| h-n1 | Pihlajamäen nuorisopuisto | Pihlajisto, Helsinki | 🛹 Skeittipuisto ja pumptrack; 🥏 Frisbeegolf; ☕ Kesäkahvila Linnunpesä | pois |
-| p10 | Sinebrychoffin puiston leikkipaikka | Punavuori, Helsinki | Keskustan vehreä leikkipaikka | pois |
-| es-p8 | Angry Birds -puisto, Suurpelto | Henttaa, Espoo | Suurpellon Landbackan puistossa on Angry Birds -aktiviteettipuisto, jossa on useita liikunnallisia leikkivälineitä | pois |
-| es-p11 | Marketanpuisto | Högnäs, Espoo | Suomen vanhin ja suurin piha- ja puistorakentamisen näyttelypuisto | pois |
+| hp1-8 | Leikkipuisto Haruspuisto | Meri-Rastila, Helsinki | 🛹 Skeittipaikka; ⛸️ Luistelukenttä talvella; 🏀 Koripallokenttä; kahluuallas | jää (ohjattu, tauolla) |
+| h-n1 | Pihlajamäen nuorisopuisto | Pihlajisto, Helsinki | 🛹 Skeittipuisto ja pumptrack; 🥏 Frisbeegolf; ☕ Kesäkahvila Linnunpesä | jää → Liikunta |
+| p10 | Sinebrychoffin puiston leikkipaikka | Punavuori, Helsinki | Keskustan vehreä leikkipaikka | yhdistetty (← sl2) |
+| es-p8 | Angry Birds -puisto, Suurpelto | Henttaa, Espoo | Suurpellon Landbackan puistossa on Angry Birds -aktiviteettipuisto, jossa on useita liikunnallisia leikkivälineitä | helmi |
+| es-p11 | Marketanpuisto | Högnäs, Espoo | Suomen vanhin ja suurin piha- ja puistorakentamisen näyttelypuisto | jää → Näköalat ja kaupunkiretket |
 | es-p9 | Niittypuiston leikkipaikka | Niittykumpu, Espoo | Leikkipaikka Niittykummun metroaseman lähellä | pois |
 | es-p10 | Noropuiston leikkipaikka | Kaupunginkallio, Espoo | Kaupungin leikkipaikka, jossa on keinuja, kiipeilyteline ja liukumäki | pois |
-| es-k13 | Asukaspuisto Fyyri | Kirkkonummi | Maksuton asukaspuisto pikkulapsiperheille Kirkkonummen keskustassa | pois |
-| es-k10 | Asukaspuisto Veikonvintti | Kirkkonummi | Maksuton asukaspuisto Veikkolassa alle kouluikäisille lapsille aikuisen kanssa | pois |
+| es-k13 | Asukaspuisto Fyyri | Kirkkonummi | Maksuton asukaspuisto pikkulapsiperheille Kirkkonummen keskustassa | jää (ohjattu) |
+| es-k10 | Asukaspuisto Veikonvintti | Kirkkonummi | Maksuton asukaspuisto Veikkolassa alle kouluikäisille lapsille aikuisen kanssa | jää (ohjattu) |
 | es-k7 | Kantvikin leikki- ja urheilupuisto | Kirkkonummi | Leikki- ja urheilupuisto Kantvikissa | pois |
-| tre-1 | Emil Aaltosen puiston leikkipaikka | Tampere | ♿ Kaupungin esteettömin leikkipaikka; 🏪 Toriteemainen leikkialue | pois |
-| tre-6 | Liikennepuisto | Tampere | 🚗 Polkuautot 6–12-v. (4–5-v. aikuisen kanssa); 🚦 Liikennevalot päällä 7–22; 🛴 Lainakontti | pois |
+| tre-1 | Emil Aaltosen puiston leikkipaikka | Tampere | ♿ Kaupungin esteettömin leikkipaikka; 🏪 Toriteemainen leikkialue | jää |
+| tre-6 | Liikennepuisto | Tampere | 🚗 Polkuautot 6–12-v. (4–5-v. aikuisen kanssa); 🚦 Liikennevalot päällä 7–22; 🛴 Lainakontti | jää |
 | tre-9 | Näyttämönpuisto | Tampere | 🥏 9-väyläinen frisbeegolfrata; ⚽ Pelikentät | pois |
-| tre-10 | Pikku Kakkosen leikkipuisto | Tampere | 🚂 Juna ja Ransun Puskii-laiva; 🧗 Köysirata ja kiipeilymasto; 🚧 Peruskorjaus 2027 | pois |
-| tre-12 | Ransupuisto | Tampere | Pirkkalan keskustassa oleva Ransu Karvakuonon nimikkopuisto, joka on suunniteltu yhdessä lasten kanssa | pois |
+| tre-10 | Pikku Kakkosen leikkipuisto | Tampere | 🚂 Juna ja Ransun Puskii-laiva; 🧗 Köysirata ja kiipeilymasto; 🚧 Peruskorjaus 2027 | helmi |
+| tre-12 | Ransupuisto | Tampere | Pirkkalan keskustassa oleva Ransu Karvakuonon nimikkopuisto, joka on suunniteltu yhdessä lasten kanssa | helmi |
 | ta-p7 | Sorsapuiston leikkipaikka | Tampere | Puistossa on tilaa juosta ja lammikossa sorsia | pois |
-| tre-13 | Tiitiäisen satupuisto | Tampere | 📖 Lukunurkkaus jättituoleineen; 💧 Vesipiste ja kivipuro; ✨ Erikoisvalaistus | pois |
-| tu-p6 | Kupittaan Seikkailupuisto | Turku | Laaja ja maksuton seikkailupuisto Kupittaan puistossa | pois |
+| tre-13 | Tiitiäisen satupuisto | Tampere | 📖 Lukunurkkaus jättituoleineen; 💧 Vesipiste ja kivipuro; ✨ Erikoisvalaistus | helmi |
+| tu-p6 | Kupittaan Seikkailupuisto | Turku | Laaja ja maksuton seikkailupuisto Kupittaan puistossa | helmi |
 | tku-10 | Mannerheiminpuisto | Turku | ⛸️ Talvella luistelukenttä; ⚽ Tekonurmikenttä | pois |
 | tku-11 | Naulatehtaanpuiston leikkipuisto | Turku | Uittamon leikkipuisto Naulapolun varrella | pois |
-| v11 | Kenraalinpuisto | Kivistö, Vantaa | 🛷 Pulkkamäki; 🛹 Skeittipaikka ja parkour | pois |
-| v9 | Kvartsijuonenpuisto | Kivistö, Vantaa | Entiseen hiekkakuoppaan rakennettu leikkipuisto, jossa on kolme teema-aluetta: keidas matalalla kahlausaltaalla, aidattu leikkialue pienemmille ja betoniset seikkailudyynit | pois |
+| v11 | Kenraalinpuisto | Kivistö, Vantaa | 🛷 Pulkkamäki; 🛹 Skeittipaikka ja parkour | yhdistetty (← sl8) |
+| v9 | Kvartsijuonenpuisto | Kivistö, Vantaa | Entiseen hiekkakuoppaan rakennettu leikkipuisto, jossa on kolme teema-aluetta: keidas matalalla kahlausaltaalla, aidattu leikkialue pienemmille ja betoniset seikkailudyynit | helmi |
 | pk1-2 | Leikkipaikka Bäckbynpuisto | Koivuhaka, Vantaa | Tilava ja valoisa leikkipaikka vehreässä puistossa Keravanjoen ja Kylmäojan lähellä | pois |
 | v8 | Leikkipaikka Illenpuisto | Pakkala, Vantaa | Aidattu, valoisa ja avara leikkipaikka Kartanonkosken pientaloalueen puistossa | pois |
 | pk1-4 | Leikkipaikka Varistonniitty | Varisto, Vantaa | Aidattu leikkipaikka Varistossa Varistonniityn päiväkodin lähellä | pois |
 | pk1-5 | Leikkipaikka Viertolanranta | Viertola, Vantaa | Laajahko, aidattu ja puolivarjoisa leikkipaikka Keravanjoen lähellä Viertolassa | pois |
 | v10 | Sipulipuisto | Hiekkaharju, Vantaa | Aidattu ja laaja leikkipaikka eri-ikäisille muutaman sadan metrin päässä Hiekkaharjun asemalta | pois |
+
+### Tehdyt toimet (8.12.2026)
+
+- Helmet (6 uutta, gem + why/why_en kohteen lähteiden kuvauksista): es-p8, v9, tre-10 (peruskorjaushuomio pysyy), tre-13, tu-p6, tre-12. Helmiä on nyt yhteensä 28.
+- Haruspuisto (hp1-8): staffed: true, staffedPaused 31.12.2028 asti. Näkyy Ohjatut-ryhmässä huomiolla "Ohjattu toiminta tauolla 31.12.2028 asti, piha käytössä."; ohjelmalaatikkoa, lomahuomiota ja Vauva-aamu-ideaa ei näytetä tauon aikana. lunch: false.
+- Pihlajamäen nuorisopuisto (h-n1) siirretty Liikunta-kategoriaan. Pyynnön "Ulkoilu"-kategoriaa ei ole; lähin olemassa oleva on Liikunta. viaIdea-merkinnät pumptrack ja frisbeegolf lisätään Kokeile-ideoiden yhteydessä.
+- Marketanpuisto (es-p11) siirretty Näköalat ja kaupunkiretket -kategoriaan (lähin puisto/nähtävyys-kategoria).
+- Fyyri (es-k13) ja Veikonvintti (es-k10): staffed: true, lunch: false. Kunta näkyy Kirkkonummena (muni). Ohjattujen tietolaatikossa on oma Kirkkonummen teksti kirkkonummi.fi/asukaspuistot_1 -sivun pohjalta (viikko-ohjelma Instagramissa ja Facebookissa). city-kenttä on yhä "espoo", koska se on seutuavain (CITIES), ei kunta.
+- Yhdistetty kolme pulkkamäkeä leikkipaikkaan (sled: true, ympärivuotinen, pulkkamäkikohde poistettu):
+  - v11 Kenraalinpuisto ← sl8 Kenraalinpuiston pulkkamäki (Palvelukartta 59978). Huomio pulkkamäestä näkyy vain joulu–maaliskuussa.
+  - p10 → "Sinebrychoffin puisto" ← sl2. Huomio (ei huoltoa, valaistusta tai valvontaa) vain joulu–maaliskuussa.
+  - p12 → "Kaivopuisto" ← n6 Kaivopuiston pulkkamäki. Kuvaus: kesällä meri, nurmikot ja leikkipaikka, talvella Ullanlinnanmäen pulkkamäki. Tähtitorninvuori (sl1) jää omaksi kohteekseen.
+  - Lumitila vaikuttaa näihin vain Pulkkamäki-idean kautta, kuten muihin leikkipuistoihin (snowState).
+- Kurkimäki (hp2-20) poistettu. Palvelukartassa on yhä kohde "Kahluuallas, Leikkipuisto Kurkimäki" (23360, Karpalokuja 7 B), mutta hel.fi:n mukaan päiväkoti Kuovi "toimii entisen Kurkimäen leikkipuiston juuri remontoiduissa tiloissa" (Karpalokuja 7 B–C) ja leikkipiha on päiväkodin sisäpihalla. Kahluualtaita valvoo leikkipuiston henkilökunta (hel.fi-uutinen 1.6.2026), eikä Kurkimäkeä mainita. Allasta ei voitu vahvistaa käytössä olevaksi.
+- Poistettu 18: hp1-2, pk2-1, pk2-2, hp1-3, hp1-4, es-p9, es-p10, es-k7, tre-9, ta-p7, tku-10, tku-11, pk1-2, v8, pk1-4, pk1-5, v10 ja hp2-20. Pyynnön listassa oli 17 id:tä; 18. on Kurkimäki. Ideat, lähteet ja tools-skriptit eivät viitanneet näihin id:ihin. Lähde-avaimet (SOURCES) jäivät, koska niitä ei listata ilman kohdetta.
+- Kausilogiikka: leikkipaikan lisätiedot (extras) suodatetaan kauden mukaan kortissa ja tiedoissa (extrasNow). Kahluuallas, vesileikit, vesipiste ja kesäkahvila kesä–elokuussa; pulkkamäki, luistelukenttä ja muut "talvella"-rivit joulu–maaliskuussa; "ei talvella" huhti–marraskuussa. Haku löytää ominaisuudet ympäri vuoden. Huomioille lisättiin season-kenttä.
 
 ## Lisätyt ohjatut leikkipuistot (7.12.2026)
 
