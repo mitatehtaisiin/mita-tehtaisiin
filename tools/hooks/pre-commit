@@ -1,0 +1,23 @@
+#!/bin/sh
+# Pre-commit: päivittää index.html:n ?v=-versiot (tools/bump-version.py), kun committiin on lisätty
+# css/-, data/*.js- tai js/-tiedostoja, ja lisää index.html:n samaan committiin.
+# Asennus (kerran per kloonaus): git config core.hooksPath tools/hooks
+# Ohitus poikkeustilanteessa: git commit --no-verify
+
+changed=$(git diff --cached --name-only --diff-filter=ACMR -- css data js | grep -E '^(css/.*\.css|data/.*\.js|js/.*\.js)$')
+[ -z "$changed" ] && exit 0
+
+# Versiot lasketaan työhakemiston tiedostoista: css/-, data/*.js- ja js/-tiedostoissa ei saa olla lisäämättömiä muutoksia.
+if ! git diff --quiet -- css js 'data/*.js'; then
+  echo "pre-commit: tiedostoissa on muutoksia, joita ei ole lisätty committiin:" >&2
+  git diff --name-only -- css js 'data/*.js' | sed 's/^/  /' >&2
+  echo "Lisää ne (git add) tai siirrä sivuun (git stash -k), jotta ?v=-versio vastaa commitoitua sisältöä." >&2
+  exit 1
+fi
+# index.html lisätään committiin kokonaan, joten siinä ei saa olla muita lisäämättömiä muutoksia.
+if ! git diff --quiet -- index.html; then
+  echo "pre-commit: index.html:ssä on lisäämättömiä muutoksia. Lisää tai siirrä ne sivuun ennen committia." >&2
+  exit 1
+fi
+python3 tools/bump-version.py || exit 1
+git add index.html

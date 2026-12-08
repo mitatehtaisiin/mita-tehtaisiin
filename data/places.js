@@ -16,7 +16,8 @@
       "es-n1": "Laajalahti", "es-x9": "Laajalahti", "es-sp2": "Tapiola", "es-a1": "Karvasmäki",
       "s3": "Aviapolis", "v5": "Aviapolis", "v13": "Aviapolis", "v6": "Aviapolis", "v4": "Aviapolis", "x1": "Aviapolis",
       "hp3-1": "Laajasalo", "hp1-20": "Kivikko", "v21": "Ylästö", "es-x11": "Järvenperä", "es-p8": "Henttaa",
-      "b3": "", "es-b1": "", "es-u7": "", "hm1-11": "" // saaret ja Kauniaisten uimahalli (taivutus ei osu vartaloon): pelkkä matka
+      "pk3-6": "Sipoonkorpi", "tf-1": "Tali", "hm3-5": "Tali", // Tali (4 kirjainta) jää vartalosäännön ulkopuolelle
+      "b3": "", "b2": "", "es-b1": "", "es-u7": "", "hm1-11": "" // saaret ja Kauniaisten uimahalli (taivutus ei osu vartaloon): pelkkä matka
     };
     // Ilmansuuntaetuliite pois: Etelä-Vuosaari → Vuosaari, Itä- ja Keski-Pasila → Pasila. Kaksoisnimestä ensimmäinen osa.
     const PLACE_PREF = /^(Itä- ja Keski-|(Pohjois|Etelä|Itä|Länsi|Keski|Taka|Etu)-)/;

@@ -269,3 +269,9 @@ Tämä osio korvaa yllä olevan sääntö 1:n kuvauksen. Piilotuslista yllä on 
 - PLACE_FIX: Aviapolis (s3, v5, v13, v6, v4, x1), Laajasalo (hp3-1), Kivikko (hp1-20), Ylästö (v21), Järvenperä (es-x11) ja Henttaa (es-p8, koska Suurpelto-osuma piilottaisi sen). Pelkkä matka: hm1-11.
 - PAAVO_CLEAN: Helsinki keskusta → Keskusta, Pitäjänmäen yritysalue → Pitäjänmäki, Nupuri → Nuuksio. Siivous koskee myös ulkoliikunta.fi:n kohteita, ja aiemmat id-korjaukset hp3-5, pk3-7, pk2-14 ja es-n4 poistettiin tarpeettomina.
 - Muutos edelliseen ajoon: kiinteistä kohteista 22 tuli näkyviin ja 6 piiloutui. Ulkoliikunta.fi:n kohteista 15 tuli näkyviin ja 11 piiloutui. Kiinteitä piilotettuja on nyt 125.
+
+## Ennen ikäryhmätyötä (2026-12-08)
+
+- PLACE_FIX: b2 Vallisaari → "" (vain etäisyys), pk3-6 Storträsk → Sipoonkorpi, tf-1 Mini-Tali → Tali, hm3-5 Talin esteetön perhepolku → Tali (Tali on alle 5 kirjainta, joten vartalosääntö ei sitä tunnista).
+- sp2 Helsingin jäähalli näytti "Taka-Töölö": postinumeroa 00251 ei ole Paavossa, ja district-varalla etuliitettä ei poistettu. js/app.js poistaa nyt etuliitteen myös district-nimestä → sp2, s2 ja hm3-3 näyttävät "Töölö".
+- v19 Leo's Helsinki Outlet: sääntö 3 toimi oikein (00760 ja Helsinki täsmäävät), joten kortti näyttää Paavosta "Puistola". Virhe oli datassa: Palvelukartan pisteen (60.27536, 25.08128) aluejako antaa rajan yli Vantaan Kuninkaalan, vaikka osoite Tatti 17, 00760 on Helsingissä. Tatti-kadulta (60.2735, 25.0790) haettu aluejako antaa Suurmetsä / Heikinlaakso, ja se korjattiin data/items.js:ään. js/app.js:ään ei tehty v19:n takia muutosta.

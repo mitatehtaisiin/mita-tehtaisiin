@@ -1796,7 +1796,8 @@
       if (item.place !== undefined) return item.place;
       const fix = PLACE_FIX[item.id];
       if (fix !== undefined) { item.place = fix || item.district || ""; item.placeHidden = !fix; return item.place; }
-      item.place = (item.zip && zipOk(item) && paavoPlace(item.zip)) || item.district || "";
+      // District-varalla sama etuliitesääntö kuin Paavo-nimille (Taka-Töölö → Töölö), kun zip puuttuu tai ei ole Paavossa.
+      item.place = (item.zip && zipOk(item) && paavoPlace(item.zip)) || (item.district || "").replace(PLACE_PREF, "");
       item.placeHidden = !!item.place && nameHasPlace(item);
       return item.place;
     }
