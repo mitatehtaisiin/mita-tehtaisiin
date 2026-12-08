@@ -6,7 +6,7 @@ Sovellus on yhä yksi sivu ilman build-vaihetta. index.html lataa tiedostot tava
 |---|---|---|
 | `index.html` | 223 | HTML-runko: head (meta, Open Graph, manifest, kuvakkeet, teema ennen piirtoa), näkymien ja modaalien HTML sekä css- ja script-tagit `?v=`-versioineen |
 | `css/app.css` | 719 | Kaikki tyylit (teemamuuttujat, kortit, sheetit, kartta, lomasivu, try-guide …) |
-| `data/config.js` | 163 | Asetukset: `FEEDBACK_URL`, `SITE_URL`, `GOATCOUNTER_CODE`; kategoriat `CATS`/`CAT`, pikasuodattimet `QUICK`; alalajit `POOL_KINDS`, `NATURE_KINDS`, `SPORT_KINDS`, `ANIMAL_KINDS`, `MUSEUM_KINDS`, `FUN_KINDS`, `PLAY_KINDS`, `SUBKINDS`, `IDEA_CATS`; `BUDGETS`, iät `AGES`, `AGE_FLEX`, `AGE_WORDS` (parhaimmillaan-ikä nimestä); kaupungit ja lähtöpaikat `CITIES`, `RADII`, `REACH`, `LANGS` |
+| `data/config.js` | 163 | Asetukset: `FEEDBACK_URL`, `SITE_URL`, `GOATCOUNTER_CODE`; kategoriat `CATS`/`CAT`, pikasuodattimet `QUICK`; alalajit `POOL_KINDS`, `NATURE_KINDS`, `SPORT_KINDS`, `ANIMAL_KINDS`, `MUSEUM_KINDS`, `FUN_KINDS`, `PLAY_KINDS`, `SUBKINDS`, `IDEA_CATS`; `BUDGETS`, ikäryhmät `AGE_GROUPS`, `AGE_TEEN`, `HEIGHT_AGE` ja oletustaulukko `FIT_DEFAULTS`, `AGE_WORDS` (tapahtuman ikä nimestä); kaupungit ja lähtöpaikat `CITIES`, `RADII`, `REACH`, `LANGS` |
 | `data/sources.js` | 601 | `SOURCES`-objekti ja kaikki `SOURCES.avain = [nimi, url]` -lisäykset; tapahtumarajapinnat `EVENT_APIS`, `EVENT_PLACES`; Vantaan tapahtumien tilannekuva `VANTAA_SNAPSHOT`, `VANTAA_EVENTS` |
 | `data/places.js` | 31 | Listakortin paikannimi: Paavo-postinumeroalueet `PAAVO`, korjaukset `PLACE_FIX` (id → nimi, "" = pelkkä matka), `PAAVO_CLEAN`, `PLACE_PREF`, `ZIP_CITY`, `PLACE_NAMES_EXTRA`, `PLACE_STEM_SKIP`. Säännöt (paavoPlace, placeOf, nameHasPlace) ovat js/app.js:ssä. |
 | `data/i18n.js` | 319 | Englanti: käyttöliittymän sanasto `EN`, `EN_RE`, `WHEN_EN`; lisätiedot `EXTRAS_EN`, `EXTRAS_KW`; huomiot `NOTES_EN`, `NOTE_RULES`, `HOURS_FI`; kuukaudet ja viikonpäivät `MON_EN`, `MONTH_EN`, `WD_EN`, `WD_FI_EN`, `SEASON_EN`. Funktiot `lx`, `trPhrase`, `noteEN` ym. ovat js/app.js:ssä. |
@@ -19,7 +19,7 @@ Muut datatiedostot: `data/hours.json` (aukiolot, päivittyy yöllä), `data/sour
 
 ## Mihin muutos tehdään
 
-- Uusi kohde, kohteen tieto, huomio (`notes`) tai kausi → `data/items.js`. Lähde samaan aikaan → `data/sources.js`.
+- Uusi kohde, kohteen tieto, huomio (`notes`) tai kausi → `data/items.js`. Kohteen ikäryhmät: `fit` (ja tarvittaessa `minAge`, `minHeight`, `childish13`, `min13`), ks. `tools/reports/ikaryhmat.md`. Lähde samaan aikaan → `data/sources.js`.
 - Idea, Kokeile-laji tai ohjekortti → `data/ideas.js`.
 - Loma-ajat, lomaohjelmat, kulttuurikohteet → `data/culture.js`.
 - Paikannimen korjaus listakorttiin → `data/places.js` (`PLACE_FIX`).

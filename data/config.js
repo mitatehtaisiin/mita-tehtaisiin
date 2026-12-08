@@ -77,13 +77,6 @@
     const IDEA_CATS = ["all", "nature", "animals"]; // kategoriat, joissa Ideoita tekemiseen -rivi näkyy
     const SUBKINDS = { playground: PLAY_KINDS, pool: POOL_KINDS, nature: NATURE_KINDS, sport: SPORT_KINDS, animals: ANIMAL_KINDS, museum: MUSEUM_KINDS, fun: FUN_KINDS };
     const BUDGETS = [0, 20, 40, 60, 100];
-    const AGES = [
-      { id: "0-2", lo: 0, hi: 2, label: "0–2 v" },
-      { id: "3-5", lo: 3, hi: 5, label: "3–5 v" },
-      { id: "6-9", lo: 6, hi: 9, label: "6–9 v" },
-      { id: "10-12", lo: 10, hi: 12, label: "10–12 v" },
-      { id: "13+", lo: 13, hi: 17, label: "13+ v" }
-    ];
     // Ikäryhmät. Jokaisella kohteella ja idealla on fit: { g0, g1, g3, g6, g9 }: 2 = paras, 1 = käy, 0 = ei.
     // Kohde näkyy, jos se on vähintään 1 jokaiselle valitulle ryhmälle ja 2 ainakin yhdelle (sisarussääntö).
     // Kovat rajat ohittavat fitin: minAge (v) ja minHeight (cm) → ryhmä, jonka vanhinkin on rajan alla, saa 0.
@@ -183,12 +176,7 @@
     // Ehdotukset painottuvat tälle säteelle: autolla 20 km, ilman autoa 10 km.
     const REACH = { car: 20000, nocar: 10000 };
     const LANGS = ["Suomi", "English"];
-    // Lapset, joihin kohteen best-ikää verrataan: perheen tarkat iät tai valitut ikäryhmät (ryhmä = ikäväli).
-    // Tarkalla iällä vuoden jousto kumpaankin suuntaan. Ikäryhmä on jo itsessään väli, joten sille ei lisätä joustoa:
-    // muuten esim. 0–2 v osuisi kohteisiin, jotka ovat parhaimmillaan 3–12 v.
-    // S.ageAll = "Näytä kaikenikäisten kohteet" (istunnon ajan, kunnes iät muuttuvat).
-    const AGE_FLEX = 1;
-    // "Parhaimmillaan"-ikä nimestä. Ensin nimeen kirjoitettu ikä, sitten pienten lasten sanat (myös yhdyssanan osana).
+    // Tapahtuman ikä nimestä (nameBest → evFit). Ensin nimeen kirjoitettu ikä, sitten pienten lasten sanat (myös yhdyssanan osana).
     // Palauttaa { best, rule } tai null. Kuukaudet: alaraja alaspäin, yläraja ylöspäin vuosiksi (0–12 kk → 0–1, 4kk–2v → 0–2).
     const AGE_WORDS = [
       // Läksyapu ja koululaisten kerhot ovat kouluikäisille (7 v alkaen).

@@ -472,7 +472,11 @@
 
     try {
       S.saved = new Set(JSON.parse(localStorage.getItem("pp-saved") || "[]"));
-      S.ages = new Set(JSON.parse(localStorage.getItem("pp-ages") || "[]").map(id => id === "10+" ? "10-12" : id).filter(id => AGES.some(a => a.id === id))); // vanha "10+" = 10–12
+      // Lasten iät: ikäryhmien tunnukset (AGE_GROUPS ja AGE_TEEN). Vanha valinta (pp-ages: 0-2, 3-5, 6-9, 10-12, 13+) muunnetaan kerran.
+      const OLD_AGES = { "0-2": ["g0", "g1"], "3-5": ["g3"], "6-9": ["g6"], "10+": ["g9"], "10-12": ["g9"], "13+": ["g13"] };
+      const savedGroups = localStorage.getItem("pp-agegroups");
+      S.ages = new Set((savedGroups ? JSON.parse(savedGroups) : JSON.parse(localStorage.getItem("pp-ages") || "[]").flatMap(id => OLD_AGES[id] || []))
+        .filter(id => [...AGE_GROUPS, AGE_TEEN].some(g => g.id === id)));
       const savedCity = localStorage.getItem("pp-city");
       if (CITIES[savedCity]) {
         const savedOrigin = localStorage.getItem("pp-origin");
@@ -501,7 +505,8 @@
     function persist() {
       try {
         localStorage.setItem("pp-saved", JSON.stringify([...S.saved]));
-        localStorage.setItem("pp-ages", JSON.stringify([...S.ages]));
+        localStorage.setItem("pp-agegroups", JSON.stringify([...S.ages]));
+        localStorage.removeItem("pp-ages");
         localStorage.setItem("pp-city", S.city);
         localStorage.setItem("pp-origin", S.origin);
         if (S.origin !== "gps") localStorage.setItem("pp-fixed", `${S.city}:${S.origin}`);
@@ -935,42 +940,60 @@
       return `${WD[start.getDay()]} ${start.getDate()}.${start.getMonth() + 1}. klo ${hm(start)}${end ? `–${hm(end)}` : ""}`;
     }
     const statusInner = st => `<i></i><span class="st-t">${st.text}</span>${st.rel ? `<span class="rel"> · ${st.rel}</span>` : ""}`;
-    // Ikä: best = ikä, jolloin kohde on parhaimmillaan; ages = kuka pääsee. "Kaikenikäisille" vain välillä 0–15.
-    const bestOf = item => item.best || item.ages;
-    function ageLabel(item) {
-      const [lo, hi] = bestOf(item);
-      return lo === 0 && hi >= 15 ? "Kaikenikäisille" : lo === 0 && hi <= 1 ? "Vauvoille (alle 2 v)" : lo === hi ? `${lo} v` : `${lo}–${hi} v`;
+    // Ikäryhmät (AGE_GROUPS, data/config.js): fit = { g0, g1, g3, g6, g9 }, 2 = paras, 1 = käy, 0 = ei.
+    // Kiinteillä kohteilla ja ideoilla fit on datassa, live-kohteilla oletus (FIT_DEFAULTS) ja tapahtumilla ikätiedosta (evFit).
+    // Tapahtuma ilman ikätietoa: ei fitiä, joten se näkyy kaikille eikä saa ikämerkkiä.
+    const AGE_CHOICES = [...AGE_GROUPS, AGE_TEEN];
+    const ageOfHeight = cm => (HEIGHT_AGE.find(([h]) => h >= cm) || [0, 13])[1];
+    function fitOf(item) {
+      if (item.fit) return item.fit;
+      if (item.ev || item.liveEvent || item.cat === "events") return item.evFit || null;
+      if (!("autoFit" in item)) {
+        const d = FIT_DEFAULTS.find(([match]) => { try { return match(item); } catch { return false; } });
+        item.autoFit = d ? Object.fromEntries(AGE_GROUPS.map((g, k) => [g.id, d[1][k]])) : null;
+      }
+      return item.autoFit;
     }
-    // Tietonäkymä: "Parhaimmillaan 6–15 v · pääsy 4 v alkaen", jos pääsyikä eroaa.
-    function ageDetail(item) {
-      const [lo, hi] = bestOf(item), [a, b] = item.ages, label = ageLabel(item);
-      const head = label === "Kaikenikäisille" || label.startsWith("Vauvoille") ? label : `Parhaimmillaan ${label}`;
-      if (b < 10 && (a !== lo || b !== hi)) return `${head} · pääsy ${a}–${b} v`; // oikea yläraja (esim. 0–4 v)
-      if (a > 0 && a !== lo) return `${head} · pääsy ${a} v alkaen`;
-      return head;
+    // Isommalle nolo: oletuksena, kun g9 ≤ 1 ja kohde on paras 3–5- tai 6–8-vuotiaille.
+    const childish13 = (item, f) => item.childish13 ?? (f.g9 <= 1 && (f.g3 === 2 || f.g6 === 2));
+    // Ryhmän arvo kovien rajojen jälkeen: minAge ja minHeight (pituus iäksi HEIGHT_AGE:lla) nollaavat ryhmän, jonka
+    // vanhinkin on rajan alla. 13+ johdetaan g9:stä: childish13 → 0, min13 → 2. min13-kohde on muille ryhmille 0.
+    function groupFit(item, id) {
+      const f = fitOf(item);
+      if (!f) return null;
+      if (id === AGE_TEEN.id) return item.min13 ? 2 : childish13(item, f) ? 0 : f.g9;
+      if (item.min13) return 0;
+      const g = AGE_GROUPS.find(x => x.id === id), min = Math.max(item.minAge || 0, item.minHeight ? ageOfHeight(item.minHeight) : 0);
+      return g.hi < min ? 0 : f[id];
     }
-    function ageKids() {
-      if (S.ageAll) return [];
-      if (S.family.on && S.family.kids.length) return S.family.kids.map(age => ({ lo: age, hi: age, flex: AGE_FLEX }));
-      return AGES.filter(a => S.ages.has(a.id)).map(a => ({ lo: a.lo, hi: a.hi, flex: 0 }));
+    const ageSel = () => (S.ageAll ? [] : AGE_CHOICES.filter(g => S.ages.has(g.id)).map(g => g.id));
+    // Sisarussääntö: vähintään "käy" jokaiselle valitulle ryhmälle ja "paras" ainakin yhdelle. Ilman valintaa kaikki käyvät.
+    function ageMatch(item, sel = ageSel()) {
+      if (!sel.length || !fitOf(item)) return true;
+      const v = sel.map(id => groupFit(item, id));
+      return v.every(x => x >= 1) && v.some(x => x === 2);
     }
-    // Yläraja 3 tai alle (vauvat ja taaperot): yläpäässä ei joustoa.
-    const kidFits = (item, kid) => { const [lo, hi] = bestOf(item); return kid.lo <= hi + (hi <= 3 ? 0 : kid.flex) && kid.hi >= lo - kid.flex; };
-    // "all" = kaikki lapset sopivat, "some" = osa, "none" = ei kukaan, null = ikää ei ole annettu.
-    function ageFit(item, kids = ageKids()) {
-      if (!kids.length) return null;
-      const n = kids.filter(kid => kidFits(item, kid)).length;
-      return n === kids.length ? "all" : n ? "some" : "none";
+    const bestCount = (item, sel) => sel.filter(id => groupFit(item, id) === 2).length;
+    // Kortin merkki: vierekkäiset paras-ryhmät yhdeksi väliksi ("Paras 3–8 v"), paras vähintään 4 ryhmälle → "Koko perheelle".
+    function fitLabel(item) {
+      if (!fitOf(item)) return "";
+      const best = AGE_GROUPS.map((g, k) => ({ ...g, k })).filter(g => groupFit(item, g.id) === 2);
+      if (!best.length) return "";
+      if (best.length >= 4) return lx("Koko perheelle", "All ages");
+      const runs = [];
+      best.forEach(g => { const last = runs[runs.length - 1]; if (last && last.k === g.k - 1) Object.assign(last, { hi: g.hi, k: g.k }); else runs.push({ lo: g.lo, hi: g.hi, k: g.k }); });
+      if (runs.length === 1 && runs[0].hi === 0) return lx("Paras vauvalle", "Best for babies");
+      const txt = runs.map(r => (r.lo === r.hi ? `${r.lo}` : `${r.lo}–${r.hi}`)).join(", ");
+      return lx(`Paras ${txt} v`, `Best for ages ${txt}`);
     }
-    // Kortin merkintä, kun kohde sopii vain osalle: "Sopii 8-vuotiaalle", "Sopii 5- ja 8-vuotiaille", "Sopii 6–9-vuotiaille".
-    function ageFitNote(item) {
-      const kids = ageKids();
-      if (ageFit(item, kids) !== "some") return "";
-      const fit = kids.filter(kid => kidFits(item, kid));
-      const names = [...new Set(fit.map(kid => kid.lo === kid.hi ? `${kid.lo}` : `${kid.lo}–${kid.hi}`))];
-      const fi = names.length === 1 && fit[0].lo === fit[0].hi && fit.length === 1 ? `Sopii ${names[0]}-vuotiaalle` : `Sopii ${names.map(x => `${x}-`).join(", ").replace(/, ([^,]*)$/, " ja $1")}vuotiaille`;
-      const en = `Good for ${names.length === 1 && fit[0].lo === fit[0].hi ? "age" : "ages"} ${names.join(", ").replace(/, ([^,]*)$/, " and $1")}`;
-      return `<span class="badge age-note" data-notr>${lx(fi, en)}</span>`;
+    // Tietonäkymä: rivi ryhmää kohden (paras, käy, ei) ja kovat rajat erikseen.
+    function ageBlock(item) {
+      if (!fitOf(item)) return "";
+      const word = v => (v === 2 ? lx("Paras", "Best") : v === 1 ? lx("Käy", "OK") : lx("Ei", "No"));
+      const groups = S.ages.has(AGE_TEEN.id) ? AGE_CHOICES : AGE_GROUPS;
+      const rows = groups.map(g => { const v = groupFit(item, g.id); return `<li class="af-${v}"><span>${lx(g.label, trEN(g.label))} <small>${g.id === AGE_TEEN.id ? "" : lx(g.ages, g.ages.replace(/ v$/, " y"))}</small></span><b>${word(v)}</b></li>`; }).join("");
+      const limits = [item.minAge ? lx(`Ikäraja ${item.minAge} v`, `Minimum age ${item.minAge}`) : "", item.minHeight ? lx(`Pituusraja ${item.minHeight} cm`, `Height limit ${item.minHeight} cm`) : ""].filter(Boolean);
+      return `<section class="info-block age-fit" aria-label="${lx("Ikäryhmät", "Age groups")}" data-notr><h3>${lx("Ikäryhmät", "Age groups")}</h3><ul class="age-rows">${rows}</ul>${limits.length ? `<p class="age-limit">📏 ${limits.join(" · ")}</p>` : ""}</section>`;
     }
     // Aikavalinta järjestää ja merkitsee kohteita, mutta ei piilota niitä. Jokainen tulos kuuluu yhteen luokkaan:
     //   soon    = tapahtuma valitussa aikaikkunassa (Nyt: alkaa 3 tunnin sisällä tai on käynnissä)
@@ -1041,8 +1064,9 @@
         Object.keys(g).forEach(k => { g[k] = g[k].map((item, i) => [item, i]).sort((a, b) => unknownCount(a[0]) - unknownCount(b[0]) || a[1] - b[1]).map(([item]) => item); });
       }
       if (S.cat === "playground") Object.keys(g).forEach(k => { g[k] = [...g[k].filter(item => item.gem), ...g[k].filter(item => !item.gem)]; }); // helmet ensin
-      const kids = ageKids();
-      if (kids.length) Object.keys(g).forEach(k => { const some = g[k].filter(item => ageFit(item, kids) === "some"); if (some.length) g[k] = [...g[k].filter(item => ageFit(item, kids) !== "some"), ...some]; });
+      // Lasten iät: ensin kohteet, jotka ovat parhaita useimmille valituista ryhmistä, sitten entinen järjestys.
+      const sel = ageSel();
+      if (sel.length > 1) Object.keys(g).forEach(k => { g[k] = g[k].map((item, i) => [item, i, bestCount(item, sel)]).sort((a, b) => b[2] - a[2] || a[1] - b[1]).map(([item]) => item); });
       return g;
     }
     // Tiedossa oleva avautuminen kiinni olevalle kohteelle: closedUntil (esim. remontti) tai seuraavan kauden alku.
@@ -1162,7 +1186,8 @@
     }
     function ideaOk(item, idea = S.idea) { return !idea || !!ideaOf(idea).anywhere || !!ideaOf(idea).match(item); }
     function poolOk(item) { const kind = S.poolKind && subKind(S.poolKind); return !kind || kind.match(item); }
-    function ageOk(item) { return ageFit(item) !== "none"; }
+    // Haku ohittaa iät. min13-kohteet näkyvät vain, kun 13+ on valittu.
+    function ageOk(item) { return searching() || ((!item.min13 || S.ages.has(AGE_TEEN.id)) && ageMatch(item)); }
     // Kun hakukentässä on tekstiä, haetaan kaikista kohteista: säde ja seutu ohitetaan, ja tulokset järjestetään etäisyyden mukaan.
     const searching = () => !!S.query.trim();
     // Haku ja Helmet-suodatin ohittavat etäisyyssäteen: tulokset lähin ensin.
@@ -1271,7 +1296,7 @@
     const fiText = obj => obj ? (obj.fi || obj.en || obj.sv || "") : "";
     function nameBest(name) {
       const n = name.toLowerCase();
-      let m = /(\d{1,2})\s*(kk|v)?\s*[–-]\s*(\d{1,2})\s*(kk|-?\s*v\b|-?\s*vuot)/.exec(n);
+      let m = /(\d{1,2})(?:[,.]\d)?\s*(kk|v)?\s*[–-]\s*(\d{1,2})\s*(kk|-?\s*v\b|-?\s*vuot)/.exec(n); // "1,5–3-vuotiaille" → 1–3
       if (m && (m[2] === "kk" || m[4] === "kk")) {
         const lo = m[2] === "kk" || (!m[2] && m[4] === "kk") ? Math.floor(Number(m[1]) / 12) : Number(m[1]);
         const hi = m[4] === "kk" ? Math.ceil(Number(m[3]) / 12) : Number(m[3]);
@@ -1290,21 +1315,26 @@
       const w = AGE_WORDS.find(([re]) => re.test(n));
       return w ? { best: w[1], rule: `sana: ${w[2]}` } : null;
     }
-    // Kiinteät kohteet, joiden nimessä on pienten lasten sana tai ikä (esim. Leikkipuisto Loru): best nimestä.
-    ITEMS.forEach(item => { const r = nameBest(item.name); if (r) { item.best = r.best; item.bestWhy = r.rule; delete item.bestGuess; } });
     // Tiedossa oleva hinnanmuutos (fee.next = { from, a, c, price }): uudet hinnat käyttöön from-päivästä alkaen.
     ITEMS.forEach(item => { const n = item.fee && item.fee.next; if (n && new Date() >= dateOf(n.from)) { if (n.a != null) item.fee.a = n.a; if (n.c != null) item.fee.c = n.c; if (n.price) item.price = n.price; } });
-    // Tapahtuman best: nimi (ikä tai sana), muuten avainsanojen nimet samoilla sanoilla, muuten 3–12. Kuvausta ei käytetä.
-    // Rajapinnan audience_min_age / audience_max_age (0–0 = ei annettu): jos sekä nimi että rajapinta antavat välin,
-    // käytetään kapeampaa.
-    function eventBest(e, name, kwNames, min, max) {
+    // Tapahtuman fit: rajapinnan audience_min_age / audience_max_age (0–0 = ei annettu), nimen ikä tai ikäsana (nameBest),
+    // muuten avainsanojen ikäsana. Jos sekä nimi että rajapinta antavat välin, käytetään kapeampaa. Kuvausta ei käytetä.
+    // Ilman ikätietoa ei fitiä: tapahtuma näkyy kaikille ilman ikämerkkiä.
+    // Väli ryhmiksi: ryhmä kokonaan välillä → 2, osittain → 1, ei lainkaan → 0. Kun yläraja on 3 tai alle (vauvat ja
+    // taaperot), osittain osuvaa vanhempaa ryhmää ei oteta mukaan (vauvaohjelma 0–1 v → vain g0).
+    const rangeFit = ([lo, hi]) => Object.fromEntries(AGE_GROUPS.map(g => [g.id, g.lo >= lo && g.hi <= hi ? 2 : g.lo <= hi && g.hi >= lo && !(hi <= 3 && g.hi > hi) ? 1 : 0]));
+    function eventFit(name, kwNames, min, max) {
       const hasMax = max != null && max > 0, api = min || hasMax ? [Math.max(0, min || 0), Math.min(15, Math.max(min || 0, hasMax ? max : 15))] : null;
-      const byName = nameBest(name) || (() => { const k = nameBest(kwNames); return k && !/^nimen|^luokka/.test(k.rule) ? { ...k, rule: `avainsana, ${k.rule}` } : null; })();
+      let byName = nameBest(name) || (() => { const k = nameBest(kwNames); return k && !/^nimen|^luokka/.test(k.rule) ? { ...k, rule: `avainsana, ${k.rule}` } : null; })();
+      // Nimen numeroikä rajataan vauva- tai taaperosanalla: "Taaperotapaaminen yli 1-vuotiaille" → 1–3 v, ei 1–12 v.
+      const word = AGE_WORDS.find(([re]) => re.test(name.toLowerCase()));
+      if (byName && word && word[1][1] <= 3 && byName.best[1] > word[1][1]) {
+        const lo = Math.max(byName.best[0], word[1][0]), hi = word[1][1];
+        byName = lo <= hi ? { best: [lo, hi], rule: `${byName.rule} + sana: ${word[2]}` } : { best: word[1], rule: `sana: ${word[2]}` };
+      }
       const width = r => r[1] - r[0];
-      if (byName && api) return width(api) < width(byName.best) ? { best: api, bestWhy: "rajapinta (kapeampi)" } : { best: byName.best, bestWhy: `${byName.rule}${width(api) > width(byName.best) ? " (kapeampi kuin rajapinta)" : ""}` };
-      if (api) return { best: api, bestWhy: "rajapinta" };
-      if (byName) return { best: byName.best, bestWhy: byName.rule };
-      return { best: [3, 12], bestWhy: "oletus", bestGuess: true };
+      const pick = byName && api ? (width(api) < width(byName.best) ? [api, "rajapinta (kapeampi)"] : [byName.best, byName.rule]) : api ? [api, "rajapinta"] : byName ? [byName.best, byName.rule] : null;
+      return pick ? { evFit: rangeFit(pick[0]), evAge: pick[0], ageWhy: pick[1] } : {};
     }
     // Harrastusryhmä (kausimaksullinen kurssi tai kerho). Palauttaa syyn tai null. Tämän viikon datan perusteella (7.12.2026):
     // Espoon rajapinnan hobby_categories ja avainsana "harrastukset" merkitsevät ryhmät luotettavasti; type_id on Espoossa tyhjä
@@ -1374,7 +1404,7 @@
       return {
         id: key, liveEvent: true, city, cat: "events", name, area: fiText(loc.name) || fiText(loc.street_address) || "",
         lat: pos[1], lon: pos[0], topic, emoji: TOPIC_EMOJI[topic] || (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
-        price: priceText, priceRaw: rawPrice, ages: [Math.max(0, min || 0), Math.max(min || 0, max > 0 ? max : 15)], ...eventBest(e, name, (e.keywords || []).map(k => fiText(k.name)).join(" "), min, max), apiAge: min || max > 0 ? [min || 0, max > 0 ? max : null] : null, kwNames: (e.keywords || []).map(k => fiText(k.name)).join(", "), indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
+        price: priceText, priceRaw: rawPrice, ...eventFit(name, (e.keywords || []).map(k => fiText(k.name)).join(" "), min, max), kwNames: (e.keywords || []).map(k => fiText(k.name)).join(", "), indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
         ...(/vauva|taapero/.test(text) || min === 0 ? { baby: true } : {}), ev, // rattaat ja wc: ei tiedossa
         blurb: blurb || "Tapahtuma kaupungin tapahtumakalenterista.", web: SOURCES[key][1], src: [key],
         ...(trial ? { course: true, extras: [`🧪 ${trial.label}`], ...(SPORT_COURSE.test(`${name} ${text}`) || kwIds.includes("yso:p916") ? { sport: "try" } : {}) } : {})
@@ -1519,7 +1549,7 @@
           ITEMS.push({
             id: `lp-${unit.id}`, live: true, zip: unit.address_zip || undefined, muni: muni[1] !== CITIES[muni[0]].label ? muni[1] : undefined, sport: ski ? "ski" : "skate", city: muni[0], cat: "sport", route: !ski && (unit.services || []).some(sv => (sv.id ?? sv) === 407),
             name: unit.name.fi, area: `${muni[1]} · kuntotieto ulkoliikunta.fi`, lat: unit.location.coordinates[1], lon: unit.location.coordinates[0],
-            emoji: ski ? ["⛷️", "❄️"] : ["⛸️", "❄️"], price: 0, ages: [3, 10], best: [0, 15], bestGuess: true, indoor: false,
+            emoji: ski ? ["⛷️", "❄️"] : ["⛸️", "❄️"], price: 0, indoor: false,
             open: { now: ok, text: `${label} (${time.getDate()}.${time.getMonth() + 1}.${stale ? ", vanha tieto" : ""})`, tone: ok ? "ok" : obs.quality === "unusable" ? "closed" : "info" },
             cond: { label, time, notice: noticeText },
             blurb: ski ? "Kaupungin ylläpitämä latu. Kunto päivittyy ylläpitäjän ilmoituksista." : "Kaupungin ylläpitämä luistelupaikka. Kunto päivittyy ylläpitäjän ilmoituksista.",
@@ -1653,7 +1683,7 @@
       if (item.ev) return "";
       const list = ITEMS.filter(e => e.liveEvent && meters(item, e) < 150 && !evPast(e)).sort((a, b) => a.ev.start - b.ev.start);
       if (!list.length) return "";
-      const rows = list.slice(0, 6).map(e => `<li><button class="linkrow" type="button" data-action="open-item" data-id="${e.id}"><span><span data-notr>${e.name}</span><small>${e.ev.when} · ${ageLabel(e)}</small></span>${ico("chevron-right")}</button></li>`).join("");
+      const rows = list.slice(0, 6).map(e => `<li><button class="linkrow" type="button" data-action="open-item" data-id="${e.id}"><span><span data-notr>${e.name}</span><small>${e.ev.when}${fitLabel(e) ? ` · ${fitLabel(e)}` : ""}</small></span>${ico("chevron-right")}</button></li>`).join("");
       return `<section class="info-block" aria-label="Tulevat tapahtumat täällä"><h3>Tulevat tapahtumat täällä</h3><ul class="ev-here">${rows}</ul>${list.length > 6 ? `<p class="fine" style="padding:0">+ ${list.length - 6} muuta tapahtumaa</p>` : ""}</section>`;
     }
     function waterBlock(item) {
@@ -1702,12 +1732,12 @@
       return opened ? `🆕 ${item.live ? "Avattu" : "Kausi alkoi"} ${fmtDay(opened)} · ${base}` : base;
     }
     function tagLineBase(item) {
-      if (item.cat === "pool") return [ageLabel(item), ...(item.pool.length ? item.pool.map(id => `${poolKind(id).emoji} ${poolKind(id).short}`) : ["Perusuimahalli"])].join(" · ");
-      const parts = [ageLabel(item), item.indoor ? "Sisällä" : "Ulkona"];
+      if (item.cat === "pool") return [fitLabel(item), ...(item.pool.length ? item.pool.map(id => `${poolKind(id).emoji} ${poolKind(id).short}`) : ["Perusuimahalli"])].filter(Boolean).join(" · ");
+      const parts = [fitLabel(item), item.indoor ? "Sisällä" : "Ulkona"].filter(Boolean);
       if (item.clear) parts.push("☁️ Vain selkeällä säällä");
       else if (item.booking) parts.push("📅 Varaa ennakkoon");
       else if (extrasNow(item).length) parts.push(extrasNow(item)[0]);
-      else if (item.baby && bestOf(item)[1] > 3) parts.push("Vauvalle"); // yläraja ≤ 3: ikä kertoo saman
+      else if (item.baby && groupFit(item, "g0") === 1) parts.push("Vauvalle"); // paras vauvalle: ikämerkki kertoo saman
       else if (item.stroller) parts.push("Rattaille");
       return parts.join(" · ");
     }
@@ -1819,8 +1849,9 @@
     function cardHTML(item) {
       const st = statusOf(item);
       const trial = (item.extras || []).find(x => /Kokeilukerta/.test(x));
-      // Ikä: "Sopii N-vuotiaalle", jos kohde sopii vain osalle lapsista, muuten ikäsuositus.
-      const badges = [priceBadge(item), ageFitNote(item) || `<span class="badge">${ageLabel(item)}</span>`, newlyOpened(item) ? `<span class="badge new">Uusi</span>` : "",
+      // Ikä: paras-ryhmät ("Paras 3–8 v", "Koko perheelle"); tapahtumalla ilman ikätietoa ei merkkiä.
+      const age = fitLabel(item);
+      const badges = [priceBadge(item), age ? `<span class="badge" data-notr>${age}</span>` : "", newlyOpened(item) ? `<span class="badge new">Uusi</span>` : "",
         item.booking ? `<span class="badge">Varaa ennakkoon</span>` : "", item.clear ? `<span class="badge">Vain selkeällä säällä</span>` : "", trial ? `<span class="badge">${trial}</span>` : ""].join("");
       return `<article class="card ${S.selected === item.id ? "is-sel" : ""}${!item.ev && longClosed(item) ? " is-dim" : ""}" data-card="${item.id}">
         <button class="card-main" type="button" data-action="open-item" data-id="${item.id}" aria-label="Avaa ${item.name}">
@@ -1904,7 +1935,7 @@
       },
       ideas(el) {
         const list = IDEAS.filter(idea => !idea.visible || idea.visible() || S.idea === idea.id).map(idea => ({ idea, items: idea.anywhere ? [] : ideaItems(idea.id) }))
-          .filter(entry => entry.idea.anywhere || entry.items.length || S.idea === entry.idea.id);
+          .filter(entry => (entry.idea.anywhere || entry.items.length || S.idea === entry.idea.id) && (ageMatch(entry.idea) || S.idea === entry.idea.id));
         if (!IDEA_CATS.includes(S.cat) || !list.length) { el.innerHTML = ""; return; }
         // Ajankohtaisuus: 0 = lähellä nyt, 1 = auki kauempana, 2 = myöhemmin tänään tai viikonloppuna, 3 = ei nyt (kausi tai suljettu).
         const rated = list.map(({ idea, items }) => {
@@ -1951,8 +1982,8 @@
         el.innerHTML = `<div class="ideas-head">Ideoita tekemiseen</div><div class="ideas" role="group" aria-label="Ideoita tekemiseen">${now.map(btn).join("")}${open ? later.map(btn).join("") : ""}${more}</div>${tryRow}`;
       },
       ages(el) {
-        const label = el.dataset.variant === "profile" ? "" : `<span class="row-label">Lapsen ikä</span>`;
-        el.innerHTML = `<div class="ages" role="group" aria-label="Lapsen ikä">${label}${AGES.map(a => `<button class="age-btn" type="button" data-action="toggle-age" data-v="${a.id}" aria-pressed="${S.ages.has(a.id)}">${a.label}</button>`).join("")}</div>${S.family.on && S.family.kids.length ? `<p class="fine" style="padding:0;margin:.4rem 0 0" data-notr>${lx(`Perheen lasten tarkat iät (${S.family.kids.join(", ")} v) ovat käytössä ikäryhmien sijaan.`, `Your family's exact ages (${S.family.kids.join(", ")} y) are used instead of age groups.`)}</p>` : ""}`;
+        const label = el.dataset.variant === "profile" ? "" : `<span class="row-label">Lasten iät</span>`;
+        el.innerHTML = `<div class="ages" role="group" aria-label="${lx("Lasten iät", "Children's ages")}">${label}${AGE_CHOICES.map(g => `<button class="age-btn" type="button" data-action="toggle-age" data-v="${g.id}" aria-pressed="${S.ages.has(g.id)}">${g.id === AGE_TEEN.id ? g.label : g.ages}</button>`).join("")}</div>`;
       },
       origins(el) {
         // Pääkaupunkiseudulla yksi ryhmitelty lista (Helsinki, Espoo, Vantaa); data-v = "kaupunki:lähtöpaikka".
@@ -2026,9 +2057,9 @@
       const n = S.quick.size;
       const button = `<button class="filter-btn" type="button" data-action="open-filters" aria-label="Suodattimet${n ? `, ${n} käytössä` : ""}">${ico("sliders-horizontal")}Suodattimet${n ? `<span class="fcount" aria-hidden="true">${n}</span>` : ""}</button>`;
       // Lasten iät ovat pysyvä profiilitieto: yksi merkki, joka avaa suodattimet (ei poistoruksia).
-      const ages = S.family.on && S.family.kids.length ? S.family.kids.map(age => `${age} v`).join(", ") : AGES.filter(a => S.ages.has(a.id)).map(a => a.label).join(", ");
+      const ages = AGE_CHOICES.filter(g => S.ages.has(g.id)).map(g => (g.id === AGE_TEEN.id ? "13+" : lx(g.ages, g.ages.replace(/ v$/, " y")))).join(", ");
       const ageBadge = ages
-        ? `<button class="age-badge" type="button" data-action="open-filters" id="age-badge" aria-label="Lasten iät: ${ages}. Muuta suodattimista">👶 ${ages}</button>`
+        ? `<button class="age-badge" type="button" data-action="open-filters" id="age-badge" data-notr aria-label="${lx(`Lasten iät: ${ages}. Muuta suodattimista`, `Children's ages: ${ages}. Change in filters`)}">👶 ${ages}</button>`
         : `<button class="age-badge is-empty" type="button" data-action="open-filters" id="age-badge">👶 Lisää lapsen ikä</button>`;
       row.innerHTML = button + ageBadge + list.map(f => `<button class="achip" type="button" data-action="remove-filter" data-k="${f.k}" data-v="${f.v}" aria-label="Poista suodatin ${f.label}">${f.label}${ico("x")}</button>`).join("")
         + (list.length > 1 ? `<button class="clear-all" type="button" data-action="reset-filters">Poista kaikki</button>` : "");
@@ -2047,7 +2078,7 @@
       $("#filters-cta").textContent = `Näytä ${n} ${n === 1 ? "idea" : "ideaa"}`;
       // Listaan piirretään aluksi enintään LIST_STEP korttia ryhmää kohden; "Näytä lisää" lisää LIST_STEP kerrallaan.
       // Otsikon määrä ja kartta kattavat kaikki tulokset. Suodattimen, ajan tai lähtöpaikan vaihto palauttaa rajan.
-      const listKey = `${spotKeyNow()}|${[...S.ages].join()}|${S.family.on ? S.family.kids.join() : ""}|${S.ageAll}|${S.sort}`;
+      const listKey = `${spotKeyNow()}|${[...S.ages].join()}|${S.ageAll}|${S.sort}`;
       if (S.listKey !== listKey) { S.listKey = listKey; S.listMax = { ev: LIST_STEP, pl: LIST_STEP, pl2: LIST_STEP, lt: LIST_STEP, all: LIST_STEP }; }
       const cards = (items, g) => {
         const sel = items.findIndex(item => item.id === S.selected);
@@ -2059,7 +2090,7 @@
       const eventTitle = { now: "Alkaa pian", today: "Tapahtumat tänään", tomorrow: "Tapahtumat huomenna", weekend: weekendOver() ? "Ensi viikonlopun tapahtumat" : "Viikonlopun tapahtumat" }[S.time];
       const note = eventNote();
       let html;
-      if (!n) html = note + (ageKids().length && ageHidAll() ? ageEmptyHTML() : emptyHTML());
+      if (!n) html = note + (ageSel().length && ageHidAll() ? ageEmptyHTML() : emptyHTML());
       else if (limited) {
         // Rajauksella yksi lista: soon, fits, unknown, later. Huomautus vain, jos yksikään osuma ei sovi valittuun aikaan
         // (ei soon-, fits- eikä unknown-kohteita). Se kertoo koko listasta ja nimeää seuraavan mahdollisuuden;
@@ -2686,7 +2717,7 @@
       if (item) track(item.liveEvent ? "kohde/tapahtuma" : `kohde/${item.id}`);
       const st = statusOf(item);
       const saved = S.saved.has(id);
-      const tags = [ageDetail(item), item.indoor ? "🏠 Sisällä" : "🌳 Ulkona", ...extrasNow(item), item.baby ? "🍼 Sopii vauvalle" : "", item.stroller ? "🚸 Rattaillakin pääsee" : item.stroller == null && S.quick.has("stroller") ? "🚸 Rattaat: ei tietoa" : "", item.wc ? "🚼 Vessa / hoitopöytä" : item.wc == null && S.quick.has("wc") ? "🚼 Vessa: ei tietoa" : ""].filter(Boolean);
+      const tags = [item.indoor ? "🏠 Sisällä" : "🌳 Ulkona", ...extrasNow(item), item.baby ? "🍼 Sopii vauvalle" : "", item.stroller ? "🚸 Rattaillakin pääsee" : item.stroller == null && S.quick.has("stroller") ? "🚸 Rattaat: ei tietoa" : "", item.wc ? "🚼 Vessa / hoitopöytä" : item.wc == null && S.quick.has("wc") ? "🚼 Vessa: ei tietoa" : ""].filter(Boolean);
       const cost = S.family.on && item.price !== 0 ? familyCost(item) : null;
       const priceFact = item.price === 0 ? "<span>Ilmainen</span>"
         : cost ? `<span>👪 ${cost.fee.guess ? "n. " : ""}${fmtEur(cost.total)}</span><small>Koko perheelle${S.family.budget ? (cost.total > S.family.budget ? " · yli budjetin" : " · mahtuu budjettiin") : ""}</small>`
@@ -2730,6 +2761,7 @@
               ${item.price == null ? "" : `<div class="fact"><b>HINTA</b>${priceFact}${priceRaw}</div>`}
             </div>
             <div class="tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+            ${ageBlock(item)}
             ${item.price != null && item.price !== 0 ? `<button class="linkrow" type="button" data-action="tickets" data-id="${id}"><span>🎟️ Liput ja hinnat</span>${ico("chevron-right")}</button>` : ""}
             ${poolBlock(item)}
             ${sportBlock(item)}
@@ -3346,7 +3378,7 @@
         case "show-outdoor": S.quick.add("outdoor"); S.quick.delete("indoor"); refresh(); break;
         case "age-all": S.ageAll = true; refresh(); break;
         case "toggle-age":
-          if (S.ages.has(v)) S.ages.delete(v); else { S.ages.add(v); track(`ika/${v}`); } // ikäryhmä (esim. 3-5), ei tarkkaa ikää
+          if (S.ages.has(v)) S.ages.delete(v); else { S.ages.add(v); track(`ika/${v}`); } // ikäryhmä (g0–g9, g13), ei tarkkaa ikää
           S.ageAll = false;
           persist(); refresh(); break;
         case "remove-filter": {

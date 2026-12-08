@@ -50,6 +50,7 @@ Poikkeuksia oletuksesta 84 kohdetta. Ne perustuvat kohteen omaan ikäsuosituksee
 
 | id | Kohde | Fit | Peruste |
 |---|---|---|---|
+| x3 | Sea Life Helsinki | 1/2/2/2/1 | lähteen mukaan vanhemmat kehuvat taaperoille hyväksi; ohjeen esimerkki isommalle lapsellisesta kohteesta (lisätty vaiheessa B, ennen eläintarhan oletus 1/2/2/2/2) |
 | p6 | Luonnontieteellinen museo | 1/1/2/2/2 | dinosaurukset ja eläinnäyttelyt, aiempi best 3–12 v |
 | a1 | Fallkullan kotieläintila | 1/2/2/2/2 | koululomilla navettatyöpäiviä ja leirejä 9–17-vuotiaille |
 | sp1 | Liikuntahulinat | 0/2/2/2/1 | aiempi best 1–10 v |
@@ -145,8 +146,8 @@ Kovat rajat: `minAge` x12 ja es-x1 Laguuni (6 v), es-sp2 Leiki ja liiku (5 v); `
 | Taapero 1–2 v | 239 | 12 |
 | Leikki-ikäinen 3–5 v | 343 | 24 |
 | Pieni koululainen 6–8 v | 382 | 25 |
-| Varhaisnuori 9–12 v | 253 | 12 |
-| Paras vähintään 4 ryhmälle (Koko perheelle) | 101 | 5 |
+| Varhaisnuori 9–12 v | 252 | 12 |
+| Paras vähintään 4 ryhmälle (Koko perheelle) | 100 | 5 |
 
 Vauvoille paras -kohteita on vähän (13), koska useimmat paikat ovat vauvalle "käy": hänelle ne ovat vanhemman retkiä. Pelkän vauvan perheelle näkyvät lisäksi vauvatapahtumat ja ideat (eväsretki, jouluvalot, Tänään tavataan -kahvila, vauvojen aamupäivä, saareen veneellä).
 
@@ -212,7 +213,7 @@ Yhteensä 33 kohdetta.
 
 ## 13+ (isompi sisarus)
 
-13+ johdetaan g9:stä. childish13 on oletussäännön mukaan tosi 152 kohteella ja 21 idealla, ja ne putoavat, kun 13+ on valittu. Kohdekohtaisia childish13-poikkeuksia ei tarvittu, joten kenttää ei kirjoitettu dataan (oletus lasketaan). Esimerkkejä: Lasten kaupunki, Leikkipuisto Ruoholahti, Loviseholminpuiston leikkipaikka, Vennynpuiston leikkipaikka, Kruunuvuorenrannan liikuntapuiston leikkipaikka, Leikkipuisto Mellunmäki, Tuhkimonpuiston leikkipaikka, Leikkipuisto Maunula, Töölönlahden puiston leikkipaikka, Koivuhaan lammasaitaus, Nukketeatteri Sampo, Pirkkolan Plotti.
+13+ johdetaan g9:stä. childish13 on oletussäännön mukaan tosi 153 kohteella ja 21 idealla, ja ne putoavat, kun 13+ on valittu. Kohdekohtaisia childish13-poikkeuksia ei tarvittu, joten kenttää ei kirjoitettu dataan (oletus lasketaan). Esimerkkejä: Lasten kaupunki, Leikkipuisto Ruoholahti, Loviseholminpuiston leikkipaikka, Vennynpuiston leikkipaikka, Kruunuvuorenrannan liikuntapuiston leikkipaikka, Leikkipuisto Mellunmäki, Tuhkimonpuiston leikkipaikka, Leikkipuisto Maunula, Töölönlahden puiston leikkipaikka, Koivuhaan lammasaitaus, Nukketeatteri Sampo, Pirkkolan Plotti.
 
 Ryhmittäin:
 
@@ -235,3 +236,135 @@ min13: ei yhtään kohdetta. Sovellus on lapsiperheille, eikä yksikään kiinte
 - Ohjattu leikkipuisto sai g0 = 2 viidessä puistossa (lp-s7, lp-s8, lp-s13, hp3-12, hp3-13), joiden kuvauksessa mainitaan vauvatoimintaa. Muissa ohjeen oletus g0 = 1.
 - Espoon asukaspuistot (20) poikkeavat ohjatun leikkipuiston oletuksesta: 1/2/2/1/0, koska niiden pääsyikä on 0–8 v (kaksi 0–6 v) ja lähteen mukaan ohjattu toiminta on alle kouluikäisille.
 - Pituusrajan ikä on kasvukäyrien mediaanin likiarvo (`HEIGHT_AGE`), koska lähteet antavat rajan senttimetreinä.
+
+## Vaihe B: perhetestit (8.12.2026)
+
+Paikallinen sivu, Helsinki, lähtöpaikka Rautatientori, 390 px, Kaikki-näkymä, aika Nyt. Tapahtumat ladattiin rajapinnasta ennen laskentaa. Määrä = listan ryhmäotsikoiden summa (kaikki osumat, myös Myöhemmin). Konsoli puhdas kaikissa ajoissa (FI ja EN); GoatCounter-pyynnöt estetty.
+
+### Vain vauva (0)
+
+Kohteita 32 (EN 32). Merkki: 👶 0 v / 👶 0 y. Konsolivirheitä 0.
+
+1. Hyvää joulua, Mikko Mallikas [Ilmainen]
+2. Kirjastokerho [Ilmainen]
+3. Lasten konsertti - Oodi lapsille [Ilmainen]
+4. Nukketeatteri Taiga-Matto esittää: Saunatonttu [Ilmainen]
+5. Skidien illat Kallion kirjastossa [Ilmainen]
+6. Jamkids joulu [Ilmainen]
+7. Leikkipuisto Loru [Ilmainen | Paras 0–2 v]
+8. Leikkipuisto Tullinpuomi [Ilmainen | Koko perheelle]
+9. Talin esteetön perhepolku [Ilmainen | Koko perheelle]
+10. Leikkipuisto Trumpetti [Ilmainen | Koko perheelle]
+
+Ideat: Jouluvaloja katsomaan, Tänään tavataan -kahvila, Vauvojen aamupäivä leikkipuistossa.
+
+### 2 v + 5 v
+
+Kohteita 298 (EN 298). Merkki: 👶 1–2 v, 3–5 v / 👶 1–2 y, 3–5 y. Konsolivirheitä 0.
+
+1. Hyvää joulua, Mikko Mallikas [Ilmainen]
+2. Kirjastokerho [Ilmainen]
+3. Lasten konsertti - Oodi lapsille [Ilmainen]
+4. Nukketeatteri Taiga-Matto esittää: Saunatonttu [Ilmainen]
+5. Skidien illat Kallion kirjastossa [Ilmainen]
+6. Jamkids joulu [Ilmainen]
+7. Oodi [Ilmainen | Koko perheelle]
+8. Rikhardinkadun kirjasto [Ilmainen | Koko perheelle]
+9. Kallion kirjasto [Ilmainen | Koko perheelle]
+10. Kallion uimahalli [6 € | Koko perheelle]
+
+Ideat: Jouluvaloja katsomaan, Lintulauta ja lintujen ruokinta, Luistelemaan, Saareen veneellä, Eväsretki, Eläimiä katsomaan, Lajikokeilu, Satutunnille, Junia ja laivoja katsomaan, Tänään tavataan -kahvila, Pulkkamäki, Lentokoneita katsomaan, Kotipäivä, Ulkoleikit säällä kuin säällä, Ratikalla tai junilla, Lumilinna ja lumiukko, Lähin leikkipaikka.
+
+### 8 v + 12 v
+
+Kohteita 312 (EN 312). Merkki: 👶 6–8 v, 9–12 v / 👶 6–8 y, 9–12 y. Konsolivirheitä 0.
+
+1. Tiistaikerho [Ilmainen | Paras 9–12 v]
+2. Oodin läksyhelppi [Ilmainen | Paras 9–12 v]
+3. Hyvää joulua, Mikko Mallikas [Ilmainen]
+4. Kirjastokerho [Ilmainen]
+5. Lasten konsertti - Oodi lapsille [Ilmainen]
+6. Nukketeatteri Taiga-Matto esittää: Saunatonttu [Ilmainen]
+7. Skidien illat Kallion kirjastossa [Ilmainen]
+8. Jamkids joulu [Ilmainen]
+9. Brahenkenttä / Tekojääkenttä [Ilmainen | Paras 3–12 v | Uusi]
+10. Jätkäsaaren liikuntapuisto / Tekojääkenttä [Ilmainen | Paras 3–12 v | Uusi]
+
+Ideat: Jouluvaloja katsomaan, Lintulauta ja lintujen ruokinta, Luistelemaan, Hiihtämään, Makkaranpaisto, Saareen veneellä, Eväsretki, Lintutornille, Lajikokeilu, Kuntoportaille ja näköalalle, Taidepajaan, Kirjaston pelihylly, Pulkkamäki, Lumilinna ja lumiukko, Lähin leikkipaikka, Geokätköily, Tähtien katselu, Pumptrack – kokeile, Frisbeegolf lasten kanssa, Skeittipuisto potkulaudalla.
+
+### 4 v + 10 v
+
+Kohteita 308 (EN 308). Merkki: 👶 3–5 v, 9–12 v / 👶 3–5 y, 9–12 y. Konsolivirheitä 0.
+
+1. Hyvää joulua, Mikko Mallikas [Ilmainen]
+2. Kirjastokerho [Ilmainen]
+3. Lasten konsertti - Oodi lapsille [Ilmainen]
+4. Nukketeatteri Taiga-Matto esittää: Saunatonttu [Ilmainen]
+5. Skidien illat Kallion kirjastossa [Ilmainen]
+6. Jamkids joulu [Ilmainen]
+7. Brahenkenttä / Tekojääkenttä [Ilmainen | Paras 3–12 v | Uusi]
+8. Jätkäsaaren liikuntapuisto / Tekojääkenttä [Ilmainen | Paras 3–12 v | Uusi]
+9. Johanneksenkenttä / Tekojääkenttä [Ilmainen | Paras 3–12 v | Uusi]
+10. Käpylän liikuntapuisto / Tekojääkaukalo [Ilmainen | Paras 3–12 v | Uusi]
+
+Ideat: Jouluvaloja katsomaan, Lintulauta ja lintujen ruokinta, Luistelemaan, Hiihtämään, Makkaranpaisto, Saareen veneellä, Eväsretki, Lajikokeilu, Kuntoportaille ja näköalalle, Taidepajaan, Kirjaston pelihylly, Pulkkamäki, Lumilinna ja lumiukko, Lähin leikkipaikka, Geokätköily, Pumptrack – kokeile, Frisbeegolf lasten kanssa, Skeittipuisto potkulaudalla.
+
+### 10 v + 13+
+
+Kohteita 178 (EN 178). Merkki: 👶 9–12 v, 13+ / 👶 9–12 y, 13+. Konsolivirheitä 0.
+
+1. Tiistaikerho [Ilmainen | Paras 9–12 v]
+2. Oodin läksyhelppi [Ilmainen | Paras 9–12 v]
+3. Hyvää joulua, Mikko Mallikas [Ilmainen]
+4. Kirjastokerho [Ilmainen]
+5. Lasten konsertti - Oodi lapsille [Ilmainen]
+6. Nukketeatteri Taiga-Matto esittää: Saunatonttu [Ilmainen]
+7. Skidien illat Kallion kirjastossa [Ilmainen]
+8. Jamkids joulu [Ilmainen]
+9. Brahenkenttä / Tekojääkenttä [Ilmainen | Paras 3–12 v | Uusi]
+10. Jätkäsaaren liikuntapuisto / Tekojääkenttä [Ilmainen | Paras 3–12 v | Uusi]
+
+Ideat: Jouluvaloja katsomaan, Saareen veneellä, Eväsretki, Kuntoportaille ja näköalalle, Kirjaston pelihylly, Lähin leikkipaikka, Geokätköily, Pumptrack – kokeile, Frisbeegolf lasten kanssa, Skeittipuisto potkulaudalla.
+
+### Ei valintaa
+
+Kohteita 334 (EN 334). Merkki: 👶 Lisää lapsen ikä / 👶 Add child's age. Konsolivirheitä 0.
+
+1. Hyvää joulua, Mikko Mallikas [Ilmainen]
+2. Taidetta taaperoille – Avoin taidetyöpaja 1,5–3-vuotiaille lapsille ja heidän aikuisilleen (FI/ENG) [Ilmainen | Paras 1–2 v]
+3. Tiistaikerho [Ilmainen | Paras 9–12 v]
+4. Kirjastokerho [Ilmainen]
+5. Oodin läksyhelppi [Ilmainen | Paras 9–12 v]
+6. Lasten konsertti - Oodi lapsille [Ilmainen]
+7. Nukketeatteri Taiga-Matto esittää: Saunatonttu [Ilmainen]
+8. Skidien illat Kallion kirjastossa [Ilmainen]
+9. Jamkids joulu [Ilmainen]
+10. Brahenkenttä / Tekojääkenttä [Ilmainen | Paras 3–12 v | Uusi]
+
+Ideat: Jouluvaloja katsomaan, Lintulauta ja lintujen ruokinta, Luistelemaan, Hiihtämään, Makkaranpaisto, Saareen veneellä, Eväsretki, Luontobingo, Lintutornille, Eläimiä katsomaan, Lajikokeilu, Satutunnille, Junia ja laivoja katsomaan, Kuntoportaille ja näköalalle, Taidepajaan, Kirjaston pelihylly, Tänään tavataan -kahvila, Vauvojen aamupäivä leikkipuistossa, Pulkkamäki, Lentokoneita katsomaan, Kotipäivä, Ulkoleikit säällä kuin säällä, Ratikalla tai junilla, Lumilinna ja lumiukko, Lähin leikkipaikka, Geokätköily, Tähtien katselu, Pumptrack – kokeile, Frisbeegolf lasten kanssa, Skeittipuisto potkulaudalla.
+
+### Tarkistukset
+
+- 8 v + 12 v: koko tuloslistassa (228–229 osumaa ilman Myöhemmin-rajausta) ei ole yhtään kohdetta, jonka g6 tai g9 on 0, eikä yhtään vauva- tai taaperotapahtumaa. Albertin olohuone ja muut vauvatilat puuttuvat.
+- 10 v + 13+: Sea Life ja muut childish13-kohteet (leikkipuistot, sisäleikkipuistot, kotieläintilat) puuttuvat.
+- Haku ohittaa iät: perheelle 8 v + 12 v haku "Albertin" löytää Albertin olohuoneen.
+- Helmet (40 korttia), Kokeile-lajit (pumptrack: "Paras 6–12 v"), ideat, lomasivu (31 merkintää), kartta ja tietonäkymä toimivat FI ja EN. Korkeen tietonäkymä: Vauva Ei, Taapero Ei, 3–12 v Paras, "📏 Pituusraja 90 cm".
+- Ensikäynnillä ikäkysely näkyy ryhmävalinnoin, ja Ohita sulkee sen ilman valintaa (ei rajausta).
+
+## Vaihe B: muutokset
+
+- Profiili → Lasten iät, suodattimet ja ensikäynnin kysely käyttävät samaa valintaa: 0 v, 1–2 v, 3–5 v, 6–8 v, 9–12 v ja 13+ (isompi sisarus). Tallennus `pp-agegroups`; vanha `pp-ages` muunnetaan kerran (0–2 → 0 v + 1–2 v, 6–9 → 6–8 v, 10–12 → 9–12 v).
+- Sisarussääntö (`ageMatch`): kohde näkyy, jos se on vähintään "käy" jokaiselle valitulle ryhmälle ja "paras" ainakin yhdelle. Järjestys: paras-ryhmien määrä, sitten entinen järjestys (aikaryhmien sisällä). Haku ohittaa iät.
+- 13+ johdetaan g9:stä (`groupFit`): childish13 → 0, min13 → näkyy vain 13+:lle. Kovat rajat nollaavat ryhmän, jonka vanhinkin on rajan alla.
+- Kortti: "Paras 3–8 v" / "Best for ages 3–8", paras vähintään 4 ryhmälle "Koko perheelle" / "All ages". Tietonäkymässä Ikäryhmät-lohko (rivi ryhmää kohden) ja kovat rajat omalla rivillään.
+- Tapahtumat: fit rajapinnan iästä (audience_min_age, audience_max_age), nimen iästä tai ikäsanasta ja avainsanojen ikäsanasta. Ilman niitä ei fitiä eikä merkkiä, ja tapahtuma näkyy kaikille. Live-kohteet (ulkoliikunta.fi:n kentät ja ladut) saavat oletuksen `FIT_DEFAULTS`-taulukosta.
+- Poistettu: `ages`, `best` ja `bestGuess` kaikista kohteista, `AGES` ja `AGE_FLEX` (config.js) sekä ageLabel, ageDetail, ageFit, ageFitNote, kidFits, ageKids ja eventBest (app.js). Perheen tarkat iät (Perhe ja budjetti) eivät enää rajaa kohteita; ne vaikuttavat vain lippujen hintaan, kuten sivun ohjeteksti jo kertoi.
+
+### Poikkeamat ohjeesta (vaihe B)
+
+- Pelkkä vauva -merkki on "Paras vauvalle" / "Best for babies", koska "Paras 0 v" luetaan huonosti.
+- Avainsanoista käytetään vain nimiä (`include=keywords`). Rajapinnan erillistä audience-kenttää ei haeta, koska hakuun ei lisätty uusia include-parametreja.
+- Nimen ikäsääntö korjattiin kahdesta kohdasta, jotta vauva- ja taaperotapahtumat eivät näy isommille: desimaali-ikä ("1,5–3-vuotiaille" → 1–3 v) ja numeroikä rajattuna vauva- tai taaperosanalla ("Taaperotapaaminen yli 1-vuotiaille" → 1–3 v, ennen 1–12 v).
+- Sea Life (x3) muutettiin vaiheen A oletuksesta (eläintarha 1/2/2/2/2) arvoon 1/2/2/2/1, koska ohjeen testi nimeää sen lapselliseksi ja lähde suosittelee sitä taaperoille.
+- Tapahtumat ilman ikätietoa ovat listan alussa kaikilla perheillä (Alkaa pian -ryhmä alkamisjärjestyksessä). Ohjeen mukaan ne näkyvät kaikille; usean ryhmän perheillä ikätiedolliset paras-tapahtumat järjestyvät niiden edelle.
+- Työkaluja (tools/) ei tarkistettu poistettujen kenttien varalta, koska luettavat tiedostot oli rajattu. Sovelluksessa kenttiä ei enää käytetä.
