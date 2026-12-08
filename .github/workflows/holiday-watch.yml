@@ -1,5 +1,5 @@
 # Lomavahti kerran viikossa (tools/holiday-watch.py): etsii kaupunkien ja seurakuntien uutisista ja lomasivuilta uusia
-# lasten lomaohjelmia, joita lomasivun vinkeissä (HOLIDAY_ORGS) ei vielä ole. Skripti ei muuta index.html:ää.
+# lasten lomaohjelmia, joita lomasivun vinkeissä (HOLIDAY_ORGS) ei vielä ole. Skripti ei muuta sivun tiedostoja.
 # Jos uutta löytyy, tulos tulee issueksi "Lomavahti"; jos lomavahti-issue on yhä auki, tulos lisätään siihen
 # kommenttina. Aiemmissa lomavahti-issueissa jo mainittuja linkkejä ei raportoida uudelleen.
 # Käsin ajo: Actions → Lomavahti → Run workflow.

@@ -10,7 +10,7 @@ Lähteet:
   Haukista ei saatu aikoja. Merkintä muunnetaan viikkoaikatauluksi vain, jos se on yksiselitteinen
   (esim. "Mo-Fr 09:00-17:00; Sa 10:00-15:00; PH off"). Muut jätetään pois ja raportoidaan.
 
-Skripti EI muokkaa index.html:ää. Vain Pythonin vakiokirjasto.
+Skripti EI muokkaa sivun koodi- eikä datatiedostoja (vain data/hours.json). Vain Pythonin vakiokirjasto.
 
 Käyttö:
     python3 tools/update-hours.py                 # kirjoittaa data/hours.json ja raportin näytölle

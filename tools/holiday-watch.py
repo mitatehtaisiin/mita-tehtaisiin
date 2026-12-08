@@ -8,10 +8,10 @@ Lähteet:
 
 Linkki raportoidaan, kun sen otsikko tai osoite viittaa lomaohjelmaan (esim. "talviloma", "lomatekemistä",
 "päiväleiri", tai loma-/joulusana ja lapsi-/perhesana). Sivujen linkeiltä vaaditaan lisäksi kuluva tai seuraava
-vuosi, koska sivujen valikot ovat täynnä pysyviä linkkejä. Pois jätetään linkit, jotka ovat jo index.html:ssä tai
+vuosi, koska sivujen valikot ovat täynnä pysyviä linkkejä. Pois jätetään linkit, jotka ovat jo sivun tiedostoissa (index.html, data/*.js, js/app.js) tai
 aiemmissa lomavahti-issueissa (--seen).
 
-Skripti EI muuta index.html:ää. Tulos on Markdown-tarkistuslista GitHub-issueen; tyhjä tiedosto = ei uutta.
+Skripti EI muuta sivun tiedostoja. Tulos on Markdown-tarkistuslista GitHub-issueen; tyhjä tiedosto = ei uutta.
 Tunnetut aukot: Helsingin seurakuntien sekä Tampereen ja Turun kaupunkien uutislistat latautuvat vain
 JavaScriptillä, joten niitä ei voi vahtia (Tampereen ja Turun lomasivut ovat mukana HOLIDAY_ORGS-linkkeinä).
 
@@ -21,8 +21,10 @@ Käyttö:
 """
 import argparse, datetime, email.utils, html, importlib.util, json, os, re, sys, urllib.parse
 
+import site_src  # sivun tiedostojen polut (index.html pilkottu data/*.js- ja js/app.js-tiedostoihin)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(ROOT, "index.html")
+CULTURE = site_src.DATA["culture"]
 _spec = importlib.util.spec_from_file_location("season_check", os.path.join(ROOT, "tools", "season-check.py"))
 season_check = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(season_check)
@@ -57,7 +59,7 @@ def norm(url):
 
 def org_pages():
     """HOLIDAY_ORGS-vinkkien linkit: [(kaupunki, vinkin nimi, osoite)]."""
-    src = open(INDEX, encoding="utf-8").read()
+    src = site_src.read(CULTURE)
     start = src.index("const HOLIDAY_ORGS = {")
     block = src[start:src.index("\n    };", start)]
     out, city = [], None
@@ -119,7 +121,7 @@ def main():
     since = today - datetime.timedelta(days=DAYS)
     years = (str(today.year), str(today.year + 1))
 
-    known = open(INDEX, encoding="utf-8").read()
+    known = site_src.read_all()
     if args.seen and os.path.exists(args.seen):
         known += open(args.seen, encoding="utf-8").read()
     known_urls = {norm(u) for u in re.findall(r'https?://[^\s"\'<>)\]]+', known)}

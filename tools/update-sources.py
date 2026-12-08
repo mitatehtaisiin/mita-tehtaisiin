@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Kohdetietojen tarkistus avoimista lähteistä.
 
-Lukee index.html:n kohteet, joilla on tunniste (unitId = pääkaupunkiseudun palvelukartta,
+Lukee data/items.js:n kohteet, joilla on tunniste (unitId = pääkaupunkiseudun palvelukartta,
 osmId = OpenStreetMap), hakee lähteistä tuoreet osoite-, nettisivu-, sijainti- ja aukiolotiedot
-ja tulostaa erot raporttina. Skripti EI muokkaa index.html:ää: muutokset tehdään käsin.
+ja tulostaa erot raporttina. Skripti EI muokkaa sivun tiedostoja: muutokset tehdään käsin.
 
 Käyttö:
     python3 tools/update-sources.py               # raportti (Markdown) näytölle
@@ -18,8 +18,10 @@ Lähteet: palvelukartta (api.hel.fi/servicemap/v2, CC BY 4.0) ja OpenStreetMap N
 """
 import argparse, json, math, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 
+import site_src  # sivun tiedostojen polut (index.html pilkottu data/*.js- ja js/app.js-tiedostoihin)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(ROOT, "index.html")
+INDEX = site_src.DATA["items"]  # kohteet (ITEMS); nimi INDEX säilyy, koska update-hours.py käyttää tätä moduulia
 UA = "kids-activity-prototype/1.0 (source check script)"
 SERVICEMAP = "https://api.hel.fi/servicemap/v2/unit/{}/"
 NOMINATIM = "https://nominatim.openstreetmap.org/lookup?"
@@ -193,7 +195,7 @@ def update_baseline(path, report, failed, pr_md):
     if pr_md and (changed or gone):
         with open(pr_md, "w", encoding="utf-8") as f:
             f.write(f"Kuukausittainen kohdetietojen tarkistus {time.strftime('%d.%m.%Y')} (tools/update-sources.py). "
-                    "Vanha arvo = index.html, uusi arvo = lähde (palvelukartta tai OpenStreetMap). Korjaa index.html käsin tähän "
+                    "Vanha arvo = data/items.js, uusi arvo = lähde (palvelukartta tai OpenStreetMap). Korjaa data/items.js käsin tähän "
                     "haaraan tai jätä ero huomiotta; yhdistäminen päivittää data/source-check.json-tiedoston, jota seuraava "
                     "tarkistus vertaa.\n\n")
             if changed:

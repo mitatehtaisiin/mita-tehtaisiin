@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kertaluonteinen täyttö: kaupunginosa (district) pääkaupunkiseudun kohteille index.html:n ITEMS-dataan.
+"""Kertaluonteinen täyttö: kaupunginosa (district) pääkaupunkiseudun kohteille data/items.js:n ITEMS-dataan.
 
 Kenttä on nimeltään district, koska area on jo käytössä osoitteelle ("Rajasaarentie 7, Töölö").
 
@@ -9,15 +9,17 @@ Kenttä on nimeltään district, koska area on jo käytössä osoitteelle ("Raja
 - pk-seudun ulkopuoliset (esim. Kirkkonummi): district jää pois ja kunta kirjataan kenttään muni.
 - Turku ja Tampere ohitetaan: niissä kortti näyttää kaupungin.
 
-Kirjoittaa tuloksen suoraan index.html:ään ja raportin tools/reports/alueet.md. Ajonaikaista hakua ei ole.
+Kirjoittaa tuloksen suoraan data/items.js:ään ja raportin tools/reports/alueet.md. Ajonaikaista hakua ei ole.
 
     python3 tools/fill-area.py            # hae ja kirjoita
     python3 tools/fill-area.py --dry-run  # vain raportti
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
 
+import site_src  # sivun tiedostojen polut (index.html pilkottu data/*.js- ja js/app.js-tiedostoihin)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(ROOT, "index.html")
+INDEX = site_src.DATA["items"]  # kohteet (ITEMS)
 REPORT = os.path.join(ROOT, "tools", "reports", "alueet.md")
 UA = {"User-Agent": "MitaTehtaisiin-alueet/1.0 (kertaluonteinen kaupunginosahaku, 1 pyynto/s)"}
 PKS = {"Helsinki", "Espoo", "Vantaa", "Kauniainen"}

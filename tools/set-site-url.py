@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Kirjoittaa index.html:n SITE_URL-vakion jakotageihin (og:url ja og:image).
+"""Kirjoittaa data/config.js:n SITE_URL-vakion index.html:n jakotageihin (og:url ja og:image).
 
 Jakopalvelut (WhatsApp, Facebook, Slack, Teams) eivät aja JavaScriptiä, joten osoitteiden on oltava
-HTML:ssä valmiina. Täytä ensin index.html:n vakio, esim.
+HTML:ssä valmiina. Täytä ensin data/config.js:n vakio, esim.
 
     const SITE_URL = "https://esimerkki.fi/lapset/";
 
@@ -19,13 +19,14 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HTML = ROOT / "index.html"
+CONFIG = ROOT / "data" / "config.js"
 
 
 def main():
     text = HTML.read_text(encoding="utf-8")
-    m = re.search(r'^\s*const SITE_URL = "([^"]*)";', text, re.M)
+    m = re.search(r'^\s*const SITE_URL = "([^"]*)";', CONFIG.read_text(encoding="utf-8"), re.M)
     if not m:
-        sys.exit("SITE_URL-vakiota ei löytynyt index.html:stä.")
+        sys.exit("SITE_URL-vakiota ei löytynyt data/config.js:stä.")
     site = m.group(1).strip()
     if site and not re.match(r"^https?://", site):
         sys.exit(f"SITE_URL:n pitää alkaa https:// tai http:// (nyt: {site!r}).")

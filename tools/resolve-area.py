@@ -6,8 +6,8 @@ kaupunginosaa (neighborhood) kohteen koordinaateissa. Jos mikään ei vastaa, va
 Nominatimin pienin alue (neighbourhood < quarter < suburb < city_district).
 Pk-seudun ulkopuoliset (muni-kenttä) ohitetaan: niillä näytetään kunnan nimi.
 
-Päivittää index.html:n district-kentät ja tools/reports/alueet.md:n rivit.
-Enintään 1 pyyntö/s Nominatimiin.
+Päivittää data/items.js:n district-kentät ja tools/reports/alueet.md:n rivit.
+Enintään 1 pyyntö/s Nominatimiin. --dry-run: vain tulostus, ei kirjoitusta.
 """
 import json
 import os
@@ -17,8 +17,10 @@ import time
 import urllib.parse
 import urllib.request
 
+import site_src  # sivun tiedostojen polut (index.html pilkottu data/*.js- ja js/app.js-tiedostoihin)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(ROOT, "index.html")
+INDEX = site_src.DATA["items"]  # kohteet (ITEMS)
 REPORT = os.path.join(ROOT, "tools", "reports", "alueet.md")
 UA = {"User-Agent": "MitaTehtaisiin-alueet/1.0 (kertaluonteinen kaupunginosahaku, 1 pyynto/s)"}
 COARSE = re.compile(r"suurpiiri|suuralue|^Suur-", re.I)
@@ -93,8 +95,11 @@ def main():
             changed += 1
         report[i] = f"| {iid} | {name} | {pick} | {kunta} | {src} | ratkaistu: {why}{'' if pick == old else f' (oli {old})'}; ehdokkaat: {' / '.join(cands)} |"
         print(iid, old, "->", pick, "|", why)
-    open(INDEX, "w", encoding="utf-8").write(html)
-    open(REPORT, "w", encoding="utf-8").write("\n".join(report))
+    if "--dry-run" in sys.argv:
+        print("--dry-run: ei kirjoitettu")
+    else:
+        open(INDEX, "w", encoding="utf-8").write(html)
+        open(REPORT, "w", encoding="utf-8").write("\n".join(report))
     print("muutettu", changed)
 
 

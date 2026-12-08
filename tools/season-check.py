@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kausitarkistus: kohteet, joiden kausi alkaa tai päättyy pian, ja vanhenevat huomiot.
 
-Lukee index.html:n kohteet ja listaa ne, joiden
+Lukee data/items.js:n kohteet ja listaa ne, joiden
 - kausi (season: [alkukuukausi, loppukuukausi], opens: "KK-PP") alkaa tai päättyy seuraavien 10 viikon aikana,
 - sulku päättyy (closedUntil) tai alkaa (closedFrom) 10 viikon sisällä tai on jo mennyt,
 - open-teksti mainitsee kuukauden tai vuodenajan, joka alkaa 10 viikon sisällä,
@@ -25,8 +25,10 @@ Käyttö:
 """
 import argparse, datetime, html, json, os, re, sys, time, urllib.parse, urllib.request, urllib.robotparser
 
+import site_src  # sivun tiedostojen polut (index.html pilkottu data/*.js- ja js/app.js-tiedostoihin)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(ROOT, "index.html")
+CULTURE_JS = site_src.DATA["culture"]  # HOLIDAYS ja HOLIDAY_ORGS
 UA = "MitaTehtaisiin-kausitarkistus/1.0 (lasten tekemisen prototyyppi; kerran kuussa ajettava tarkistus)"
 WEEKS = 10
 FI_MONTHS = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
@@ -37,7 +39,7 @@ SEASON_WORDS = {"keväällä": [3, 4, 5], "kesällä": [6, 7, 8], "syksyllä": [
 REMINDERS = [
     ("2027-05-01", "Leikkipuistojen kesäruokailu (Helsinki ja Espoo)",
      "Tarkista leikkipuistoruokailun päivämäärät (Helsinki) ja Espoon puistolounaan puistot ja ajankohta. Päivitä notes.until ja "
-     "lunch-kentät: index.html LUNCH-taulukon from/until, ohjattujen puistojen lunch sekä lunchFrom/lunchUntil puistoille, jotka "
+     "lunch-kentät: data/items.js:n LUNCH-taulukon from/until, ohjattujen puistojen lunch sekä lunchFrom/lunchUntil puistoille, jotka "
      "ovat kesällä auki vain osan aikaa (Helsingin kesäaukiolot). Kesä 2026: Helsinki 1.6.–7.8. klo 12, Espoo 1.–31.7. klo 11.30.",
      "https://www.hel.fi/fi/uutiset/kahluualtaita-ja-kavereita-leikkipuistoissa-nautitaan-kesasta"),
     ("2027-08-01", "Lasten liikennekaupunki (Laakso, `h-lk1`)",
@@ -80,7 +82,7 @@ REMINDERS = [
 MONTH_NAMES = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
 
 
-# --- Kohteet index.html:stä -------------------------------------------------------------------
+# --- Kohteet (data/items.js; myös ideat, joilla on season) -------------------------------------------------------------------
 def js_str(block, key):
     m = re.search(r'\b' + key + r': "((?:[^"\\]|\\.)*)"', block)
     return json.loads('"' + m.group(1) + '"') if m else None
@@ -88,7 +90,8 @@ def js_str(block, key):
 
 def read_items():
     """Kohteet alkavat rivillä '{ id: "..."' ja jatkuvat seuraavan kohteen tai listan loppuun asti (myös monirivinen)."""
-    lines = open(INDEX, encoding="utf-8").read().split("\n")
+    # Kaikki tiedostot kuten ennen pilkkomista: mukaan tulevat myös ideat, joilla on season-kenttä (IDEAS, data/ideas.js).
+    lines = site_src.read_all().split("\n")
     items, cur = [], None
     for line in lines:
         m = re.match(r'\s*\{ id: "([^"]+)", ', line)
@@ -121,7 +124,7 @@ def read_items():
 
 def read_holiday_orgs():
     """Lomasivun vinkit (HOLIDAY_ORGS): rivit ["Otsikko", "kuvaus", ["linkki", "url"], { notes: [...], until: "..." }]."""
-    src = open(INDEX, encoding="utf-8").read()
+    src = site_src.read(CULTURE_JS)
     start = src.index("const HOLIDAY_ORGS = {")
     block = src[start:src.index("\n    };", start)]
     out, city = [], None
@@ -278,7 +281,7 @@ def page_signals(text, today, months):
 
 # --- Loma-ajat (huhtikuu) ----------------------------------------------------------------------
 def holiday_sources():
-    src = open(INDEX, encoding="utf-8").read()
+    src = site_src.read(CULTURE_JS)
     start = src.index("const HOLIDAYS = {")
     block = src[start:src.index("\n    };", start)]
     cities = re.findall(r'\n      (\w+): \{\s*\n?\s*src: (\[\[.*?\]\]),', block, re.S)
@@ -336,7 +339,7 @@ def main():
     print(f"{len(items)} kohdetta, listalle {len(hits)} (tarkistusjakso {fmt(today)}–{fmt(limit)})", file=sys.stderr)
     f = Fetcher()
     lines = [f"Tarkistusjakso {fmt(today)}–{fmt(limit)} ({WEEKS} viikkoa). Skripti `tools/season-check.py` ei muuta kohteita: "
-             "päivitä index.html käsin tai anna tämä lista agentille (ks. README, Päivitysrytmi).", ""]
+             "päivitä data/items.js käsin tai anna tämä lista agentille (ks. README, Päivitysrytmi).", ""]
     if hits:
         lines += [f"## Kohteet ({len(hits)})", ""]
     for n, (it, fs) in enumerate(sorted(hits, key=lambda h: h[0]["name"]), 1):

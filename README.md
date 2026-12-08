@@ -1,14 +1,15 @@
 # Lasten tapahtumat ja perheen paikat
 
 ## Projektitiedostot
-- `index.html` — nykyinen mobiiliprototyyppi: neljä välilehteä, haku, poistettavat suodatinchipit, Lista/Kartta-toggle, vedettävä alapaneeli, tiedot sheetinä (reitti ja liput kolmantena tasona) sekä Profiilin alasivut.
+- `index.html` — nykyinen mobiiliprototyyppi: neljä välilehteä, haku, poistettavat suodatinchipit, Lista/Kartta-toggle, vedettävä alapaneeli, tiedot sheetinä (reitti ja liput kolmantena tasona) sekä Profiilin alasivut. Itse tiedosto on HTML-runko: tyylit ovat `css/app.css`:ssä, data `data/*.js`:ssä ja sovelluslogiikka `js/app.js`:ssä. Mikä tieto on missäkin tiedostossa: [tools/reports/rakenne.md](tools/reports/rakenne.md).
+- **Commit-rutiini:** kun muutat `css/`-, `data/*.js`- tai `js/`-tiedostoa, aja ennen committia `python3 tools/bump-version.py`. Se päivittää `index.html`:n `?v=`-versiot tiedostojen sisällön mukaan, jotta selaimet hakevat uuden tiedoston puskun jälkeen. `python3 tools/bump-version.py --check` kertoo, onko jokin versio jäänyt vanhaksi.
 - `NAVIGATION.md` — navigaatiokaavio, perustelut, vaatimusten toteutus ja neljä käyttäjätestitehtävää.
 - `BRIEF.md` — tavoite, käyttäjätarve ja prototyyppipolku.
 - `DESIGN.md` — nykyinen visuaalinen suunta.
 - Aiemmat prototyyppiversiot ja rautalankamallit on poistettu julkaisusta; ne löytyvät git-historiasta.
 
 ## Avaaminen
-Avaa `index.html` suoraan selaimessa (esimerkiksi kaksoisnapsauttamalla tiedostoa). Paketteja tai verkkopalvelinta ei tarvita. Mobiilinäkymä on suunniteltu 390 px:n leveydelle; työpöydällä se näkyy puhelinkehyksessä.
+Avaa `index.html` suoraan selaimessa (esimerkiksi kaksoisnapsauttamalla tiedostoa). Paketteja, build-vaihetta tai verkkopalvelinta ei tarvita: skriptit ovat tavallisia `<script>`-tiedostoja, jotka latautuvat myös levyltä. Mobiilinäkymä on suunniteltu 390 px:n leveydelle; työpöydällä se näkyy puhelinkehyksessä.
 
 Prototyyppi alkaa oletuksena haulla "lähellä minua" ja ajalla "Nyt". Kohteen tiedoissa lähdelinkit avautuvat oikeille verkkosivuille uuteen välilehteen. Kaupungiksi voi valita Helsingin, Espoon, Tampereen tai Turun (sijaintisheetistä tai Profiilista); valinta muistetaan. Kaaviokartat, etäisyydet (demo-lähtöpaikat kussakin kaupungissa), ajat, Google-arviot ja lähdevertailu ovat esimerkkisisältöä, ja reittitoiminto on simuloitu. Tallennetut, lasten iät ja valittu kaupunki säilyvät vain tässä selaimessa. Muiden kaupunkien tallennetut näkyvät Tallennetuissa kaupungin nimellä.
 
@@ -23,7 +24,7 @@ Kohteilla on tunniste, jolla niiden tiedot voi tarkistaa lähteestä:
 
 Tunnisteet haettiin 6.12.2026: vastine hyväksyttiin vain, jos nimi täsmäsi ja etäisyys nykyisiin koordinaatteihin oli alle 300 m. Kohteet ilman varmaa vastinetta jäivät ilman tunnistetta.
 
-Tuoreet tiedot haetaan skriptillä, joka tulostaa erot raporttina eikä muokkaa `index.html`:ää:
+Tuoreet tiedot haetaan skriptillä, joka tulostaa erot raporttina eikä muokkaa sivun tiedostoja:
 
 ```sh
 python3 tools/update-sources.py                    # Markdown-raportti näytölle
@@ -32,7 +33,7 @@ python3 tools/update-sources.py --json erot.json   # lisäksi koneluettava rapor
 python3 tools/update-sources.py --only p1,es-k1    # vain valitut kohteet
 ```
 
-Skripti tarvitsee vain Python 3:n (ei paketteja) ja verkkoyhteyden. Se vertaa osoitetta, sijaintia (raja 150 m) ja nettisivua sekä näyttää lähteen aukiolotiedon käsin verrattavaksi. OpenStreetMap-haut tehdään Nominatimin käyttöehtojen mukaisesti enintään kerran sekunnissa, joten koko ajo kestää muutaman minuutin. Muutokset viedään `index.html`:ään käsin, ja `checked`-päivä päivitetään samalla.
+Skripti tarvitsee vain Python 3:n (ei paketteja) ja verkkoyhteyden. Se vertaa osoitetta, sijaintia (raja 150 m) ja nettisivua sekä näyttää lähteen aukiolotiedon käsin verrattavaksi. OpenStreetMap-haut tehdään Nominatimin käyttöehtojen mukaisesti enintään kerran sekunnissa, joten koko ajo kestää muutaman minuutin. Muutokset viedään `data/items.js`:ään käsin, ja `checked`-päivä päivitetään samalla.
 
 ## Lähteet-sivu
 
@@ -45,7 +46,7 @@ Lähteet-sivua ei ylläpidetä käsin. Se kootaan sivua avattaessa:
 ## Jakaminen ja kotinäytölle lisääminen
 
 - `index.html`:n `<head>` sisältää kuvauksen ja Open Graph -tagit (otsikko, kuvaus, esikatselukuva ja osoite). `manifest.webmanifest` ja kansio `icons/` mahdollistavat lisäämisen puhelimen kotinäytölle. Service workeria ei ole, joten sovellus ei toimi ilman verkkoa.
-- Täytä julkinen osoite yhteen paikkaan: `const SITE_URL = "https://…/";` `index.html`:n skriptin alussa. Aja sitten `python3 tools/set-site-url.py`, joka kirjoittaa osoitteen `og:url`- ja `og:image`-tageihin. Jakopalvelut eivät aja JavaScriptiä, joten tagien osoitteiden on oltava HTML:ssä valmiina. Sovellus käyttää samaa vakiota kohteiden jakolinkeissä.
+- Täytä julkinen osoite yhteen paikkaan: `const SITE_URL = "https://…/";` tiedostossa `data/config.js`. Aja sitten `python3 tools/set-site-url.py`, joka kirjoittaa osoitteen `og:url`- ja `og:image`-tageihin. Jakopalvelut eivät aja JavaScriptiä, joten tagien osoitteiden on oltava HTML:ssä valmiina. Sovellus käyttää samaa vakiota kohteiden jakolinkeissä.
 - Kuvakkeet ja esikatselukuva on piirretty sovelluksen väreillä SVG:nä (`icons/*.svg`). PNG-versiot (192, 512, maskable 512, apple-touch 180 ja 1200×630) on renderöity niistä selaimella. Jos muutat SVG:tä, renderöi PNG:t uudelleen.
 
 ## Käyttötilastot (GoatCounter)
@@ -53,7 +54,7 @@ Lähteet-sivua ei ylläpidetä käsin. Se kootaan sivua avattaessa:
 Käyttöä voi laskea [GoatCounterilla](https://www.goatcounter.com/) ilman evästeitä ja henkilötietoja.
 
 1. Luo tili osoitteessa https://www.goatcounter.com/signup ja valitse sivuston koodi (esim. `mitatehtaisiin` → tilastot osoitteessa `https://mitatehtaisiin.goatcounter.com`).
-2. Kirjoita koodi `index.html`:n skriptin alkuun: `const GOATCOUNTER_CODE = "mitatehtaisiin";`. Tyhjä arvo = seurantaa ei ladata lainkaan, ja Tietosuoja-sivu kertoo, ettei analytiikkaa ole. Kun koodi on asetettu, Tietosuoja-sivu kertoo laskennasta ja listaa GoatCounterin palveluissa.
+2. Kirjoita koodi tiedostoon `data/config.js`: `const GOATCOUNTER_CODE = "mitatehtaisiin";`. Tyhjä arvo = seurantaa ei ladata lainkaan, ja Tietosuoja-sivu kertoo, ettei analytiikkaa ole. Kun koodi on asetettu, Tietosuoja-sivu kertoo laskennasta ja listaa GoatCounterin palveluissa.
 3. Tilastot näkyvät kirjautumalla osoitteeseen `https://<koodi>.goatcounter.com`: sivulataukset (Pages) ja toiminnot (Events, polut kuten `kategoria/sport`, `idea/skate`, `kohde/p1`, `reitti`).
 
 Seurantaa ei ladata `file://`- eikä localhost-osoitteista. Kaikki kutsut kulkevat `track(polku)`-funktion kautta: se ei tee mitään, jos GoatCounter ei latautunut (esim. mainosesto), ja lähettää saman polun enintään kerran 10 sekunnissa. Polkuihin ei laiteta hakusanoja, koordinaatteja, perheen tietoja eikä lasten tarkkoja ikiä (ikäsuodattimesta vain ryhmä, esim. `ika/3-5`; tapahtumista vain `kohde/tapahtuma`).
@@ -80,11 +81,11 @@ Tilan päättely sovelluksessa:
 
 Kolme ajoa, kaikki ilman salaisuuksia tai API-avaimia (ne käyttävät vain ajon omaa `GITHUB_TOKEN`-tunnistetta):
 
-- **Päivitä aukiolot** (`.github/workflows/update-hours.yml`): joka yö 0.17 UTC (3.17 Suomen kesäaikaa, 2.17 talviaikaa). Ajaa `tools/update-hours.py`:n ja commitoi `data/hours.json`:n suoraan, jos se muuttui. Pelkkä hakuaika ei ole muutos, ellei tiedosto ole jo kaksi päivää vanha (sivu näyttää Lähteet-sivulla huomautuksen yli 3 päivää vanhasta ja hylkää yli 10 päivää vanhan). Jos haku epäonnistuu tai Haukista tulee alle puolet edellisen tiedoston kohteista, ajo päättyy virheeseen eikä tiedostoa kirjoiteta: vanha jää voimaan. Oikeudet: `contents: write`.
-- **Tarkista kohdetiedot** (`.github/workflows/update-sources.yml`): kuun 1. päivänä 1.23 UTC (4.23 kesäaikaa, 3.23 talviaikaa). Ajaa `tools/update-sources.py`:n ja vertaa tulosta edelliseen tarkistukseen (`data/source-check.json`). Jos uusia tai muuttuneita eroja on, ajo avaa pull requestin haarasta `kohdetiedot-VVVV-KK`; kuvauksessa on taulukko (kohde, kenttä, vanha arvo = index.html, uusi arvo = lähde). Skripti ei muuta `index.html`:ää: korjaukset tehdään käsin PR:n haaraan, ja yhdistäminen päivittää vertailutiedoston. Ei eroja → ei pull requestia. Oikeudet: `contents: write`, `pull-requests: write`.
+- **Päivitä aukiolot** (`.github/workflows/update-hours.yml`): joka yö 0.17 UTC (3.17 Suomen kesäaikaa, 2.17 talviaikaa). Ajaa `tools/update-hours.py`:n ja commitoi `data/hours.json`:n suoraan, jos se muuttui. Samalla `tools/bump-version.py` korjaa `index.html`:n `?v=`-versiot, jos ne ovat jääneet vanhoiksi. Pelkkä hakuaika ei ole muutos, ellei tiedosto ole jo kaksi päivää vanha (sivu näyttää Lähteet-sivulla huomautuksen yli 3 päivää vanhasta ja hylkää yli 10 päivää vanhan). Jos haku epäonnistuu tai Haukista tulee alle puolet edellisen tiedoston kohteista, ajo päättyy virheeseen eikä tiedostoa kirjoiteta: vanha jää voimaan. Oikeudet: `contents: write`.
+- **Tarkista kohdetiedot** (`.github/workflows/update-sources.yml`): kuun 1. päivänä 1.23 UTC (4.23 kesäaikaa, 3.23 talviaikaa). Ajaa `tools/update-sources.py`:n ja vertaa tulosta edelliseen tarkistukseen (`data/source-check.json`). Jos uusia tai muuttuneita eroja on, ajo avaa pull requestin haarasta `kohdetiedot-VVVV-KK`; kuvauksessa on taulukko (kohde, kenttä, vanha arvo = data/items.js, uusi arvo = lähde). Skripti ei muuta sivun tiedostoja: korjaukset tehdään käsin PR:n haaraan, ja yhdistäminen päivittää vertailutiedoston. Ei eroja → ei pull requestia. Oikeudet: `contents: write`, `pull-requests: write`.
 - **Kausitarkistus** (`.github/workflows/season-check.yml`): 1.2., 1.4., 1.8. ja 1.10. klo 2.11 UTC (5.11 kesäaikaa, 4.11 talviaikaa). Ajaa `tools/season-check.py`:n, joka listaa kohteet, joiden kausi (`season`, `opens`, `closedUntil`/`closedFrom`, open-teksti) alkaa tai päättyy 10 viikon sisällä, sekä `notes`-huomiot, joiden `until` on mennyt tai menee 10 viikon sisällä. Jokaisen kohteen sivu haetaan (robots.txt:tä noudattaen, yksi haku sekunnissa) ja siitä poimitaan enintään 200 merkin pätkä, jos sivulla on tulevan kauden päivämäärä, seuraava vuosi tai sana kuten "avautuu" tai "kausi alkaa". Huhtikuussa tarkistetaan myös, onko seuraavan lukuvuoden loma-ajat julkaistu `HOLIDAYS`-lähteissä. Tulos avataan issueksi "Kausitarkistus <kuukausi vuosi>" tarkistuslistana; jos edellinen kausitarkistus-issue on yhä auki, tulos lisätään siihen kommenttina. Kohteita ei muuteta. Oikeudet: `contents: read`, `issues: write`.
 
-Ajon raportti näkyy ajon yhteenvedossa (Summary). Mikään ajo ei muokkaa `index.html`:ää; jos se muuttuisi, ajo keskeytyy.
+Ajon raportti näkyy ajon yhteenvedossa (Summary). Mikään ajo ei muokkaa sivun koodi- eikä datatiedostoja (Päivitä aukiolot korjaa vain `index.html`:n `?v=`-versiot); jos muuta muuttuisi, ajo keskeytyy.
 
 **Päälle laittaminen**
 
@@ -110,9 +111,9 @@ Ajon raportti näkyy ajon yhteenvedossa (Summary). Mikään ajo ei muokkaa `inde
 | Koulujen loma-ajat (`HOLIDAYS`) | Huhtikuun kausitarkistuksessa | Issue kertoo, onko seuraava lukuvuosi julkaistu lähteissä |
 | Lomaohjelmat (`HOLIDAY_ORGS`) | Maanantaisin 6.41 | Lomavahti-ajo etsii uutisista ja lomasivuilta uusia lasten lomaohjelmia ja avaa issuen vain, jos uutta löytyy; lisäykset käsin tai agentilla |
 
-**Kun kausitarkistus-issue tulee:** kopioi issuen sisältö agentille (esim. Claude Code tässä repositoriossa) ja pyydä: "Päivitä index.html:n kohteet tämän kausitarkistuksen löydösten perusteella. Tarkista jokainen kohta kohteen sivulta, älä keksi tietoja: jos sivulla ei ole uutta tietoa, jätä kohde ennalleen ja kerro se. Poista vanhentuneet notes-huomiot ja päivitä season/opens/closedUntil vain sivulla näkyvän tiedon mukaan. Tee yksi commit ja listaa muutokset." Ruksi issuen kohdat sitä mukaa kuin ne on käsitelty ja sulje issue lopuksi, jotta seuraava ajo avaa uuden.
+**Kun kausitarkistus-issue tulee:** kopioi issuen sisältö agentille (esim. Claude Code tässä repositoriossa) ja pyydä: "Päivitä data/items.js:n kohteet tämän kausitarkistuksen löydösten perusteella. Tarkista jokainen kohta kohteen sivulta, älä keksi tietoja: jos sivulla ei ole uutta tietoa, jätä kohde ennalleen ja kerro se. Poista vanhentuneet notes-huomiot ja päivitä season/opens/closedUntil vain sivulla näkyvän tiedon mukaan. Tee yksi commit ja listaa muutokset." Ruksi issuen kohdat sitä mukaa kuin ne on käsitelty ja sulje issue lopuksi, jotta seuraava ajo avaa uuden.
 
-**Kun lomavahti-issue tulee:** anna issue agentille ja pyydä: "Käy läpi tämän lomavahti-issuen linkit. Lisää index.html:n HOLIDAY_ORGS-vinkkeihin vain lapsille sopivat lomaohjelmat, jotka ovat yhä tulossa, ja merkitse päivätyt tiedot notes-huomioiksi until-päivällä. Älä keksi tietoja, ja poista vinkit, joiden ainoa lähde on mennyt loma." Lomavahti ei näe sivuja, jotka latautuvat vain JavaScriptillä (Helsingin seurakunnat sekä Tampereen ja Turun kaupunkien uutislistat), joten tarkista ne käsin ennen lomia.
+**Kun lomavahti-issue tulee:** anna issue agentille ja pyydä: "Käy läpi tämän lomavahti-issuen linkit. Lisää data/culture.js:n HOLIDAY_ORGS-vinkkeihin vain lapsille sopivat lomaohjelmat, jotka ovat yhä tulossa, ja merkitse päivätyt tiedot notes-huomioiksi until-päivällä. Älä keksi tietoja, ja poista vinkit, joiden ainoa lähde on mennyt loma." Lomavahti ei näe sivuja, jotka latautuvat vain JavaScriptillä (Helsingin seurakunnat sekä Tampereen ja Turun kaupunkien uutislistat), joten tarkista ne käsin ennen lomia.
 
 Selaimet eivät salli tiedoston lataamista, kun `index.html` avataan suoraan levyltä (`file://`). Aukiolot näkyvät, kun sivu avataan verkkopalvelimelta, esimerkiksi `python3 -m http.server` projektikansiossa ja osoite http://localhost:8000/. Ilman palvelinta sovellus toimii muuten normaalisti.
 

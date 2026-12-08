@@ -1,5 +1,6 @@
 # Päivittää data/hours.json kerran vuorokaudessa (tools/update-hours.py) ja commitoi sen, jos se muuttui.
-# Työ ei koske index.html:ään. Käsin ajo: Actions → Päivitä aukiolot → Run workflow.
+# Lisäksi tools/bump-version.py korjaa index.html:n ?v=-versiot, jos ne ovat jääneet vanhoiksi (varmistus: selaimet saavat
+# uuden css/data/js-tiedoston). Muihin sivun tiedostoihin työ ei koske. Käsin ajo: Actions → Päivitä aukiolot → Run workflow.
 # Jos haku epäonnistuu tai tulos on vajaa, skripti päättyy virheeseen eikä kirjoita tiedostoa: vanha jää voimaan.
 name: Päivitä aukiolot
 
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # data/hours.json -commit ja push; muita oikeuksia ei tarvita
+  contents: write # data/hours.json- ja index.html-versiocommit ja push; muita oikeuksia ei tarvita
 
 concurrency:
   group: update-hours
@@ -33,21 +34,35 @@ jobs:
       - name: Hae aukiolot
         run: python3 tools/update-hours.py | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Commitoi vain data/hours.json, jos se muuttui
+      - name: Päivitä tiedostojen versioparametrit (?v=)
+        run: python3 tools/bump-version.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commitoi data/hours.json ja index.html:n versiot, jos ne muuttuivat
         run: |
-          if git diff --quiet -- data/hours.json; then echo "Aukiolot eivät muuttuneet."; exit 0; fi
-          # Pelkkä hakuaika (fetched) ei ole muutos, ellei tiedosto ole jo 2 päivää vanha: sivu näyttää
-          # Lähteet-sivulla huomautuksen yli 3 päivää vanhasta tiedostosta ja hylkää yli 10 päivää vanhan.
-          strip() { python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); d.pop("fetched",None); print(json.dumps(d,sort_keys=True))' "$1"; }
-          git show HEAD:data/hours.json > "$RUNNER_TEMP/old-hours.json"
-          if [ "$(strip "$RUNNER_TEMP/old-hours.json")" = "$(strip data/hours.json)" ]; then
-            age=$(python3 -c 'import json,sys,datetime as t; f=t.datetime.fromisoformat(json.load(open(sys.argv[1]))["fetched"]); print((t.datetime.now(t.timezone.utc)-f).days)' "$RUNNER_TEMP/old-hours.json")
-            if [ "$age" -lt 2 ]; then echo "Vain hakuaika muuttui."; exit 0; fi
+          if ! git diff --quiet -- css js data/*.js; then echo "Sivun koodi- tai datatiedosto muuttui, keskeytetään."; exit 1; fi
+          if ! git diff --quiet -- index.html && [ -n "$(git diff -U0 -- index.html | grep '^[-+] ' | grep -v '?v=')" ]; then
+            echo "index.html muuttui muualta kuin ?v=-versioista, keskeytetään."; exit 1
           fi
-          if ! git diff --quiet -- index.html; then echo "index.html muuttui, keskeytetään."; exit 1; fi
+          add=()
+          if ! git diff --quiet -- index.html; then add+=(index.html); fi
+          if ! git diff --quiet -- data/hours.json; then
+            # Pelkkä hakuaika (fetched) ei ole muutos, ellei tiedosto ole jo 2 päivää vanha: sivu näyttää
+            # Lähteet-sivulla huomautuksen yli 3 päivää vanhasta tiedostosta ja hylkää yli 10 päivää vanhan.
+            strip() { python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); d.pop("fetched",None); print(json.dumps(d,sort_keys=True))' "$1"; }
+            git show HEAD:data/hours.json > "$RUNNER_TEMP/old-hours.json"
+            if [ "$(strip "$RUNNER_TEMP/old-hours.json")" = "$(strip data/hours.json)" ]; then
+              age=$(python3 -c 'import json,sys,datetime as t; f=t.datetime.fromisoformat(json.load(open(sys.argv[1]))["fetched"]); print((t.datetime.now(t.timezone.utc)-f).days)' "$RUNNER_TEMP/old-hours.json")
+              if [ "$age" -ge 2 ]; then add+=(data/hours.json); else echo "Vain hakuaika muuttui."; fi
+            else
+              add+=(data/hours.json)
+            fi
+          else
+            echo "Aukiolot eivät muuttuneet."
+          fi
+          if [ ${#add[@]} -eq 0 ]; then echo "Ei commitoitavaa."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/hours.json
+          git add "${add[@]}"
           git commit -m "Aukiolot päivitetty $(date -u +%Y-%m-%d)"
           git pull --rebase
           git push

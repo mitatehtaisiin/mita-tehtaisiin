@@ -1,5 +1,5 @@
 # Tarkistaa kohdetiedot avoimista lähteistä kerran kuukaudessa (tools/update-sources.py) ja avaa eroista
-# pull requestin. Skripti ei muuta index.html:ää: PR sisältää päivitetyn data/source-check.json-tiedoston, ja sen
+# pull requestin. Skripti ei muuta sivun tiedostoja (index.html, data/*.js, js/app.js): PR sisältää päivitetyn data/source-check.json-tiedoston, ja sen
 # kuvauksessa on uudet tai muuttuneet erot taulukkona. Korjaukset tehdään käsin PR:n haaraan. Ei committia mainiin.
 # Käsin ajo: Actions → Tarkista kohdetiedot → Run workflow.
 name: Tarkista kohdetiedot
@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ github.token }} # ajon oma tunniste, ei erillistä salaisuutta
         run: |
           if [ ! -s "$RUNNER_TEMP/pr.md" ]; then echo "Ei uusia eroja, pull requestia ei avata."; exit 0; fi
-          if ! git diff --quiet -- index.html; then echo "index.html muuttui, keskeytetään."; exit 1; fi
+          if ! git diff --quiet -- index.html css js data/*.js; then echo "Sivun tiedosto muuttui, keskeytetään."; exit 1; fi
           branch="kohdetiedot-$(date -u +%Y-%m)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

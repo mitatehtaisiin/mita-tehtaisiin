@@ -7,7 +7,7 @@ sub_district = osa-alue. Listakortti näyttää districtin, avattu kortti "{subd
 
 Poikkeukset (EXCEPT): osa-alue on tunnetumpi kuin kaupunginosa, joten se jää districtiksi eikä subdistrictiä tule.
 Kohteet ilman pk-seudun aluejakoa (Tampere, Turku, muni-kunnat) jäävät ennalleen.
-Kirjoittaa index.html:n ja tools/reports/kaupunginosataso.md:n.
+Kirjoittaa data/items.js:n ja tools/reports/kaupunginosataso.md:n (--dry-run: vain tulostus).
 """
 import json
 import os
@@ -16,8 +16,10 @@ import sys
 import time
 import urllib.request
 
+import site_src  # sivun tiedostojen polut (index.html pilkottu data/*.js- ja js/app.js-tiedostoihin)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(ROOT, "index.html")
+INDEX = site_src.DATA["items"]  # kohteet (ITEMS)
 REPORT = os.path.join(ROOT, "tools", "reports", "kaupunginosataso.md")
 UA = {"User-Agent": "MitaTehtaisiin-alueet/1.0 (kertaluonteinen kaupunginosahaku)"}
 EXCEPT = {"Haltiala", "Paloheinä", "Pirkkola", "Kalasatama", "Jätkäsaari", "Keilaniemi", "Otaniemi"}
@@ -70,7 +72,9 @@ def main():
         if new != old:
             changed.append(iid)
         print(iid, old, "->", new, "/", newsub or "-")
-    open(INDEX, "w", encoding="utf-8").write("\n".join(lines))
+    dry = "--dry-run" in sys.argv  # vain tulostus, ei kirjoitusta
+    if not dry:
+        open(INDEX, "w", encoding="utf-8").write("\n".join(lines))
     out = ["# Kaupunginosataso (district / subdistrict)", "",
            f"Tehty tools/split-district.py:llä. Listakortin taso on virallinen kaupunginosa (Palvelukartan neighborhood, ocd kaupunginosa:NNN) "
            f"Helsingissä, Espoossa ja Vantaalla. Osa-alue on kentässä subdistrict, ja se näkyy vain avatussa kortissa muodossa "
@@ -80,7 +84,8 @@ def main():
     out += [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5] or ('muuttui' if r[2] != r[3] else '')} |" for r in rows]
     if kept:
         out += ["", "## Ennallaan", ""] + [f"- {k[0]} {k[1]}: {k[2]} ({k[3]})" for k in kept]
-    open(REPORT, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    if not dry:
+        open(REPORT, "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("muuttui", len(changed), "/", len(rows))
 
 
