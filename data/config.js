@@ -84,6 +84,49 @@
       { id: "10-12", lo: 10, hi: 12, label: "10–12 v" },
       { id: "13+", lo: 13, hi: 17, label: "13+ v" }
     ];
+    // Ikäryhmät. Jokaisella kohteella ja idealla on fit: { g0, g1, g3, g6, g9 }: 2 = paras, 1 = käy, 0 = ei.
+    // Kohde näkyy, jos se on vähintään 1 jokaiselle valitulle ryhmälle ja 2 ainakin yhdelle (sisarussääntö).
+    // Kovat rajat ohittavat fitin: minAge (v) ja minHeight (cm) → ryhmä, jonka vanhinkin on rajan alla, saa 0.
+    // childish13 (oletus: g9 ≤ 1 ja g3 tai g6 = 2) = isommalle nolo; min13 = vain 13+ -vuotiaille.
+    const AGE_GROUPS = [
+      { id: "g0", lo: 0, hi: 0, label: "Vauva", ages: "0 v", note: "ei kävele; vaunut, hoitopöytä, vauvaohjelma" },
+      { id: "g1", lo: 1, hi: 2, label: "Taapero", ages: "1–2 v", note: "kävelee, ei sääntöjä, päiväunet, aidattu, lyhyt" },
+      { id: "g3", lo: 3, hi: 5, label: "Leikki-ikäinen", ages: "3–5 v", note: "mielikuvitusleikki, 1–2 h, ei lue, pituusrajat" },
+      { id: "g6", lo: 6, hi: 8, label: "Pieni koululainen", ages: "6–8 v", note: "lukee, säännöt, pyöräilee, leikkipuisto kelpaa" },
+      { id: "g9", lo: 9, hi: 12, label: "Varhaisnuori", ages: "9–12 v", note: "haaste ja taito, leikkipuisto jo lapsellinen" }
+    ];
+    // Profiilin "Lasten iät" -valinta: ikäryhmät ja 13+ (isompi sisarus), joka johdetaan g9:stä.
+    const AGE_TEEN = { id: "g13", lo: 13, hi: 17, label: "13+ (isompi sisarus)", ages: "13+ v" };
+    // Pituusraja iäksi: [pituuden mediaani cm, ikä v] (suomalaisten lasten kasvukäyrien likiarvo). Ikä, jona
+    // mediaani ylittää rajan, on rajan ikäraja: esim. 90 cm → 3 v, 120 cm → 7 v.
+    const HEIGHT_AGE = [[76, 1], [88, 2], [97, 3], [104, 4], [111, 5], [117, 6], [124, 7], [130, 8], [135, 9], [141, 10], [146, 11], [152, 12]];
+    // Oletus-fit alalajin tai kategorian mukaan (ensimmäinen osuva). Kiinteiden kohteiden ja ideoiden fit on datassa;
+    // oletusta käytetään live-kohteille (esim. ulkoliikunta.fi:n kentät ja ladut). Tapahtumilla ei ole oletusta:
+    // ilman rajapinnan ikätietoa tai ikäsanaa tapahtuma näkyy kaikille ilman ikämerkintää.
+    const FIT_DEFAULTS = [
+      [i => i.cat === "pool" && (i.pool || []).some(p => p === "kids" || p === "spa"), [1, 2, 2, 2, 2]],
+      [i => i.cat === "pool", [0, 1, 1, 2, 2]],
+      [i => i.cat === "fun" && (i.pool || []).includes("kids"), [1, 2, 2, 2, 2]],
+      [i => i.cat === "playground", [1, 2, 2, 2, 1]],
+      [i => !!i.pump || !!i.disc, [0, 0, 1, 2, 2]],
+      [i => i.sport === "skate" || i.sport === "ski", [0, 1, 2, 2, 2]],
+      [i => i.sport === "try", [0, 1, 2, 2, 1]],
+      [i => i.cat === "sport", [0, 1, 2, 2, 2]],
+      [i => !!i.sled && i.cat !== "playground", [0, 1, 2, 2, 2]],
+      [i => !!i.hub, [1, 2, 2, 2, 2]],
+      [i => i.cat === "nature", [1, 1, 2, 2, 2]],
+      [i => i.cat === "beach", [1, 2, 2, 2, 2]],
+      [i => i.cat === "library", [1, 2, 2, 2, 2]],
+      [i => i.museumKind === "kids", [1, 2, 2, 2, 1]],
+      [i => i.cat === "museum", [1, 1, 1, 2, 2]],
+      [i => i.animal === "zoo", [1, 2, 2, 2, 2]],
+      [i => i.animal === "farm", [1, 2, 2, 2, 1]],
+      [i => i.animal === "pasture", [1, 2, 2, 1, 1]],
+      [i => i.cat === "indoor", [1, 2, 2, 2, 1]],
+      [i => i.cat === "fun", [0, 1, 2, 2, 2]],
+      [i => i.cat === "boat", [1, 2, 2, 2, 2]],
+      [i => i.cat === "sights", [1, 1, 2, 2, 2]]
+    ];
     // Kaupungit: lähtöpaikat, lähteet ja lisävinkkien sivu.
     // center = piste, joka osuu kartan kohtaan y=390; valittu niin, että lähtöpaikka näkyy n. y=290:ssa alapaneelin yläpuolella.
     const CITIES = {
