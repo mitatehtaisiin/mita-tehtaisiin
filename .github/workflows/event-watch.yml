@@ -1,0 +1,75 @@
+# Tapahtumavahti kerran viikossa (tools/event-watch.py). Kaksi asiaa:
+# 1. Helsingin ja Espoon Linked Events -rajapinnat: hakeeko kumpikin yhä lapsiperheiden tapahtumia. Sivu hakee
+#    nämä itse joka latauksella, joten tässä vain varmistetaan, että haku toimii. Virheestä tulee issue "Tapahtumavahti".
+# 2. Vantaan tapahtumakalenteri ei ole Linked Eventsissä, joten sen lasten ja perheiden tapahtumat ovat sivulla
+#    tilannekuvana (VANTAA_EVENTS, data/sources.js). Vahti hakee kalenterista seuraavien 90 päivän tapahtumat ja avaa
+#    muutoksista pull requestin (haara vantaa-tapahtumat), jonka kuvauksessa uudet ja poistuneet tapahtumat ovat
+#    listana. Yhdistäminen käsin PR:n tarkistuksen jälkeen. Ei committia mainiin.
+# Käsin ajo: Actions → Tapahtumavahti → Run workflow.
+name: Tapahtumavahti
+
+on:
+  schedule:
+    - cron: "5 4 * * 1" # maanantaisin 4.05 UTC = 7.05 Suomen kesäaikaa, 6.05 talviaikaa
+  workflow_dispatch:
+
+permissions:
+  contents: write # haaran push
+  pull-requests: write # pull requestin avaaminen
+  issues: write # rajapintavirheen issue
+
+concurrency:
+  group: event-watch
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tarkista tapahtumalähteet
+        run: python3 tools/event-watch.py --write --pr-md "$RUNNER_TEMP/pr.md" --health-md "$RUNNER_TEMP/health.md" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Rajapintavirhe → issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/health.md" ]; then exit 0; fi
+          open="$(gh issue list --state open --search "Tapahtumavahti in:title" --json number,title \
+            --jq '[.[] | select(.title | startswith("Tapahtumavahti"))][0].number // empty')"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$RUNNER_TEMP/health.md"
+          else
+            gh issue create --title "Tapahtumavahti: tapahtumalähde ei vastaa" --body-file "$RUNNER_TEMP/health.md"
+          fi
+
+      - name: Vantaan tilannekuva → pull request
+        env:
+          GH_TOKEN: ${{ github.token }} # ajon oma tunniste, ei erillistä salaisuutta
+        run: |
+          if [ ! -s "$RUNNER_TEMP/pr.md" ]; then echo "Vantaan tilannekuva ei muuttunut, pull requestia ei avata."; exit 0; fi
+          if [ -n "$(git status --porcelain | grep -v ' data/sources.js$')" ]; then echo "Muita tiedostoja muuttui, keskeytetään."; git status --porcelain; exit 1; fi
+          python3 tools/bump-version.py
+          branch="vantaa-tapahtumat"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/sources.js index.html
+          git commit -m "Vantaan tapahtumat $(date -u +%Y-%m-%d)"
+          git push --force -u origin "$branch"
+          if gh pr view "$branch" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --title "Vantaan tapahtumat $(date -u +%d.%m.%Y)" --body-file "$RUNNER_TEMP/pr.md"
+          else
+            gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" \
+              --title "Vantaan tapahtumat $(date -u +%d.%m.%Y)" --body-file "$RUNNER_TEMP/pr.md"
+          fi
