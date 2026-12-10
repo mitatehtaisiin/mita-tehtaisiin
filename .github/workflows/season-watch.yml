@@ -1,0 +1,60 @@
+# Kausivahti kerran viikossa (tools/season-watch.py): kevyt tarkistus kohteille, joilla on juuri nyt jotain
+# tarkistettavaa. Ursan tähtinäytökset kauden aikana (poikkeukset, uudet päivät, hinnat), kausirajat ja vanhenevat
+# huomiot kahden viikon sisällä, kauden alussa leikkipuistojen viikko-ohjelmat ja toukokuussa kesälounas, tammikuussa
+# vanhat hintatarkistukset. Skripti ei muuta sivun tiedostoja. Jos löytyy jotain, tulos tulee issueksi "Kausivahti";
+# jos kausivahti-issue on yhä auki, tulos lisätään siihen kommenttina. Aiemmin raportoituja rivejä ei toisteta.
+# Käsin ajo: Actions → Kausivahti → Run workflow.
+name: Kausivahti
+
+on:
+  schedule:
+    - cron: "29 4 * * 1" # maanantaisin 4.29 UTC = 7.29 Suomen kesäaikaa, 6.29 talviaikaa
+  workflow_dispatch:
+
+permissions:
+  contents: read # koodin luku
+  issues: write # issuen avaaminen tai kommentointi
+
+concurrency:
+  group: season-watch
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kerää aiemmin raportoidut rivit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          : > "$RUNNER_TEMP/seen.txt"
+          for n in $(gh issue list --state all --limit 30 --search "Kausivahti in:title" --json number --jq '.[].number'); do
+            gh issue view "$n" --comments >> "$RUNNER_TEMP/seen.txt"
+          done
+
+      - name: Tarkista kausikohteet
+        run: python3 tools/season-watch.py --seen "$RUNNER_TEMP/seen.txt" --out "$RUNNER_TEMP/issue.md" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Avaa issue tai kommentoi avointa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/issue.md" ]; then exit 0; fi
+          open="$(gh issue list --state open --search "Kausivahti in:title" --json number,title \
+            --jq '[.[] | select(.title | startswith("Kausivahti"))][0].number // empty')"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$RUNNER_TEMP/issue.md"
+          else
+            gh issue create --title "Kausivahti: tarkistettavaa" --body-file "$RUNNER_TEMP/issue.md"
+          fi
