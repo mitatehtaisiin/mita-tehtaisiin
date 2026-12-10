@@ -272,6 +272,7 @@
     const ico = (name, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
     // Alatyyppien ja tapahtumien aiheiden kuvakkeet; väri tulee kategoriasta.
     const SUB_ICON = {
+      events: { baby: "baby", story: "book-open-text", music: "music", show: "drama", craft: "scissors", move: "person-standing" },
       playground: { gem: "gem", staffed: "users" },
       pool: { outdoor: "sun", spa: "tree-palm", slide: "tornado", kids: "baby" },
       nature: { hub: "house", fire: "flame", trail: "footprints", winter: "snowflake" },
@@ -1275,6 +1276,23 @@
     }
     // Tapahtuman aihe avainsanoista; ohjaa kortin kuvaketta.
     const TOPIC_KW = { "yso:p14710": "satutunti", "yso:p2625": "teatteri", "yso:p1278": "tanssi", "yso:p1808": "musiikki", "yso:p8630": "kädentaidot", "yso:p13084": "luonto", "yso:p6062": "pelit" };
+    // Tapahtuman tyyppi (EVENT_KINDS): vauvasanat ensin, sitten rajapinnan aihe, sitten nimen ja avainsanojen sanat. Ensimmäinen osuva.
+    const EV_KIND = [
+      ["baby", [], /vauva|taapero|baby|bebis|värikylpy|perhekahvila|perhekerho|avoin päiväkoti/],
+      ["story", ["satutunti"], /satu|loru|kirja|lukeminen|tarina|lukukoira/],
+      ["music", ["musiikki", "tanssi"], /musiik|konsert|laul|muskari|tanssi|disko|bändi/],
+      ["show", ["teatteri"], /teatter|nukke|sirkus|esitys|elokuv|kino|näytös|taikur/],
+      ["craft", ["kädentaidot"], /askart|askarr|työpaja|taide|maalaa|piirt|kädentai|paja\b/],
+      ["move", ["pelit"], /liikun|jumppa|temppu|pallo|peli|minecraft|lego|robot|uinti|luistel|hiiht|parkour/]
+    ];
+    function evKindOf(topic, text, sportTry) {
+      if (EV_KIND[0][2].test(text)) return "baby";
+      const byTopic = topic && EV_KIND.find(([, topics]) => topics.includes(topic));
+      if (byTopic) return byTopic[0];
+      if (sportTry) return "move";
+      const hit = EV_KIND.find(([, , re]) => re.test(text));
+      return hit ? hit[0] : null;
+    }
     const TOPIC_EMOJI = { satutunti: ["📚", "🐻"], teatteri: ["🎭", "🎪"], tanssi: ["💃", "🎶"], musiikki: ["🎶", "🎵"], kädentaidot: ["🎨", "✂️"], luonto: ["🌲", "🍂"], pelit: ["🎮", "🧩"] };
     function familyEvent(e) {
       const name = fiText(e.name), kw = (e.keywords || []).map(k => k.id);
@@ -1403,7 +1421,7 @@
       const blurb = strip(fiText(e.short_description)) || strip(fiText(e.description)).slice(0, 180);
       return {
         id: key, liveEvent: true, city, cat: "events", name, area: fiText(loc.name) || fiText(loc.street_address) || "",
-        lat: pos[1], lon: pos[0], topic, emoji: TOPIC_EMOJI[topic] || (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
+        lat: pos[1], lon: pos[0], topic, evKind: evKindOf(topic, text, !!(trial && (SPORT_COURSE.test(`${name} ${text}`) || kwIds.includes("yso:p916")))), emoji: TOPIC_EMOJI[topic] || (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
         price: priceText, priceRaw: rawPrice, ...eventFit(name, (e.keywords || []).map(k => fiText(k.name)).join(" "), min, max), kwNames: (e.keywords || []).map(k => fiText(k.name)).join(", "), indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
         ...(/vauva|taapero/.test(text) || min === 0 ? { baby: true } : {}), ev, // rattaat ja wc: ei tiedossa
         blurb: blurb || "Tapahtuma kaupungin tapahtumakalenterista.", web: SOURCES[key][1], src: [key],
@@ -1930,7 +1948,7 @@
         const open = S.more.has("kinds");
         const chip = (k, when = "") => `<button class="chip ${when ? "is-later" : ""}" type="button" data-action="set-pool" data-v="${k.id}" aria-pressed="${S.poolKind === k.id}">${square(CAT[S.cat].color, SUB_ICON[S.cat][k.id])}${k.label}${when ? ` · ${when}` : ""}</button>`;
         const more = later.length ? `<button class="chip more" type="button" data-action="toggle-more" data-v="kinds" aria-expanded="${open}">${open ? "− Vähemmän" : `＋ Lisää (${later.length})`}</button>` : "";
-        const label = { playground: "Leikkipaikan tyyppi", pool: "Uimapaikan tyyppi", nature: "Retkikohteen tyyppi", sport: "Lajin tyyppi", animals: "Eläinkohteen tyyppi", museum: "Museon tyyppi", fun: "Ulkona vai sisällä" }[S.cat];
+        const label = { events: "Tapahtuman tyyppi", playground: "Leikkipaikan tyyppi", pool: "Uimapaikan tyyppi", nature: "Retkikohteen tyyppi", sport: "Lajin tyyppi", animals: "Eläinkohteen tyyppi", museum: "Museon tyyppi", fun: "Ulkona vai sisällä" }[S.cat];
         el.innerHTML = `<div class="chips" role="group" aria-label="${label}">${now.map(k => chip(k)).join("")}${open ? later.map(k => chip(k, seasonWord(catItems.filter(k.match)))).join("") : ""}${more}</div>${kind ? `<p class="kind-hint" data-notr>${typeof kind.hint === "function" ? kind.hint() : kind.hint}</p>` : ""}`;
       },
       ideas(el) {
@@ -3166,7 +3184,8 @@
     function mapH() { return $("#mapwrap").clientHeight; }
     function snapTop(state) {
       const H = mapH();
-      return state === "full" ? Math.min(150, H * 0.22) : state === "half" ? Math.round(H * 0.5) : H - 240; // peek: otsikko ja yksi listarivikortti
+      // peek: otsikko ja yksi listarivikortti; min: vain kahva ja otsikko, kartta lähes koko ruudun kokoinen.
+      return state === "full" ? Math.min(150, H * 0.22) : state === "half" ? Math.round(H * 0.5) : state === "peek" ? H - 240 : H - 92;
     }
     function applySheet(state, animate = true) {
       sheetState = state;
@@ -3181,7 +3200,7 @@
       wrap.style.setProperty("--sheet-h", `${Math.max(0, H - top)}px`);
       $("#map-gps").hidden = state === "full";
       updateMapPadding();
-      const names = { peek: "pieni", half: "keskikorkea", full: "täysi" };
+      const names = { min: "piilotettu", peek: "pieni", half: "keskikorkea", full: "täysi" };
       $("#grip").setAttribute("aria-label", `Lista, ${names[state]}. Napauta vaihtaaksesi korkeutta tai vedä`);
       if (S.tab === "map") renderPill(animate);
     }
@@ -3196,7 +3215,7 @@
       if (!drag) return;
       const dy = event.clientY - drag.y;
       if (Math.abs(dy) > 4) drag.moved = true;
-      const top = Math.min(snapTop("peek"), Math.max(snapTop("full"), drag.top + dy));
+      const top = Math.min(snapTop("min"), Math.max(snapTop("full"), drag.top + dy));
       sheet.style.top = `${top}px`;
       sheet.style.height = `${mapH() - top}px`;
       const pill = $("#view-pill");
@@ -3213,18 +3232,18 @@
       const moved = drag.moved;
       drag = null;
       if (!moved) {
-        applySheet(sheetState === "peek" ? "half" : sheetState === "half" ? "full" : "half");
+        applySheet(sheetState === "min" ? "peek" : sheetState === "peek" ? "half" : sheetState === "half" ? "full" : "half");
         return;
       }
       const projected = parseFloat(sheet.style.top) + velocity * 160;
-      const best = ["full", "half", "peek"].reduce((a, b) => Math.abs(snapTop(b) - projected) < Math.abs(snapTop(a) - projected) ? b : a);
+      const best = ["full", "half", "peek", "min"].reduce((a, b) => Math.abs(snapTop(b) - projected) < Math.abs(snapTop(a) - projected) ? b : a);
       applySheet(best);
     }
     grip.addEventListener("pointerup", endDrag);
     grip.addEventListener("pointercancel", endDrag);
     grip.addEventListener("keydown", event => {
-      if (event.key === "ArrowUp") applySheet(sheetState === "peek" ? "half" : "full");
-      if (event.key === "ArrowDown") applySheet(sheetState === "full" ? "half" : "peek");
+      if (event.key === "ArrowUp") applySheet(sheetState === "min" ? "peek" : sheetState === "peek" ? "half" : "full");
+      if (event.key === "ArrowDown") applySheet(sheetState === "full" ? "half" : sheetState === "half" ? "peek" : "min");
     });
 
     // pan = false: vain korostus (leveän näytön kortin hiiri tai fokus), karttaa ei siirretä.
@@ -3441,6 +3460,7 @@
         case "pin":
           if (isWide()) { if (S.tab !== "find" && !layers.includes("detail")) go("find"); openItem(id); break; }
           select(id);
+          if (sheetState === "min") applySheet("peek"); // piilotettu paneeli: nastan kortti esiin
           if (sheetState === "peek") scrollCarouselTo(id);
           else $(`#sheet-list [data-card="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
           break;

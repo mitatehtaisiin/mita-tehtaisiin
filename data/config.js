@@ -69,13 +69,22 @@
       { id: "out", label: "Ulkona", emoji: "☀️", hint: "Huvipuistot, seikkailupuistot, vesipuistot ja minigolf. Useimmat ovat auki vain kesäkaudella.", match: i => !i.indoor },
       { id: "in", label: "Sisällä", emoji: "🏢", hint: "Trampoliini- ja seikkailupuistot sekä maailmanpyörä. Auki ympäri vuoden, sopii sadepäivään.", match: i => !!i.indoor }
     ];
+    // Tapahtumat: tyyppi (evKind) päätellään rajapinnan aiheesta sekä nimen ja avainsanojen sanoista (EV_KIND, js/app.js).
+    const EVENT_KINDS = [
+      { id: "baby", label: "Vauvoille ja taaperoille", emoji: "🍼", hint: "Vauva- ja taaperoperheiden tapaamiset, värikylvyt ja perhekahvilat.", match: i => i.evKind === "baby" },
+      { id: "story", label: "Satu ja kirjat", emoji: "📚", hint: "Satutunnit, lorutuokiot ja kirjastojen lastentapahtumat.", match: i => i.evKind === "story" },
+      { id: "music", label: "Musiikki ja tanssi", emoji: "🎶", hint: "Lastenkonsertit, muskarit sekä laulu- ja tanssihetket.", match: i => i.evKind === "music" },
+      { id: "show", label: "Teatteri ja esitykset", emoji: "🎭", hint: "Lastenteatteri, nukketeatteri, sirkus ja elokuvat.", match: i => i.evKind === "show" },
+      { id: "craft", label: "Askartelu ja pajat", emoji: "🎨", hint: "Taide- ja askartelupajat sekä kädentaidot.", match: i => i.evKind === "craft" },
+      { id: "move", label: "Liikunta ja pelit", emoji: "🤸", hint: "Perheliikunta, temppuilu ja lajikokeilut sekä peli- ja digitapahtumat.", match: i => i.evKind === "move" }
+    ];
     // Leikkipuistot: helmet (gem, why) ja ohjatut leikkipuistot (Helsingin leikkipuistot ja Espoon asukaspuistot, staffed).
     const PLAY_KINDS = [
       { id: "gem", label: "Helmet", emoji: "💎", hint: "Erityisen hyviä leikkipaikkoja: teema, vesileikit, iso kiipeilyteline tai uimaranta vieressä.", match: i => !!i.gem },
       { id: "staffed", label: "Ohjatut leikkipuistot", emoji: "🧑‍🤝‍🧑", hint: () => lx(...STAFFED_INFO[S.city === "espoo" ? "espoo" : "helsinki"]), match: i => !!i.staffed }
     ];
     const IDEA_CATS = ["all", "nature", "animals"]; // kategoriat, joissa Ideoita tekemiseen -rivi näkyy
-    const SUBKINDS = { playground: PLAY_KINDS, pool: POOL_KINDS, nature: NATURE_KINDS, sport: SPORT_KINDS, animals: ANIMAL_KINDS, museum: MUSEUM_KINDS, fun: FUN_KINDS };
+    const SUBKINDS = { events: EVENT_KINDS, playground: PLAY_KINDS, pool: POOL_KINDS, nature: NATURE_KINDS, sport: SPORT_KINDS, animals: ANIMAL_KINDS, museum: MUSEUM_KINDS, fun: FUN_KINDS };
     const BUDGETS = [0, 20, 40, 60, 100];
     // Ikäryhmät. Jokaisella kohteella ja idealla on fit: { g0, g1, g3, g6, g9 }: 2 = paras, 1 = käy, 0 = ei.
     // Kohde näkyy, jos se on vähintään 1 jokaiselle valitulle ryhmälle ja 2 ainakin yhdelle (sisarussääntö).

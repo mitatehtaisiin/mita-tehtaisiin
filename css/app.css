@@ -402,6 +402,8 @@
     #sheet[data-state="peek"] .sheet-list::-webkit-scrollbar { display: none; }
     #sheet[data-state="peek"] .sheet-list > .cards { display: flex; align-items: flex-start; gap: .6rem; }
     #sheet[data-state="peek"] .group-title { display: none; }
+    /* min: vain kahva ja otsikkorivi; lista piilossa. */
+    #sheet[data-state="min"] .sheet-list, #sheet[data-state="min"] .ev-note { display: none; }
     #sheet[data-state="peek"] .card { flex: 0 0 calc(100% - 2.25rem); scroll-snap-align: start; }
 
     /* ---------- Sivut ---------- */
