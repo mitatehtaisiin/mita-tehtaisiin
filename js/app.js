@@ -1267,7 +1267,7 @@
         short_description: { fi: `Vantaan tapahtumakalenterista, tilannekuva ${VANTAA_SNAPSHOT}.${more}` }
       };
     }
-    const FAMILY_KW = new Set(["yso:p4354", "yso:p13050", "kulke:105", "espoo:a1"]); // lapset, lapsiperheet, Kulttuurikeskusten lastentapahtumat, Espoon lapsiperheet
+    const FAMILY_KW = new Set(["yso:p4354", "yso:p13050", "yso:p15937", "yso:p20513", "yso:p6915", "kulke:105", "espoo:a1"]); // lapset, lapsiperheet, vauvat, vauvaperheet, leikki-ikäiset, Kulttuurikeskusten lastentapahtumat, Espoon lapsiperheet
     // Verkkotapahtumat, muualla kuin Espoossa pidettävät ja senioreille suunnatut pois, ellei mukana ole myös lapsiavainsanaa.
     const SKIP_KW = new Set(["espoo:p63", "espoo:p62", "espoo:a4", "yso:p2433"]); // online, muu kuin Espoo, seniorit, ikääntyneet
     function skipEvent(e) {
@@ -1401,6 +1401,8 @@
       const rating = (name.match(/\((7|12|16|18)\)/) || [])[1]; // elokuvan ikäraja nimessä, esim. "(12)"
       const min = Math.max(e.audience_min_age || 0, rating ? Number(rating) : 0) || e.audience_min_age, max = e.audience_max_age;
       if (min != null && min > 12) return null; // K12 asti mukaan, ikäraja näkyy kortissa
+      // Vauva-avainsanoilla tulee myös vanhempien omia ryhmiä (ensisynnyttäjät, vertaisryhmät, synnytysvalmennus): ne eivät ole lasten retkiä.
+      if (/ensisynnytt|vertaisryhm|vertaistuki|synnytysvalmenn|odottav/i.test(name)) return null;
       // Harrastusryhmä näkyy vain, jos siihen voi tulla kertamaksulla tai kokeilemaan.
       const course = courseReason(e), trial = course && trialOf(e);
       const offer = (e.offers || [])[0];

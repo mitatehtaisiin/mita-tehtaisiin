@@ -117,6 +117,7 @@
     SOURCES.allasinfo = ["Allas Pool: aukioloajat ja poikkeukset", "https://www.allaspool.fi/info/"];
     SOURCES.toolonlahtileikki = ["Palvelukartta: Töölönlahden leikkipaikka", "https://palvelukartta.hel.fi/fi/unit/56106"];
     SOURCES.museoleikki = ["Museo Leikki: aukiolo ja liput", "https://www.museoleikki.fi/en/"];
+    SOURCES.museoleikkiohjelmisto = ["Museo Leikki: ohjelmisto", "https://museoleikki.fi/ohjelmisto/"];
     SOURCES.aurora = ["Espoon kaupunki: Lasten kulttuurikeskus Aurora", "https://www.espoo.fi/fi/lasten-kulttuurikeskus-aurora"];
     SOURCES.auroraevents = ["Espoon kaupunki: Auroran tapahtumat", "https://www.espoo.fi/fi/lasten-kulttuurikeskus-auroran-tapahtumat"];
     SOURCES.aurorainfo = ["Espoon kaupunki: Auroran yhteystiedot ja aukiolo", "https://www.espoo.fi/fi/lasten-kulttuurikeskus-auroran-yhteystiedot-ja-henkilokunta"];
@@ -180,6 +181,7 @@
     SOURCES.hm2mustasaariranta = ["Palvelukartta: Mustasaari / Uimaranta", "https://palvelukartta.hel.fi/fi/unit/41470"];
     SOURCES.hm2mustikkamaa = ["Palvelukartta: Mustikkamaan uimaranta", "https://palvelukartta.hel.fi/fi/unit/40559"];
     SOURCES.hm2sampo = ["Nukketeatteri Sampo", "https://nukketeatterisampo.fi/"];
+    SOURCES.hm2sampoohjelmisto = ["Nukketeatteri Sampo: ohjelmisto", "https://nukketeatterisampo.fi/ohjelmisto/"];
     SOURCES.hm2samponayttelyt = ["Nukketeatteri Sampo: näyttelyt", "https://nukketeatterisampo.fi/nayttelyt"];
     SOURCES.hm2samposaapuminen = ["Nukketeatteri Sampo: saapuminen ja esteettömyys", "https://nukketeatterisampo.fi/saapuminen-esteettomyys/"];
     SOURCES.hm2kiasma = ["Kiasma: liput, aukiolo ja saapuminen", "https://kiasma.fi/liput-aukiolo-ja-saapuminen/"];
@@ -198,6 +200,7 @@
     SOURCES.hm3pk = ["Seurasaari, palvelukartta", "https://palvelukartta.hel.fi/fi/unit/20837"];
     SOURCES.hm3mustikkamaa = ["Mustikkamaa, Helsingin kaupunki", "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/mustikkamaa"];
     SOURCES.hm3tahto = ["TAHTO: aukioloajat ja pääsymaksut", "https://tahto.com/tule-meille/"];
+    SOURCES.hm3tahtotapahtumat = ["TAHTO: tapahtumat ja yleisöopastukset", "https://tahto.com/category/tapahtumat-ja-yleisoopastukset/"];
     SOURCES.hm3tahtosaav = ["TAHTO: saavutettavuus ja palvelut", "https://tahto.com/tule-meille/saavutettavuus/"];
     SOURCES.hm3taivas = ["Taivaskallio, palvelukartta", "https://palvelukartta.hel.fi/fi/unit/56373"];
     SOURCES.hm3tali = ["Talin perhepolku, palvelukartta", "https://palvelukartta.hel.fi/fi/unit/50022"];
@@ -205,6 +208,7 @@
     SOURCES.hm3tmpoik = ["Tekniikan museo: poikkeavat aukioloajat", "https://www.tekniikanmuseo.fi/aukioloajat-ja-liput/poikkeusaukiolot/"];
     SOURCES.hm3tmsaap = ["Tekniikan museo: saapuminen ja esteettömyys", "https://www.tekniikanmuseo.fi/aukioloajat-ja-liput/saapuminen-ja-esteettomyys/"];
     SOURCES.hm3tm = ["Tekniikan museo, etusivu", "https://www.tekniikanmuseo.fi/"];
+    SOURCES.hm3tmtapahtumat = ["Tekniikan museo: tapahtumat", "https://www.tekniikanmuseo.fi/tapahtuma/"];
     SOURCES.hm3terva = ["Tervasaaren palvelut, palvelukartta", "https://palvelukartta.hel.fi/fi/unit/26062"];
     SOURCES.hm3tuomari = ["Tuomarinkartanon ulkoilualue, Helsingin kaupunki", "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/tuomarinkartanon-ulkoilualue"];
     SOURCES.hm3tuomaripk = ["Tuomarinkylän kartano, palvelukartta", "https://palvelukartta.hel.fi/fi/unit/54524"];
@@ -545,18 +549,21 @@
     // Tapahtumat päivittyvät itsestään kaupunkien avoimesta Linked Events -rajapinnasta (lapsi- ja perheavainsanat, ks. kw).
     // Helsingin rajapinnassa ovat myös Vantaan ja Helmet-kirjastojen tapahtumat, Espoon omassa Espoon kaupungin tapahtumat.
     // Tampereelle ja Turulle ei löytynyt avointa tuotantorajapintaa: niissä tapahtumaosio ohjaa kaupungin omalle tapahtumasivulle.
-    // kw = rajapintakohtainen avainsanarajaus. Helsinki: lapset TAI lapsiperheet (keyword_OR_set1).
+    // kw = rajapintakohtainen avainsanarajaus. Helsinki: lapset TAI lapsiperheet TAI vauvat TAI vauvaperheet TAI leikki-ikäiset
+    // (keyword_OR_set1). Vauva-avainsanat lisättiin 10.12.2026: leikkipuistojen vauva-aamut ja kirjastojen lorutuokiot on usein
+    // merkitty vain "vauvat"-avainsanalla.
     // Espoon rajapinta ei tue keyword_OR_set1-parametria (se ohitetaan hiljaa), mutta keyword=a,b,c on siellä TAI-haku:
     // espoo:a1 = lapsiperheet (kohderyhmä), yso:p13050 = lapsiperheet, yso:p4354 = lapset.
     const EVENT_APIS = [
-      { base: "https://api.hel.fi/linkedevents/v1", kw: "keyword_OR_set1=yso:p4354,yso:p13050", page: id => `https://tapahtumat.hel.fi/fi/events/${id}` },
-      { base: "https://api.espoo.fi/events/v1", kw: "keyword=espoo:a1,yso:p13050,yso:p4354", page: () => "https://www.espoo.fi/fi/tapahtumat" }
+      { base: "https://api.hel.fi/linkedevents/v1", kw: "keyword_OR_set1=yso:p4354,yso:p13050,yso:p15937,yso:p20513,yso:p6915", page: id => `https://tapahtumat.hel.fi/fi/events/${id}` },
+      { base: "https://api.espoo.fi/events/v1", kw: "keyword=espoo:a1,yso:p13050,yso:p4354,yso:p15937,yso:p20513,yso:p6915", page: () => "https://www.espoo.fi/fi/tapahtumat" }
     ];
     // Paikkakohtaiset haut (location = toimipisterekisterin tprek-tunnus, publisher = julkaisijat pilkulla erotettuna).
     // Ne hakevat paikan kaikki tapahtumat, myös ilman lapset-avainsanaa, joten mukaan otetaan vain perheille sopivat (familyEvent).
     const EVENT_PLACES = [
       { api: EVENT_APIS[0], location: "tprek:8740", publisher: "ahjo:u48040010,ahjo:u480400" }, // Malmitalo
-      { api: EVENT_APIS[0], location: "tprek:7254", publisher: "ahjo:u48040010,ahjo:u480400" } // Annantalo
+      { api: EVENT_APIS[0], location: "tprek:7254", publisher: "ahjo:u48040010,ahjo:u480400" }, // Annantalo
+      { api: EVENT_APIS[0], location: "tprek:9302", publisher: "ytj:1789232-4" } // Helsingin Kaupunginteatteri: lastennäytelmillä ei ole avainsanoja, joten ne löytyvät vain nimestä (familyEvent)
     ];
     // Vantaan tapahtumakalenteri (tapahtumat.vantaa.fi): lasten ja perheiden tapahtumat seuraaville 90 päivälle tilannekuvana.
     // Kalenteri ei ole Linked Eventsissä, joten tools/event-watch.py (Tapahtumavahti-ajo maanantaisin) hakee ne kalenterin omasta
