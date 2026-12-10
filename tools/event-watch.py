@@ -20,6 +20,7 @@ Vantaan valintasäännöt (samat kuin käsin tehdyssä tilannekuvassa 6.12.2026)
 - nimen perusteella pois: vanhemmille suunnatut infot ja vertaistuki, lounaat ja brunssit, leirit, kaudet,
   kurssit ja kerhot sekä koulu- ja päiväkotiryhmien tilaukset.
 Toistuvista näytetään seuraava kerta, kertojen määrä ikkunassa ja viimeinen päivä. Ajat Suomen aikaan.
+Rivin viimeinen kenttä on kalenterin oma lyhyt kuvaus (descriptionShort) sellaisenaan, enintään 240 merkkiä.
 Kalenterin haku palauttaa vain ikkunaan osuvat kerrat, joten sarjan koko pituutta ei tiedetä.
 
 Käyttö:
@@ -92,6 +93,16 @@ def price_of(page):
     return fmt(lo) if hi is None or hi == lo else f"{fmt(lo)}-{fmt(hi)}"
 
 
+def desc_of(page, limit=240):
+    """Kalenterin lyhyt kuvaus sivun omin sanoin, tiivistettynä yhdelle riville ja katkaistuna virkkeen tai sanan rajalta."""
+    text = re.sub(r"\s+", " ", page.get("descriptionShort") or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return cut[:end + 1] if end > limit // 2 else cut[:cut.rfind(" ")] + "…"
+
+
 def place_of(loc):
     if loc.get("name"):
         return loc["name"].strip()
@@ -131,7 +142,7 @@ def vantaa_rows(pages, today):
         loc = locs[0]
         rows.append([p["_id"], (p.get("name") or "").strip(), first.strftime("%Y-%m-%dT%H:%M"), end_hm, place_of(loc),
                      round(float(loc["lat"]), 5), round(float(loc["lng"]), 5), price_of(p), len(dates),
-                     local(dates[-1]["start"]).strftime("%Y-%m-%d")])
+                     local(dates[-1]["start"]).strftime("%Y-%m-%d"), desc_of(p)])
     rows.sort(key=lambda r: (r[2], r[1]))
     return rows, skipped
 

@@ -1253,18 +1253,19 @@
       return [...g.soon, ...g.fits, ...g.unknown, ...g.later];
     }
     const resultsKey = list => list.map(item => item.id + item.tc).join();
-    // Tilannekuvan rivi Linked Events -muotoon, jotta eventItem käsittelee sen kuten rajapinnan tapahtuman.
-    function vantaaEvent([id, name, start, endHm, place, lat, lon, price, count, last]) {
+    // Tilannekuvan rivi Linked Events -muotoon, jotta eventItem käsittelee sen kuten rajapinnan tapahtuman. Kuvaus on kalenterin
+    // oma; tilannekuvan päivä näkyy tietonäkymän "Tiedot tarkistettu" -rivillä (checked), ei kuvauksessa.
+    function vantaaEvent([id, name, start, endHm, place, lat, lon, price, count, last, desc]) {
       const end = `${start.slice(0, 11)}${endHm}`;
       const eur = price.replace(/\./g, ",").replace("-", "–");
-      const [y, m, d] = last.split("-").map(Number);
-      const more = count > 1 ? ` Toistuu, ${count} kertaa ${d}.${m}. asti.` : "";
+      const [sd, sm, sy] = VANTAA_SNAPSHOT.split(".").map(Number);
       return {
+        checked: `${sy}-${pad2(sm)}-${pad2(sd)}`,
         id: `vantaa-${id}`, name: { fi: name }, start_time: start, end_time: end > start ? end : null,
         location: { name: { fi: place }, address_locality: { fi: "vantaa" }, position: { coordinates: [lon, lat] } },
         offers: [price === "0" ? { is_free: true } : { is_free: false, price: { fi: `${eur} €` } }],
         info_url: { fi: `https://tapahtumat.vantaa.fi/fi-FI/page/${id}` },
-        short_description: { fi: `Vantaan tapahtumakalenterista, tilannekuva ${VANTAA_SNAPSHOT}.${more}` }
+        short_description: { fi: desc || "" }
       };
     }
     const FAMILY_KW = new Set(["yso:p4354", "yso:p13050", "yso:p15937", "yso:p20513", "yso:p6915", "kulke:105", "espoo:a1"]); // lapset, lapsiperheet, vauvat, vauvaperheet, leikki-ikäiset, Kulttuurikeskusten lastentapahtumat, Espoon lapsiperheet
@@ -1426,7 +1427,7 @@
         lat: pos[1], lon: pos[0], topic, evKind: evKindOf(topic, text, !!(trial && (SPORT_COURSE.test(`${name} ${text}`) || kwIds.includes("yso:p916")))), emoji: TOPIC_EMOJI[topic] || (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
         price: priceText, priceRaw: rawPrice, ...eventFit(name, (e.keywords || []).map(k => fiText(k.name)).join(" "), min, max), kwNames: (e.keywords || []).map(k => fiText(k.name)).join(", "), indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
         ...(/vauva|taapero/.test(text) || min === 0 ? { baby: true } : {}), ev, // rattaat ja wc: ei tiedossa
-        blurb: blurb || "Tapahtuma kaupungin tapahtumakalenterista.", web: SOURCES[key][1], src: [key],
+        blurb, web: SOURCES[key][1], src: [key], ...(e.checked ? { checked: e.checked } : {}), // kuvaus vain lähteen omin sanoin; tyhjä, jos sitä ei ole
         ...(trial ? { course: true, extras: [`🧪 ${trial.label}`], ...(SPORT_COURSE.test(`${name} ${text}`) || kwIds.includes("yso:p916") ? { sport: "try" } : {}) } : {})
       };
     }
@@ -2774,7 +2775,7 @@
             ${(!st || st.check) && item.web ? `<a class="hours-link" href="${item.web}" target="_blank" rel="noopener noreferrer" aria-label="Tarkista aukiolo (avautuu uuteen välilehteen)">🕒 Tarkista aukiolo ↗</a>` : ""}
             ${evRange(item) ? `<p class="ev-range">🗓️ ${evRange(item)}</p>` : ""}
             ${newlyOpened(item) ? `<span class="status ok" style="margin-left:.4rem">🆕 ${item.live ? "Avattu" : "Kausi alkoi"} ${fmtDay(newlyOpened(item))}</span>` : ""}
-            <p class="blurb" data-notr>${item.blurb}</p>${staffedHTML(item)}
+            ${item.blurb ? `<p class="blurb" data-notr>${item.blurb}</p>` : ""}${staffedHTML(item)}
             ${isEN() ? `<p class="en-note" data-notr>ℹ️ In this prototype, place descriptions and details are in Finnish. Key labels are translated.</p>` : ""}
             <div class="info-grid">
               <div class="fact"><b>${inRegion(item) ? "MATKA" : "KAUPUNKI"}</b><span>${inRegion(item) ? `${travel(item.dist)} · ${fmtDist(item.dist)}` : CITIES[item.city].label}</span></div>
