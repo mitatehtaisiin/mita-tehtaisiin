@@ -29,7 +29,7 @@ import site_src  # sivun tiedostojen polut (index.html pilkottu data/*.js- ja js
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CULTURE_JS = site_src.DATA["culture"]  # HOLIDAYS ja HOLIDAY_ORGS
-UA = "MitaTehtaisiin-kausitarkistus/1.0 (lasten tekemisen prototyyppi; kerran kuussa ajettava tarkistus)"
+UA = "Mozilla/5.0 (compatible; season-check/1.0)"  # yleinen tunniste ilman projektin tietoja
 WEEKS = 10
 FI_MONTHS = ["tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu"]
 FI_MONTH_STEMS = ["tammi", "helmi", "maalis", "huhti", "touko", "kesä", "heinä", "elo", "syys", "loka", "marras", "joulu"]

@@ -28,7 +28,7 @@ CULTURE = site_src.DATA["culture"]
 _spec = importlib.util.spec_from_file_location("season_check", os.path.join(ROOT, "tools", "season-check.py"))
 season_check = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(season_check)
-season_check.UA = "MitaTehtaisiin-lomavahti/1.0 (lasten tekemisen prototyyppi; kerran viikossa ajettava tarkistus)"
+season_check.UA = "Mozilla/5.0 (compatible; holiday-watch/1.0)"  # yleinen tunniste: hel.fi vastasi projektinimiselle 403
 
 # (kaupunki, nimi, osoite, tyyppi, linkkipolun ehto listoille)
 WATCH = [
