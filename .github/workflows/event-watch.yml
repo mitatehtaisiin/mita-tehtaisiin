@@ -58,7 +58,8 @@ jobs:
           GH_TOKEN: ${{ github.token }} # ajon oma tunniste, ei erillistä salaisuutta
         run: |
           if [ ! -s "$RUNNER_TEMP/pr.md" ]; then echo "Vantaan tilannekuva ei muuttunut, pull requestia ei avata."; exit 0; fi
-          if [ -n "$(git status --porcelain | grep -v ' data/sources.js$')" ]; then echo "Muita tiedostoja muuttui, keskeytetään."; git status --porcelain; exit 1; fi
+          # Vain versionhallinnan tiedostot: Python luo ajossa tools/__pycache__-kansion, joka ei saa keskeyttää ajoa.
+          if [ -n "$(git diff --name-only | grep -v '^data/sources.js$')" ]; then echo "Muita tiedostoja muuttui, keskeytetään."; git diff --name-only; exit 1; fi
           python3 tools/bump-version.py
           branch="vantaa-tapahtumat"
           git config user.name "github-actions[bot]"
