@@ -1255,14 +1255,14 @@
     const resultsKey = list => list.map(item => item.id + item.tc).join();
     // Tilannekuvan rivi Linked Events -muotoon, jotta eventItem käsittelee sen kuten rajapinnan tapahtuman. Kuvaus on kalenterin
     // oma; tilannekuvan päivä näkyy tietonäkymän "Tiedot tarkistettu" -rivillä (checked), ei kuvauksessa.
-    function vantaaEvent([id, name, start, endHm, place, lat, lon, price, count, last, desc]) {
+    function vantaaEvent([id, name, start, endHm, place, lat, lon, price, count, last, desc, zip]) {
       const end = `${start.slice(0, 11)}${endHm}`;
       const eur = price.replace(/\./g, ",").replace("-", "–");
       const [sd, sm, sy] = VANTAA_SNAPSHOT.split(".").map(Number);
       return {
         checked: `${sy}-${pad2(sm)}-${pad2(sd)}`,
         id: `vantaa-${id}`, name: { fi: name }, start_time: start, end_time: end > start ? end : null,
-        location: { name: { fi: place }, address_locality: { fi: "vantaa" }, position: { coordinates: [lon, lat] } },
+        location: { name: { fi: place }, address_locality: { fi: "vantaa" }, postal_code: zip || null, position: { coordinates: [lon, lat] } },
         offers: [price === "0" ? { is_free: true } : { is_free: false, price: { fi: `${eur} €` } }],
         info_url: { fi: `https://tapahtumat.vantaa.fi/fi-FI/page/${id}` },
         short_description: { fi: desc || "" }
@@ -1424,6 +1424,10 @@
       const blurb = strip(fiText(e.short_description)) || strip(fiText(e.description)).slice(0, 180);
       return {
         id: key, liveEvent: true, city, cat: "events", name, area: fiText(loc.name) || fiText(loc.street_address) || "",
+        // Listakortin paikannimi kuten kiinteillä kohteilla: postinumero (Paavo), varalla rajapinnan osa-alue. muni, kun
+        // paikkakunta on muu kuin kaupungin nimi (Vantaa ja Kauniainen Helsingin ja Espoon alla), jotta postinumeron kuntatarkistus toimii.
+        zip: loc.postal_code || undefined, district: fiText(((loc.divisions || []).find(d => d.type === "sub_district" || d.type === "neighborhood") || {}).name) || undefined,
+        muni: locality && CITIES[city] && locality !== city ? locality.charAt(0).toUpperCase() + locality.slice(1) : undefined,
         lat: pos[1], lon: pos[0], topic, evKind: evKindOf(topic, text, !!(trial && (SPORT_COURSE.test(`${name} ${text}`) || kwIds.includes("yso:p916")))), emoji: TOPIC_EMOJI[topic] || (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
         price: priceText, priceRaw: rawPrice, ...eventFit(name, (e.keywords || []).map(k => fiText(k.name)).join(" "), min, max), kwNames: (e.keywords || []).map(k => fiText(k.name)).join(", "), indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
         ...(/vauva|taapero/.test(text) || min === 0 ? { baby: true } : {}), ev, // rattaat ja wc: ei tiedossa
