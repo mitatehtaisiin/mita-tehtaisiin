@@ -194,6 +194,7 @@
     .onboard-actions { display: flex; gap: .5rem; margin-top: .9rem; }
     .onboard-actions .btn { flex: 1; min-height: var(--touch); }
     .wx-hint { display: flex; align-items: center; gap: .5rem; margin: -.6rem 0 0; padding: 0 1.25rem; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+    .modal .wx-hint { margin: .5rem 0 0; padding: 0 .25rem; } /* säävihje on suodattimissa aikavalinnan alla */
     .wx-hint span { flex: 0 1 auto; min-width: 0; line-height: 1.3; } /* rivittyy kahdelle riville, painike pysyy näkyvissä */
     .wx-hint button { flex: none; min-height: var(--touch); font-weight: 800; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
     .context-note { margin: 0 1.25rem .75rem; padding: .55rem .85rem; display: grid; gap: .15rem; border-radius: 1rem; background: var(--surface-2); font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--muted); }

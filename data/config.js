@@ -83,7 +83,9 @@
       { id: "gem", label: "Helmet", emoji: "💎", hint: "Erityisen hyviä leikkipaikkoja: teema, vesileikit, iso kiipeilyteline tai uimaranta vieressä.", match: i => !!i.gem },
       { id: "staffed", label: "Ohjatut leikkipuistot", emoji: "🧑‍🤝‍🧑", hint: () => lx(...STAFFED_INFO[S.city === "espoo" ? "espoo" : "helsinki"]), match: i => !!i.staffed }
     ];
-    const IDEA_CATS = ["all", "nature", "animals"]; // kategoriat, joissa Ideoita tekemiseen -rivi näkyy
+    // Kategoriat, joissa ideat näkyvät: Ideoita tekemiseen Luonnossa ja Eläimissä, Kokeile uutta lajia Liikunnassa.
+    // Etusivun Kaikki-näkymässä ideoita ei näytetä, jotta ensimmäiset kortit näkyvät heti; haku löytää ideat aina.
+    const IDEA_CATS = ["nature", "animals", "sport"];
     const SUBKINDS = { events: EVENT_KINDS, playground: PLAY_KINDS, pool: POOL_KINDS, nature: NATURE_KINDS, sport: SPORT_KINDS, animals: ANIMAL_KINDS, museum: MUSEUM_KINDS, fun: FUN_KINDS };
     const BUDGETS = [0, 20, 40, 60, 100];
     // Ikäryhmät. Jokaisella kohteella ja idealla on fit: { g0, g1, g3, g6, g9 }: 2 = paras, 1 = käy, 0 = ei.

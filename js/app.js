@@ -302,7 +302,7 @@
       query: "", saved: new Set(), selected: null, lang: "Suomi",
       idea: null, guideMore: false, poolKind: null, car: false, more: new Set(), onboarded: false,
       // Perhe ja budjetti: määrää koko perheen hinnan. on = käyttäjä on asettanut perheen.
-      family: { adults: 2, kids: [], budget: 0, on: false },
+      family: { adults: 2, counts: {}, budget: 0, on: false },
       geo: null, fixed: null
     };
     const reach = () => S.car ? REACH.car : REACH.nocar;
@@ -501,7 +501,11 @@
       if (localStorage.getItem("pp-stroller") === "1") S.quick.add("stroller"); // Rattaat-kytkin säilyy
       S.quick.forEach(id => { if (!QUICK.some(q => q.id === id) && id !== "budget") S.quick.delete(id); }); // poistettu pikasuodatin (baby) ohitetaan
       const fam = JSON.parse(localStorage.getItem("pp-family") || "null");
-      if (fam && Array.isArray(fam.kids)) S.family = { ...S.family, ...fam };
+      if (fam) {
+        S.family = { ...S.family, adults: fam.adults || 2, counts: fam.counts || {}, budget: fam.budget || 0, on: !!fam.on };
+        // Vanha malli (lasten tarkat iät, kids) muunnetaan kerran ikäryhmiksi ja määriksi; iät ovat nyt yhdessä paikassa (Lasten iät).
+        (fam.kids || []).forEach(age => { const g = [...AGE_GROUPS, AGE_TEEN].find(x => age >= x.lo && age <= x.hi); if (g) { S.ages.add(g.id); S.family.counts[g.id] = (S.family.counts[g.id] || 0) + 1; } });
+      }
     } catch (error) { /* tallennus ei ole käytössä */ }
     function persist() {
       try {
@@ -603,14 +607,19 @@
       const n = parseFloat(String(item.price).replace(",", "."));
       return isNaN(n) ? null : { a: n, c: n, free: 2, guess: true };
     }
-    const ageList = ages => ages.map(age => `${age} v`).join(", ");
+    // Perheen lapset hintaa varten: valitut ikäryhmät (Lasten iät) ja lasten määrä ryhmässä (oletus 1). Hinta lasketaan ryhmän
+    // edustavalla iällä, joten ikärajan kohdalla (esim. 6–8 v ja alle 7 v ilmaiseksi) se on arvio ylöspäin.
+    const FAM_AGE = { g0: 0, g1: 2, g3: 5, g6: 7, g9: 11, g13: 15 };
+    const famGroups = () => [...AGE_GROUPS, AGE_TEEN].filter(g => S.ages.has(g.id));
+    const famKids = () => famGroups().flatMap(g => Array.from({ length: S.family.counts[g.id] || 1 }, () => ({ age: FAM_AGE[g.id], label: g.id === AGE_TEEN.id ? "13+ v" : g.ages })));
+    const ageList = kids => [...new Set(kids.map(k => k.label))].join(", ");
     function familyCost(item) {
       if (item.cat === "events" || item.liveEvent) return null; // tapahtumille ei lasketa perhehintaa: kortissa compactPrice, tietonäkymässä alkuperäinen teksti
       const fee = feeOf(item);
       if (!fee) return null;
-      const { adults, kids } = S.family;
+      const { adults } = S.family, kids = famKids();
       const cMax = fee.cMax ?? 17;
-      const paying = kids.filter(age => age >= fee.free && age <= cMax), freeKids = kids.filter(age => age < fee.free), teens = kids.filter(age => age > cMax);
+      const paying = kids.filter(k => k.age >= fee.free && k.age <= cMax), freeKids = kids.filter(k => k.age < fee.free), teens = kids.filter(k => k.age > cMax);
       const lines = [[`${adults} ${adults === 1 ? "aikuinen" : "aikuista"} × ${fmtEur(fee.a)}`, adults * fee.a]];
       if (teens.length) lines.push([`${teens.length === 1 ? "Nuori" : `${teens.length} nuorta`} (${ageList(teens)}) aikuisen hinnalla × ${fmtEur(fee.a)}`, teens.length * fee.a]);
       if (paying.length) lines.push([`${paying.length === 1 ? "Lapsi" : `${paying.length} lasta`} (${ageList(paying)}) × ${fmtEur(fee.c)}`, paying.length * fee.c]);
@@ -751,7 +760,8 @@
     function famSummary() {
       const f = S.family;
       if (!f.on) return "Ei asetettu";
-      return `${f.adults} aik. + ${f.kids.length} ${f.kids.length === 1 ? "lapsi" : "lasta"}${f.budget ? ` · ${f.budget} €` : ""}`;
+      const n = famKids().length;
+      return `${f.adults} aik. + ${n} ${n === 1 ? "lapsi" : "lasta"}${f.budget ? ` · ${f.budget} €` : ""}`;
     }
     function radiusLabel(r) { return r < 1000 ? `${r} m` : `${r / 1000} km`; }
     function startKey(item) {
@@ -1066,8 +1076,9 @@
       }
       if (S.cat === "playground") Object.keys(g).forEach(k => { g[k] = [...g[k].filter(item => item.gem), ...g[k].filter(item => !item.gem)]; }); // helmet ensin
       // Lasten iät: ensin kohteet, jotka ovat parhaita useimmille valituista ryhmistä, sitten entinen järjestys.
+      // Yhdelläkin ryhmällä ikätiedottomat tapahtumat (ei fitiä) jäävät ikätiedollisten jälkeen.
       const sel = ageSel();
-      if (sel.length > 1) Object.keys(g).forEach(k => { g[k] = g[k].map((item, i) => [item, i, bestCount(item, sel)]).sort((a, b) => b[2] - a[2] || a[1] - b[1]).map(([item]) => item); });
+      if (sel.length) Object.keys(g).forEach(k => { g[k] = g[k].map((item, i) => [item, i, bestCount(item, sel)]).sort((a, b) => b[2] - a[2] || a[1] - b[1]).map(([item]) => item); });
       return g;
     }
     // Tiedossa oleva avautuminen kiinni olevalle kohteelle: closedUntil (esim. remontti) tai seuraavan kauden alku.
@@ -2004,7 +2015,8 @@
         const btn = ({ idea, note, rank }) => `<button class="idea ${rank === 3 ? "is-later" : ""}" type="button" data-action="set-idea" data-v="${idea.id}" aria-pressed="${S.idea === idea.id}"><span class="ie" aria-hidden="true">${idea.emoji}</span><span><strong>${idea.label}</strong><small>${note}</small></span></button>`;
         const more = later.length ? `<button class="idea more" type="button" data-action="toggle-more" data-v="ideas" aria-expanded="${open}"><span><strong>${open ? "− Vähemmän" : `＋ Lisää (${later.length})`}</strong><small>${open ? "Piilota" : "Eivät ole nyt ajankohtaisia"}</small></span></button>` : "";
         const tryRow = tried.length ? `<div class="ideas-head">Kokeile uutta lajia</div><div class="ideas" role="group" aria-label="Kokeile uutta lajia">${tried.map(btn).join("")}</div>` : "";
-        el.innerHTML = `<div class="ideas-head">Ideoita tekemiseen</div><div class="ideas" role="group" aria-label="Ideoita tekemiseen">${now.map(btn).join("")}${open ? later.map(btn).join("") : ""}${more}</div>${tryRow}`;
+        el.innerHTML = S.cat === "sport" ? tryRow
+          : `<div class="ideas-head">Ideoita tekemiseen</div><div class="ideas" role="group" aria-label="Ideoita tekemiseen">${now.map(btn).join("")}${open ? later.map(btn).join("") : ""}${more}</div>`;
       },
       ages(el) {
         const label = el.dataset.variant === "profile" ? "" : `<span class="row-label">Lasten iät</span>`;
@@ -2142,8 +2154,18 @@
         const later = g.later.filter(item => !shownNext.has(item.id));
         const open = S.more.has("later") || later.some(item => item.id === S.selected);
         const laterHtml = !later.length ? "" : `<button class="later-toggle" type="button" data-action="toggle-later" aria-expanded="${open}"><span>Myöhemmin <span class="lt-n">${later.length}</span></span>${ico("chevron-right")}</button>${open ? `<div class="later-list">${cards(later, "lt")}</div>` : ""}`;
+        // Ulkoliikunta.fi:n auki olevat kentät ja ladut yhdeksi riviksi lajia kohden (vähintään 3): rivi avaa Liikunnan lajin.
+        const liveRows = [];
+        let fits = g.fits;
+        [["skate", "⛸️", ["luistelupaikkaa auki", "skating rinks open"]], ["ski", "⛷️", ["latua kunnossa", "ski tracks open"]]].forEach(([sport, emoji, label]) => {
+          const live = fits.filter(item => item.live && item.sport === sport && item.id !== S.selected);
+          if (live.length < 3) return;
+          const near = live.reduce((a, b) => (b.dist < a.dist ? b : a));
+          fits = fits.filter(item => !live.includes(item));
+          liveRows.push(`<button class="refcard" type="button" data-action="open-live" data-v="${sport}" data-notr><span class="rc-e" aria-hidden="true">${emoji}</span><span class="rc-t"><strong>${live.length} ${lx(...label)}</strong><small>${lx("Lähin", "Nearest")}: ${near.name}, ${fmtDist(near.dist)}</small></span>${ico("chevron-right")}</button>`);
+        });
         html = (note ? `<h3 class="group-title">${eventTitle}</h3>${note}` : "") + evHtml
-          + (g.fits.length ? group(FIT_TITLE[S.time], g.fits, "pl") : "")
+          + (g.fits.length ? `<h3 class="group-title">${FIT_TITLE[S.time]} <span>${g.fits.length}</span></h3>${liveRows.join("")}${cards(fits, "pl")}` : "")
           + (g.unknown.length ? group("Paikat lähellä", g.unknown, "pl2") : "")
           + laterHtml;
       }
@@ -2197,7 +2219,7 @@
       // Käynnissä oleva koululoma: linkki loman merkintään (lomaohjelmat).
       const holNow = nextHoliday();
       if (holNow && holNow.ongoing) parts.push(`<div data-notr>${holNow.emoji} ${lx(`${holNow.name} on nyt`, `${trEN(holNow.name)} is on now`)}<button type="button" data-action="open-holiday" data-v="loma-${holNow.from}">${lx("Katso lomaohjelmat", "See holiday programmes")}</button></div>`);
-      const fresh = results().filter(newlyOpened).slice(0, 3);
+      const fresh = restricted() ? results().filter(newlyOpened).slice(0, 3) : []; // Kaikki-näkymässä live-kohteet ovat yhdellä rivillä
       if (fresh.length) parts.push(`<div>🆕 Kausi alkoi juuri: ${fresh.map(item => `${item.name} (${fmtDay(newlyOpened(item))})`).join(", ")}</div>`);
       const sportNote = sportSummary();
       if (sportNote) parts.push(sportNote);
@@ -2905,18 +2927,20 @@
           <button type="button" data-action="fam" data-v="${minus}" aria-label="${label}: vähemmän" ${minOff ? "disabled" : ""}>−</button>
           <output aria-live="polite">${value}</output>
           <button type="button" data-action="fam" data-v="${plus}" aria-label="${label}: enemmän" ${maxOff ? "disabled" : ""}>+</button></div>`;
-        const kids = f.kids.map((age, i) => `<div class="fam-row"><span>Lapsi ${i + 1}</span>${stepper(`Lapsen ${i + 1} ikä`, `${age} v`, `kid-:${i}`, `kid+:${i}`, age <= 0, age >= 17)}<button class="rm" type="button" data-action="fam" data-v="kidrm:${i}" aria-label="Poista lapsi ${i + 1}">Poista</button></div>`).join("");
+        const groups = famGroups();
+        const kids = groups.map(g => { const n = f.counts[g.id] || 1, label = g.id === AGE_TEEN.id ? "13+ v" : g.ages; return `<div class="fam-row"><span>${label}</span>${stepper(`Lapsia, ${label}`, n, `cnt-:${g.id}`, `cnt+:${g.id}`, n <= 1, n >= 6)}</div>`; }).join("");
+        const chips = `<div class="ages" role="group" aria-label="Lasten iät">${AGE_CHOICES.map(g => `<button class="age-btn" type="button" data-action="toggle-age" data-v="${g.id}" aria-pressed="${S.ages.has(g.id)}">${g.id === AGE_TEEN.id ? g.label : g.ages}</button>`).join("")}</div>`;
         return { title: "Perhe ja budjetti", html: `
-          <p>Kerro, keitä on lähdössä, niin kohteissa näkyy koko perheen hinta. Budjetti ei rajaa tuloksia, ellet valitse sitä suodattimeksi.</p>
+          <p>Kerro, keitä on lähdössä, niin kohteissa näkyy koko perheen hinta. Lasten iät ovat samat kuin Lasten iät -valinnassa: ne rajaavat myös, mitkä kohteet sopivat. Budjetti ei rajaa tuloksia, ellet valitse sitä suodattimeksi.</p>
+          <section class="panel" style="margin:.9rem 0 0"><h2>Lasten iät</h2>${chips}</section>
           <section class="panel" style="margin:.9rem 0 0"><h2>Keitä lähtee?</h2>
             <div class="fam-row"><span>Aikuiset</span>${stepper("Aikuisten määrä", f.adults, "adult-", "adult+", f.adults <= 1, f.adults >= 6)}</div>
-            ${kids}
-            <button class="btn ghost fam-add" type="button" data-action="fam" data-v="kidadd" style="width:calc(100% - 2.5rem)">+ Lisää lapsi</button>
+            ${kids || `<p class="fine" style="padding:.4rem 1.25rem 0">Valitse lasten iät yltä, niin voit asettaa lasten määrän.</p>`}
           </section>
           <section class="panel" style="margin:.9rem 0 0"><h2>Budjetti kerralla</h2>
             <div class="pill-row" role="group" aria-label="Budjetti">${BUDGETS.map(b => `<button class="chip" type="button" data-action="fam-budget" data-v="${b}" aria-pressed="${f.budget === b}">${b ? `${b} €` : "Ei rajaa"}</button>`).join("")}</div>
           </section>
-          <p class="fine" style="padding-left:.25rem">Lasten iät määräävät lipun hinnan (esim. alle 7-vuotiaat usein ilmaiseksi). Profiilin Lasten iät -valinta taas rajaa, mitkä kohteet sopivat. Osa hinnoista on arvioita, jos lasten hintoja ei ole kerrottu.</p>
+          <p class="fine" style="padding-left:.25rem">Hinta lasketaan ikäryhmän mukaan (esim. alle 7-vuotiaat usein ilmaiseksi), joten ikärajan kohdalla se on arvio. Osa hinnoista on arvioita myös silloin, kun lasten hintoja ei ole kerrottu.</p>
           ${f.on ? `<button class="btn ghost" type="button" data-action="fam-clear" style="margin-top:.75rem">Poista perheen tiedot</button>` : ""}` };
       }
       if (name === "theme") {
@@ -3141,6 +3165,8 @@
       S.guideMore = false; // uusi idea alkaa tiivistettynä
       S.idea = v;
       if (ideaOf(v).anywhere) { refresh(); showGuide(); return; }
+      // Idean kohteet voivat olla muussa kategoriassa kuin valitussa (esim. Satutunnille Luonnossa): silloin Kaikki.
+      if (S.cat !== "all" && !ideaItems(v).some(item => inCat(item, S.cat))) S.cat = "all";
       // Aika ei piilota idean kohteita (myöhemmät näkyvät listassa). Jos hakualueella ei ole yhtään idean kohdetta,
       // laajennetaan alue lähimpään, ensisijaisesti sopivaan.
       const items = ideaItems(v), nearest = items.find(item => item.tc !== "later") || items[0];
@@ -3354,6 +3380,7 @@
           S.poolKind = null;
           if (v !== "all" && v !== "nature") S.idea = null;
           refresh(); break;
+        case "open-live": S.cat = "sport"; S.poolKind = v; S.idea = null; refresh(); $("#view-find .scroll")?.scrollTo({ top: 0 }); break;
         case "toggle-later": {
           if (S.more.has("later")) S.more.delete("later"); else S.more.add("later");
           renderResults(); applyLang();
@@ -3375,16 +3402,13 @@
         case "fam": {
           const f = S.family;
           const [op, index] = v.split(":");
-          const i = Number(index);
           if (op === "adult+") f.adults = Math.min(6, f.adults + 1);
           if (op === "adult-") f.adults = Math.max(1, f.adults - 1);
-          if (op === "kid+") f.kids[i] = Math.min(17, f.kids[i] + 1);
-          if (op === "kid-") f.kids[i] = Math.max(0, f.kids[i] - 1);
-          if (op === "kidrm") f.kids.splice(i, 1);
-          if (op === "kidadd") f.kids.push(4);
-          f.on = true; S.ageAll = false;
+          if (op === "cnt+") f.counts[index] = Math.min(6, (f.counts[index] || 1) + 1);
+          if (op === "cnt-") f.counts[index] = Math.max(1, (f.counts[index] || 1) - 1);
+          f.on = true;
           persist(); refresh();
-          rerenderSub("family", op === "kidrm" ? '[data-v="kidadd"]' : op === "kidadd" ? `[data-v="kid+:${f.kids.length - 1}"]` : `[data-v="${v}"]`);
+          rerenderSub("family", `[data-v="${v}"]`);
           break;
         }
         case "fam-budget":
@@ -3392,7 +3416,7 @@
           if (!S.family.budget) S.quick.delete("budget");
           persist(); refresh(); rerenderSub("family", `[data-action="fam-budget"][data-v="${v}"]`); break;
         case "fam-clear":
-          S.family = { adults: 2, kids: [], budget: 0, on: false }; S.quick.delete("budget");
+          S.family = { adults: 2, counts: {}, budget: 0, on: false }; S.quick.delete("budget");
           persist(); refresh(); rerenderSub("family"); toast("Perheen tiedot poistettu"); break;
         case "toggle-quick":
           if (S.quick.has(v)) S.quick.delete(v); else { S.quick.add(v); track(`suodatin/${v}`); }
@@ -3404,9 +3428,11 @@
         case "show-outdoor": S.quick.add("outdoor"); S.quick.delete("indoor"); refresh(); break;
         case "age-all": S.ageAll = true; refresh(); break;
         case "toggle-age":
-          if (S.ages.has(v)) S.ages.delete(v); else { S.ages.add(v); track(`ika/${v}`); } // ikäryhmä (g0–g9, g13), ei tarkkaa ikää
+          if (S.ages.has(v)) { S.ages.delete(v); delete S.family.counts[v]; } else { S.ages.add(v); track(`ika/${v}`); } // ikäryhmä (g0–g9, g13), ei tarkkaa ikää
           S.ageAll = false;
-          persist(); refresh(); break;
+          persist(); refresh();
+          if (el.closest("#sub-body")) rerenderSub("family", `[data-action="toggle-age"][data-v="${v}"]`); // perhesivun määrärivit seuraavat valintaa
+          break;
         case "remove-filter": {
           const { k } = el.dataset;
           if (k === "cat") { S.cat = "all"; S.poolKind = null; }
@@ -3422,7 +3448,7 @@
           if (action === "reset") { S.time = "today"; S.radius = Math.max(reach(), 20000); }
           persist(); refresh(); break;
         case "open-sort": showModal("sort"); break;
-        case "set-sort": if (SORTS.includes(v)) S.sort = v; refresh(); dismiss(); break;
+        case "set-sort": if (SORTS.includes(v)) S.sort = v; refresh(); if (layers[layers.length - 1] === "sort") dismiss(); break;
         case "set-origin": {
           const [cityId, originId] = v.split(":");
           if (!CITIES[cityId]?.origins[originId]) break;

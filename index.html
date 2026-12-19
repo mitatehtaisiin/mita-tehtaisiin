@@ -37,7 +37,7 @@
        itse kirjasto (ES-moduuli, n. 1 Mt) tuodaan vasta, kun kartta näytetään ensimmäisen kerran (ks. ensureMap). -->
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="css/app.css?v=bd7d35ab">
+  <link rel="stylesheet" href="css/app.css?v=53860e5e">
 </head>
 <body>
   <div class="phone" id="phone">
@@ -59,7 +59,6 @@
             </form>
           </header>
           <div class="time-bar" data-render="time"></div>
-          <p class="wx-hint" id="wx-hint" hidden></p>
           <div class="cats" data-render="cats" data-variant="big" role="group" aria-label="Kategoriat"></div>
           <div data-render="poolkinds"></div>
           <div data-render="ideas"></div>
@@ -67,7 +66,6 @@
           <div class="list-head">
             <div>
               <h2 id="list-title" aria-live="polite"></h2>
-              <button class="sort-chip" type="button" data-action="open-sort" aria-haspopup="dialog" id="sort-find"></button>
             </div>
           </div>
           <div id="idea-guide"></div>
@@ -199,10 +197,13 @@
         <div class="modal-head"><h2 id="filters-title">Suodattimet</h2><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje" data-first><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
         <div class="section">Milloin</div>
         <div data-render="time"></div>
+        <p class="wx-hint" id="wx-hint" hidden></p>
         <div class="section">Pikasuodattimet</div>
         <div class="chips" data-render="chips"></div>
-        <div class="section">Lapsen ikä</div>
+        <div class="section">Lasten iät</div>
         <div data-render="ages" data-variant="profile"></div>
+        <div class="section">Järjestys</div>
+        <div class="pill-row" data-render="sort" role="group" aria-label="Järjestys"></div>
         <button class="btn primary wide" type="button" data-action="dismiss" id="filters-cta"></button>
       </div>
       <div class="modal detail" data-modal="detail" hidden role="dialog" aria-modal="true" aria-label="Kohteen tiedot"></div>
@@ -211,13 +212,13 @@
   </div>
 
   <!-- Data ensin (globaalit vakiot), sitten sovelluslogiikka. Järjestys on merkitsevä; ?v= päivittyy: python3 tools/bump-version.py -->
-  <script src="data/config.js?v=7b7ade32"></script>
+  <script src="data/config.js?v=e5c15192"></script>
   <script src="data/sources.js?v=8c9e281d"></script>
   <script src="data/places.js?v=aeccb2e1"></script>
   <script src="data/i18n.js?v=998c2129"></script>
   <script src="data/items.js?v=1ddc89f6"></script>
   <script src="data/ideas.js?v=ff61666e"></script>
   <script src="data/culture.js?v=f3c45054"></script>
-  <script src="js/app.js?v=610a7627"></script>
+  <script src="js/app.js?v=476b94e9"></script>
 </body>
 </html>
