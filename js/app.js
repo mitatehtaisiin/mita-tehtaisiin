@@ -183,31 +183,6 @@
         <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M136 -18L176 177L195 333L164 411" stroke-width="6"/><path d="M-195 239L39 255L195 271L429 224" stroke-width="5"/><path d="M39 317L218 286L304 208" stroke-width="3"/></g>
         <g font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#9690a6"><text x="230" y="282">Tapiola</text><text x="296" y="197">Otaniemi</text><text x="58" y="333">Niittykumpu</text><text x="97" y="392">Haukilahti</text></g>
         <g font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#6fa3c6"><text x="195" y="489">Suomenlahti</text><text x="343" y="224">Laajalahti</text></g>
-        </svg>`,
-      tampere: `
-        <svg viewBox="0 0 390 780" width="390" height="780" aria-hidden="true">
-        <rect width="390" height="780" fill="#f4f0e8"/>
-        <path d="M-59 -505L-59 228L78 247L117 232L176 243L234 224L292 193L332 161L448 134L448 -505Z" fill="#d6e8f5"/>
-        <path d="M-59 1055L-59 329L39 333L117 325L168 337L199 368L234 509L254 1055Z" fill="#d6e8f5"/>
-        <path d="M181 239L185 275L177 329" fill="none" stroke="#d6e8f5" stroke-width="7" stroke-linecap="round"/>
-        <ellipse cx="90" cy="314" rx="34" ry="10" fill="#dcebd3"/>
-        <ellipse cx="277" cy="304" rx="16" ry="10" fill="#dcebd3"/>
-        <ellipse cx="113" cy="239" rx="14" ry="8" fill="#dcebd3"/>
-        <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M-59 292L179 292L292 282L448 278" stroke-width="6"/><path d="M273 119L254 275L234 509" stroke-width="5"/><path d="M179 329L179 292L172 251" stroke-width="3"/></g>
-        <g font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#9690a6"><text x="136" y="282">Keskusta</text><text x="257" y="263">Tammela</text><text x="47" y="325">Pyynikki</text><text x="230" y="376">Hatanpää</text></g>
-        <g font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#6fa3c6"><text x="117" y="80">Näsijärvi</text><text x="39" y="470">Pyhäjärvi</text></g>
-        </svg>`,
-      turku: `
-        <svg viewBox="0 0 390 780" width="390" height="780" aria-hidden="true">
-        <rect width="390" height="780" fill="#f4f0e8"/>
-        <path d="M378 146L312 208L246 263L211 292L156 333L97 380L43 419" fill="none" stroke="#d6e8f5" stroke-width="9" stroke-linecap="round"/>
-        <path d="M-59 380L0 403L39 427L78 442L117 497L156 575L214 692L-59 770Z" fill="#d6e8f5"/>
-        <ellipse cx="304" cy="329" rx="26" ry="16" fill="#dcebd3"/>
-        <ellipse cx="250" cy="317" rx="14" ry="10" fill="#dcebd3"/>
-        <ellipse cx="172" cy="255" rx="16" ry="10" fill="#dcebd3"/>
-        <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M-59 290L203 290L332 302L448 286" stroke-width="6"/><path d="M214 68L207 286L234 536" stroke-width="5"/><path d="M70 403L136 341L183 290" stroke-width="3"/></g>
-        <g font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#9690a6"><text x="183" y="271">Keskusta</text><text x="300" y="349">Kupittaa</text><text x="82" y="438">Linna</text><text x="254" y="536">Ispoinen</text><text x="332" y="255">Itäharju</text></g>
-        <g font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#6fa3c6"><text x="-12" y="458">Saaristomeri</text><text x="109" y="345">Aurajoki</text></g>
         </svg>`
     };
 
@@ -539,7 +514,7 @@
         const p = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         let near = null;
         Object.entries(CITIES).forEach(([id, c]) => Object.values(c.origins).forEach(o => { const d = meters(p, o); if (!near || d < near.d) near = { id, d }; }));
-        if (near.d > GEO_MAX) { if (!silent) track("sijainti/virhe"); (silent ? fallback : toast)("Sijaintisi on yli 60 km pääkaupunkiseudulta, Tampereelta ja Turusta. Lähtöpaikka pysyy ennallaan."); return; }
+        if (near.d > GEO_MAX) { if (!silent) track("sijainti/virhe"); (silent ? fallback : toast)("Sijaintisi on yli 60 km pääkaupunkiseudulta. Lähtöpaikka pysyy ennallaan."); return; }
         if (S.origin !== "gps") S.fixed = `${S.city}:${S.origin}`;
         const cityChanged = near.id !== S.city;
         if (cityChanged) { S.city = near.id; S.selected = null; S.cat = "all"; }
@@ -3036,7 +3011,7 @@
       const own = [...new Set(e.parts.filter(p => p.own && p.cult).map(p => p.cult))];
       return own.length ? own : e.cult ? [e.cult] : [];
     }
-    // Vakiintuneet tapahtumat (past): { pks: [[nimi, kuvaus, [linkin teksti, url]]], tampere: [...] }. Päivät vaihtelevat vuosittain.
+    // Vakiintuneet tapahtumat (past): { pks: [[nimi, kuvaus, [linkin teksti, url]]] }. Päivät vaihtelevat vuosittain.
     // hours = pyhien aukiolot tekstinä, places = sovelluksen kohteet, joihin linkitetään (näkyvät, jos ne ovat valitulla alueella).
     function cultHoursHTML(c) {
       if (!c.hours) return "";
@@ -3463,7 +3438,7 @@
           if (SPORT.status === "ok") loadOpenings();
           toast(`📍 Nyt ${CITIES[v].in}: ${results().length} ideaa lähellä`);
           break;
-        case "other-city": toast(FEEDBACK_URL ? "Mukana ovat pääkaupunkiseutu, Tampere ja Turku. Kerro palautteessa, minkä kaupungin haluaisit seuraavaksi." : "Mukana ovat pääkaupunkiseutu, Tampere ja Turku."); break;
+        case "other-city": toast(FEEDBACK_URL ? "Mukana on pääkaupunkiseutu. Kerro palautteessa, minkä kaupungin haluaisit seuraavaksi." : "Mukana ovat pääkaupunkiseutu, Tampere ja Turku."); break;
         case "set-radius": S.radius = Number(v); persist(); refresh(); break;
         case "toggle-car": case "set-car": {
           const car = action === "toggle-car" ? !S.car : v === "1";

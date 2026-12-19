@@ -11,7 +11,7 @@
 ## Avaaminen
 Avaa `index.html` suoraan selaimessa (esimerkiksi kaksoisnapsauttamalla tiedostoa). Paketteja, build-vaihetta tai verkkopalvelinta ei tarvita: skriptit ovat tavallisia `<script>`-tiedostoja, jotka latautuvat myös levyltä. Mobiilinäkymä on suunniteltu 390 px:n leveydelle; työpöydällä se näkyy puhelinkehyksessä.
 
-Prototyyppi alkaa oletuksena haulla "lähellä minua" ja ajalla "Nyt". Kohteen tiedoissa lähdelinkit avautuvat oikeille verkkosivuille uuteen välilehteen. Kaupungiksi voi valita Helsingin, Espoon, Tampereen tai Turun (sijaintisheetistä tai Profiilista); valinta muistetaan. Kaaviokartat, etäisyydet (demo-lähtöpaikat kussakin kaupungissa), ajat, Google-arviot ja lähdevertailu ovat esimerkkisisältöä, ja reittitoiminto on simuloitu. Tallennetut, lasten iät ja valittu kaupunki säilyvät vain tässä selaimessa. Muiden kaupunkien tallennetut näkyvät Tallennetuissa kaupungin nimellä.
+Prototyyppi alkaa oletuksena haulla "lähellä minua" ja ajalla "Nyt". Kohteen tiedoissa lähdelinkit avautuvat oikeille verkkosivuille uuteen välilehteen. Kaupungiksi voi valita Helsingin tai Espoon (sijaintisheetistä tai Profiilista; Vantaa ja Kauniainen kuuluvat niiden alle). Tampere ja Turku poistettiin 19.12.2026; ne löytyvät git-historiasta ennen sitä; valinta muistetaan. Kaaviokartat, etäisyydet (demo-lähtöpaikat kussakin kaupungissa), ajat, Google-arviot ja lähdevertailu ovat esimerkkisisältöä, ja reittitoiminto on simuloitu. Tallennetut, lasten iät ja valittu kaupunki säilyvät vain tässä selaimessa. Muiden kaupunkien tallennetut näkyvät Tallennetuissa kaupungin nimellä.
 
 **Luonto ja retket, ideat, uimapaikkojen tyypit ja perheen hinta.** Löydä-näkymän Ideoita tekemiseen -rivi (esim. 🌭 Makkaranpaisto) suodattaa sopivat kohteet. Uimahallit ja kylpylät -kategoriassa voi rajata lastenaltaisiin, liukumäkiin, kylpylöihin tai maauimaloihin. Profiili → Perhe ja budjetti laskee koko perheen hinnan (perheliput huomioiden) ja lisää budjettisuodattimen. ⛴️ Saaret ja veneily -kategoria kertoo lautoista ja vesibusseista (lähtösatama, kausi ja liput). 🚗 Profiilin "Minulla on auto" -valinta painottaa ehdotukset 20 km:n säteelle (ilman autoa 10 km). 🌦️ Aikavalinnat ovat Nyt, Tänään, Huomenna ja Viikonloppu. Jokaisessa näkyy Open-Meteon sääennuste, ja sade tai kylmä nostaa sisäpaikat järjestyksessä ylemmäs. 📅 Helsingin, Vantaan ja Espoon tapahtumat haetaan livenä kaupunkien Linked Events -rajapinnoista (tämä päivä ja viikonloppu); Tampereella ja Turussa tapahtumat ovat vielä esimerkkejä. ⛸️ Liikunta-kategorian luistelukenttien ja latujen kunto haetaan livenä ulkoliikunta.fi:n lähteestä (Helsinki, Espoo, Vantaa). 🌐 EN/FI-painike vaihtaa käyttöliittymän englanniksi. 🇫🇮 Profiili → Juhlat ja perinteet kertoo suomalaisista juhlista. 🎒 Profiili → Lomat ja juhlapyhät näyttää kaupungin koululomat kahdelta lukuvuodelta ja lomaohjelmien järjestäjät. 🔭 Tähtien katselu näyttää Ursan tähtinäytökset, ja seuraava näytös lasketaan laitteen kellosta. Kohteiden hinnat, osoitteet, sijainnit ja aukiolot tarkistettiin verkkolähteistä 21.11.2026, ja aiemmat keksityt esimerkkikohteet korvattiin oikeilla paikoilla. Hinnat, joiden lähde on tarkistettu, näkyvät perheen hintalaskurissa tarkistuspäivän kanssa. Osa tiedoista on yhä varmistamatta. Aukioloajat tulevat Hauki-rajapinnasta ja OpenStreetMapista (katso Aukioloajat alla).
 
@@ -19,7 +19,7 @@ Prototyyppi alkaa oletuksena haulla "lähellä minua" ja ajalla "Nyt". Kohteen t
 
 Kohteilla on tunniste, jolla niiden tiedot voi tarkistaa lähteestä:
 - `unitId`: pääkaupunkiseudun palvelukartan yksikkö (api.hel.fi/servicemap, CC BY 4.0).
-- `osmId`: OpenStreetMap-kohde, esim. `"way/158757914"` (© OpenStreetMapin tekijät, ODbL). Käytössä Tampereella, Turussa ja kohteissa, joille palvelukartasta ei löytynyt varmaa vastinetta.
+- `osmId`: OpenStreetMap-kohde, esim. `"way/158757914"` (© OpenStreetMapin tekijät, ODbL). Käytössä kohteissa, joille palvelukartasta ei löytynyt varmaa vastinetta.
 - `checked`: päivä, jolloin osoite ja sijainti täsmäsivät lähteeseen. Tietonäkymässä näkyy "Tiedot tarkistettu" ja linkki lähteeseen.
 
 Tunnisteet haettiin 6.12.2026: vastine hyväksyttiin vain, jos nimi täsmäsi ja etäisyys nykyisiin koordinaatteihin oli alle 300 m. Kohteet ilman varmaa vastinetta jäivät ilman tunnistetta.
@@ -76,6 +76,10 @@ Tilan päättely sovelluksessa:
 - Pyhäpäivänä tila on "Tarkista aukiolo", ellei lähteessä ole pyhälle omaa aikaa. Jos Haukin aika on sama kuin saman viikonpäivän arkena, poikkeusta ei luultavasti ole kirjattu.
 - Leikkipuistoissa ja muissa aina auki olevissa kohteissa tila on "Aina auki". Haukin aika näytetään tietonäkymässä ohjatun toiminnan aikana.
 - Jos tiedostoa ei saada ladattua tai se on yli 10 päivää vanha, sitä ei käytetä, ja kohteet näyttävät "Tarkista aukiolo".
+
+### Savutesti
+
+`node tools/smoke-test.js` tarkistaa alle sekunnissa datan eheyden (tunnukset, kategoriat, ikäryhmät, lähdeavaimet, Vantaan rivit) ja sen, että koodi jäsentyy. Pre-commit-hook ajaa sen ennen jokaista committia. `node tools/smoke-test.js --browser` avaa lisäksi sivun selaimessa (390 px, suomi ja englanti) ja tarkistaa, että konsoli on puhdas, kortit näkyvät heti ja päänäkymät aukeavat; se tarvitsee `playwright-core`-paketin (`npm i --no-save playwright-core`) ja estää GoatCounter-pyynnöt.
 
 ### Automaattiset päivitykset (GitHub Actions)
 

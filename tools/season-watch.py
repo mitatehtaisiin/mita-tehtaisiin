@@ -6,8 +6,9 @@ maanantaisin vain nämä:
 1. Aikataululliset tapahtumat (sched: Ursan tähtinäytökset): kauden aikana ja kaksi viikkoa ennen sitä haetaan kohteen
    sivu ja etsitään poikkeukset (ei näytöstä, peruttu, tauko, joulu), tulevat päivämäärät, jotka eivät ole aikataulussa
    (dates-lista tai viikonpäivät), ja hinnat, jotka eivät vastaa fee-kenttää. Menneet dates-listat ilmoitetaan aina.
-2. Kausirajat kahden viikon sisällä: kausi alkaa tai päättyy, sulku alkaa tai päättyy, huomio (notes.until) vanhenee.
-   Kohteen sivulta etsitään tulevan kauden merkki samoin kuin kausitarkistuksessa.
+2. Kausirajat kahden viikon sisällä: kausi alkaa tai päättyy, sulku alkaa tai päättyy. Kohteen sivulta etsitään
+   tulevan kauden merkki samoin kuin kausitarkistuksessa. Huomiot (notes.until), jotka vanhenevat itsestään, eivät
+   vaadi toimia eikä niitä raportoida; jo vanhentuneet huomiot listataan yhdellä rivillä poistettaviksi.
 3. Kauden alussa (elokuun 10.–31. ja tammikuun 1.–21.): leikkipuistojen viikko-ohjelmalinkit (weekly) vastaavat ja
    mainitsevat kuluvan kauden. Toukokuussa: kesälounaan (LUNCH) päivät ovat kuluvalta vuodelta.
 4. Tammikuun ensimmäisellä viikolla: hinnat, joiden tarkistuspäivä (fee.checked, "tarkistettu p.k.vvvv") on edelliseltä
@@ -160,11 +161,17 @@ def check_sched(items, today, fetch, f):
     return out
 
 
-def check_boundaries(today, fetch, f):
-    out = []
+def check_boundaries(today, fetch, f, item_ids):
+    out, stale = [], []
     limit = today + datetime.timedelta(days=SOON)
     for item in season_check.read_items():
         found = season_check.findings(item, today, limit)
+        if any(desc.startswith("huomio vanheni") for desc, _ in found):
+            stale.append(item["id"])
+        # Vanhenevat huomiot poistuvat itsestään. Jo alkanut sulku (closedFrom mennyt) on tila, ei toimenpide.
+        found = [(desc, ms) for desc, ms in found if not desc.startswith("huomio ") and not (desc.startswith("sulku alkaa") and "(mennyt)" in desc)]
+        if item["id"] not in item_ids:
+            continue  # season-check lukee myös ideat (IDEAS); niiden kaudet eivät ole kohteiden tarkistettavia
         if not found:
             continue
         lines = [desc for desc, _ in found]
@@ -177,6 +184,8 @@ def check_boundaries(today, fetch, f):
                 sig = season_check.page_signals(text, today, months)
                 lines.append(f"sivulta: {sig[0]}: \"{sig[1]}\"" if sig else "sivulta ei löytynyt tulevan kauden tietoa")
         out.append((item["id"], item["name"], item["web"], lines))
+    if stale:
+        out.append(("notes", "Vanhentuneet huomiot", None, [f"voi poistaa datasta ({len(stale)}): {', '.join(stale)}"]))
     return out
 
 
@@ -236,7 +245,7 @@ def main():
     items = read_blocks()
     sections = [
         ("Aikataululliset tapahtumat (Ursa)", check_sched(items, today, fetch, f)),
-        (f"Kausirajat ja huomiot {SOON} päivän sisällä", check_boundaries(today, fetch, f)),
+        (f"Kausirajat {SOON} päivän sisällä", check_boundaries(today, fetch, f, {it["id"] for it in items})),
         ("Kauden alku: viikko-ohjelmat ja kesälounas", check_term(items, today, fetch, f)),
         ("Vuoden alku: hinnat ja vanhat tarkistukset", check_prices(items, today)),
     ]

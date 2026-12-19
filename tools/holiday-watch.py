@@ -35,7 +35,6 @@ WATCH = [
     ("helsinki", "Helsingin kaupungin uutiset", "https://www.hel.fi/fi/uutiset/rss", "rss", None),
     ("espoo", "Espoon kaupungin uutiset", "https://www.espoo.fi/fi/uutiset", "list", r"/fi/uutiset/20\d\d/\d\d/"),
     ("espoo", "Espoo: lomatekemistä", "https://www.espoo.fi/fi/lomatekemista", "page", None),
-    ("tampere", "Tampereen seurakuntien uutiset", "https://tampereenseurakunnat.fi/feed/", "rss", None),
 ]
 DAYS = 60
 STRONG = re.compile(r"(?i)lomatekem|lomapuuh|lomaohjelm|lomaviik|lomaleiri|päiväleiri|leirit|(syys|talvi|hiihto|joulu|pääsiäis|kesä)loma"

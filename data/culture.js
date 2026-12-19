@@ -14,20 +14,6 @@
           ["2026–2027", [["🍂", "Syysloma", "2026-10-12", "2026-10-16"], ["🎄", "Joululoma", "2026-12-23", "2027-01-06"], ["⛷️", "Talviloma", "2027-02-22", "2027-02-26"], ["☀️", "Kesäloma", "2027-06-06", "2027-08-10"]]],
           ["2027–2028", [["🍂", "Syysloma", "2027-10-18", "2027-10-22"], ["🎄", "Joululoma", "2027-12-23", "2028-01-07"], ["⛷️", "Talviloma", "2028-02-21", "2028-02-25"], ["☀️", "Kesäloma", "2028-06-04", null]]]
         ]
-      },
-      tampere: {
-        src: [["Tampere: lukuvuosi ja lomat", "https://tampere.fi/en/koulutus/perusopetus/school-year-and-holidays"]],
-        years: [
-          ["2026–2027", [["🍂", "Syysloma", "2026-10-12", "2026-10-16"], ["🎄", "Joululoma", "2026-12-19", "2027-01-10"], ["⛷️", "Talviloma", "2027-03-01", "2027-03-05"], ["🐣", "Pääsiäisloma", "2027-03-25", "2027-03-29"], ["☀️", "Kesäloma", "2027-06-06", "2027-08-10"]]],
-          ["2027–2028", [["🍂", "Syysloma", "2027-10-18", "2027-10-22"], ["🎄", "Joululoma", "2027-12-23", "2028-01-09"], ["⛷️", "Talviloma", "2028-02-28", "2028-03-03"], ["🐣", "Pääsiäisloma", "2028-04-14", "2028-04-17"], ["☀️", "Kesäloma", "2028-06-04", null]]]
-        ]
-      },
-      turku: {
-        src: [["Opetushallitus: loma-ajat 2026–2027", "https://www.oph.fi/fi/uutiset/2026/koulujen-tyo-ja-loma-ajat-lukuvuonna-2026-2027"]],
-        years: [
-          ["2026–2027", [["🍂", "Syysloma", "2026-10-12", "2026-10-16"], ["🎄", "Joululoma", "2026-12-21", "2027-01-06"], ["⛷️", "Talviloma", "2027-02-22", "2027-02-26"], ["☀️", "Kesäloma", "2027-06-06", null]]]
-        ],
-        missing: "Turun lukuvuoden 2027–2028 lomia ei löytynyt vielä julkaistuna. Tarkista turku.fi."
       }
     };
     // Kuka on aiempina vuosina järjestänyt lapsille lomaohjelmaa (lähteinä aiempien lomien tiedotteet).
@@ -48,21 +34,6 @@
         ["Espoon kaupunginkirjasto", "Satutunteja, kerhoja ja tapahtumia lapsille ja perheille.", ["Kirjasto lapsille ja perheille", "https://www.espoo.fi/en/culture-and-leisure/libraries/library-children-and-families"]],
         ["Lastenkulttuuri", "Lastenkulttuurikeskus Aurora, Leikkimuseo, lastenteatterit ja kirjastot järjestävät ohjelmaa lapsille myös lomilla.", ["Lastenkulttuuri (espoo.fi)", "https://www.espoo.fi/en/childrens-culture"]],
         ["Joulun tapahtumat lapsiperheille 2026", "", ["Espoon joulutapahtumat 2026 (STT)", "https://www.sttinfo.fi/tiedote/72498311/espoossa-jarjestetaan-ennatysmaara-joulukonsertteja-tana-vuonna?lang=fi"], ["Lapsiperheiden joulutapahtumat (espoo.fi)", "https://www.espoo.fi/fi/kulttuuritapahtumat-espoossa?q=joulu&targetGroups=Lapsiperheet"], { notes: [{ text: "Joulukuussa on mm. Tonttuparaati Aurorassa 10.12., WeeGeen jouluhulinat 12.12., Glimsin joulutunnelmaa 12.–13. ja 19.–20.12. sekä Lapsuuden joulu Museo Leikissä (tarkista päivä).", until: "2026-12-20" }, { text: "Muumien Kuusi-näytelmä on Teatteri Hevosenkengässä 19.11.2026–13.1.2027.", until: "2027-01-13" }] }]
-      ],
-      tampere: [
-        ["Tampereen kaupunki: talviloma", "Talvilomaohjelma on ollut pääosin maksutonta. Esimerkiksi Tampere Filharmonian muusikot esiintyivät kirjastoissa joka päivä.", ["Talviloma 2026 (tampere.fi)", "https://www.tampere.fi/en/current/winter-holiday-activities-2026"]],
-        ["Lasten Pirkkaset", "Lastenkulttuurin kuukausi helmikuussa koko Pirkanmaalla 0–12-vuotiaille ja heidän perheilleen. Vuoden 2027 teema on julkaistu (engl. Pockets Full of Dreams!), mutta tapahtumaohjelmaa ei vielä ole.", ["Lasten Pirkkaset (tampere.fi)", "https://www.tampere.fi/en/culture-and-museums/culture-children-and-families-children/childrens-pirkkaset-childrens-culture-month"]],
-        ["Tampereen museot", "Museoissa on vauva- ja perhepäiviä, ja lomilla on työpajoja.", ["Perhepäivät museoissa", "https://www.tampere.fi/en/culture-and-museums/culture-children-and-families-children/baby-and-family-days-tampere-city-museums"], { notes: [{ text: "Joulukuussa: Vapriikin perheaamu ti 1.12. klo 9–10 (yli 7-vuotiaat 4 €), taidemuseon vauvaopastus ke 9.12. klo 11 ja Muumimuseon taaperopäivä to 17.12.", until: "2026-12-17" }] }],
-        ["Vapaalla-lehti", "Kaupungin kulttuuripalvelujen lehdessä on syksyn tapahtumat ja lomaohjelmat.", ["Vapaalla syksy 2026 (pdf)", "https://www.e-julkaisu.fi/tampereen_kaupunki/vapaalla-syksy-2026/pdf/Vapaalla_syyskuu_2026.pdf"]],
-        ["Tampereen joulutori", "Keskustorin joulutori.", ["Joulutori 2026 (joulutori.tampere.fi)", "https://joulutori.tampere.fi/en/info/"], { notes: [{ text: "Glögiravintola, munkkikahvila ja osa mökeistä avautuvat la 21.11., ja kaikki mökit ovat auki 28.11.–22.12. joka päivä klo 11–19, myös itsenäisyyspäivänä.", until: "2026-12-22" }] }],
-        ["Doghill Christmas Särkänniemessä", "", ["Doghill (sarkanniemi.fi)", "https://sarkanniemi.fi/en/doghill"], { notes: [{ text: "Koiramäen jouluinen tapahtuma kahtena viikonloppuna: pe–su 11.–13.12. ja 18.–20.12.2026 klo 15–19. Liput Särkänniemen verkkokaupasta.", until: "2026-12-20" }] }],
-      ],
-      turku: [
-        ["Turun kaupunki: lasten ja nuorten tapahtumat", "Kirjastoissa on satutunteja ja askartelua, museoissa taidepajoja ja opastuksia lapsille.", ["Tapahtumat lapsille (turku.fi)", "https://www.turku.fi/en/activities-and-events-children-and-young-people"]],
-        ["Kivaloma kulmilla", "Kaupungin maksuton lomaohjelma 7–11-vuotiaille turkulaisille. Vuonna 2026 sitä järjestettiin vain kesäkuussa, eikä joulu- tai talvilomalle ole ilmoitettu ohjelmaa.", ["Kivaloma kulmilla (suomi.fi)", "https://www.suomi.fi/services/kivaloma-kulmilla-programme-city-of-turku/714865bd-0489-4407-a171-379d9762c952"]],
-        ["Turun linna", "", ["Aukioloajat ja hinnat (turunlinna.fi)", "https://turunlinna.fi/en/opening-times-and-prices/"], { notes: [{ text: "Linna on joulukuussa auki ti–su klo 10–17.", until: "2026-12-31" }, { text: "6.12. linna on kiinni, ja 23.12. ja 31.12. se on auki klo 10–15.", until: "2026-12-31" }] }],
-        ["Joulurauhan julistus 24.12. klo 12", "Joulurauha julistetaan Brinkkalan talon parvekkeelta, ja yleisö kokoontuu Vanhalle Suurtorille. Yle näyttää julistuksen suorana.", ["Joulurauhan julistus", "https://www.joulukaupunkiturku.fi/en/finlands-turku-declares-christmas-peace/"], { until: "2026-12-24" }],
-        ["Joulu- ja talviloma", "Talviloman ohjelmaa ei ole vielä julkaistu.", ["Koulujen loma-ajat 2026–2027 (OPH)", "https://www.oph.fi/fi/uutiset/2026/koulujen-tyo-ja-loma-ajat-lukuvuonna-2026-2027"], { notes: [{ text: "Turun koulujen joululoma on 21.12.2026–6.1.2027 ja talviloma 22.–26.2.2027.", until: "2027-02-26" }] }]
       ]
     };
 
@@ -186,8 +157,6 @@ evText: "pääsiäinen", evDays: 0, evEnd: 8,
           ["Viaporin kekri", ["Pyhäinpäivän lauantai-iltana Suomenlinnassa on valotaidetta, tarujen olentoja ja hohtava kekripukki. Valotaide on pääosin maksutonta, opastukset ja museot maksullisia.", "On the Saturday evening of All Saints' Day, Suomenlinna has light art, mythical creatures and a glowing kekri goat. Most of the light art is free; tours and museums cost extra."], ["Suomenlinna: Viaporin kekri", "https://suomenlinna.fi/tutustu/viaporin-kekri/"]],
           ["MLL Suomenlinnan kekridisko", ["Samana iltana Pirunkirkossa on lasten kekridisko, jossa on musiikkia, tanssia ja askartelua. Vapaa pääsy.", "The same evening there is a kekri disco for children at Pirunkirkko with music, dancing and crafts. Free entry."], ["Suomenlinna: Viaporin kekrin ohjelma", "https://suomenlinna.fi/tutustu/viaporin-kekri/"]],
           ["Kekri Talosaaren torpalla", ["Helsingin luonnonsuojeluyhdistyksen kekri pyhäinpäivän lauantaina päivällä Östersundomissa (Talosaarentie 290): kokko, keittoa ja kekripukin poltto. Vapaa pääsy. Talosaareen ei kulje viikonloppuisin bussia.", "The Helsinki nature conservation society's kekri on the Saturday of All Saints' Day in the daytime in Östersundom (Talosaarentie 290): bonfire, soup and burning of the kekri goat. Free entry. There is no weekend bus to Talosaari."], ["Helsingin luonnonsuojeluyhdistys: Kekri Talosaaren torpalla", "https://www.sll.fi/helsinki/tapahtuma/kekri-talosaaren-torpalla-2/"]]
-        ], tampere: [
-          ["Nokian Kekrikylä", ["Lokakuun lopun lauantai-iltana Nokian Sarpatinharjulla on lyhtykulkue, ja kekripukki sytytetään Kennonnokan rannalla. Maksuton, ei ilmoittautumista.", "On a Saturday evening in late October, Nokia's Sarpatinharju has a lantern procession, and the kekri goat is lit on Kennonnokka beach. Free, no registration."], ["Visit Nokia: Kekrikylä", "https://visitnokia.fi/tapahtumat/kekrikyla/"]]
         ] },
         src: ["kekriwiki", "kekriyle"] },
       { key: "allsaints", emoji: "🕯️", fi: "Pyhäinpäivä", en: "All Saints' Day", date: y => [31, 32, 33, 34, 35, 36, 37].map(d => new Date(y, 9, d)).find(d => d.getDay() === 6),

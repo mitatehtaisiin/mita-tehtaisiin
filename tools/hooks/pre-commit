@@ -19,5 +19,7 @@ if ! git diff --quiet -- index.html; then
   echo "pre-commit: index.html:ssä on lisäämättömiä muutoksia. Lisää tai siirrä ne sivuun ennen committia." >&2
   exit 1
 fi
+# Savutesti (datan eheys, koodin jäsentyminen): virhe keskeyttää commitin. Ohitetaan, jos nodea ei ole.
+if command -v node >/dev/null 2>&1; then node tools/smoke-test.js || exit 1; fi
 python3 tools/bump-version.py || exit 1
 git add index.html
