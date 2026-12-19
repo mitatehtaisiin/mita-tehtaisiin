@@ -162,6 +162,7 @@
     .cat-tile[aria-pressed="true"] .tile { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 
     .chips { padding: 0 1.25rem .75rem; }
+    .chips.wrap { flex-wrap: wrap; overflow: visible; gap: .45rem; } /* monta alalajia: kaikki näkyviin ilman sivuttaisvieritystä */
     .chip, .age-btn {
       flex: none; min-height: var(--touch); padding: 0 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
       border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: .9rem; font-weight: 600; white-space: nowrap;

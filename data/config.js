@@ -20,7 +20,7 @@
       { id: "library", label: "Kirjastot", emoji: "📚", color: "#c4b5fd", icon: "book-open" },
       { id: "animals", label: "Eläimet", emoji: "🦁", color: "#4fd1a1", icon: "paw-print" },
       { id: "museum", label: "Museot ja tiede", emoji: "🏛️", color: "#f9a8d4", icon: "landmark" },
-      { id: "fun", label: "Huvi&shy;puistot ja seikkailu", emoji: "🎢", color: "#fb7185", icon: "ferris-wheel" },
+      { id: "fun", label: "Huvi ja tekeminen", emoji: "🎢", color: "#fb7185", icon: "ferris-wheel" },
       { id: "indoor", label: "Sisä&shy;leikki&shy;paikat", emoji: "🎪", color: "#f0abfc", icon: "toy-brick" },
       { id: "sights", label: "Näköalat ja kaupunki&shy;retket", emoji: "🗼", color: "#93c5fd", icon: "binoculars" }
     ];
@@ -68,19 +68,21 @@
     // Tekemisen tyyppi (funKind). Sisällä ja Ulkona -rajaus on pikasuodattimissa.
     const FUN_KINDS = [
       { id: "park", label: "Huvi- ja seikkailupuistot", emoji: "🎢", hint: "Huvipuistot, seikkailupuistot, vesipuistot ja maailmanpyörä. Useimmat ulkokohteet ovat auki vain kesäkaudella.", match: i => i.funKind === "park" },
-      { id: "jump", label: "Trampoliini- ja temppupuistot", emoji: "🤸", hint: "Sisäaktiviteettipuistot: trampoliineja, temppuratoja ja pelejä. Auki ympäri vuoden.", match: i => i.funKind === "jump" },
+      { id: "jump", label: "Temppupuistot", emoji: "🤸", hint: "Sisäaktiviteettipuistot: trampoliineja, temppuratoja ja pelejä. Auki ympäri vuoden.", match: i => i.funKind === "jump" },
       { id: "climb", label: "Kiipeily", emoji: "🧗", hint: "Kiipeilyhallit. Itsevarmistavilla laitteilla ja boulderoinnissa lapsi kiipeää ilman, että vanhemman tarvitsee osata varmistaa.", match: i => i.funKind === "climb" },
       { id: "bowl", label: "Keilaus", emoji: "🎳", hint: "Keilahallit. Rata varataan tunniksi, ja lapsille on usein reunat ja kevyet pallot.", match: i => i.funKind === "bowl" },
       { id: "minigolf", label: "Minigolf", emoji: "⛳", hint: "Talvella sisäradat, kesällä myös ulkoradat. Kierros kestää noin tunnin.", match: i => i.funKind === "minigolf" },
       { id: "laser", label: "Lasersota", emoji: "🔫", hint: "Avoimiin peleihin voi tulla yksin tai kaksin: pelaajat jaetaan joukkueisiin paikan päällä.", match: i => i.funKind === "laser" },
-      { id: "kart", label: "Karting", emoji: "🏎️", hint: "Isommille lapsille. Radoilla on pituusraja; pienempi pääsee joillakin radoilla kaksipaikkaisen auton kyytiin.", match: i => i.funKind === "kart" }
+      { id: "kart", label: "Karting", emoji: "🏎️", hint: "Isommille lapsille. Radoilla on pituusraja; pienempi pääsee joillakin radoilla kaksipaikkaisen auton kyytiin.", match: i => i.funKind === "kart" },
+      { id: "cinema", label: "Elokuvateatterit", emoji: "🎬", hint: "Pienten teattereiden lasten- ja vauvanäytökset. Näytöspäivät teatterin omalta sivulta.", match: i => i.funKind === "cinema" }
     ];
     // Tapahtumat: tyyppi (evKind) päätellään rajapinnan aiheesta sekä nimen ja avainsanojen sanoista (EV_KIND, js/app.js).
     const EVENT_KINDS = [
       { id: "baby", label: "Vauvoille ja taaperoille", emoji: "🍼", hint: "Vauva- ja taaperoperheiden tapaamiset, värikylvyt ja perhekahvilat.", match: i => i.evKind === "baby" },
       { id: "story", label: "Satu ja kirjat", emoji: "📚", hint: "Satutunnit, lorutuokiot ja kirjastojen lastentapahtumat.", match: i => i.evKind === "story" },
       { id: "music", label: "Musiikki ja tanssi", emoji: "🎶", hint: "Lastenkonsertit, muskarit sekä laulu- ja tanssihetket.", match: i => i.evKind === "music" },
-      { id: "show", label: "Teatteri ja esitykset", emoji: "🎭", hint: "Lastenteatteri, nukketeatteri, sirkus ja elokuvat.", match: i => i.evKind === "show" },
+      { id: "show", label: "Teatteri ja esitykset", emoji: "🎭", hint: "Lastenteatteri, nukketeatteri ja sirkus.", match: i => i.evKind === "show" },
+      { id: "film", label: "Elokuvat", emoji: "🎬", hint: "Lasten leffat kirjastoissa ja kulttuuritaloissa sekä lomaleffat.", match: i => i.evKind === "film" },
       { id: "craft", label: "Askartelu ja pajat", emoji: "🎨", hint: "Taide- ja askartelupajat sekä kädentaidot.", match: i => i.evKind === "craft" },
       { id: "move", label: "Liikunta ja pelit", emoji: "🤸", hint: "Perheliikunta, temppuilu ja lajikokeilut sekä peli- ja digitapahtumat.", match: i => i.evKind === "move" }
     ];

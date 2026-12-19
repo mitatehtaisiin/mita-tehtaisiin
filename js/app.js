@@ -242,6 +242,8 @@
       "music": '<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/>',
       "scissors": '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
       "leaf": '<path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/>',
+      "film": '<rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" /><path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" />',
+      "clapperboard": '<path d="m12.296 3.464 3.02 3.956" /><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m6.18 5.276 3.1 3.899" />',
       "gamepad-2": '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>',
       "mountain": '<path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/>',
       "circle-dot": '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/>',
@@ -253,14 +255,14 @@
     const ico = (name, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
     // Alatyyppien ja tapahtumien aiheiden kuvakkeet; väri tulee kategoriasta.
     const SUB_ICON = {
-      events: { baby: "baby", story: "book-open-text", music: "music", show: "drama", craft: "scissors", move: "person-standing" },
+      events: { baby: "baby", story: "book-open-text", music: "music", show: "drama", film: "clapperboard", craft: "scissors", move: "person-standing" },
       playground: { gem: "gem", staffed: "users" },
       pool: { outdoor: "sun", spa: "tree-palm", slide: "tornado", kids: "baby" },
       nature: { hub: "house", fire: "flame", trail: "footprints", winter: "snowflake" },
       sport: { skate: "ice-skate", ski: "mountain-snow", try: "person-standing" },
       animals: { zoo: "fish", farm: "rabbit", pasture: "fence" },
       museum: { kids: "puzzle", art: "palette", history: "train-front" },
-      fun: { park: "roller-coaster", jump: "person-standing", climb: "mountain", bowl: "circle-dot", minigolf: "land-plot", laser: "crosshair", kart: "car-front" }
+      fun: { park: "roller-coaster", jump: "person-standing", climb: "mountain", bowl: "circle-dot", minigolf: "land-plot", laser: "crosshair", kart: "car-front", cinema: "film" }
     };
     // Uimapaikoissa allastyyppi valitaan tässä järjestyksessä: lastenallas on lähes kaikissa, joten se ratkaisee vasta viimeisenä.
     const SUB_ORDER = { pool: ["outdoor", "spa", "slide", "kids"], playground: ["gem"] }; // ohjattu leikkipuisto pitää leikkipuiston kuvakkeen
@@ -1281,12 +1283,14 @@
       ["baby", [], /vauva|taapero|baby|bebis|värikylpy|perhekahvila|perhekerho|avoin päiväkoti/],
       ["story", ["satutunti"], /satu|loru|kirja|lukeminen|tarina|lukukoira/],
       ["music", ["musiikki", "tanssi"], /musiik|konsert|laul|muskari|tanssi|disko|bändi/],
-      ["show", ["teatteri"], /teatter|nukke|sirkus|esitys|elokuv|kino|näytös|taikur/],
+      ["film", [], /elokuv|kino|leffa|\bfilm|movie/],
+      ["show", ["teatteri"], /teatter|nukke|sirkus|esitys|näytös|taikur/],
       ["craft", ["kädentaidot"], /askart|askarr|työpaja|taide|maalaa|piirt|kädentai|paja\b/],
       ["move", ["pelit"], /liikun|jumppa|temppu|pallo|peli|minecraft|lego|robot|uinti|luistel|hiiht|parkour/]
     ];
     function evKindOf(topic, text, sportTry) {
       if (EV_KIND[0][2].test(text)) return "baby";
+      if (EV_KIND.find(([id]) => id === "film")[2].test(text)) return "film"; // elokuva nimessä tai avainsanoissa menee aiheen (esim. kirjaston satutunti) edelle
       const byTopic = topic && EV_KIND.find(([, topics]) => topics.includes(topic));
       if (byTopic) return byTopic[0];
       if (sportTry) return "move";
@@ -1298,7 +1302,14 @@
       const name = fiText(e.name), kw = (e.keywords || []).map(k => k.id);
       if (kw.some(k => FAMILY_KW.has(k)) || (e.audience_min_age != null && e.audience_min_age <= 10)) return true;
       if (/\((16|18)\)/.test(name) || /\bDoc\b|dokumentti/i.test(name) || kw.includes("kulke:734") || kw.includes("kulke:354")) return false; // K16+, dokumentit, nuorille, senioreille
-      return /\((S|7|12)\)/.test(name) || /perhe|lapsi|lasten|muskari|joulupuk|lucia|satu|nukke|sirkus/i.test(`${name} ${fiText(e.short_description)}`);
+      return /\((S|7)\)/.test(name) || /perhe|lapsi|lasten|muskari|joulupuk|lucia|satu|nukke|sirkus/i.test(`${name} ${fiText(e.short_description)}`); // (12) ei riitä lastentapahtumaksi
+    }
+    // Elokuvahaku (avainsana elokuvat): mukaan vain lapsille tai vauvaperheille suunnatut näytökset.
+    const FILM_KW = "keyword=yso:p1235";
+    function filmEvent(e) {
+      const text = `${fiText(e.name)} ${fiText(e.short_description)}`;
+      if (/aikuisten (päivä)?leff/i.test(fiText(e.name))) return false;
+      return familyEvent(e) || /vauvakino|babykino|koululais/i.test(text);
     }
     // status: loading → ok / error. failed = rajapinnat (base), joiden lapsihaku epäonnistui viimeksi.
     const EVENTS = { status: "loading", at: 0, count: 0, failed: new Set(), capped: [] };
@@ -1487,16 +1498,17 @@
       const query = (api, filter, w) => `${api.base}/event/?${filter}&${w}&super_event_type=none&include=location,keywords&sort=start_time&page_size=100`;
       const urls = [
         ...EVENT_APIS.flatMap(api => windows.map(w => ({ api, url: query(api, api.kw, w) }))),
-        ...EVENT_PLACES.flatMap(p => windows.map(w => ({ api: p.api, place: true, url: query(p.api, `location=${p.location}${p.publisher ? `&publisher=${p.publisher}` : ""}`, w) })))
+        ...EVENT_PLACES.flatMap(p => windows.map(w => ({ api: p.api, place: true, url: query(p.api, `location=${p.location}${p.publisher ? `&publisher=${p.publisher}` : ""}`, w) }))),
+        ...EVENT_APIS.flatMap(api => windows.map(w => ({ api, place: true, film: true, url: query(api, FILM_KW, w) })))
       ];
       try {
-        const results = await Promise.allSettled(urls.map(({ api, place, url }) => fetchPages(url).then(json => ({ api, place, json }))));
+        const results = await Promise.allSettled(urls.map(({ api, place, film, url }) => fetchPages(url).then(json => ({ api, place, film, json }))));
         const ok = results.filter(r => r.status === "fulfilled").map(r => r.value);
         EVENTS.failed = new Set(urls.filter((u, i) => !u.place && results[i].status === "rejected").map(u => u.api.base));
         if (!ok.length) throw new Error("no events");
         const seen = new Set(), items = [];
-        ok.forEach(({ api, place, json }) => (json.data || []).forEach(e => {
-          if ((place && !familyEvent(e)) || skipEvent(e)) return;
+        ok.forEach(({ api, place, film, json }) => (json.data || []).forEach(e => {
+          if ((film ? !filmEvent(e) : place && !familyEvent(e)) || skipEvent(e)) return;
           const item = eventItem(e, api, now, todayEnd);
           if (!item) return;
           const dup = `${item.name}|${item.area}|${item.ev.when}`.toLowerCase();
@@ -1955,7 +1967,7 @@
         const chip = (k, when = "") => `<button class="chip ${when ? "is-later" : ""}" type="button" data-action="set-pool" data-v="${k.id}" aria-pressed="${S.poolKind === k.id}">${square(CAT[S.cat].color, SUB_ICON[S.cat][k.id])}${k.label}${when ? ` · ${when}` : ""}</button>`;
         const more = later.length ? `<button class="chip more" type="button" data-action="toggle-more" data-v="kinds" aria-expanded="${open}">${open ? "− Vähemmän" : `＋ Lisää (${later.length})`}</button>` : "";
         const label = { events: "Tapahtuman tyyppi", playground: "Leikkipaikan tyyppi", pool: "Uimapaikan tyyppi", nature: "Retkikohteen tyyppi", sport: "Lajin tyyppi", animals: "Eläinkohteen tyyppi", museum: "Museon tyyppi", fun: "Tekemisen tyyppi" }[S.cat];
-        el.innerHTML = `<div class="chips" role="group" aria-label="${label}">${now.map(k => chip(k)).join("")}${open ? later.map(k => chip(k, seasonWord(catItems.filter(k.match)))).join("") : ""}${more}</div>${kind ? `<p class="kind-hint" data-notr>${typeof kind.hint === "function" ? kind.hint() : kind.hint}</p>` : ""}`;
+        el.innerHTML = `<div class="chips${kinds.length > 6 ? " wrap" : ""}" role="group" aria-label="${label}">${now.map(k => chip(k)).join("")}${open ? later.map(k => chip(k, seasonWord(catItems.filter(k.match)))).join("") : ""}${more}</div>${kind ? `<p class="kind-hint" data-notr>${typeof kind.hint === "function" ? kind.hint() : kind.hint}</p>` : ""}`;
       },
       ideas(el) {
         const list = IDEAS.filter(idea => !idea.visible || idea.visible() || S.idea === idea.id).map(idea => ({ idea, items: idea.anywhere ? [] : ideaItems(idea.id) }))

@@ -558,6 +558,10 @@
     SOURCES.nwtokoinranta = ["Helsingin kaupunki ruokkii talvella lintuja Tokoinrannassa (hel.fi)", "https://www.hel.fi/fi/uutiset/helsingin-kaupunki-ruokkii-talvella-lintuja-tokoinrannassa"];
     SOURCES.hm3seuraesite = ["Seurasaari–Meilahti-esite, Helsingin kaupunki 2016", "https://www.hel.fi/static/ymk/esitteet/seurasaari-meilahti.pdf"];
     SOURCES.huippugolf = ["Seikkailupuisto Huippu: seikkailugolf", "https://seikkailupuisto.fi/seikkailugolf/"];
+    SOURCES.nwkinoregina = ["Kino Regina", "https://kinoregina.fi/"];
+    SOURCES.nwkinoreginateemat = ["Kino Regina: teemat", "https://kinoregina.fi/ohjelmisto/teemat/"];
+    SOURCES.nwcinemaorion = ["Cinema Orion", "https://cinemaorion.fi/"];
+    SOURCES.nwkinotapiolavauvakino = ["Kino Tapiola: Vauvakino", "https://www.kinotapiola.fi/erikoisnaytokset/vauvakino/"];
     /* ---------- Latujen ja jäiden kunto (ulkoliikunta.fi) ---------- */
     // Tapahtumat päivittyvät itsestään kaupunkien avoimesta Linked Events -rajapinnasta (lapsi- ja perheavainsanat, ks. kw).
     // Helsingin rajapinnassa ovat myös Vantaan ja Helmet-kirjastojen tapahtumat, Espoon omassa Espoon kaupungin tapahtumat.
