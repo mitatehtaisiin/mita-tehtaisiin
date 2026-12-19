@@ -643,6 +643,34 @@
     }
     // Päivätty huomio { text, until } on voimassa until-päivän loppuun asti; season: [alku, loppu] = näytetään vain näinä kuukausina.
     const activeNotes = list => (list || []).filter(n => (!n.until || new Date() < new Date(dateOf(n.until).getTime() + 864e5)) && (!n.season || inSeason({ season: n.season })));
+    // Nostot: päättymässä oleva erityinen asia (huomio, jolla on ends-otsikko ja until enintään SPECIAL_DAYS päivän päässä)
+    // tai juuri avautunut kohde, jonka avautumispäivä on tarkka (opens). Ei arvioita kiinnostavuudesta.
+    const SPECIAL_DAYS = 14, SPECIAL_MAX = 3;
+    function specialOf(item) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const note = activeNotes(item.notes).filter(n => n.ends && n.until).map(n => ({ n, days: Math.round((dateOf(n.until) - today) / 864e5) })).filter(x => x.days <= SPECIAL_DAYS).sort((a, b) => a.days - b.days)[0];
+      if (note) {
+        const day = fmtDay(dateOf(note.n.until));
+        const why = note.days <= 0 ? (note.n.once ? ["Vain tänään", "Today only"] : ["Viimeinen päivä tänään", "Last day today"])
+          : note.n.once ? [`Vain ${day}`, `Only on ${day}`]
+          : note.days === 1 ? ["Päättyy huomenna", "Ends tomorrow"] : [`Päättyy ${day}`, `Ends ${day}`];
+        return { title: note.n.ends, why, rank: note.days };
+      }
+      const opened = item.opens && !item.live && inSeason(item) && newlyOpened(item); // kentät ja ladut ovat jo omalla rivillään
+      if (opened && (Date.now() - opened.getTime()) / 864e5 < SPECIAL_DAYS) return { title: null, why: [`Avautui ${fmtDay(opened)}`, `Opened ${fmtDay(opened)}`], rank: 100 };
+      return null;
+    }
+    function specialsHTML(list) {
+      const rows = list.filter(item => !item.ev && item.dist <= reach()).map(item => ({ item, sp: specialOf(item) })).filter(x => x.sp)
+        .sort((a, b) => a.sp.rank - b.sp.rank || a.item.dist - b.item.dist).slice(0, SPECIAL_MAX);
+      if (!rows.length) return "";
+      // Oletuksena yksi rivi, jotta ensimmäinen kortti pysyy ylhäällä; loput avautuvat napista.
+      const open = S.more.has("specials"), rest = rows.length - 1;
+      const row = ({ item, sp }) => `<button class="refcard special" type="button" data-action="open-item" data-id="${item.id}" data-notr><span class="rc-e" aria-hidden="true">${item.emoji[0]}</span><span class="rc-t"><strong>${sp.title ? `${sp.title} · ${item.name}` : item.name}</strong><small>${lx("Nyt erityistä", "Special now")} · <span class="sp-why">${lx(...sp.why)}</span> · ${fmtDist(item.dist)}</small></span>${ico("chevron-right")}</button>`;
+      if (!rest) return row(rows[0]);
+      if (open) return rows.map(row).join("") + `<button class="sp-less" type="button" data-action="toggle-more" data-v="specials" aria-expanded="true" data-notr>${lx("− Vähemmän", "− Less")}</button>`;
+      return `<div class="sp-wrap">${row(rows[0])}<button class="sp-more" type="button" data-action="toggle-more" data-v="specials" aria-expanded="false" aria-label="${lx(`Näytä ${rest} muuta erityistä`, `Show ${rest} more`)}" data-notr>＋${rest}</button></div>`;
+    }
     const notesHTML = list => activeNotes(list).map(n => `<p class="ev-range note-row" data-notr><span aria-hidden="true">📌 </span>${isEN() ? noteEN(n.text) || n.text : n.text}</p>`).join("");
     // HOLIDAY_ORGS-merkintä osiin; null = vanhentunut.
     function orgEntry([who, what, ...rest]) {
@@ -1964,7 +1992,9 @@
         const catItems = regionItems().filter(item => inCat(item, S.cat));
         const [now, later] = splitNow(kinds, k => catItems.some(item => k.match(item) && usableNow(item)), k => S.poolKind === k.id);
         const open = S.more.has("kinds");
-        const chip = (k, when = "") => `<button class="chip ${when ? "is-later" : ""}" type="button" data-action="set-pool" data-v="${k.id}" aria-pressed="${S.poolKind === k.id}">${square(CAT[S.cat].color, SUB_ICON[S.cat][k.id])}${k.label}${when ? ` · ${when}` : ""}</button>`;
+        // Määrä = osumat, jotka napin painallus näyttäisi nykyisillä suodattimilla (ikä, etäisyys, aika).
+        const countOf = k => { const prev = S.poolKind; S.poolKind = k.id; const n = results().length; S.poolKind = prev; return n; };
+        const chip = (k, when = "") => `<button class="chip ${when ? "is-later" : ""}" type="button" data-action="set-pool" data-v="${k.id}" aria-pressed="${S.poolKind === k.id}">${square(CAT[S.cat].color, SUB_ICON[S.cat][k.id])}${k.label}${when ? ` · ${when}` : ` <span class="chip-n" data-notr>${countOf(k)}</span>`}</button>`;
         const more = later.length ? `<button class="chip more" type="button" data-action="toggle-more" data-v="kinds" aria-expanded="${open}">${open ? "− Vähemmän" : `＋ Lisää (${later.length})`}</button>` : "";
         const label = { events: "Tapahtuman tyyppi", playground: "Leikkipaikan tyyppi", pool: "Uimapaikan tyyppi", nature: "Retkikohteen tyyppi", sport: "Lajin tyyppi", animals: "Eläinkohteen tyyppi", museum: "Museon tyyppi", fun: "Tekemisen tyyppi" }[S.cat];
         el.innerHTML = `<div class="chips${kinds.length > 6 ? " wrap" : ""}" role="group" aria-label="${label}">${now.map(k => chip(k)).join("")}${open ? later.map(k => chip(k, seasonWord(catItems.filter(k.match)))).join("") : ""}${more}</div>${kind ? `<p class="kind-hint" data-notr>${typeof kind.hint === "function" ? kind.hint() : kind.hint}</p>` : ""}`;
@@ -2164,7 +2194,7 @@
           fits = fits.filter(item => !live.includes(item));
           liveRows.push(`<button class="refcard" type="button" data-action="open-live" data-v="${sport}" data-notr><span class="rc-e" aria-hidden="true">${emoji}</span><span class="rc-t"><strong>${live.length} ${lx(...label)}</strong><small>${lx("Lähin", "Nearest")}: ${near.name}, ${fmtDist(near.dist)}</small></span>${ico("chevron-right")}</button>`);
         });
-        html = (note ? `<h3 class="group-title">${eventTitle}</h3>${note}` : "") + evHtml
+        html = specialsHTML(list) + (note ? `<h3 class="group-title">${eventTitle}</h3>${note}` : "") + evHtml
           + (g.fits.length ? `<h3 class="group-title">${FIT_TITLE[S.time]} <span>${g.fits.length}</span></h3>${liveRows.join("")}${cards(fits, "pl")}` : "")
           + (g.unknown.length ? group("Paikat lähellä", g.unknown, "pl2") : "")
           + laterHtml;
@@ -3391,6 +3421,7 @@
         case "toggle-more": {
           if (S.more.has(v)) S.more.delete(v); else S.more.add(v);
           renderControls();
+          if (v === "specials") renderResults(); // nostot ovat tuloslistassa
           $$(`[data-action="toggle-more"][data-v="${v}"]`).find(btn => btn.offsetParent)?.focus();
           break;
         }
