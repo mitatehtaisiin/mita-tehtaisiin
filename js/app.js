@@ -646,7 +646,16 @@
     // Nostot: päättymässä oleva erityinen asia (huomio, jolla on ends-otsikko ja until enintään SPECIAL_DAYS päivän päässä)
     // tai juuri avautunut kohde, jonka avautumispäivä on tarkka (opens). Ei arvioita kiinnostavuudesta.
     const SPECIAL_DAYS = 14, SPECIAL_MAX = 3;
+    // Kertaluonteinen esitys tai konsertti: ei sarjan osa (rajapinnan super_event tai Vantaan kertojen määrä), nimi ei toistu
+    // haetuissa tapahtumissa eikä viittaa viikoittaiseen toimintaan. Koko tai laatu ei ole tiedossa, joten nosto kertoo vain syyn.
+    const ROUTINE_NAME = /satutu|satuhetk|loru|muskari|kahvila|kerho|lukukoira|vauva|taapero|pienten aamu|peli|askart|paja|leff|elokuv|kino|läksy|avoin|ohjattu|viikoittai|kurssi/i;
+    function oneOff(item) {
+      if (!item.ev || !item.single || !["show", "music"].includes(item.evKind) || ROUTINE_NAME.test(item.name)) return false;
+      const stem = item.name.toLowerCase().split(/[:–(]/)[0].trim();
+      return ITEMS.filter(other => other.ev && other.name.toLowerCase().split(/[:–(]/)[0].trim() === stem).length === 1;
+    }
     function specialOf(item) {
+      if (item.ev) return oneOff(item) && item.ev.day !== "later" ? { title: null, why: ["Kertaluonteinen", "One-off"], when: item.ev.when, rank: 50, event: true } : null;
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const note = activeNotes(item.notes).filter(n => n.ends && n.until).map(n => ({ n, days: Math.round((dateOf(n.until) - today) / 864e5) })).filter(x => x.days <= SPECIAL_DAYS).sort((a, b) => a.days - b.days)[0];
       if (note) {
@@ -661,12 +670,15 @@
       return null;
     }
     function specialsHTML(list) {
-      const rows = list.filter(item => !item.ev && item.dist <= reach()).map(item => ({ item, sp: specialOf(item) })).filter(x => x.sp)
-        .sort((a, b) => a.sp.rank - b.sp.rank || a.item.dist - b.item.dist).slice(0, SPECIAL_MAX);
+      const found = list.filter(item => item.dist <= reach()).map(item => ({ item, sp: specialOf(item) })).filter(x => x.sp)
+        .sort((a, b) => a.sp.rank - b.sp.rank || (a.item.ev && b.item.ev ? a.item.ev.start - b.item.ev.start : 0) || a.item.dist - b.item.dist);
+      // Enintään kolme: päättyvät ensin, mutta yksi paikka jää kertaluonteiselle tapahtumalle, jos sellainen on.
+      const evs = found.filter(x => x.sp.event), rest0 = found.filter(x => !x.sp.event);
+      const rows = [...rest0.slice(0, evs.length ? SPECIAL_MAX - 1 : SPECIAL_MAX), ...evs].slice(0, SPECIAL_MAX);
       if (!rows.length) return "";
       // Oletuksena yksi rivi, jotta ensimmäinen kortti pysyy ylhäällä; loput avautuvat napista.
       const open = S.more.has("specials"), rest = rows.length - 1;
-      const row = ({ item, sp }) => `<button class="refcard special" type="button" data-action="open-item" data-id="${item.id}" data-notr><span class="rc-e" aria-hidden="true">${item.emoji[0]}</span><span class="rc-t"><strong>${sp.title ? `${sp.title} · ${item.name}` : item.name}</strong><small>${lx("Nyt erityistä", "Special now")} · <span class="sp-why">${lx(...sp.why)}</span> · ${fmtDist(item.dist)}</small></span>${ico("chevron-right")}</button>`;
+      const row = ({ item, sp }) => `<button class="refcard special" type="button" data-action="open-item" data-id="${item.id}" data-notr><span class="rc-e" aria-hidden="true">${item.emoji[0]}</span><span class="rc-t"><strong>${sp.title ? `${sp.title} · ${item.name}` : item.name}</strong><small>${lx("Nyt erityistä", "Special now")} · <span class="sp-why">${lx(...sp.why)}</span>${sp.when ? ` · ${sp.when}` : ""} · ${fmtDist(item.dist)}</small></span>${ico("chevron-right")}</button>`;
       if (!rest) return row(rows[0]);
       if (open) return rows.map(row).join("") + `<button class="sp-less" type="button" data-action="toggle-more" data-v="specials" aria-expanded="true" data-notr>${lx("− Vähemmän", "− Less")}</button>`;
       return `<div class="sp-wrap">${row(rows[0])}<button class="sp-more" type="button" data-action="toggle-more" data-v="specials" aria-expanded="false" aria-label="${lx(`Näytä ${rest} muuta erityistä`, `Show ${rest} more`)}" data-notr>＋${rest}</button></div>`;
@@ -1294,7 +1306,8 @@
         location: { name: { fi: place }, address_locality: { fi: "vantaa" }, postal_code: zip || null, position: { coordinates: [lon, lat] } },
         offers: [price === "0" ? { is_free: true } : { is_free: false, price: { fi: `${eur} €` } }],
         info_url: { fi: `https://tapahtumat.vantaa.fi/fi-FI/page/${id}` },
-        short_description: { fi: desc || "" }
+        short_description: { fi: desc || "" },
+        super_event: Number(count) > 1 ? { series: true } : null
       };
     }
     const FAMILY_KW = new Set(["yso:p4354", "yso:p13050", "yso:p15937", "yso:p20513", "yso:p6915", "kulke:105", "espoo:a1"]); // lapset, lapsiperheet, vauvat, vauvaperheet, leikki-ikäiset, Kulttuurikeskusten lastentapahtumat, Espoon lapsiperheet
@@ -1375,14 +1388,47 @@
     // Tiedossa oleva hinnanmuutos (fee.next = { from, a, c, price }): uudet hinnat käyttöön from-päivästä alkaen.
     ITEMS.forEach(item => { const n = item.fee && item.fee.next; if (n && new Date() >= dateOf(n.from)) { if (n.a != null) item.fee.a = n.a; if (n.c != null) item.fee.c = n.c; if (n.price) item.price = n.price; } });
     // Tapahtuman fit: rajapinnan audience_min_age / audience_max_age (0–0 = ei annettu), nimen ikä tai ikäsana (nameBest),
-    // muuten avainsanojen ikäsana. Jos sekä nimi että rajapinta antavat välin, käytetään kapeampaa. Kuvausta ei käytetä.
+    // sitten kuvauksen kohdeyleisölause (descBest), muuten avainsanojen ikäsana. Jos sekä teksti että rajapinta antavat välin,
+    // käytetään kapeampaa. Kuvauksesta luetaan vain lause, joka kertoo kenelle tapahtuma on (sopii, suunnattu, tarkoitettu, ikäsuositus).
     // Ilman ikätietoa ei fitiä: tapahtuma näkyy kaikille ilman ikämerkkiä.
     // Väli ryhmiksi: ryhmä kokonaan välillä → 2, osittain → 1, ei lainkaan → 0. Kun yläraja on 3 tai alle (vauvat ja
     // taaperot), osittain osuvaa vanhempaa ryhmää ei oteta mukaan (vauvaohjelma 0–1 v → vain g0).
     const rangeFit = ([lo, hi]) => Object.fromEntries(AGE_GROUPS.map(g => [g.id, g.lo >= lo && g.hi <= hi ? 2 : g.lo <= hi && g.hi >= lo && !(hi <= 3 && g.hi > hi) ? 1 : 0]));
-    function eventFit(name, kwNames, min, max) {
+    const DESC_TARGET = /(sopi\w*|suunnattu|tarkoitettu|suositell\w*|ikäsuositus|suositusikä|kohderyhmä\w*)\s*:?\s*([^.!?]{0,70})/gi;
+    const DESC_WORDS = [
+      [/kaikkein pienimmille|perheen pienimmille|pienimmille lapsille|alle kouluikäis/, [0, 6], "alle kouluikäiset"],
+      [/päiväkoti- ja alakouluikäis/, [3, 12], "päiväkoti- ja alakouluikäiset"],
+      [/alakouluikäis|alakoululais/, [7, 12], "alakouluikäiset"],
+      [/päiväkoti-ikäis|leikki-ikäis/, [3, 6], "leikki-ikäiset"]
+    ];
+    function descBest(desc) {
+      const text = String(desc || "").toLowerCase();
+      const nums = [], words = [];
+      let everyone = false; // "koko perheelle", "kaikenikäisille": ikäsanaa ei tulkita rajaukseksi
+      for (const m of text.matchAll(DESC_TARGET)) {
+        const seg = m[2];
+        if (/\bei\b|ettei/.test(seg)) continue;
+        if (/koko perhee|kaikenikäis|kaiken ikäis/.test(seg)) everyone = true;
+        const w = DESC_WORDS.find(([re]) => re.test(seg));
+        if (w) { words.push(w); continue; }
+        const n = nameBest(seg);
+        if (n && /^nimen|^luokka/.test(n.rule) && !/kaikenikäis/.test(n.rule)) nums.push(n.best);
+        else if (n && /vauva|taapero/.test(n.rule)) words.push([null, n.best, n.rule.replace("sana: ", "")]);
+      }
+      if (nums.length) return { best: [Math.min(...nums.map(r => r[0])), Math.max(...nums.map(r => r[1]))], rule: "kuvauksen ikä", numeric: true };
+      return words.length && !everyone ? { best: words[0][1], rule: `kuvaus: ${words[0][2]}` } : null;
+    }
+    // Vain päiväkoti- tai kouluryhmille tarkoitettu tapahtuma: perhe ei voi tulla itse, joten sitä ei näytetä.
+    function groupOnly(name, desc) {
+      if (/\(\s*(päiväkodit|koulut|esiopetus|varhaiskasvatus)|^pulpettikino/i.test(name)) return true;
+      const hit = /(suunnattu|tarkoitettu|maksuton|varattu)\s([^.!?]{0,45}?)(päiväkotiryhm|päiväkodeille|varhaiskasvatusryhm|koululaisryhm|kouluryhm|koululuok)/i.exec(String(desc || ""));
+      return !!hit && !/\bei\b|ettei|perheille|myös/i.test(hit[2]);
+    }
+    function eventFit(name, kwNames, min, max, desc) {
       const hasMax = max != null && max > 0, api = min || hasMax ? [Math.max(0, min || 0), Math.min(15, Math.max(min || 0, hasMax ? max : 15))] : null;
-      let byName = nameBest(name) || (() => { const k = nameBest(kwNames); return k && !/^nimen|^luokka/.test(k.rule) ? { ...k, rule: `avainsana, ${k.rule}` } : null; })();
+      const apiReal = api && !(api[0] === 0 && api[1] === 15);
+      const byDesc = descBest(desc);
+      let byName = nameBest(name) || (byDesc && !(byDesc.numeric && apiReal) ? byDesc : null) || (() => { const k = nameBest(kwNames); return k && !/^nimen|^luokka/.test(k.rule) ? { ...k, rule: `avainsana, ${k.rule}` } : null; })();
       // Nimen numeroikä rajataan vauva- tai taaperosanalla: "Taaperotapaaminen yli 1-vuotiaille" → 1–3 v, ei 1–12 v.
       const word = AGE_WORDS.find(([re]) => re.test(name.toLowerCase()));
       if (byName && word && word[1][1] <= 3 && byName.best[1] > word[1][1]) {
@@ -1442,6 +1488,8 @@
       if (min != null && min > 12) return null; // K12 asti mukaan, ikäraja näkyy kortissa
       // Vauva-avainsanoilla tulee myös vanhempien omia ryhmiä (ensisynnyttäjät, vertaisryhmät, synnytysvalmennus): ne eivät ole lasten retkiä.
       if (/ensisynnytt|vertaisryhm|vertaistuki|synnytysvalmenn|odottav/i.test(name)) return null;
+      const fullDesc = `${strip(fiText(e.short_description))} ${strip(fiText(e.description))}`;
+      if (groupOnly(name, fullDesc)) return null;
       // Harrastusryhmä näkyy vain, jos siihen voi tulla kertamaksulla tai kokeilemaan.
       const course = courseReason(e), trial = course && trialOf(e);
       const offer = (e.offers || [])[0];
@@ -1466,8 +1514,8 @@
         // paikkakunta on muu kuin kaupungin nimi (Vantaa ja Kauniainen Helsingin ja Espoon alla), jotta postinumeron kuntatarkistus toimii.
         zip: loc.postal_code || undefined, district: fiText(((loc.divisions || []).find(d => d.type === "sub_district" || d.type === "neighborhood") || {}).name) || undefined,
         muni: locality && CITIES[city] && locality !== city ? locality.charAt(0).toUpperCase() + locality.slice(1) : undefined,
-        lat: pos[1], lon: pos[0], topic, evKind: evKindOf(topic, text, !!(trial && (SPORT_COURSE.test(`${name} ${text}`) || kwIds.includes("yso:p916")))), emoji: TOPIC_EMOJI[topic] || (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
-        price: priceText, priceRaw: rawPrice, ...eventFit(name, (e.keywords || []).map(k => fiText(k.name)).join(" "), min, max), kwNames: (e.keywords || []).map(k => fiText(k.name)).join(", "), indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
+        lat: pos[1], lon: pos[0], topic, single: !e.super_event, evKind: evKindOf(topic, text, !!(trial && (SPORT_COURSE.test(`${name} ${text}`) || kwIds.includes("yso:p916")))), emoji: TOPIC_EMOJI[topic] || (EV_EMOJI.find(([re]) => re.test(text)) || [0, ["🎈", "🧸"]])[1],
+        price: priceText, priceRaw: rawPrice, ...eventFit(name, (e.keywords || []).map(k => fiText(k.name)).join(" "), min, max, fullDesc), kwNames: (e.keywords || []).map(k => fiText(k.name)).join(", "), indoor: !/ulko|metsä|luonto|retki|puisto/.test(text),
         ...(/vauva|taapero/.test(text) || min === 0 ? { baby: true } : {}), ev, // rattaat ja wc: ei tiedossa
         blurb, web: SOURCES[key][1], src: [key], ...(e.checked ? { checked: e.checked } : {}), // kuvaus vain lähteen omin sanoin; tyhjä, jos sitä ei ole
         ...(trial ? { course: true, extras: [`🧪 ${trial.label}`], ...(SPORT_COURSE.test(`${name} ${text}`) || kwIds.includes("yso:p916") ? { sport: "try" } : {}) } : {})
