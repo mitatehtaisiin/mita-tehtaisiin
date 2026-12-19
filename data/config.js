@@ -65,9 +65,15 @@
       { id: "history", label: "Historia ja tekniikka", emoji: "🚂", hint: "Historian, luonnontieteen ja tekniikan museot: koneita, kulkuneuvoja, eläinnäyttelyitä ja vanhan ajan elämää.", match: i => i.museumKind === "history" }
     ];
     // Huvipuistot ja seikkailu: ulkona (yleensä kesäkausi) tai sisällä (ympäri vuoden), kohteen indoor-tiedon mukaan.
+    // Tekemisen tyyppi (funKind). Sisällä ja Ulkona -rajaus on pikasuodattimissa.
     const FUN_KINDS = [
-      { id: "out", label: "Ulkona", emoji: "☀️", hint: "Huvipuistot, seikkailupuistot, vesipuistot ja minigolf. Useimmat ovat auki vain kesäkaudella.", match: i => !i.indoor },
-      { id: "in", label: "Sisällä", emoji: "🏢", hint: "Trampoliini- ja seikkailupuistot sekä maailmanpyörä. Auki ympäri vuoden, sopii sadepäivään.", match: i => !!i.indoor }
+      { id: "park", label: "Huvi- ja seikkailupuistot", emoji: "🎢", hint: "Huvipuistot, seikkailupuistot, vesipuistot ja maailmanpyörä. Useimmat ulkokohteet ovat auki vain kesäkaudella.", match: i => i.funKind === "park" },
+      { id: "jump", label: "Trampoliini- ja temppupuistot", emoji: "🤸", hint: "Sisäaktiviteettipuistot: trampoliineja, temppuratoja ja pelejä. Auki ympäri vuoden.", match: i => i.funKind === "jump" },
+      { id: "climb", label: "Kiipeily", emoji: "🧗", hint: "Kiipeilyhallit. Itsevarmistavilla laitteilla ja boulderoinnissa lapsi kiipeää ilman, että vanhemman tarvitsee osata varmistaa.", match: i => i.funKind === "climb" },
+      { id: "bowl", label: "Keilaus", emoji: "🎳", hint: "Keilahallit. Rata varataan tunniksi, ja lapsille on usein reunat ja kevyet pallot.", match: i => i.funKind === "bowl" },
+      { id: "minigolf", label: "Minigolf", emoji: "⛳", hint: "Talvella sisäradat, kesällä myös ulkoradat. Kierros kestää noin tunnin.", match: i => i.funKind === "minigolf" },
+      { id: "laser", label: "Lasersota", emoji: "🔫", hint: "Avoimiin peleihin voi tulla yksin tai kaksin: pelaajat jaetaan joukkueisiin paikan päällä.", match: i => i.funKind === "laser" },
+      { id: "kart", label: "Karting", emoji: "🏎️", hint: "Isommille lapsille. Radoilla on pituusraja; pienempi pääsee joillakin radoilla kaksipaikkaisen auton kyytiin.", match: i => i.funKind === "kart" }
     ];
     // Tapahtumat: tyyppi (evKind) päätellään rajapinnan aiheesta sekä nimen ja avainsanojen sanoista (EV_KIND, js/app.js).
     const EVENT_KINDS = [

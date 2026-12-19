@@ -629,6 +629,7 @@
     .info-block .sources { margin-top: .6rem; }
     .ev-here { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; }
     .ev-here small { display: block; font-weight: 600; color: var(--muted); }
+    .howto { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; line-height: 1.45; }
     .age-rows { margin: 0; padding: 0; list-style: none; display: grid; }
     .age-rows li { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
     .age-rows li:last-child { border-bottom: 0; }

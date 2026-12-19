@@ -242,7 +242,13 @@
       "music": '<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/>',
       "scissors": '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
       "leaf": '<path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/>',
-      "gamepad-2": '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>'
+      "gamepad-2": '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>',
+      "mountain": '<path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/>',
+      "circle-dot": '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/>',
+      "land-plot": '<path d="m12 8 6-3-6-3v10"/><path d="m8 11.99-5.5 3.14a1 1 0 0 0 0 1.74l8.5 4.86a2 2 0 0 0 2 0l8.5-4.86a1 1 0 0 0 0-1.74L16 12"/><path d="m6.49 12.85 11.02 6.3"/><path d="M17.51 12.85 6.5 19.15"/>',
+      "crosshair": '<circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/>',
+      "car-front": '<path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/>',
+      "roller-coaster": '<path d="M6 19V5"/><path d="M10 19V6.8"/><path d="M14 19v-7.8"/><path d="M18 5v4"/><path d="M18 19v-6"/><path d="M22 19V9"/><path d="M2 19V9a4 4 0 0 1 4-4c2 0 4 1.33 6 4s4 4 6 4a4 4 0 1 0-3-6.65"/>'
     };
     const ico = (name, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
     // Alatyyppien ja tapahtumien aiheiden kuvakkeet; väri tulee kategoriasta.
@@ -254,7 +260,7 @@
       sport: { skate: "ice-skate", ski: "mountain-snow", try: "person-standing" },
       animals: { zoo: "fish", farm: "rabbit", pasture: "fence" },
       museum: { kids: "puzzle", art: "palette", history: "train-front" },
-      fun: { out: "sun", in: "building-2" }
+      fun: { park: "roller-coaster", jump: "person-standing", climb: "mountain", bowl: "circle-dot", minigolf: "land-plot", laser: "crosshair", kart: "car-front" }
     };
     // Uimapaikoissa allastyyppi valitaan tässä järjestyksessä: lastenallas on lähes kaikissa, joten se ratkaisee vasta viimeisenä.
     const SUB_ORDER = { pool: ["outdoor", "spa", "slide", "kids"], playground: ["gem"] }; // ohjattu leikkipuisto pitää leikkipuiston kuvakkeen
@@ -971,6 +977,13 @@
       if (runs.length === 1 && runs[0].hi === 0) return lx("Paras vauvalle", "Best for babies");
       const txt = runs.map(r => (r.lo === r.hi ? `${r.lo}` : `${r.lo}–${r.hi}`)).join(", ");
       return lx(`Paras ${txt} v`, `Best for ages ${txt}`);
+    }
+    // Käytännön ohjeet (howto): miten paikassa toimitaan 1–2 lapsen kanssa (avoimet pelit, varusteet, varaus). Tekstit ovat
+    // paikan omilta sivuilta; vanhempien kokemukset on merkitty tekstissä erikseen.
+    function howtoBlock(item) {
+      if (!item.howto || !item.howto.length) return "";
+      const title = lx("Näin se toimii 1–2 lapsen kanssa", "How it works with one or two kids");
+      return `<section class="info-block" aria-label="${title}" data-notr><h3>${title}</h3><ul class="howto">${item.howto.map(x => `<li>${x}</li>`).join("")}</ul></section>`;
     }
     // Tietonäkymä: rivi ryhmää kohden (paras, käy, ei) ja kovat rajat erikseen.
     function ageBlock(item) {
@@ -1941,7 +1954,7 @@
         const open = S.more.has("kinds");
         const chip = (k, when = "") => `<button class="chip ${when ? "is-later" : ""}" type="button" data-action="set-pool" data-v="${k.id}" aria-pressed="${S.poolKind === k.id}">${square(CAT[S.cat].color, SUB_ICON[S.cat][k.id])}${k.label}${when ? ` · ${when}` : ""}</button>`;
         const more = later.length ? `<button class="chip more" type="button" data-action="toggle-more" data-v="kinds" aria-expanded="${open}">${open ? "− Vähemmän" : `＋ Lisää (${later.length})`}</button>` : "";
-        const label = { events: "Tapahtuman tyyppi", playground: "Leikkipaikan tyyppi", pool: "Uimapaikan tyyppi", nature: "Retkikohteen tyyppi", sport: "Lajin tyyppi", animals: "Eläinkohteen tyyppi", museum: "Museon tyyppi", fun: "Ulkona vai sisällä" }[S.cat];
+        const label = { events: "Tapahtuman tyyppi", playground: "Leikkipaikan tyyppi", pool: "Uimapaikan tyyppi", nature: "Retkikohteen tyyppi", sport: "Lajin tyyppi", animals: "Eläinkohteen tyyppi", museum: "Museon tyyppi", fun: "Tekemisen tyyppi" }[S.cat];
         el.innerHTML = `<div class="chips" role="group" aria-label="${label}">${now.map(k => chip(k)).join("")}${open ? later.map(k => chip(k, seasonWord(catItems.filter(k.match)))).join("") : ""}${more}</div>${kind ? `<p class="kind-hint" data-notr>${typeof kind.hint === "function" ? kind.hint() : kind.hint}</p>` : ""}`;
       },
       ideas(el) {
@@ -2784,6 +2797,7 @@
             </div>
             <div class="tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
             ${ageBlock(item)}
+            ${howtoBlock(item)}
             ${item.price != null && item.price !== 0 ? `<button class="linkrow" type="button" data-action="tickets" data-id="${id}"><span>🎟️ Liput ja hinnat</span>${ico("chevron-right")}</button>` : ""}
             ${poolBlock(item)}
             ${sportBlock(item)}
