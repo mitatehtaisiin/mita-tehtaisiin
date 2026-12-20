@@ -63,9 +63,10 @@ async function browserChecks() {
       await page.waitForFunction(() => typeof EVENTS !== "undefined" && EVENTS.status !== "loading", null, { timeout: 30000 }).catch(() => {});
       await page.waitForTimeout(1200);
       const act = (a, v) => page.evaluate(([a, v]) => { const x = document.createElement("button"); x.dataset.action = a; if (v != null) x.dataset.v = v; document.querySelector("#phone").appendChild(x); x.click(); x.remove(); }, [a, v]).then(() => page.waitForTimeout(500));
-      const front = await page.evaluate(() => ({ cards: document.querySelectorAll("#find-list .card").length, top: document.querySelector("#find-list .card")?.getBoundingClientRect().top, wide: document.documentElement.scrollWidth }));
+      const front = await page.evaluate(() => ({ cards: document.querySelectorAll("#find-list .card").length, top: document.querySelector("#find-list .card")?.getBoundingClientRect().top, wide: document.documentElement.scrollWidth,
+        above: [...document.querySelectorAll("#view-find .scroll > *, #find-list > *")].slice(0, 16).map(e => `${e.className || e.id}:${Math.round(e.getBoundingClientRect().height)}`).join(" ") }));
       check(front.cards >= 5, `${lang}: etusivulla vain ${front.cards} korttia`);
-      check(front.top < 520, `${lang}: ensimmäinen kortti alkaa vasta kohdasta ${Math.round(front.top)} px`);
+      check(front.top < 520, `${lang}: ensimmäinen kortti alkaa vasta kohdasta ${Math.round(front.top)} px (${front.above})`);
       check(front.wide <= 390, `${lang}: sivu on leveämpi kuin ruutu (${front.wide} px)`);
       await page.evaluate(() => openItem(ITEMS.find(i => i.cat === "museum").id)); await page.waitForTimeout(500);
       check(await page.evaluate(() => !!document.querySelector('[data-modal="detail"] .age-fit')), `${lang}: tietonäkymän ikäryhmät puuttuvat`);

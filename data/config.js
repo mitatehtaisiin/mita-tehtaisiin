@@ -145,12 +145,13 @@
     const CITIES = {
       helsinki: {
         label: "Helsinki", in: "Helsingissä", center: { lat: 60.158, lon: 24.945 }, region: "pks",
-        // group: lähtöpaikkalistan ryhmä pääkaupunkiseudulla (Vantaan kohteet ovat Helsingin alla). Vantaan koordinaatit: asemat Nominatimista.
+        // group: lähtöpaikkalistan ryhmä pääkaupunkiseudulla (Vantaan kohteet ovat Helsingin alla). Lähtöpaikat ovat kaupungin eri puolilla
+        // olevia keskuksia; koordinaatit ovat asemia (juna tai metro) Nominatimista. Poistettu tallennettu lähtöpaikka palaa ensimmäiseen.
         origins: {
           tori: { label: "Rautatientori", lat: 60.1710, lon: 24.9414 },
-          kallio: { label: "Kallio", lat: 60.1843, lon: 24.9506 },
-          toolo: { label: "Töölö", lat: 60.1766, lon: 24.9215 },
-          kaivo: { label: "Kaivopuisto", lat: 60.1580, lon: 24.9560 },
+          pitajanmaki: { label: "Pitäjänmäki", lat: 60.2242, lon: 24.8584 },
+          itakeskus: { label: "Itäkeskus", lat: 60.2099, lon: 25.0771 },
+          malmi: { label: "Malmi", lat: 60.2499, lon: 25.0094 },
           tikkurila: { label: "Tikkurila", group: "Vantaa", lat: 60.2928, lon: 25.0446 },
           myyrmaki: { label: "Myyrmäki", group: "Vantaa", lat: 60.2614, lon: 24.8559 }
         },
@@ -162,8 +163,8 @@
         label: "Espoo", in: "Espoossa", center: { lat: 60.1627, lon: 24.800 }, region: "pks",
         origins: {
           tapiola: { label: "Tapiola", lat: 60.1755, lon: 24.8050 },
-          otaniemi: { label: "Otaniemi", lat: 60.1860, lon: 24.8280 },
-          niittykumpu: { label: "Niittykumpu", lat: 60.1710, lon: 24.7710 }
+          leppavaara: { label: "Leppävaara", lat: 60.2193, lon: 24.8112 },
+          espoonkeskus: { label: "Espoon keskus", lat: 60.2051, lon: 24.6561 }
         },
         sources: ["kulttuuriespoo", "emma", "glims", "glimsliput", "glimsjoulu", "aurora", "auroraevents", "aurorainfo", "aurorajoulu", "kauniainenuinti", "visitespoo", "helmet", "espoouinti", "espoopolut", "nuuksio", "lohja", "espoosaaret", "vasikka", "pirttimaki", "oittaa", "oittaaranta", "pks4h", "ulkoliikunta", "espooluistelu", "espootekojaa", "leikijaliiku", "laguunikeilis", "laguuniinfo", "huippu", "huippuhinnat", "serena", "serenahinnat", "naturavivanuuksio", "museoleikki", "museotleikki", "maurikunnas", "poropuisto", "myhelporo", "leossuomenoja", "leoslaajalahti", "dapespoo", "dapliput", "esangry", "esniittypuisto", "esnoropuisto", "marketanpuisto", "esmarketta", "esmatinkylaap", "essoukkaap", "essuvelaap", "leikkikyla", "gallenkallela", "gallenkallelapalvelut", "matinniittyminigolf", "eshanikka", "estremanskarr", "luukki", "pentala", "espoosaaristo", "kirkuimahalli", "kirkkirjasto", "kirkmeiko", "kirkulkoilu", "porkkala", "kirkpahkina", "kantvik", "muurahaispolut", "kirkuimarannat", "kirkasukaspuistot", "kirkveikkolakirjasto", "kirkfyyriap", "retkivaransby", "pk2palvelukartta", "pk2punsulka", "pk3siikajarvi", "pk3vaakkoi", "pk3visitespoopulkka", "pk3westendportaat", "pk3westend"],
         ref: ["Visit Espoo: tapahtumat", "https://tapahtumat.visitespoo.fi"],

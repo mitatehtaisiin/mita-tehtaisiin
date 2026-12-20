@@ -2777,7 +2777,7 @@
       else if (tab === "find" && leaving === "map") track("nakyma/lista");
       S.tab = tab;
       TABS.forEach(name => { $(`#view-${name}`).hidden = name !== tab && !(name === "map" && isWide()); });
-      $$(".tab").forEach(btn => {
+      $$('.tab[role="tab"]').forEach(btn => { // Teemat-nappi avaa ikkunan eikä ole välilehti
         const on = btn.dataset.v === navTab(tab);
         btn.setAttribute("aria-selected", String(on));
         btn.tabIndex = on ? 0 : -1;
@@ -3560,6 +3560,7 @@
           const [type, a, b] = v.split(":");
           // Valinta tehdään vasta, kun ikkuna on sulkeutunut (popstate), jotta vieritys ja kohdistus eivät kilpaile sulkemisen kanssa.
           window.addEventListener("popstate", () => {
+            if (S.tab !== "find" && S.tab !== "map") go("find"); // avattu Tallennetuista tai Profiilista
             S.query = ""; $("#q").value = ""; syncSearch();
             if (type === "idea") { S.cat = "all"; S.poolKind = null; pickIdea(a); return; }
             track(b ? `alatyyppi/${b}` : `kategoria/${a}`);
