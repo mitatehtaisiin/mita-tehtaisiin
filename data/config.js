@@ -92,7 +92,8 @@
       { id: "staffed", label: "Ohjatut leikkipuistot", emoji: "🧑‍🤝‍🧑", hint: () => lx(...STAFFED_INFO[S.city === "espoo" ? "espoo" : "helsinki"]), match: i => !!i.staffed }
     ];
     // Kategoriat, joissa ideat näkyvät: Ideoita tekemiseen Luonnossa ja Eläimissä, Kokeile uutta lajia Liikunnassa.
-    // Etusivun Kaikki-näkymässä ideoita ei näytetä, jotta ensimmäiset kortit näkyvät heti; haku löytää ideat aina.
+    // Etusivun Kaikki-näkymässä näkyy vain yksi rivi kauden ideoita (Talven ideat), jotta ensimmäiset kortit näkyvät heti;
+    // kaikki ideat ovat Kaikki teemat -näkymässä, ja haku löytää ideat aina.
     const IDEA_CATS = ["nature", "animals", "sport"];
     const SUBKINDS = { events: EVENT_KINDS, playground: PLAY_KINDS, pool: POOL_KINDS, nature: NATURE_KINDS, sport: SPORT_KINDS, animals: ANIMAL_KINDS, museum: MUSEUM_KINDS, fun: FUN_KINDS };
     const BUDGETS = [0, 20, 40, 60, 100];

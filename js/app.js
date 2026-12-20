@@ -2005,6 +2005,106 @@
       return `<div class="empty"><span class="big" aria-hidden="true">🔍🧸</span><h3>Hmm, ei löytynyt mitään</h3><p>Kokeile ottaa joku suodatin pois tai katso laajemmin.</p><button class="btn primary" type="button" data-action="reset">Nollaa suodattimet</button></div>`;
     }
 
+    // Ideat ajankohtaisuusjärjestyksessä: { idea, items, note, rank }. Sama lista ideanauhalle, kausiriville ja Kaikki teemat -näkymälle.
+    function ratedIdeas() {
+      const list = IDEAS.filter(idea => !idea.visible || idea.visible() || S.idea === idea.id).map(idea => ({ idea, items: idea.anywhere ? [] : ideaItems(idea.id) }))
+        .filter(entry => (entry.idea.anywhere || entry.items.length || S.idea === entry.idea.id) && (ageMatch(entry.idea) || S.idea === entry.idea.id));
+    // Ajankohtaisuus: 0 = lähellä nyt, 1 = auki kauempana, 2 = myöhemmin tänään tai viikonloppuna, 3 = ei nyt (kausi tai suljettu).
+    const rated = list.map(({ idea, items }) => Object.assign((() => {
+      if (idea.anywhere) {
+        const off = idea.season && !ideaInSeason(idea);
+        return { idea, note: off ? seasonWord([idea]) : (S.lang === "English" ? idea.where[1] : idea.where[0]), rank: off ? 3 : 1.5 };
+      }
+      if (idea.season && !ideaInSeason(idea)) return { idea, note: seasonWord([idea]), rank: 3 };
+      if (idea.group === "try" && (snowCm() ?? 0) > 1) return { idea, note: "Lumen alla", rank: 3 }; // Kokeile-lajit: lunta yli 1 cm
+      // Säteen sisällä: sama joukko kuin lista idean valinnan jälkeen.
+      const near = items.filter(item => item.dist <= S.radius), now = near.filter(item => item.tc !== "later");
+      if (now.length) { const fresh = now.filter(newlyOpened).length; return { idea, note: fresh ? `🆕 ${fresh} juuri avattu` : `${now.length} lähellä`, rank: fresh ? -1 : 0 }; }
+      if (near.length) {
+        const first = groupByTime(near).later[0];
+        if (first.ev) { const st = statusOf(first); return /^Ei /.test(st.text) ? { idea, note: st.text, rank: 3 } : { idea, note: `Seuraava ${lowerFirst(st.text.replace(/ klo .*/, ""))}`, rank: 2 }; }
+        if (near.every(item => (snowState(item) || {}).state === "none")) return { idea, note: "Ei lunta", rank: 3 };
+        if (near.every(trackSnow)) return { idea, note: "Lumen alla", rank: 3 };
+        if (near.every(item => !inSeason(item))) return { idea, note: seasonWord(near) === "Kesällä" ? "Kesällä" : "Ei nyt kausi", rank: 3 };
+        return { idea, note: `Ei auki ${WHEN_LOW[S.time]}`, rank: 3 };
+      }
+      const usable = items.filter(item => item.tc !== "later");
+      if (usable.length) return { idea, note: `Lähin ${fmtDist(usable[0].dist)}`, rank: 1 };
+      return { idea, note: seasonWord(items) === "Kesällä" ? "Kesällä" : "Ei nyt kausi", rank: 3 };
+    })(), { items }));
+    const month = new Date().getMonth() + 1;
+    rated.forEach(entry => {
+      const { idea } = entry;
+      if (idea.follow) {
+        const lead = rated.find(e => e.idea.id === idea.follow);
+        if (!lead || lead.rank === 3) Object.assign(entry, { rank: 3, note: lead ? lead.note : seasonWord([idea]) });
+        else entry.rank = Math.max(entry.rank, lead.rank);
+      }
+      if (idea.top && idea.top.includes(month) && entry.rank < 3) entry.rank = -2;
+      if (idea.topEN && isEN() && entry.rank < 3) entry.rank = -3;
+    });
+    rated.sort((a, b) => a.rank - b.rank);
+      return rated;
+    }
+    // Kausirivi etusivulla: otsikko vuodenajan mukaan (kalenterikuukaudet), sisältö olosuhteen mukaan.
+    const SEASON_TITLES = [["Talven ideat", "Winter ideas"], ["Kevään ideat", "Spring ideas"], ["Kesän ideat", "Summer ideas"], ["Syksyn ideat", "Autumn ideas"]];
+    const seasonTitle = () => SEASON_TITLES[Math.floor((new Date().getMonth() + 1) % 12 / 3)];
+    const SEASON_MAX = 4;
+    // Kauden ideat: vain kausi-ideat (season tai cond), jotka ovat nyt ajankohtaisia ja joiden olosuhde täyttyy.
+    // Ympärivuotiset ideat (esim. Makkaranpaisto) eivät kuulu tähän. Lyhin kausi ensin; kuukauden kärki-idea (top) edelle.
+    function seasonIdeas(rated = ratedIdeas()) {
+      const month = new Date().getMonth() + 1, span = ([from, to]) => ((to - from + 12) % 12) + 1;
+      const out = [];
+      rated.forEach(({ idea, items, note, rank }) => {
+        if (rank === 3 || idea.group === "try" || !(idea.season || idea.cond)) return;
+        const near = items.filter(item => item.dist <= S.radius);
+        let why = idea.anywhere ? "" : note, len = idea.season ? span(idea.season) : 4;
+        if (idea.cond === "live") {
+          const n = near.filter(item => item.live && item.open.now).length;
+          if (!n) return;
+          why = idea.id === "ski" ? lx(`${n} ${n === 1 ? "latu" : "latua"} kunnossa`, `${n} ski ${n === 1 ? "track" : "tracks"} open`) : lx(`${n} ${n === 1 ? "kenttä" : "kenttää"} kunnossa`, `${n} ${n === 1 ? "rink" : "rinks"} open`);
+        } else if (idea.cond === "snow") {
+          const cm = snowCm();
+          if (cm == null || cm < 5) return; // sama raja kuin pulkkamäen lumitiedossa (snowState)
+          why = lx(`lunta ${Math.round(cm)} cm`, `${Math.round(cm)} cm of snow`); len = 3;
+        } else if (idea.cond === "season") {
+          if (!near.some(item => item.season && usableNow(item))) return;
+        }
+        out.push({ idea, why, key: (idea.top && idea.top.includes(month) ? 0 : 100) + len });
+      });
+      return out.sort((x, y) => x.key - y.key).slice(0, SEASON_MAX);
+    }
+    // Kaikki teemat -näkymä: Tapahtumat, Paikat ja Ideat. Määrä = osumat, jotka valinta näyttäisi nykyisillä suodattimilla.
+    function themesHTML() {
+      const keep = { cat: S.cat, poolKind: S.poolKind, idea: S.idea };
+      const count = (cat, kind = null) => { Object.assign(S, { cat, poolKind: kind, idea: null }); return results().length; };
+      const n = value => `<span class="chip-n" data-notr>${value}</span>`;
+      const catBlock = c => {
+        const now = catNow(c.id), kinds = SUBKINDS[c.id] || [];
+        const total = count(c.id), items = regionItems().filter(item => inCat(item, c.id));
+        const chips = kinds.map(k => {
+          const live = items.some(item => k.match(item) && usableNow(item));
+          return `<button class="chip ${live ? "" : "is-later"}" type="button" data-action="pick-theme" data-v="cat:${c.id}:${k.id}">${square(c.color, SUB_ICON[c.id][k.id])}${k.label}${live ? ` ${n(count(c.id, k.id))}` : ` · ${seasonWord(items.filter(k.match))}`}</button>`;
+        }).join("");
+        return `<button class="th-cat ${now ? "" : "is-later"}" type="button" data-action="pick-theme" data-v="cat:${c.id}">${square(c.color, c.icon)}<strong>${plain(c.label)}</strong>${now ? n(total) : `<span class="chip-n">${catWhen(c.id)}</span>`}${ico("chevron-right")}</button>${chips ? `<div class="chips wrap th-kinds">${chips}</div>` : ""}`;
+      };
+      const events = catBlock(CAT.events);
+      const places = CATS.filter(c => c.id !== "all" && c.id !== "events");
+      const [nowCats, laterCats] = splitNow(places, c => catNow(c.id), () => false);
+      const placesHtml = [...nowCats, ...laterCats].map(catBlock).join("");
+      Object.assign(S, keep);
+      const rated = ratedIdeas();
+      const btn = ({ idea, note, rank }) => `<button class="idea ${rank === 3 ? "is-later" : ""}" type="button" data-action="pick-theme" data-v="idea:${idea.id}" aria-pressed="${S.idea === idea.id}"><span class="ie" aria-hidden="true">${idea.emoji}</span><span><strong>${idea.label}</strong><small>${note}</small></span></button>`;
+      const ideaGroup = (title, list) => (list.length ? `<h3 class="th-sub">${title} ${n(list.length)}</h3><div class="th-ideas" role="group" aria-label="${title}">${list.map(btn).join("")}</div>` : "");
+      const isTry = e => e.idea.group === "try" || e.idea.id === "try"; // lajikokeilut samaan ryhmään
+      const trips = rated.filter(e => !e.idea.anywhere && !isTry(e)), tries = rated.filter(isTry), home = rated.filter(e => e.idea.anywhere);
+      return `<p class="th-note" data-notr>${lx(`Määrät nykyisillä valinnoilla: ${WHEN_LOW[S.time]}, ${radiusLabel(S.radius)}.`, `Counts with the current selections: ${WHEN_EN[WHEN_LOW[S.time]]}, ${radiusLabel(S.radius)}.`)}</p>
+        <div class="section">Tapahtumat</div>${events}
+        <div class="section">Paikat</div>${placesHtml}
+        <div class="section" id="themes-ideas">Ideat</div>
+        ${ideaGroup("Retki-ideat", trips)}${ideaGroup("Kokeile uutta", tries)}${ideaGroup("Kotona ja lähellä", home)}`;
+    }
+
     /* ---------- Renderöinti ---------- */
     const SCROLLERS = ["cats", "chips", "mini-cats"];
     const R = {
@@ -2027,7 +2127,8 @@
         const more = !later.length ? "" : mini
           ? `<button class="mini-cat more" type="button" data-action="toggle-more" data-v="cats" aria-expanded="${open}">${open ? "− Vähemmän" : `＋ Lisää (${later.length})`}</button>`
           : `<button class="cat-tile more" type="button" data-action="toggle-more" data-v="cats" aria-expanded="${open}" aria-label="${open ? "Näytä vähemmän kategorioita" : `Näytä ${later.length} kategoriaa, jotka eivät ole nyt ajankohtaisia`}"><span class="tile" aria-hidden="true">${open ? "−" : "＋"}</span><span aria-hidden="true">${open ? "Vähemmän" : `Lisää (${later.length})`}</span></button>`;
-        el.innerHTML = now.map(c => tile(c)).join("") + (open ? later.map(c => tile(c, catWhen(c.id))).join("") : "") + more;
+        // Isossa rivissä kauden ulkopuoliset ovat Kaikki teemat -näkymässä (kiinnitetty nappi rivin oikeassa reunassa).
+        el.innerHTML = mini ? now.map(c => tile(c)).join("") + (open ? later.map(c => tile(c, catWhen(c.id))).join("") : "") + more : now.map(c => tile(c)).join("");
       },
       chips(el) {
         const quick = S.family.on && S.family.budget ? [...QUICK, { id: "budget", label: `Budjettiin (${S.family.budget} €)`, emoji: "💶" }] : QUICK;
@@ -2048,44 +2149,16 @@
         el.innerHTML = `<div class="chips${kinds.length > 6 ? " wrap" : ""}" role="group" aria-label="${label}">${now.map(k => chip(k)).join("")}${open ? later.map(k => chip(k, seasonWord(catItems.filter(k.match)))).join("") : ""}${more}</div>${kind ? `<p class="kind-hint" data-notr>${typeof kind.hint === "function" ? kind.hint() : kind.hint}</p>` : ""}`;
       },
       ideas(el) {
-        const list = IDEAS.filter(idea => !idea.visible || idea.visible() || S.idea === idea.id).map(idea => ({ idea, items: idea.anywhere ? [] : ideaItems(idea.id) }))
-          .filter(entry => (entry.idea.anywhere || entry.items.length || S.idea === entry.idea.id) && (ageMatch(entry.idea) || S.idea === entry.idea.id));
-        if (!IDEA_CATS.includes(S.cat) || !list.length) { el.innerHTML = ""; return; }
-        // Ajankohtaisuus: 0 = lähellä nyt, 1 = auki kauempana, 2 = myöhemmin tänään tai viikonloppuna, 3 = ei nyt (kausi tai suljettu).
-        const rated = list.map(({ idea, items }) => {
-          if (idea.anywhere) {
-            const off = idea.season && !ideaInSeason(idea);
-            return { idea, note: off ? seasonWord([idea]) : (S.lang === "English" ? idea.where[1] : idea.where[0]), rank: off ? 3 : 1.5 };
-          }
-          if (idea.season && !ideaInSeason(idea)) return { idea, note: seasonWord([idea]), rank: 3 };
-          if (idea.group === "try" && (snowCm() ?? 0) > 1) return { idea, note: "Lumen alla", rank: 3 }; // Kokeile-lajit: lunta yli 1 cm
-          // Säteen sisällä: sama joukko kuin lista idean valinnan jälkeen.
-          const near = items.filter(item => item.dist <= S.radius), now = near.filter(item => item.tc !== "later");
-          if (now.length) { const fresh = now.filter(newlyOpened).length; return { idea, note: fresh ? `🆕 ${fresh} juuri avattu` : `${now.length} lähellä`, rank: fresh ? -1 : 0 }; }
-          if (near.length) {
-            const first = groupByTime(near).later[0];
-            if (first.ev) { const st = statusOf(first); return { idea, note: `Seuraava ${lowerFirst(st.text.replace(/ klo .*/, ""))}`, rank: 2 }; }
-            if (near.every(item => (snowState(item) || {}).state === "none")) return { idea, note: "Ei lunta", rank: 3 };
-            if (near.every(trackSnow)) return { idea, note: "Lumen alla", rank: 3 };
-            if (near.every(item => !inSeason(item))) return { idea, note: seasonWord(near) === "Kesällä" ? "Kesällä" : "Ei nyt kausi", rank: 3 };
-            return { idea, note: `Ei auki ${WHEN_LOW[S.time]}`, rank: 3 };
-          }
-          const usable = items.filter(item => item.tc !== "later");
-          if (usable.length) return { idea, note: `Lähin ${fmtDist(usable[0].dist)}`, rank: 1 };
-          return { idea, note: seasonWord(items) === "Kesällä" ? "Kesällä" : "Ei nyt kausi", rank: 3 };
-        });
-        const month = new Date().getMonth() + 1;
-        rated.forEach(entry => {
-          const { idea } = entry;
-          if (idea.follow) {
-            const lead = rated.find(e => e.idea.id === idea.follow);
-            if (!lead || lead.rank === 3) Object.assign(entry, { rank: 3, note: lead ? lead.note : seasonWord([idea]) });
-            else entry.rank = Math.max(entry.rank, lead.rank);
-          }
-          if (idea.top && idea.top.includes(month) && entry.rank < 3) entry.rank = -2;
-          if (idea.topEN && isEN() && entry.rank < 3) entry.rank = -3;
-        });
-        rated.sort((a, b) => a.rank - b.rank);
+        const rated = ratedIdeas();
+        // Etusivulla (Kaikki) yksi tiivis rivi kauden ideoita ja linkki kaikkiin ideoihin.
+        if (S.cat === "all") {
+          const season = seasonIdeas(rated), title = lx(...seasonTitle());
+          const picked = S.idea && !season.some(x => x.idea.id === S.idea) ? rated.filter(x => x.idea.id === S.idea).map(x => ({ idea: x.idea, why: "" })) : [];
+          const chip = ({ idea, why }) => `<button class="chip" type="button" data-action="set-idea" data-v="${idea.id}" aria-pressed="${S.idea === idea.id}"><span aria-hidden="true">${idea.emoji}</span>${idea.label}${why ? `<span class="chip-n" data-notr>${why}</span>` : ""}</button>`;
+          el.innerHTML = !season.length && !picked.length ? "" : `<div class="season" role="group" aria-label="${title}"><span class="season-h" data-notr>${title}</span>${[...picked, ...season].map(chip).join("")}<button class="chip more" type="button" data-action="open-themes" data-v="ideas">Kaikki ideat<span aria-hidden="true"> →</span></button></div>`;
+          return;
+        }
+        if (!IDEA_CATS.includes(S.cat) || !rated.length) { el.innerHTML = ""; return; }
         // Kokeile uutta lajia -ideat omalle rivilleen (myös "ei nyt" -tilassa, himmennettynä).
         const tried = rated.filter(entry => entry.idea.group === "try");
         const [now, later] = splitNow(rated.filter(entry => entry.idea.group !== "try"), entry => entry.rank < 3, entry => S.idea === entry.idea.id);
@@ -3471,6 +3544,29 @@
           renderControls();
           if (v === "specials") renderResults(); // nostot ovat tuloslistassa
           $$(`[data-action="toggle-more"][data-v="${v}"]`).find(btn => btn.offsetParent)?.focus();
+          break;
+        }
+        case "open-themes": {
+          track("teemat");
+          const body = $("#themes-body");
+          body.innerHTML = themesHTML(); applyLang(body);
+          showModal("themes");
+          body.closest(".modal").scrollTop = 0;
+          if (v === "ideas") $("#themes-ideas").scrollIntoView({ block: "start" });
+          break;
+        }
+        case "pick-theme": {
+          const [type, a, b] = v.split(":");
+          // Valinta tehdään vasta, kun ikkuna on sulkeutunut (popstate), jotta vieritys ja kohdistus eivät kilpaile sulkemisen kanssa.
+          window.addEventListener("popstate", () => {
+            S.query = ""; $("#q").value = ""; syncSearch();
+            if (type === "idea") { S.cat = "all"; S.poolKind = null; pickIdea(a); return; }
+            track(b ? `alatyyppi/${b}` : `kategoria/${a}`);
+            S.cat = a; S.poolKind = b || null; S.idea = null;
+            refresh(); $("#view-find .scroll")?.scrollTo({ top: 0 });
+          }, { once: true });
+          lastFocus = null; // kohdistus ei palaa avausnappiin, koska näkymä vaihtuu ja lista vieritetään
+          dismiss();
           break;
         }
         case "set-pool": S.poolKind = S.poolKind === v ? null : v; if (S.poolKind) track(`alatyyppi/${v}`); refresh(); break;

@@ -1,14 +1,15 @@
-    // Tekemisen ideat ja ideoiden ohjekortit (myös Kokeile uutta lajia). Ladataan ennen js/app.js:ää (index.html); globaalit nimet kuten ennen.
+    // Tekemisen ideat ja ideoiden ohjekortit (myös Kokeile uutta lajia). cond = kausi-idean olosuhde etusivun kausiriville:
+    // "live" (lähellä kunnossa oleva kenttä tai latu), "snow" (lunta maassa), "season" (lähellä kausikohde, joka on nyt auki). Ladataan ennen js/app.js:ää (index.html); globaalit nimet kuten ennen.
     const IDEAS = [
       { id: "grill", label: "Makkaranpaisto", emoji: "🌭", fit: { g0: 0, g1: 0, g3: 2, g6: 2, g9: 1 }, match: i => i.fire, tip: "Ota mukaan makkarat, paistotikut, tulitikut ja vettä. Tarkista ennen tulentekoa, onko metsäpalovaroitus voimassa." },
-      { id: "boat", label: "Saareen veneellä", emoji: "⛴️", fit: { g0: 2, g1: 2, g3: 2, g6: 2, g9: 2 }, match: i => !!i.boat, tip: "Tarkista paluuvuoro ennen lähtöä ja ota eväät mukaan, sillä saarilla palveluita voi olla vähän. Useimmat vesibussit kulkevat vain kesällä." },
+      { id: "boat", label: "Saareen veneellä", emoji: "⛴️", fit: { g0: 2, g1: 2, g3: 2, g6: 2, g9: 2 }, cond: "season", match: i => !!i.boat, tip: "Tarkista paluuvuoro ennen lähtöä ja ota eväät mukaan, sillä saarilla palveluita voi olla vähän. Useimmat vesibussit kulkevat vain kesällä." },
       { id: "picnic", label: "Eväsretki", emoji: "🧺", fit: { g0: 2, g1: 2, g3: 2, g6: 2, g9: 2 }, match: i => (i.cat === "nature" || i.cat === "boat") && !i.sled && i.price === 0, tip: "Pitäkää evästaukoja usein – lapsille eväät ovat retken tärkein osa." },
       { id: "bingo", label: "Luontobingo", emoji: "🔍", fit: { g0: 0, g1: 0, g3: 2, g6: 2, g9: 0 }, match: i => !!i.trail, tip: "Tehkää etsintälista: käpy, sammal, sileä kivi, lehti, eläimen jäljet. Ensimmäinen täysi rivi voittaa." },
       { id: "birds", label: "Lintutornille", emoji: "🦆", fit: { g0: 0, g1: 0, g3: 1, g6: 2, g9: 1 }, match: i => i.tower, tip: "Kiikarit mukaan. Keväällä ja syksyllä muuttolintuja on eniten." },
       { id: "animals", label: "Eläimiä katsomaan", emoji: "🐐", fit: { g0: 1, g1: 2, g3: 2, g6: 1, g9: 0 }, match: i => i.animals, tip: "Tarkista ruokinta-ajat, sillä silloin eläimet ovat liikkeellä. 4H-kotieläinpihoilla on kesäisin laidunvierailuja, joilla lampaita saa rapsuttaa." },
       { id: "stars", label: "Tähtien katselu", emoji: "🔭", fit: { g0: 0, g1: 0, g3: 1, g6: 2, g9: 1 }, match: i => i.stars, tip: "Tähtitornien näytökset pidetään yleensä vain selkeällä säällä, joten tarkista tilanne illalla lähteestä. Pukeudu lämpimästi, sillä tornit eivät ole lämmitettyjä." },
-      { id: "skate", label: "Luistelemaan", emoji: "⛸️", fit: { g0: 0, g1: 1, g3: 2, g6: 2, g9: 1 }, match: i => i.sport === "skate", tip: "Tekojäät aukeavat ensimmäisinä, luonnonjäät vasta kunnon pakkasten jälkeen. Kypärä pienimmille, ja potkukelkka tai luistelutuki auttaa alkuun." },
-      { id: "ski", label: "Hiihtämään", emoji: "⛷️", fit: { g0: 0, g1: 0, g3: 2, g6: 2, g9: 1 }, match: i => i.sport === "ski", tip: "Aloita lyhyeltä valaistulta ladulta tai kentältä. Tauot ja lämmin juoma pitävät mielen hyvänä." },
+      { id: "skate", label: "Luistelemaan", emoji: "⛸️", fit: { g0: 0, g1: 1, g3: 2, g6: 2, g9: 1 }, cond: "live", match: i => i.sport === "skate", tip: "Tekojäät aukeavat ensimmäisinä, luonnonjäät vasta kunnon pakkasten jälkeen. Kypärä pienimmille, ja potkukelkka tai luistelutuki auttaa alkuun." },
+      { id: "ski", label: "Hiihtämään", emoji: "⛷️", fit: { g0: 0, g1: 0, g3: 2, g6: 2, g9: 1 }, cond: "live", match: i => i.sport === "ski", tip: "Aloita lyhyeltä valaistulta ladulta tai kentältä. Tauot ja lämmin juoma pitävät mielen hyvänä." },
       { id: "try", label: "Lajikokeilu", emoji: "🤸", fit: { g0: 0, g1: 1, g3: 2, g6: 2, g9: 1 }, match: i => i.sport === "try", tip: "Vanhempien ja järjestöjen vinkkejä: kokeile ensin ohjattuja perheliikuntavuoroja (alle 9-vuotiaat ovat usein ilmaisia), anna lapsen valita lajeja itse ja pidä kotona pihaolympialaiset tai temppurata." },
       { id: "planes", label: "Lentokoneita katsomaan", emoji: "✈️", fit: { g0: 0, g1: 1, g3: 2, g6: 1, g9: 0 }, match: i => !!i.planes, tip: "" },
       // season = idean oma kausi: sen ulkopuolella idea on Lisää-painikkeen takana, vaikka kohteet olisivat auki.
@@ -28,7 +29,7 @@
       // seasonEnd = kausi jatkuu seuraavan vuoden puolelle tähän päivään asti; top = kuukaudet, joina idea nostetaan rivin alkuun.
       { id: "lights", label: "Jouluvaloja katsomaan", emoji: "✨", fit: { g0: 2, g1: 2, g3: 2, g6: 2, g9: 2 }, anywhere: true, season: [11, 12], seasonEnd: "01-06", top: [12], where: ["Kaupungilla ja omalla korttelilla", "In town and around the block"], match: () => false, tip: "" },
       // follow = anywhere-idea on ajankohtainen silloin, kun toinen idea on (lumi: sama kuin Pulkkamäki).
-      { id: "snow", label: "Lumilinna ja lumiukko", emoji: "⛄", fit: { g0: 0, g1: 1, g3: 2, g6: 2, g9: 1 }, anywhere: true, follow: "sled", season: [12, 3], where: ["Lähipiha tai -puisto", "Nearby yard or park"], match: () => false, tip: "" },
+      { id: "snow", label: "Lumilinna ja lumiukko", emoji: "⛄", fit: { g0: 0, g1: 1, g3: 2, g6: 2, g9: 1 }, cond: "snow", anywhere: true, follow: "sled", season: [12, 3], where: ["Lähipiha tai -puisto", "Nearby yard or park"], match: () => false, tip: "" },
       { id: "feeder", label: "Lintulauta ja lintujen ruokinta", emoji: "🐦", fit: { g0: 0, g1: 1, g3: 2, g6: 2, g9: 1 }, anywhere: true, season: [11, 3], top: [12], where: ["Kotipiha tai parveke", "Yard or balcony"], match: () => false, tip: "" },
       // Puistolounas näkyy vain ruokailukaudella ja listaa ohjatut puistot, joissa lounas on juuri nyt.
       { id: "lunch", label: "Puistolounas", emoji: "🍲", fit: { g0: 0, g1: 2, g3: 2, g6: 2, g9: 2 }, visible: () => ITEMS.some(lunchOn), match: i => lunchOn(i), tip: "" },
@@ -42,7 +43,7 @@
       { id: "pumptrack", label: "Pumptrack – kokeile", emoji: "🚲", fit: { g0: 0, g1: 0, g3: 1, g6: 2, g9: 2 }, group: "try", match: i => i.viaIdea === "pumptrack" || !!i.pump, tip: "" },
       { id: "frisbeegolf", label: "Frisbeegolf lasten kanssa", emoji: "🥏", fit: { g0: 0, g1: 0, g3: 1, g6: 2, g9: 2 }, group: "try", match: i => i.viaIdea === "frisbeegolf" || !!i.disc, tip: "" },
       { id: "skatepark", label: "Skeittipuisto potkulaudalla", emoji: "🛹", fit: { g0: 0, g1: 0, g3: 1, g6: 2, g9: 2 }, group: "try", match: i => !i.indoor && (i.viaIdea === "skate" || /skeittipuisto|skeittipaikka/i.test(extrasText(i))), tip: "" },
-      { id: "sled", label: "Pulkkamäki", emoji: "🛷", fit: { g0: 0, g1: 1, g3: 2, g6: 2, g9: 1 }, match: i => i.sled, tip: "Kypärä pienimmille. Mäet ovat käytössä, kun lunta on tarpeeksi." }
+      { id: "sled", label: "Pulkkamäki", emoji: "🛷", fit: { g0: 0, g1: 1, g3: 2, g6: 2, g9: 1 }, cond: "snow", match: i => i.sled, tip: "Kypärä pienimmille. Mäet ovat käytössä, kun lunta on tarpeeksi." }
     ];
     // Ideoiden ohjekortit: mitä tekeminen on, kauanko siihen kannattaa varata aikaa, minkä ikäisille se on kivointa,
     // mitä ottaa mukaan ja vanhempien sekä järjestöjen vinkit onnistumiseen. Lähteet näytetään kortissa.

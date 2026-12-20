@@ -65,13 +65,18 @@ async function browserChecks() {
       const act = (a, v) => page.evaluate(([a, v]) => { const x = document.createElement("button"); x.dataset.action = a; if (v != null) x.dataset.v = v; document.querySelector("#phone").appendChild(x); x.click(); x.remove(); }, [a, v]).then(() => page.waitForTimeout(500));
       const front = await page.evaluate(() => ({ cards: document.querySelectorAll("#find-list .card").length, top: document.querySelector("#find-list .card")?.getBoundingClientRect().top, wide: document.documentElement.scrollWidth }));
       check(front.cards >= 5, `${lang}: etusivulla vain ${front.cards} korttia`);
-      check(front.top < 520, `${lang}: ensimmäinen kortti alkaa vasta kohdasta ${Math.round(front.top)} px`);
+      // Raja 580 px: kategoriarivin, kauden ideoiden rivin ja yhden nostorivin jälkeen ensimmäinen kortti näkyy vielä kokonaan (844 px:n ruutu).
+      check(front.top < 580, `${lang}: ensimmäinen kortti alkaa vasta kohdasta ${Math.round(front.top)} px`);
       check(front.wide <= 390, `${lang}: sivu on leveämpi kuin ruutu (${front.wide} px)`);
       await page.evaluate(() => openItem(ITEMS.find(i => i.cat === "museum").id)); await page.waitForTimeout(500);
       check(await page.evaluate(() => !!document.querySelector('[data-modal="detail"] .age-fit')), `${lang}: tietonäkymän ikäryhmät puuttuvat`);
       await act("dismiss");
       for (const cat of ["events", "playground", "sport", "nature"]) { await act("set-cat", cat); check(await page.evaluate(() => document.querySelectorAll("#find-list .card, #find-list .empty").length > 0), `${lang}: kategoria ${cat} on tyhjä ilman selitystä`); }
       await act("set-cat", "all"); await act("open-filters"); await act("dismiss");
+      await act("open-themes", "");
+      const themes = await page.evaluate(() => ({ cats: document.querySelectorAll("#themes-body .th-cat").length, ideas: document.querySelectorAll("#themes-body .idea").length }));
+      check(themes.cats >= 10 && themes.ideas >= 15, `${lang}: Kaikki teemat -näkymässä ${themes.cats} teemaa ja ${themes.ideas} ideaa`);
+      await act("dismiss");
       await act("tab", "profile"); await act("open-sub", "family"); await act("dismiss"); await act("open-holidays"); await act("dismiss");
       await act("tab", "find"); await act("view", "map"); await page.waitForTimeout(800);
       check(!errs.length, `${lang}: konsolivirheitä: ${errs.slice(0, 3).join(" | ")}`);

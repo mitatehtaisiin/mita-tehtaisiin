@@ -37,7 +37,7 @@
        itse kirjasto (ES-moduuli, n. 1 Mt) tuodaan vasta, kun kartta näytetään ensimmäisen kerran (ks. ensureMap). -->
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="css/app.css?v=8e00178a">
+  <link rel="stylesheet" href="css/app.css?v=ae527944">
 </head>
 <body>
   <div class="phone" id="phone">
@@ -59,7 +59,10 @@
             </form>
           </header>
           <div class="time-bar" data-render="time"></div>
-          <div class="cats" data-render="cats" data-variant="big" role="group" aria-label="Kategoriat"></div>
+          <div class="cats-wrap">
+            <div class="cats" data-render="cats" data-variant="big" role="group" aria-label="Kategoriat"></div>
+            <button class="cats-all" type="button" data-action="open-themes" data-v="" aria-haspopup="dialog" aria-label="Kaikki teemat: tapahtumat, paikat ja ideat"><span class="tile" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg></span><span aria-hidden="true">Kaikki teemat</span></button>
+          </div>
           <div data-render="poolkinds"></div>
           <div data-render="ideas"></div>
           <div class="active" id="active-row" role="group" aria-label="Suodattimet"></div>
@@ -206,19 +209,24 @@
         <div class="pill-row" data-render="sort" role="group" aria-label="Järjestys"></div>
         <button class="btn primary wide" type="button" data-action="dismiss" id="filters-cta"></button>
       </div>
+      <div class="modal" data-modal="themes" hidden role="dialog" aria-modal="true" aria-labelledby="themes-title">
+        <div class="grab" data-dismiss aria-hidden="true"></div>
+        <div class="modal-head"><h2 id="themes-title">Kaikki teemat</h2><button class="close-x" type="button" data-action="dismiss" aria-label="Sulje" data-first><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+        <div id="themes-body"></div>
+      </div>
       <div class="modal detail" data-modal="detail" hidden role="dialog" aria-modal="true" aria-label="Kohteen tiedot"></div>
     </div>
     <div class="toast" id="toast" role="status" hidden></div>
   </div>
 
   <!-- Data ensin (globaalit vakiot), sitten sovelluslogiikka. Järjestys on merkitsevä; ?v= päivittyy: python3 tools/bump-version.py -->
-  <script src="data/config.js?v=19c96187"></script>
+  <script src="data/config.js?v=0e85d29b"></script>
   <script src="data/sources.js?v=835c5a0f"></script>
   <script src="data/places.js?v=416abd62"></script>
-  <script src="data/i18n.js?v=5a7bee76"></script>
+  <script src="data/i18n.js?v=9ba48f44"></script>
   <script src="data/items.js?v=4b268051"></script>
-  <script src="data/ideas.js?v=ff61666e"></script>
+  <script src="data/ideas.js?v=2762ae51"></script>
   <script src="data/culture.js?v=b896b272"></script>
-  <script src="js/app.js?v=f8cd2a36"></script>
+  <script src="js/app.js?v=4fec52e3"></script>
 </body>
 </html>
