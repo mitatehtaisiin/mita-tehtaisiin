@@ -2017,6 +2017,7 @@
       }
       if (idea.season && !ideaInSeason(idea)) return { idea, note: seasonWord([idea]), rank: 3 };
       if (idea.group === "try" && (snowCm() ?? 0) > 1) return { idea, note: "Lumen alla", rank: 3 }; // Kokeile-lajit: lunta yli 1 cm
+      if (idea.cond === "snow" && snowCm() != null && snowCm() < 1 && !items.some(item => item.snowOverride && item.snowOverride !== "none")) return { idea, note: "Ei lunta", rank: 3 }; // sama raja kuin snowState: alle 1 cm = ei lunta
       // Säteen sisällä: sama joukko kuin lista idean valinnan jälkeen.
       const near = items.filter(item => item.dist <= S.radius), now = near.filter(item => item.tc !== "later");
       if (now.length) { const fresh = now.filter(newlyOpened).length; return { idea, note: fresh ? `🆕 ${fresh} juuri avattu` : `${now.length} lähellä`, rank: fresh ? -1 : 0 }; }

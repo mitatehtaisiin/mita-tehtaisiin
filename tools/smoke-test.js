@@ -65,8 +65,7 @@ async function browserChecks() {
       const act = (a, v) => page.evaluate(([a, v]) => { const x = document.createElement("button"); x.dataset.action = a; if (v != null) x.dataset.v = v; document.querySelector("#phone").appendChild(x); x.click(); x.remove(); }, [a, v]).then(() => page.waitForTimeout(500));
       const front = await page.evaluate(() => ({ cards: document.querySelectorAll("#find-list .card").length, top: document.querySelector("#find-list .card")?.getBoundingClientRect().top, wide: document.documentElement.scrollWidth }));
       check(front.cards >= 5, `${lang}: etusivulla vain ${front.cards} korttia`);
-      // Raja 580 px: kategoriarivin, kauden ideoiden rivin ja yhden nostorivin jälkeen ensimmäinen kortti näkyy vielä kokonaan (844 px:n ruutu).
-      check(front.top < 580, `${lang}: ensimmäinen kortti alkaa vasta kohdasta ${Math.round(front.top)} px`);
+      check(front.top < 520, `${lang}: ensimmäinen kortti alkaa vasta kohdasta ${Math.round(front.top)} px`);
       check(front.wide <= 390, `${lang}: sivu on leveämpi kuin ruutu (${front.wide} px)`);
       await page.evaluate(() => openItem(ITEMS.find(i => i.cat === "museum").id)); await page.waitForTimeout(500);
       check(await page.evaluate(() => !!document.querySelector('[data-modal="detail"] .age-fit')), `${lang}: tietonäkymän ikäryhmät puuttuvat`);
