@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2027-01-01",
  "rows": {
   "a1|aukiolo lähteessä": {
    "id": "a1",
@@ -28,6 +28,20 @@
    "field": "osoite",
    "current": "",
    "source": "Pihlajasaaret"
+  },
+  "es-a1|aukiolo lähteessä": {
+   "id": "es-a1",
+   "name": "Talomuseo Glims ja kotieläimet",
+   "field": "aukiolo lähteessä",
+   "current": "Syys–huhtikuu ti–pe 10–16 ja su 11–16, touko–elokuu ti–pe 10–17 ja la–su 11–17, ma suljettu.",
+   "source": "Aukioloajat"
+  },
+  "es-b1|nettisivu": {
+   "id": "es-b1",
+   "name": null,
+   "field": "nettisivu",
+   "current": "https://www.espoo.fi/fi/liikunta-ja-luonto/saaristo",
+   "source": "http://espoo.fi/fi-FI/Kulttuuri_ja_liikunta/Ulkoilu/Saaret_ja_saaristoliikenne"
   },
   "es-b1|osoite": {
    "id": "es-b1",
@@ -90,7 +104,7 @@
    "name": "Kirjastotalo Fyyri",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Avoinna:\n– ma-pe 9.00-20.00\n– la 9.00-15.00\n– su suljettu\nAikajakso: 23.12.2026 - 9.00-15.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä: 26.12.2026 suljettu\nAikajakso: 31.12.2026 - 9.00-15.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nAikajakso: 5.1.2027 - 9.00-15.00\nLoppiainen: 6.1.2027 suljettu\nAikajakso: 25.3.2027 - 9.00-15.00\nPitkäperjantai: 26.3.2027 suljettu\nAikajakso: 27.3.2027 suljettu\nPääsiäispäivä: 28.3.2027 suljettu\nToinen pääsiäispäivä: 29.3.2027 suljettu\nAikajakso: 30.4.2027 - 9.00-15.00\nVappu: 1.5.2027 suljettu"
+   "source": "Avoinna:\n– ma-pe 9.00-20.00\n– la 9.00-15.00\n– su suljettu\nViikko 53, uusivuosi: 31.12.2026 - 1.1.2027 suljettu\nAikajakso: 5.1.2027 - 9.00-15.00\nLoppiainen: 6.1.2027 suljettu\nAikajakso: 25.3.2027 - 9.00-15.00\nPitkäperjantai: 26.3.2027 suljettu\nAikajakso: 27.3.2027 suljettu\nPääsiäispäivä: 28.3.2027 suljettu\nToinen pääsiäispäivä: 29.3.2027 suljettu\nAikajakso: 30.4.2027 - 9.00-15.00\nVappu: 1.5.2027 suljettu\nAikajakso: 5.5.2027 - 9.00-15.00\nHelatorstai: 6.5.2027 suljettu\nAikajakso: 24.6.2027 - 9.00-15.00\nJuhannusaatto: 25.6.2027 suljettu\nJuhannuspäivä: 26.6.2027 suljettu\nAikajakso: 5.11.2027 - 9.00-15.00\nPyhäinpäivä: 6.11.2027 suljettu\nItsenäisyyspäivä: 6.12.2027 suljettu\nAikajakso: 23.12.2027 - 9.00-15.00\nJouluaatto: 24.12.2027 suljettu\nJoulupäivä: 25.12.2027 suljettu\nAikajakso: 31.12.2027 - 9.00-15.00\nUudenvuodenpäivä: 1.1.2028 suljettu"
   },
   "es-k6|nettisivu": {
    "id": "es-k6",
@@ -105,13 +119,6 @@
    "field": "osoite",
    "current": "Eerikinkartano, Kirkkonummi",
    "source": "Eerikinkartanontie 150"
-  },
-  "es-k7|aukiolo lähteessä": {
-   "id": "es-k7",
-   "name": "Kantvikin leikki- ja urheilupuisto",
-   "field": "aukiolo lähteessä",
-   "current": "(ei aukioloa)",
-   "source": "24/7"
   },
   "es-k8|nettisivu": {
    "id": "es-k8",
@@ -216,14 +223,14 @@
    "name": "Sellon kirjasto",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Aukioloajat:\n– ma-pe 8.00-20.00\n– la-su 10.00-18.00\n23.-26.12.: 23.12.2026 - 8.00-18.00\nJouluaatto//23.-26.12.: 24.12.2026 suljettu\nJoulupäivä//23.-26.12.: 25.12.2026 suljettu\nTapaninpäivä//23.-26.12.: 26.12.2026 - 10.00-18.00\n31.12.-1.1. uusivuosi: 31.12.2026 - 8.00-18.00\nUudenvuodenpäivä//31.12.-1.1. uusivuosi: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 - 10.00-18.00"
+   "source": "Aukioloajat:\n– ma-pe 8.00-20.00\n– la-su 10.00-18.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 - 10.00-18.00\nKiirastorstai: 25.3.2027 - 8.00-18.00\nPitkäperjantai: 26.3.2027 suljettu\nEnsimmäinen pääsiäispäivä: 28.3.2027 suljettu\nToinen pääsiäispäivä: 29.3.2027 - 10.00-18.00\nVappuaatto: 30.4.2027 - 8.00-18.00\nVappu: 1.5.2027 suljettu\nHelatorstai: 6.5.2027 - 10.00-18.00\nJuhannusaaton aatto: 24.6.2027 - 8.00-18.00\nJuhannusaatto: 25.6.2027 suljettu\nJuhannuspäivä: 26.6.2027 suljettu\nItsenäisyyspäivä: 6.12.2027 suljettu\nJouluaaton aatto: 23.12.2027 - 8.00-18.00\nJouluaatto: 24.12.2027 suljettu\nJoulupäivä: 25.12.2027 suljettu\nUudenvuoden aatto: 31.12.2027 - 8.00-18.00\nUudenvuoden päivä: 1.1.2028 suljettu"
   },
   "es-p1|aukiolo lähteessä": {
    "id": "es-p1",
    "name": "Tapiolan kirjasto",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Aukioloajat:\n– ma-pe 8.00-20.00\n– la 10.00-18.00\n– su suljettu\n23.-26.12.: 23.12.2026 - 8.00-18.00\nJouluaatto//23.-26.12.: 24.12.2026 suljettu\nJoulupäivä//23.-26.12.: 25.12.2026 suljettu\nTapaninpäivä//23.-26.12.: 26.12.2026 suljettu\n31.12.-1.1. uusivuosi: 31.12.2026 - 8.00-18.00\nUudenvuodenpäivä//31.12.-1.1. uusivuosi: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 suljettu"
+   "source": "Aukioloajat:\n– ma-pe 8.00-20.00\n– la 10.00-18.00\n– su suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 suljettu\nKiirastorstai: 25.3.2027 - 8.00-18.00\nPitkäperjantai: 26.3.2027 suljettu\nToinen pääsiäispäivä: 29.3.2027 suljettu\nVappuaatto: 30.4.2027 - 8.00-18.00\nVappu: 1.5.2027 suljettu\nHelatorstai: 6.5.2027 suljettu\nJuhannusaaton aatto: 24.6.2027 - 8.00-18.00\nJuhannusaatto: 25.6.2027 suljettu\nJuhannuspäivä: 26.6.2027 suljettu\nPyhäinpäivä: 6.11.2027 suljettu\nItsenäisyyspäivä: 6.12.2027 suljettu\nJouluaaton aatto: 23.12.2027 - 8.00-18.00\nJouluaatto: 24.12.2027 suljettu\nJoulupäivä: 25.12.2027 suljettu\nUudenvuoden aatto: 31.12.2027 - 8.00-18.00\nUudenvuoden päivä: 1.1.2028 suljettu"
   },
   "es-p1|nettisivu": {
    "id": "es-p1",
@@ -244,28 +251,21 @@
    "name": "Museo Leikki",
    "field": "aukiolo lähteessä",
    "current": "Ti 12–17, ke–to 11–19, pe 9–19, la–su 10–17, ma suljettu.",
-   "source": "Voimassa toistaiseksi:\n– ma suljettu\n– ti 12.00-17.00\n– ke-to 11.00-19.00\n– pe 9.00-19.00\n– la-su 10.00-17.00\nJoulu: 21.12.2026 - 25.12.2026 suljettu\nJouluaaton aatto: 23.12.2026 suljettu\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 - 10.00-17.00\nAikajakso: 26.12.2026 - 6.1.2027\n– ma-su 10.00-17.00 Museo Leikin joululoma. Suljettu 1.1.2027.\nUudenvuodenpäivä: 1.1.2027 suljettu / Museo Leikkiä rakennetaan parhaillaan ja se avautuu kevään 2022 aikana."
+   "source": "Voimassa toistaiseksi:\n– ma suljettu\n– ti 12.00-17.00\n– ke-to 11.00-19.00\n– pe 9.00-19.00\n– la-su 10.00-17.00\nAikajakso: 26.12.2026 - 6.1.2027\n– ma-su 10.00-17.00 Museo Leikin joululoma. Suljettu 1.1.2027.\nUudenvuodenpäivä: 1.1.2027 suljettu / Museo Leikkiä rakennetaan parhaillaan ja se avautuu kevään 2022 aikana."
   },
   "es-p3|aukiolo lähteessä": {
    "id": "es-p3",
-   "name": "EMMA – Espoon modernin taiteen museo",
+   "name": "Näyttelykeskus WeeGee (EMMA ja KAMU)",
    "field": "aukiolo lähteessä",
-   "current": "(ei aukioloa)",
+   "current": "Ti ja la–su 11–17, ke–pe 11–19, ma suljettu.",
    "source": "Voimassa toistaiseksi:\n– ma Suljettu\n– ti, la-su 11.00-17.00\n– ke-pe 11.00-19.00"
-  },
-  "es-p3|nettisivu": {
-   "id": "es-p3",
-   "name": "EMMA – Espoon modernin taiteen museo",
-   "field": "nettisivu",
-   "current": "https://www.espoo.fi/en/exhibition-centre-weegees-tickets-and-opening-hours",
-   "source": "https://emmamuseum.fi/"
   },
   "es-p4|aukiolo lähteessä": {
    "id": "es-p4",
    "name": "Matinkylän uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Kassan aukioloajat:\n– ma 6.00-20.00\n– ti 10.00-20.00\n– ke 6.00-20.00\n– to 7.00-20.00\n– pe 7.00-20.00\n– la-su 8.00-20.00\nJouluaaton aatto: 23.12.2026 - 6.00-17.00\nJouluaatto: 24.12.2026 - 6.00-11.00\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 - 8.00-17.00\nUudenvuodenaatto: 31.12.2026 - 8.00-14.00\nUudenvuodenpäivä: 1.1.2027 - 10.00-20.00\nLoppiainen: 6.1.2027 - 10.00-20.00 / Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen. Halli suljetaan tunti kassan sulkemisen jälkeen. / Voit katsoa opetusaltaan ja terapia-altaan vapaat ajat Lisätiedot-kohdan alta. Klikkaamalla linkkiä, pääset katsomaan altaan vapaat ja varatut ajat."
+   "source": "Kassan aukioloajat:\n– ma 6.00-20.00\n– ti 10.00-20.00\n– ke 6.00-20.00\n– to 7.00-20.00\n– pe 7.00-20.00\n– la-su 8.00-20.00\nUudenvuodenpäivä: 1.1.2027 - 10.00-20.00\nLoppiainen: 6.1.2027 - 10.00-20.00 / Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen. Halli suljetaan tunti kassan sulkemisen jälkeen. / Voit katsoa opetusaltaan ja terapia-altaan vapaat ajat Lisätiedot-kohdan alta. Klikkaamalla linkkiä, pääset katsomaan altaan vapaat ja varatut ajat."
   },
   "es-p4|nettisivu": {
    "id": "es-p4",
@@ -300,28 +300,28 @@
    "name": "Leppävaaran uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Kassan aukioloajat:\n– ma 7.00-20.00\n– ti 6.00-20.00\n– ke 10.00-20.00\n– to 6.00-20.00\n– pe 7.00-20.00\n– la-su 9.00-19.00\nJouluaaton aatto: 23.12.2026 - 10.00-17.00\nJouluaatto: 24.12.2026 - 6.00-11.00\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 - 11.00-17.00\nUudenvuodenaatto: 31.12.2026 - 6.00-14.00 / Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen. Halli suljetaan tunti kassan sulkemisen jälkeen. / Voit katsoa opetusaltaan, terapia-altaan ja hyppyaltaan vapaat ajat Lisätiedot-kohdan alta. Klikkaamalla linkkiä, pääset katsomaan altaan vapaat ja varatut ajat. / Huomaathan, että Leppävaaran maauimalalla on omat aukioloajat. Voit katsoa maauimalan aukioloajat Leppävaaran maauimalan sivuilta."
+   "source": "Kassan aukioloajat:\n– ma 7.00-20.00\n– ti 6.00-20.00\n– ke 10.00-20.00\n– to 6.00-20.00\n– pe 7.00-20.00\n– la-su 9.00-19.00 / Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen. Halli suljetaan tunti kassan sulkemisen jälkeen. / Voit katsoa opetusaltaan, terapia-altaan ja hyppyaltaan vapaat ajat Lisätiedot-kohdan alta. Klikkaamalla linkkiä, pääset katsomaan altaan vapaat ja varatut ajat. / Huomaathan, että Leppävaaran maauimalalla on omat aukioloajat. Voit katsoa maauimalan aukioloajat Leppävaaran maauimalan sivuilta."
   },
   "es-s2|aukiolo lähteessä": {
    "id": "es-s2",
    "name": "Leppävaaran maauimala",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Suljettu huoltotöiden vuoksi:\n– ma-su suljettu \"Avaamme taas kevätkaudella 2027.\" / Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen. Maauimala suljetaan tunti kassan sulkemisen jälkeen. / Huomaathan, että Leppävaaran uimahallilla on omat aukioloajat. Voit katsoa uimahallin aukioloajat Leppävaaran uimahallin sivuilta."
+   "source": "Suljettu:\n– ma-su suljettu \"Avaamme taas kevätkaudella 2027.\" / Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen. Maauimala suljetaan tunti kassan sulkemisen jälkeen. / Huomaathan, että Leppävaaran uimahallilla on omat aukioloajat. Voit katsoa uimahallin aukioloajat Leppävaaran uimahallin sivuilta."
   },
   "es-u5|aukiolo lähteessä": {
    "id": "es-u5",
    "name": "Keski-Espoon uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Kassan aukioloajat:\n– ma 7.00-20.00\n– ti 7.00-20.00\n– ke 6.00-20.00\n– to 11.00-20.00\n– pe 6.00-20.00\n– la 9.00-17.00\n– su 11.00-17.00\nJouluaaton aatto: 23.12.2026 - 6.00-17.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 - 11.00-17.00\nUudenvuodenaatto: 31.12.2026 - 11.00-14.00\nUudenvuodenpäivä: 1.1.2027 suljettu / Halli suljetaan tunti kassan sulkemisen jälkeen. / Voit katsoa opetusaltaan ja terapia-altaan vapaat ajat Lisätiedot-kohdan alta. Klikkaamalla linkkiä, pääset katsomaan altaan vapaat ja varatut ajat. / Naisten uintivuoro järjestetään sunnuntaisin klo 9-10.30 Keski-Espoon uimahallissa. Koko uimahalli on varattu vain naisten käyttöön naisten uintivuoron aikana. Uimahalli avataan kaikille kävijöille klo 11.00. Altaat ovat suljettuna klo 10:30-11."
+   "source": "Kassan aukioloajat:\n– ma 7.00-20.00\n– ti 7.00-20.00\n– ke 6.00-20.00\n– to 11.00-20.00\n– pe 6.00-20.00\n– la 9.00-17.00\n– su 11.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu / Halli suljetaan tunti kassan sulkemisen jälkeen. / Voit katsoa opetusaltaan ja terapia-altaan vapaat ajat Lisätiedot-kohdan alta. Klikkaamalla linkkiä, pääset katsomaan altaan vapaat ja varatut ajat. / Naisten uintivuoro järjestetään sunnuntaisin klo 9-10.30 Keski-Espoon uimahallissa. Koko uimahalli on varattu vain naisten käyttöön naisten uintivuoron aikana. Uimahalli avataan kaikille kävijöille klo 11.00. Altaat ovat suljettuna klo 10:30-11."
   },
   "es-u6|aukiolo lähteessä": {
    "id": "es-u6",
    "name": "Espoonlahden uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Kassan aukioloajat:\n– ma 7.00-20.00\n– ti 7.00-20.00\n– ke 6.00-20.00\n– to 10.00-20.00\n– pe 6.00-20.00\n– la 9.00-17.00\n– su 11.00-17.00\nJouluaaton aatto: 23.12.2026 - 6.00-17.00\nJouluaatto: 24.12.2026 - 6.00-11.00\nJoulupäivä: 25.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 - 10.00-14.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 - 10.00-20.00 / Voit katsoa opetusaltaan vapaat ajat Lisätiedot-kohdan alta. Klikkaamalla linkkiä, pääset katsomaan altaan vapaat ja varatut ajat. / Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen."
+   "source": "Kassan aukioloajat:\n– ma 7.00-20.00\n– ti 7.00-20.00\n– ke 6.00-20.00\n– to 10.00-20.00\n– pe 6.00-20.00\n– la 9.00-17.00\n– su 11.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 - 10.00-20.00\nAikajakso: 16.1.2027 - 9.00-15.00\nUimahalli on kilpailukäytössä: 30.1.2027 suljettu\nUimahalli on kilpailukäytössä: 13.3.2027 - 14.3.2027 suljettu\nAikajakso: 25.3.2027 - 10.00-17.00\nUimahalli on kilpailukäytössä: 26.3.2027 - 27.3.2027 suljettu\nAikajakso: 28.3.2027 - 13.00-17.00\nUimahalli on kilpailukäytössä: 8.5.2027 - 9.5.2027 suljettu / Voit katsoa opetusaltaan vapaat ajat Lisätiedot-kohdan alta. Klikkaamalla linkkiä, pääset katsomaan altaan vapaat ja varatut ajat. / Uintiaika päättyy 40 minuuttia kassan sulkemisen jälkeen."
   },
   "es-x10|aukiolo lähteessä": {
    "id": "es-x10",
@@ -329,6 +329,13 @@
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
    "source": "Mo-Su 10:00-21:00"
+  },
+  "es-x11|aukiolo lähteessä": {
+   "id": "es-x11",
+   "name": "Lasten kulttuurikeskus Aurora",
+   "field": "aukiolo lähteessä",
+   "current": "Ma–pe 9–16, la 10–13 sekä tapahtumien yhteydessä.",
+   "source": "Voimassa toistaiseksi:\n– ke 9.00-16.00\n– ti, to 9.00-16.00\n– ma, pe 9.00-16.00\n– la 10.00-13.00"
   },
   "es-x2|nettisivu": {
    "id": "es-x2",
@@ -372,47 +379,68 @@
    "current": "https://gallen-kallela.fi/museovierailu/",
    "source": "http://www.gallen-kallela.fi/"
   },
+  "h-lk1|nettisivu": {
+   "id": "h-lk1",
+   "name": "Lasten liikennekaupunki",
+   "field": "nettisivu",
+   "current": "https://nuorten.hel.fi/nuorisotalot/lasten-liikennekaupunki/",
+   "source": "http://www.hel.fi/hki/nk/fi/Vapaa-aika/Liikennetoiminta/Lasten+liikennekaupunki"
+  },
+  "h-n1|nettisivu": {
+   "id": "h-n1",
+   "name": "Pihlajamäen nuorisopuisto",
+   "field": "nettisivu",
+   "current": "https://nuorten.hel.fi/nuorisotalot/pihlajamaen-nuorisopuisto/",
+   "source": "http://nuorten.helsinki/nuorisopuisto"
+  },
+  "h-n2|nettisivu": {
+   "id": "h-n2",
+   "name": "Kumpulan koulukasvitarha",
+   "field": "nettisivu",
+   "current": "https://nuorten.hel.fi/nuorisotalot/kumpulan-koulukasvitarha/",
+   "source": "https://nuorten.helsinki/nuorisotalot/kumpulan-koulukasvitarha/"
+  },
   "h-u10|aukiolo lähteessä": {
    "id": "h-u10",
    "name": "Myyrmäen uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Aukiolo:\n– ma, ke-pe 6.00-20.00\n– ti 10.00-20.00\n– la-su 10.00-17.00\nJouluaaton aatto: 23.12.2026 - 6.00-13.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 - 6.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 10.00-17.00\nLoppiainen: 6.1.2027 - 10.00-17.00\nAllasosasto suljettu korjaustöiden takia (kuntosali avoinna ilman sauna- ja uintimahdollisuutta): 7.1.2027 suljettu\nUintikilpailut (kuntosali avoinna ilman sauna- ja uintimahdollisuutta): 6.3.2027 suljettu / Erityisryhmien varattavat saunavuorot. Avustaja voi olla eri sukupuolta.\nma 17.30-19.30 \nke 10.00-12.00 ja 19.00-21.00 \nto 10.00-12.00 \nla 10.00-12.00 ja 12.00-14.00 \nVuoro on varattava etukäteen p. 043 825 7500 / Erityisryhmien avoimet saunavuorot\nma 12.00-17.30 \nke 12.00-17.00 \npe 12.00-17.30 / Kassa suljetaan arkisin klo 20.00, saliharjoittelu- ja uintiaika päättyy klo 20.30. Uimahallin tiloista on poistuttava klo 21.00 mennessä. Viikonloppuna kassa suljetaan klo 17.00, saliharjoittelu- ja uintiaika päättyy klo 17.30. Uimahallin tiloista on poistuttava klo 18.00 mennessä. / Terapia-allas suljettu korjaustöiden vuoksi pe 9.10 (klo 16 lähtien) - to 15.10. \nTerapia-allas varattuna ohjauskaudella 31.8.-18.12.2026 \nmaanantaisin klo 10.15-11.15\ntiistaisin klo 12.00-13.30\nkeskiviikkoisin klo 8.30-9.00 \ntorstaisin klo 12.30-13.00\nperjantaisin klo 10.45-11.15\nOhjattujen liikuntaryhmien aikana terapia-allas on varattu vesijumppien käyttöön. \nHierovat suihkut sekä poreet eivät ole käytössä jumppien aikana."
+   "source": "Aukiolo:\n– ma, ke-pe 6.00-20.00\n– ti 10.00-20.00\n– la-su 10.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 10.00-17.00\nLoppiainen: 6.1.2027 - 10.00-17.00\nAllasosasto suljettu korjaustöiden takia (kuntosali avoinna ilman sauna- ja uintimahdollisuutta): 7.1.2027 suljettu\nUintikilpailut (kuntosali avoinna ilman sauna- ja uintimahdollisuutta): 6.3.2027 suljettu / Erityisryhmien varattavat saunavuorot. Avustaja voi olla eri sukupuolta.\nma 17.30-19.30 \nke 10.00-12.00 ja 19.00-21.00 \nto 10.00-12.00 \nla 10.00-12.00 ja 12.00-14.00 \nVuoro on varattava etukäteen p. 043 825 7500 / Erityisryhmien avoimet saunavuorot\nma 12.00-17.30 \nke 12.00-17.00 \npe 12.00-17.30 / Kassa suljetaan arkisin klo 20.00, saliharjoittelu- ja uintiaika päättyy klo 20.30. Uimahallin tiloista on poistuttava klo 21.00 mennessä. Viikonloppuna kassa suljetaan klo 17.00, saliharjoittelu- ja uintiaika päättyy klo 17.30. Uimahallin tiloista on poistuttava klo 18.00 mennessä. / Terapia-allas suljettu korjaustöiden vuoksi pe 9.10 (klo 16 lähtien) - to 15.10. \nTerapia-allas varattuna ohjauskaudella 31.8.-18.12.2026 \nmaanantaisin klo 10.15-11.15\ntiistaisin klo 12.00-13.30\nkeskiviikkoisin klo 8.30-9.00 \ntorstaisin klo 12.30-13.00\nperjantaisin klo 10.45-11.15\nOhjattujen liikuntaryhmien aikana terapia-allas on varattu vesijumppien käyttöön. \nHierovat suihkut sekä poreet eivät ole käytössä jumppien aikana."
   },
   "h-u11|aukiolo lähteessä": {
    "id": "h-u11",
    "name": "Hakunilan uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Aukiolo:\n– ma-ti, to-pe 6.00-20.00\n– ke 10.00-20.00\n– la-su 10.00-17.00\nJouluaaton aatto: 23.12.2026 - 6.00-13.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 - 6.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 6.00-17.00\nLoppiainen: 6.1.2027 - 10.00-17.00 / Kassa suljetaan arkisin klo 20.00, saliharjoittelu- ja uintiaika päättyy klo 20.30. Uimahallin tiloista on poistuttava klo 21.00 mennessä.\n\nViikonloppuna kassa suljetaan klo 17.00, saliharjoittelu- ja uintiaika päättyy klo 17.30. Uimahallin tiloista on poistuttava klo 18.00 mennessä."
+   "source": "Aukiolo:\n– ma-ti, to-pe 6.00-20.00\n– ke 10.00-20.00\n– la-su 10.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 6.00-17.00\nLoppiainen: 6.1.2027 - 10.00-17.00 / Kassa suljetaan arkisin klo 20.00, saliharjoittelu- ja uintiaika päättyy klo 20.30. Uimahallin tiloista on poistuttava klo 21.00 mennessä.\n\nViikonloppuna kassa suljetaan klo 17.00, saliharjoittelu- ja uintiaika päättyy klo 17.30. Uimahallin tiloista on poistuttava klo 18.00 mennessä."
   },
   "h-u12|aukiolo lähteessä": {
    "id": "h-u12",
    "name": "Tikkurilan uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Aukiolo:\n– ma-ke, pe 6.00-20.00\n– to 10.00-20.00\n– la-su 10.00-17.00\nUintikilpailut (kuntosali avoinna normaalisti ilman uintimahdollisuutta): 11.12.2026 - 6.00-14.00 Kassa sulkeutuu klo 14, uintiaika päättyy klo 14.30 ja hallista poistuttava klo 15.00\nUintikilpailut (kuntosali avoinna ilman uintimahdollisuutta): 12.12.2026 suljettu\nUintikilpailut (kuntosali avoinna normaalisti ilman uintimahdollisuutta): 13.12.2026 - 13.00-17.00 Kassa avataan klo 12.30\nJouluaaton aatto: 23.12.2026 - 6.00-13.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 - 10.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 6.00-17.00\nLoppiainen: 6.1.2027 - 10.00-17.00 / Kassa suljetaan arkisin klo 20.00, saliharjoittelu- ja uintiaika päättyy klo 20.30. Uimahallin tiloista on poistuttava klo 21.00 mennessä.\n\nViikonloppuna kassa suljetaan klo 17.00, saliharjoittelu- ja uintiaika päättyy klo 17.30. Uimahallin tiloista on poistuttava klo 18.00 mennessä. / Erityisryhmien varattavat saunavuorot. Avustaja voi olla eri sukupuolta.\nma 9.00-11.00 ja 16.00-18.00\nti 11.30-13.30 ja 18.00-20.00\nto 13.00-15.00 ja 18.30-20.30\nla 11.30-13.30 ja 13.30-15.30\n\nVuoro on varattava etukäteen p. 043 827 2577 / Opetusallas varattuna koulujen lukukauden aikana koululaisuinteihin: maanantaista perjantaihin klo 8.30-15.00. \n\nSoittamalla uimahallin kassalle, voit varmistaa milloin opetusallas on vapaana. / Hyppytorni ja ponnistuslaudat ovat käytössä tasatunnein 20 minuuttia kerrallaan arkisin klo 15-20:30 ja viikonloppuisin klo 10-17:30 välisenä aikana. Muuna aikana käytössä on yksi hyppypaikka kerrallaan. Uimahyppyseuran varatuilla vuoroilla vain toinen puoli on käytössä. \n\nHyppyajan päätyttyä on hyppytornissa ja ponnistuslaudoilla mahdollisuus käyttää joko 1 m tai 3 m hyppytasoa aina seuraavaan tasatuntiin saakka. Uimahyppyseuran varatuilla vuoroilla vain toinen puoli on käytössä. / Erityisryhmien yleiset saunavuorot:\nma 6.00-9.00 ja 11.00-16.00\nti 6.00-11.30 ja 13.30-18.00\nke 7.00-12.00\nto 10.00-13.00 ja 15.00-18.30\npe 8.00-9.00\nla 15.30-18.00"
+   "source": "Aukiolo:\n– ma-ke, pe 6.00-20.00\n– to 10.00-20.00\n– la-su 10.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 6.00-17.00\nLoppiainen: 6.1.2027 - 10.00-17.00 / Kassa suljetaan arkisin klo 20.00, saliharjoittelu- ja uintiaika päättyy klo 20.30. Uimahallin tiloista on poistuttava klo 21.00 mennessä.\n\nViikonloppuna kassa suljetaan klo 17.00, saliharjoittelu- ja uintiaika päättyy klo 17.30. Uimahallin tiloista on poistuttava klo 18.00 mennessä. / Erityisryhmien varattavat saunavuorot. Avustaja voi olla eri sukupuolta.\nma 9.00-11.00 ja 16.00-18.00\nti 11.30-13.30 ja 18.00-20.00\nto 13.00-15.00 ja 18.30-20.30\nla 11.30-13.30 ja 13.30-15.30\n\nVuoro on varattava etukäteen p. 043 827 2577 / Opetusallas varattuna koulujen lukukauden aikana koululaisuinteihin: maanantaista perjantaihin klo 8.30-15.00. \n\nSoittamalla uimahallin kassalle, voit varmistaa milloin opetusallas on vapaana. / Hyppytorni ja ponnistuslaudat ovat käytössä tasatunnein 20 minuuttia kerrallaan arkisin klo 15-20:30 ja viikonloppuisin klo 10-17:30 välisenä aikana. Muuna aikana käytössä on yksi hyppypaikka kerrallaan. Uimahyppyseuran varatuilla vuoroilla vain toinen puoli on käytössä. \n\nHyppyajan päätyttyä on hyppytornissa ja ponnistuslaudoilla mahdollisuus käyttää joko 1 m tai 3 m hyppytasoa aina seuraavaan tasatuntiin saakka. Uimahyppyseuran varatuilla vuoroilla vain toinen puoli on käytössä. / Erityisryhmien yleiset saunavuorot:\nma 6.00-9.00 ja 11.00-16.00\nti 6.00-11.30 ja 13.30-18.00\nke 7.00-12.00\nto 10.00-13.00 ja 15.00-18.30\npe 8.00-9.00\nla 15.30-18.00"
   },
   "h-u13|aukiolo lähteessä": {
    "id": "h-u13",
    "name": "Martinlaakson uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Voimassa toistaiseksi:\n– ma-ti, pe 6.00-20.00\n– ke-to 13.00-20.00\n– la-su 11.00-17.00\nJouluaaton aatto: 23.12.2026 - 6.00-13.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 - 10.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 6.00-17.00\nLoppiainen: 6.1.2027 suljettu / Kassa suljetaan arkisin klo 20.00, saliharjoittelu- ja uintiaika päättyy klo 20.30. Uimahallin tiloista on poistuttava klo 21.00 mennessä. Viikonloppuna kassa suljetaan klo 17.00, saliharjoittelu- ja uintiaika päättyy klo 17.30. Uimahallin tiloista on poistuttava klo 18.00 mennessä. / Naisten uintivuoro järjestetään syksyllä 2026 lauantaisin 22.8.-19.12.2026, pois lukien 31.10. ja 5.12.\nUinnit toteutetaan kahdessa vuorossa. Ensimmäinen uintivuoro on klo 18-19 ja toinen klo 19-20. Uintivuoron maksimi osallistujamäärä on 12 henkilöä/vuoro. Klo 19-20 alkavalle uintivuorolle tulee saapua viimeistään klo 19:00.\nUimataitovaatimus on 25 metriä yhtäjaksoista uintia. Peseydythän ennen uima-altaaseen menoa."
+   "source": "Voimassa toistaiseksi:\n– ma-ti, pe 6.00-20.00\n– ke-to 13.00-20.00\n– la-su 11.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 6.00-17.00\nLoppiainen: 6.1.2027 suljettu / Kassa suljetaan arkisin klo 20.00, saliharjoittelu- ja uintiaika päättyy klo 20.30. Uimahallin tiloista on poistuttava klo 21.00 mennessä. Viikonloppuna kassa suljetaan klo 17.00, saliharjoittelu- ja uintiaika päättyy klo 17.30. Uimahallin tiloista on poistuttava klo 18.00 mennessä. / Naisten uintivuoro järjestetään syksyllä 2026 lauantaisin 22.8.-19.12.2026, pois lukien 31.10. ja 5.12.\nUinnit toteutetaan kahdessa vuorossa. Ensimmäinen uintivuoro on klo 18-19 ja toinen klo 19-20. Uintivuoron maksimi osallistujamäärä on 12 henkilöä/vuoro. Klo 19-20 alkavalle uintivuorolle tulee saapua viimeistään klo 19:00.\nUimataitovaatimus on 25 metriä yhtäjaksoista uintia. Peseydythän ennen uima-altaaseen menoa."
   },
   "h-u14|aukiolo lähteessä": {
    "id": "h-u14",
    "name": "Korson uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Aukiolo:\n– ma-pe 16.00-20.00\n– la-su suljettu\nJouluaaton aatto: 23.12.2026 suljettu\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 suljettu\nUudenvuodenaaton aatto: 30.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 suljettu\nLoppiainen: 6.1.2027 suljettu / Kassa suljetaan klo 20.00, uintiaika päättyy klo 20.30. Uimahallin tiloista tulee poistua klo 21.00 mennessä."
+   "source": "Aukiolo:\n– ma-pe 16.00-20.00\n– la-su suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 suljettu\nLoppiainen: 6.1.2027 suljettu / Kassa suljetaan klo 20.00, uintiaika päättyy klo 20.30. Uimahallin tiloista tulee poistua klo 21.00 mennessä."
   },
   "h-u2|aukiolo lähteessä": {
    "id": "h-u2",
    "name": "Jakomäen uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Syys- ja kevätkausi 2026-2027:\n– ma\n     6.15-7.00 Aamu-uinti\n     14.00-15.45 varauksella \"Naisten vuoro*\"\n     15.45-17.30 varauksella \"Naisten vuoro*\"\n– ma 17.45-19.30 Varattu \"uimaseurat\"\n– ti\n     6.15-7.00 Aamu-uinti\n     14.00-16.00 varauksella \"Naisten vuoro*\"\n     16.00-18.00 varauksella \"Naisten vuoro*\"\n– ti 18.00-20.00 varauksella \"Naisten vuoro*\"\n– ke 14.00-19.30\n– to\n     6.15-7.00 Aamu-uinti\n     14.00-19.30\n– pe 14.00-19.30\n– la-su\n     11.00-17.30\n     17.45-19.30 Varattu \"uimaseurat\"\nJouluaaton aatto: 23.12.2026 suljettu\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 - 14.00-19.30 Auki normaalisti / Uintiaika päättyy kaikkina päivinä 30 min. kassan sulkemisen jälkeen\n\n* Naisten vuorolle varataan paikka etukäteen. Lue lisää ja varaa vuoro \"Naisten uimavuorojen varaaminen\" -linkin kautta."
+   "source": "Syys- ja kevätkausi 2026-2027:\n– ma\n     6.15-7.00 Aamu-uinti\n     14.00-15.45 varauksella \"Naisten vuoro*\"\n     15.45-17.30 varauksella \"Naisten vuoro*\"\n– ma 17.45-19.30 Varattu \"uimaseurat\"\n– ti\n     6.15-7.00 Aamu-uinti\n     14.00-16.00 varauksella \"Naisten vuoro*\"\n     16.00-18.00 varauksella \"Naisten vuoro*\"\n– ti 18.00-20.00 varauksella \"Naisten vuoro*\"\n– ke 14.00-19.30\n– to\n     6.15-7.00 Aamu-uinti\n     14.00-19.30\n– pe 14.00-19.30\n– la-su\n     11.00-17.30\n     17.45-19.30 Varattu \"uimaseurat\"\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 - 14.00-19.30 Auki normaalisti / Uintiaika päättyy kaikkina päivinä 30 min. kassan sulkemisen jälkeen\n\n* Naisten vuorolle varataan paikka etukäteen. Lue lisää ja varaa vuoro \"Naisten uimavuorojen varaaminen\" -linkin kautta."
   },
   "h-u5|aukiolo lähteessä": {
    "id": "h-u5",
@@ -454,7 +482,7 @@
    "name": "Kanneltalo",
    "field": "aukiolo lähteessä",
    "current": "Ma–to 8–20, pe 8–18, la 10–16, su suljettu.",
-   "source": "Voimassa toistaiseksi:\n– ma-to 8.00-20.00\n– pe 8.00-18.00\n– la 10.00-16.00\n– su suljettu"
+   "source": "Voimassa toistaiseksi:\n– ma-to 8.00-20.00\n– pe 8.00-18.00\n– la 10.00-16.00\n– su suljettu\nUudenvuodenpäivä: 1.1.2027 - 14.00-22.00 Kirjasto suljettu, kahvila 14-20, Kanneltalon galleria 17-22\nLoppiaisen aatto: 5.1.2027 - 8.00-22.00 Kirjasto klo 8–18, kahvila klo 14–20, Kanneltalon galleria klo 10–22.\nLoppiainen: 6.1.2027 - 17.00-22.00 Kirjasto ja kahvila suljettu, Kanneltalon galleria klo 17-22."
   },
   "hm1-4|aukiolo lähteessä": {
    "id": "hm1-4",
@@ -489,7 +517,7 @@
    "name": "Annantalo",
    "field": "aukiolo lähteessä",
    "current": "Ma–pe 8–20 (näyttelyt 9–20), la 10–17, su suljettu.",
-   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-20.00\n– la 10.00-17.00\n– su suljettu"
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-20.00\n– la 10.00-17.00\n– su suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 - 11.00-17.00"
   },
   "hm1-8|aukiolo lähteessä": {
    "id": "hm1-8",
@@ -545,28 +573,21 @@
    "name": "Malmitalo",
    "field": "aukiolo lähteessä",
    "current": "Ma–to 8–20, pe 8–18, la 10–16, su suljettu.",
-   "source": "Voimassa toistaiseksi:\n– ma-to 8.00-20.00\n– pe 8.00-16.00\n– la-su 10.00-16.00"
+   "source": "Voimassa toistaiseksi:\n– ma-to 8.00-20.00\n– pe 8.00-16.00\n– la-su 10.00-16.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 8.00-18.00\nLoppiainen: 6.1.2027 suljettu"
   },
   "hm2-5|aukiolo lähteessä": {
    "id": "hm2-5",
    "name": "Maunula-talo",
    "field": "aukiolo lähteessä",
    "current": "Ma–to 9–20, pe 9–16, la 10–16, su suljettu (kirjaston aukioloajat).",
-   "source": "Maunula-talo on auki kirjaston aukioloaikoina:\n– ma-to 9.00-20.00\n– pe 9.00-16.00\n– la 10.00-16.00\n– su suljettu / Iltatapahtumat: kulku Maunula-talon pääovesta, avautuu puoli tuntia ennen tapahtuman alkua."
-  },
-  "hm2-5|nettisivu": {
-   "id": "hm2-5",
-   "name": "Maunula-talo",
-   "field": "nettisivu",
-   "current": "https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/kulttuuri/maunula-talo",
-   "source": "https://maunulatalo.hel.fi/"
+   "source": "Maunula-talo on auki kirjaston aukioloaikoina:\n– ma-to 9.00-20.00\n– pe 9.00-16.00\n– la 10.00-16.00\n– su suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 9.00-18.00\nLoppiainen: 6.1.2027 suljettu / Iltatapahtumat: kulku Maunula-talon pääovesta, avautuu puoli tuntia ennen tapahtuman alkua."
   },
   "hm3-10|aukiolo lähteessä": {
    "id": "hm3-10",
    "name": "Töölön kirjasto",
    "field": "aukiolo lähteessä",
    "current": "Ma–to 8–20, pe 8–18, la 10–16, su 12–18.",
-   "source": "Normaaliaukiolo:\n– ma-to 8.00-20.00\n– pe 8.00-18.00\n– la 10.00-16.00\n– su 12.00-18.00\nAikajakso: 23.12.2026 - 8.00-18.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä: 26.12.2026 suljettu\nAikajakso: 31.12.2026 - 8.00-16.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nAikajakso: 5.1.2027 - 8.00-18.00\nLoppiainen: 6.1.2027 suljettu"
+   "source": "Normaaliaukiolo:\n– ma-to 8.00-20.00\n– pe 8.00-18.00\n– la 10.00-16.00\n– su 12.00-18.00\nUusivuosi 2026-2027: 31.12.2026 - 1.1.2027 suljettu\nAikajakso: 5.1.2027 - 8.00-18.00\nLoppiainen: 6.1.2027 suljettu\nKiirastorstai: 25.3.2027 - 8.00-18.00\nPitkäperjantai: 26.3.2027 suljettu\nPääsiäislauantai: 27.3.2027 - 10.00-16.00\nPääsiäispäivä: 28.3.2027 suljettu\nToinen pääsiäispäivä: 29.3.2027 suljettu\nAikajakso: 18.4.2027 - 9.00-20.00\nVapun aatto: 30.4.2027 - 8.00-16.00\nVappu: 1.5.2027 suljettu\nHelatorstain aatto: 5.5.2027 - 8.00-18.00\nHelatorstai: 6.5.2027 suljettu\nÄitienpäivä 2027: 9.5.2027 suljettu\nHelluntai 2027: 16.5.2027 suljettu\nJuhannuksen aaton aatto: 24.6.2027 - 8.00-18.00\nJuhannusaatto: 25.6.2027 suljettu\nJuhannuspäivä: 26.6.2027 suljettu\nJuhannuksen jälkeinen sunnuntai: 27.6.2027 suljettu\nPyhäinpäivä 2027: 6.11.2027 suljettu\nIsänpäivä 2027: 14.11.2027 suljettu\nItsenäisyyspäivä 2027: 6.12.2027 suljettu\nJouluaaton aatto: 23.12.2027 - 8.00-18.00\nJouluaatto: 24.12.2027 suljettu\nJoulupäivä: 25.12.2027 suljettu\nTapaninpäivä: 26.12.2027 suljettu\nUuudenvuoden aatto: 31.12.2027 - 8.00-16.00\nUusivuosi: 1.1.2028 suljettu"
   },
   "hm3-1|aukiolo lähteessä": {
    "id": "hm3-1",
@@ -652,6 +673,20 @@
    "current": "(ei aukioloa)",
    "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
   },
+  "hp1-13|aukiolo lähteessä": {
+   "id": "hp1-13",
+   "name": "Leikkipuisto Isonneva",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la suljettu"
+  },
+  "hp1-13|nettisivu": {
+   "id": "hp1-13",
+   "name": "Leikkipuisto Isonneva",
+   "field": "nettisivu",
+   "current": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-isoneva",
+   "source": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-isonneva"
+  },
   "hp1-14|aukiolo lähteessä": {
    "id": "hp1-14",
    "name": "Leikkipuisto Kankarepuisto",
@@ -707,27 +742,6 @@
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
    "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
-  },
-  "hp1-2|nettisivu": {
-   "id": "hp1-2",
-   "name": "Leikkipaikka Eugen Schaumanin puisto",
-   "field": "nettisivu",
-   "current": "https://palvelukartta.hel.fi/fi/unit/25828",
-   "source": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot"
-  },
-  "hp1-3|nettisivu": {
-   "id": "hp1-3",
-   "name": "Leikkipaikka Sähköttäjänpuisto",
-   "field": "nettisivu",
-   "current": "https://palvelukartta.hel.fi/fi/unit/26054",
-   "source": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot"
-  },
-  "hp1-4|nettisivu": {
-   "id": "hp1-4",
-   "name": "Leikkipaikka Telakanpuistikko",
-   "field": "nettisivu",
-   "current": "https://palvelukartta.hel.fi/fi/unit/26060",
-   "source": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot"
   },
   "hp1-5|aukiolo lähteessä": {
    "id": "hp1-5",
@@ -820,13 +834,6 @@
    "current": "(ei aukioloa)",
    "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
   },
-  "hp2-20|nettisivu": {
-   "id": "hp2-20",
-   "name": "Leikkipaikka Kurkimäki",
-   "field": "nettisivu",
-   "current": "https://palvelukartta.hel.fi/fi/unit/75959",
-   "source": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot"
-  },
   "hp2-2|aukiolo lähteessä": {
    "id": "hp2-2",
    "name": "Leikkipuisto Kurranummi",
@@ -840,6 +847,20 @@
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
    "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
+  },
+  "hp2-4|aukiolo lähteessä": {
+   "id": "hp2-4",
+   "name": "Leikkipuisto Lampi",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
+  },
+  "hp2-4|sijainti": {
+   "id": "hp2-4",
+   "name": "Leikkipuisto Lampi",
+   "field": "sijainti",
+   "current": "60.2408, 25.0818",
+   "source": "60.2426, 25.0768 (342 m)"
   },
   "hp2-5|aukiolo lähteessä": {
    "id": "hp2-5",
@@ -988,6 +1009,160 @@
    "current": "(ei aukioloa)",
    "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
   },
+  "lp-g2|nettisivu": {
+   "id": "lp-g2",
+   "name": "Oittaan Angry Birds -puisto",
+   "field": "nettisivu",
+   "current": "https://palvelukartta.hel.fi/fi/unit/46222",
+   "source": "https://espoo.fi/liikunta"
+  },
+  "lp-g3|nettisivu": {
+   "id": "lp-g3",
+   "name": "Syvänsalmenpuiston leikkipaikka",
+   "field": "nettisivu",
+   "current": "https://palvelukartta.hel.fi/fi/unit/74810",
+   "source": "https://www.espoo.fi/fi/toimipisteet/syvansalmenpuiston-leikkipaikka"
+  },
+  "lp-g5|nettisivu": {
+   "id": "lp-g5",
+   "name": "Tuohisniityn leikkipaikka",
+   "field": "nettisivu",
+   "current": "https://palvelukartta.hel.fi/fi/unit/35486",
+   "source": "https://www.espoo.fi/fi/toimipisteet/tuohisniityn-leikkipaikka"
+  },
+  "lp-g7|aukiolo lähteessä": {
+   "id": "lp-g7",
+   "name": "Kuusijärven leikkipaikka",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-su 0.00-0.00"
+  },
+  "lp-g7|nettisivu": {
+   "id": "lp-g7",
+   "name": "Kuusijärven leikkipaikka",
+   "field": "nettisivu",
+   "current": "https://palvelukartta.hel.fi/fi/unit/68645",
+   "source": "http://vantaa.fi"
+  },
+  "lp-g8|nettisivu": {
+   "id": "lp-g8",
+   "name": "Leikkipaikka Delfiiniaukio",
+   "field": "nettisivu",
+   "current": "https://palvelukartta.hel.fi/fi/unit/56584",
+   "source": "https://www.vantaa.fi/fi/palveluhakemisto/palvelu/puistoleikkipaikat"
+  },
+  "lp-s10|aukiolo lähteessä": {
+   "id": "lp-s10",
+   "name": "Leikkipuisto Santahamina",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
+  },
+  "lp-s11|aukiolo lähteessä": {
+   "id": "lp-s11",
+   "name": "Leikkipuisto Traktori",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
+  },
+  "lp-s12|aukiolo lähteessä": {
+   "id": "lp-s12",
+   "name": "Leppävaaran asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s13|aukiolo lähteessä": {
+   "id": "lp-s13",
+   "name": "Mankkaan asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00\n– la-su suljettu / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s14|aukiolo lähteessä": {
+   "id": "lp-s14",
+   "name": "Olarin asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s15|aukiolo lähteessä": {
+   "id": "lp-s15",
+   "name": "Perkkaan asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s16|aukiolo lähteessä": {
+   "id": "lp-s16",
+   "name": "Pisan asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00\n– la-su suljettu / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s17|aukiolo lähteessä": {
+   "id": "lp-s17",
+   "name": "Viherkallion asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s1|aukiolo lähteessä": {
+   "id": "lp-s1",
+   "name": "Hiirisuon asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s2|aukiolo lähteessä": {
+   "id": "lp-s2",
+   "name": "Järvenperän asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s3|aukiolo lähteessä": {
+   "id": "lp-s3",
+   "name": "Karakallion asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s4|aukiolo lähteessä": {
+   "id": "lp-s4",
+   "name": "Kivenlahden asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s5|aukiolo lähteessä": {
+   "id": "lp-s5",
+   "name": "Kylätalo Palttinan asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s6|aukiolo lähteessä": {
+   "id": "lp-s6",
+   "name": "Latokasken asukaspuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 8.00-16.00 / Puisto on suljettu yleisinä juhlapäivinä. Pihalla voi kuitenkin leikkiä omatoimisesti myös aukioloaikojen ulkopuolella."
+  },
+  "lp-s8|aukiolo lähteessä": {
+   "id": "lp-s8",
+   "name": "Leikkipuisto Rusettipuisto",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
+  },
+  "lp-s9|aukiolo lähteessä": {
+   "id": "lp-s9",
+   "name": "Leikkipuisto Sanna",
+   "field": "aukiolo lähteessä",
+   "current": "(ei aukioloa)",
+   "source": "Voimassa toistaiseksi:\n– ma-pe 9.00-17.00\n– la-su suljettu"
+  },
   "n7|osoite": {
    "id": "n7",
    "name": "Paloheinän pulkkamäki",
@@ -1014,14 +1189,14 @@
    "name": "Rikhardinkadun kirjasto",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Aukiolo:\n– ma-to 8.00-20.00\n– pe 8.00-18.00\n– la 10.00-16.00\n– su 12.00-18.00\nAikajakso: 23.12.2026 - 8.00-18.00\nJouluaatto: 24.12.2026 - 10.00-16.00\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä: 26.12.2026 suljettu\nAikajakso: 31.12.2026 - 8.00-16.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nAikajakso: 5.1.2027 - 8.00-18.00\nLoppiainen: 6.1.2027 suljettu"
+   "source": "Aukiolo:\n– ma-to 8.00-20.00\n– pe 8.00-18.00\n– la 10.00-16.00\n– su 12.00-18.00\nUusivuosi: 31.12.2026 - 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 8.00-18.00 varauksella\nAikajakso: 5.1.2027 - 8.00-18.00\nLoppiainen: 6.1.2027 suljettu\nKiirastorstai: 25.3.2027 - 8.00-18.00 varauksella\nPitkäperjantai: 26.3.2027 suljettu\nPääsiäislauantai: 27.3.2027 - 10.00-16.00 varauksella\nPääsiäispäivä: 28.3.2027 suljettu\n2. pääsiäispäivä: 29.3.2027 suljettu\nVappuaatto: 30.4.2027 - 10.00-16.00 varauksella\nVappu: 1.5.2027 suljettu\nHelatorstain aatto: 5.5.2027 - 8.00-18.00 varauksella\nHelatorstai: 6.5.2027 suljettu\nÄitienpäivä: 9.5.2027 suljettu\nHelluntaipäivä: 16.5.2027 suljettu\nJuhannusaaton aatto: 24.6.2027 - 8.00-18.00 varauksella\nJuhannusaatto: 25.6.2027 suljettu\nJuhannuspäivä: 26.6.2027 suljettu\nJuhannuksen jälkeinen sunnuntai: 27.6.2027 suljettu\nPyhäinpäivä: 6.11.2027 suljettu\nIsänpäivä: 14.11.2027 suljettu\nItsenäisyyspäivän aatto: 5.12.2027 - 12.00-18.00 varauksella\nItsenäisyyspäivä: 6.12.2027 suljettu"
   },
   "p3|aukiolo lähteessä": {
    "id": "p3",
    "name": "Kallion kirjasto",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Aukioloajat:\n– ma-to 8.00-20.00\n– pe 8.00-18.00\n– la 10.00-16.00\n– su 12.00-18.00\nJouluaaton aatto: 23.12.2026 - 8.00-18.00\nJouluaatto: 24.12.2026 - 10.00-16.00\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä: 26.12.2026 suljettu\nUudenvuoden aatto: 31.12.2026 - 8.00-16.00\nUuden vuoden päivä: 1.1.2027 suljettu\nLoppiaisen aatto//Loppiainen: 5.1.2027 - 8.00-18.00\nLoppiainen//Loppiainen: 6.1.2027 suljettu"
+   "source": "Aukioloajat:\n– ma-to 8.00-20.00\n– pe 8.00-18.00\n– la 10.00-16.00\n– su 12.00-18.00\nUusivuosi: 31.12.2026 - 1.1.2027 suljettu\nLoppiaisen aatto//Loppiainen: 5.1.2027 - 8.00-18.00\nLoppiainen//Loppiainen: 6.1.2027 suljettu\nKiirastorstai: 25.3.2027 - 8.00-18.00\nPitkäperjantai: 26.3.2027 suljettu\nPääsiäislauantai: 27.3.2027 - 10.00-16.00\nPääsiäispäivä: 28.3.2027 suljettu\n2. pääsiäispäivä: 29.3.2027 suljettu\nEduskuntavaalit: 18.4.2027 - 9.00-20.00\nVapun aatto: 30.4.2027 - 10.00-16.00\nVapun päivä: 1.5.2027 suljettu\nHelatorstain aatto: 5.5.2027 - 10.00-18.00\nHelatorstai: 6.5.2027 suljettu\nÄitienpäivä 2027: 9.5.2027 suljettu\nHelluntai 2027: 16.5.2027 suljettu\nJuhannuksen aaton aatto: 24.6.2027 - 8.00-18.00\nJuhannusaatto: 25.6.2027 suljettu\nJuhannuspäivä: 26.6.2027 suljettu\nJuhannuksen jälkeinen sunnuntai: 27.6.2027 suljettu\nPyhäinpäivä 2027: 6.11.2027 suljettu\nIsänpäivä 2027: 14.11.2027 suljettu\nItsenäisyyspäivä 2027: 6.12.2027 suljettu\nJouluaaton aatto: 23.12.2027 - 10.00-18.00\nJouluaatto: 24.12.2027 - 10.00-16.00\nJoulupäivä: 25.12.2027 suljettu\nTapaninpäivä: 26.12.2027 suljettu\nUuudenvuoden aatto: 31.12.2027 - 8.00-16.00\nUuden vuoden päivä: 1.1.2028 suljettu"
   },
   "p4|nettisivu": {
    "id": "p4",
@@ -1070,7 +1245,7 @@
    "name": "Yrjönkadun uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Naisten uintipäivät:\n– ma 12.00-20.00 1. kerros\n– ke\n     6.30-20.00 1. kerros\n     13.00-20.00 2. kerros\n– pe\n     6.30-20.00 1. kerros\n     13.00-20.00 2. kerros\n– su\n     9.00-10.00 1. kerros, vain erityisuimakortilla\n     11.00-20.00 1. kerros\n     13.00-20.00 2. kerros. \nMiesten uintipäivät:\n– ti\n     6.30-20.00 1. kerros\n     13.00-20.00 2. kerros. \n– to\n     6.30-20.00 1. kerros\n     13.00-20.00 2. kerros\n– la\n     7.00-20.00 1. kerros\n     13.00-20.00 2. kerros. \n– su 7.00-8.00 1. kerros, vain erityisuimakortilla\nJouluaaton aatto: 23.12.2026 - 6.30-15.00 1. krs, 2. krs suljettu\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 suljettu\nUudenvuodenaaton aatto: 30.12.2026 - 6.30-20.00\nUudenvuodenaatto: 31.12.2026 - 6.30-15.00 1. krs, 2. krs suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 6.30-20.00\nLoppiainen: 6.1.2027 - 6.30-20.00 Auki normaalisti / Uintiaika päättyy 20.30. Hallista tulee poistua klo 21 mennessä."
+   "source": "Naisten uintipäivät:\n– ma 12.00-20.00 1. kerros\n– ke\n     6.30-20.00 1. kerros\n     13.00-20.00 2. kerros\n– pe\n     6.30-20.00 1. kerros\n     13.00-20.00 2. kerros\n– su\n     7.00-20.00 1. kerros\n     13.00-20.00 2. kerros\nMiesten uintipäivät:\n– ti\n     6.30-20.00 1. kerros\n     13.00-20.00 2. kerros. \n– to\n     6.30-20.00 1. kerros\n     13.00-20.00 2. kerros\n– la\n     7.00-20.00 1. kerros\n     13.00-20.00 2. kerros. \nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiaisen aatto: 5.1.2027 - 6.30-20.00\nLoppiainen: 6.1.2027 - 6.30-20.00 Auki normaalisti / Uintiaika päättyy 20.30. Hallista tulee poistua klo 21 mennessä."
   },
   "pk1-15|aukiolo lähteessä": {
    "id": "pk1-15",
@@ -1091,7 +1266,7 @@
    "name": "Arabianrannan kirjasto",
    "field": "aukiolo lähteessä",
    "current": "Normaalisti ma–to 8–20, pe 8–16, la 10–16, su suljettu.",
-   "source": "Normaaliaukiolo:\n– ma-to 8.00-20.00\n– pe 8.00-16.00\n– la 10.00-16.00\n– su suljettu\nJoulu, uusivuosi, loppiainen 2026: 21.12.2026 - 10.1.2027\n– ma 8.00-20.00\n– su suljettu\n– ---------------------------------------\n– ti 8.00-20.00\n– ke 8.00-18.00\n– to-la Suljettu\n– Voimassa kun kaikki seuraavat pätevät:\n– - Jakson joka 3. viikko\n– ---------------------------------------\n– ti-ke 8.00-20.00\n– to 8.00-16.00\n– pe Suljettu\n– la 10.00-16.00\n– Voimassa kun kaikki seuraavat pätevät:\n– - Jakson joka 3. viikko alkaen 2. viikosta\n– ---------------------------------------\n– ti 8.00-18.00\n– ke Suljettu\n– to 8.00-20.00\n– pe 8.00-16.00\n– la 10.00-16.00\n– Voimassa kun kaikki seuraavat pätevät:\n– - Jakson joka 3. viikko alkaen 3. viikosta"
+   "source": "Normaaliaukiolo:\n– ma-to 8.00-20.00\n– pe 8.00-16.00\n– la 10.00-16.00\n– su suljettu\nJoulu, uusivuosi, loppiainen 2026: 21.12.2026 - 10.1.2027\n– ma, to 8.00-20.00\n– ti 8.00-18.00\n– ke, su suljettu\n– la 10.00-16.00\n– ---------------------------------------\n– pe 8.00-16.00\n– Voimassa kun kaikki seuraavat pätevät:\n– - Jakson joka 2. viikko\n– ---------------------------------------\n– pe Suljettu\n– Voimassa kun kaikki seuraavat pätevät:\n– - Jakson joka 2. viikko alkaen 2. viikosta"
   },
   "pk1-7|nettisivu": {
    "id": "pk1-7",
@@ -1099,20 +1274,6 @@
    "field": "nettisivu",
    "current": "https://ateneum.fi/lasten-kanssa/",
    "source": "https://ateneum.fi/"
-  },
-  "pk2-1|nettisivu": {
-   "id": "pk2-1",
-   "name": "Leikkipaikka Porthaninpuistikko",
-   "field": "nettisivu",
-   "current": "https://palvelukartta.hel.fi/fi/unit/26012",
-   "source": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot"
-  },
-  "pk2-2|nettisivu": {
-   "id": "pk2-2",
-   "name": "Leikkipaikka Rikun puisto",
-   "field": "nettisivu",
-   "current": "https://palvelukartta.hel.fi/fi/unit/26027",
-   "source": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuistot/leikkipuistot-ja-perhetalot"
   },
   "pk2-4|aukiolo lähteessä": {
    "id": "pk2-4",
@@ -1196,7 +1357,63 @@
    "name": "Itäkeskuksen uimahalli",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Voimassa toistaiseksi:\n– ma-ke 6.15-22.00\n– to 11.00-22.00\n– pe 6.15-22.00\n– la-su 8.00-22.00 Sisäänpääsy päättyy 20.30. Harjoitusaika päätyy 21.30, jonka jälkeen 30 min aikaa poistua hallista.\nJouluaaton aatto: 23.12.2026 - 6.15-15.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu"
+   "source": "Voimassa toistaiseksi:\n– ma-ke 6.15-22.00\n– to 11.00-22.00\n– pe 6.15-22.00\n– la-su 8.00-22.00 Sisäänpääsy päättyy 20.30. Harjoitusaika päätyy 21.30, jonka jälkeen 30 min aikaa poistua hallista.\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 - 8.00-20.30"
+  },
+  "sl5|osoite": {
+   "id": "sl5",
+   "name": "Oittaan pulkkamäki",
+   "field": "osoite",
+   "current": "Oittaan ulkoilualue, Kunnarlantie 33–39",
+   "source": "Rantaojantie 16"
+  },
+  "sl6|osoite": {
+   "id": "sl6",
+   "name": "Leppävaaran pulkkamäki",
+   "field": "osoite",
+   "current": "Leppävaara",
+   "source": "Rantaojantie 16"
+  },
+  "sl7|nettisivu": {
+   "id": "sl7",
+   "name": "Kuusijärven pulkkamäki",
+   "field": "nettisivu",
+   "current": "https://www.vantaa.fi/en/services/unit/kuusijarvi-sledging-slope",
+   "source": "http://www.vantaa.fi"
+  },
+  "tf-1|nettisivu": {
+   "id": "tf-1",
+   "name": "Mini-Tali, Talin puttirata",
+   "field": "nettisivu",
+   "current": "https://frisbeegolfradat.fi/rata/talin-puttirata",
+   "source": "https://www.tallaajat.org/radat/talin-puttirata-eli-mini-tali/"
+  },
+  "tf-6|nettisivu": {
+   "id": "tf-6",
+   "name": "Malminiityn frisbeegolfrata",
+   "field": "nettisivu",
+   "current": "https://frisbeegolfradat.fi/rata/malminiityn-frisbeegolfrata",
+   "source": "http://www.vantaa.fi"
+  },
+  "tp-4|nettisivu": {
+   "id": "tp-4",
+   "name": "Espoonlahden pumptrack",
+   "field": "nettisivu",
+   "current": "https://palvelukartta.hel.fi/fi/unit/46188",
+   "source": "https://www.espoo.fi/fi/espoo-liikkuu"
+  },
+  "tp-5|nettisivu": {
+   "id": "tp-5",
+   "name": "Puolarmaarin pumptrack",
+   "field": "nettisivu",
+   "current": "https://palvelukartta.hel.fi/fi/unit/63079",
+   "source": "https://www.espoo.fi/fi/espoo-liikkuu"
+  },
+  "tp-6|nettisivu": {
+   "id": "tp-6",
+   "name": "Matinkylän BMX-rata",
+   "field": "nettisivu",
+   "current": "https://palvelukartta.hel.fi/fi/unit/57289",
+   "source": "https://www.espoo.fi/fi/espoo-liikkuu"
   },
   "v12|nettisivu": {
    "id": "v12",
@@ -1210,14 +1427,14 @@
    "name": "Jumbon kirjasto",
    "field": "aukiolo lähteessä",
    "current": "Ma–pe 9–20, la–su 11–18.",
-   "source": "Jumbon kirjaston aukiolo 15.10.26 alkaen:\n– ma-pe 9.00-20.00\n– la-su 11.00-18.00\nAikajakso: 23.12.2026 - 9.00-16.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä: 26.12.2026 suljettu\nUusivuosi: 31.12.2026 - 9.00-16.00\nUudenvuodenpäivä//Uusivuosi: 1.1.2027 suljettu\nLoppiainen 27//Kaikki Vantaan kirjastot ovat suljettuina loppiaisena ke 6.1.2027.: 6.1.2027 suljettu\nAikajakso: 25.3.2027 - 9.00-16.00\nPitkäperjantai: 26.3.2027 suljettu\nAikajakso: 27.3.2027 - 11.00-18.00 itsepalvelu\nPääsiäispäivä: 28.3.2027 suljettu\nToinen pääsiäispäivä: 29.3.2027 suljettu\nAikajakso: 30.4.2027 - 9.00-16.00\nVappu: 1.5.2027 suljettu\nHelatorstai: 6.5.2027 - 11.00-18.00"
+   "source": "Jumbon kirjaston aukiolo 15.10.26 alkaen:\n– ma-pe 9.00-20.00\n– la-su 11.00-18.00\nUusivuosi 26->27//Uusivuosi: 31.12.2026 - 1.1.2027 suljettu\nLoppiainen 27//Kaikki Vantaan kirjastot ovat suljettuina loppiaisena ke 6.1.2027.: 6.1.2027 suljettu\nAikajakso: 25.3.2027 - 9.00-16.00\nPitkäperjantai: 26.3.2027 suljettu\nAikajakso: 27.3.2027 - 11.00-18.00\nPääsiäispäivä: 28.3.2027 suljettu\nToinen pääsiäispäivä: 29.3.2027 suljettu\nAikajakso: 30.4.2027 - 9.00-16.00\nVappu: 1.5.2027 suljettu\nHelatorstai: 6.5.2027 - 11.00-18.00"
   },
   "v14|aukiolo lähteessä": {
    "id": "v14",
    "name": "Tikkurilan kirjasto",
    "field": "aukiolo lähteessä",
    "current": "Henkilökunta ma–to 10–20, pe 10–16, la 9–16. Omatoimiaika ma–pe 8–10 ja su 9–16.",
-   "source": "Yleisaukioloajat 2026//Tikkurilan kirjastossa ei ole asiakaspalvelua arkipäivisin klo 8:00-10:00 ja sunnuntaisin. Kirjastossa voi silloin asioida vain itsenäisesti. Vastaamme puhelimeen vain asiakaspalveluaikoina ma-to 10:00-20:00, pe 10:00-16:00 ja la 9:00-16:00.:\n– ma-to 10.00-20.00\n– ma-pe 8.00-10.00 itsepalvelu\n– pe 10.00-16.00\n– la 9.00-16.00\n– su 9.00-16.00 itsepalvelu\nAikajakso: 23.12.2026 - 8.00-10.00 itsepalvelu - 10.00-16.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä: 26.12.2026 suljettu\nAikajakso: 27.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 - 8.00-10.00 itsepalvelu - 10.00-16.00\nUusivuosi: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 suljettu"
+   "source": "Yleisaukioloajat 6.6.2027 asti//Tikkurilan kirjastossa ei ole asiakaspalvelua arkipäivisin klo 8:00-10:00 ja sunnuntaisin. Kirjastossa voi silloin asioida vain itsenäisesti. Vastaamme puhelimeen vain asiakaspalveluaikoina ma-to 10:00-20:00, pe 10:00-16:00 ja la 9:00-16:00.:\n– ma-to 10.00-20.00\n– ma-pe 8.00-10.00 itsepalvelu\n– pe 10.00-16.00\n– la 9.00-16.00\n– su 9.00-16.00 itsepalvelu\nUusivuosi: 1.1.2027 suljettu\nAikajakso: 2.1.2027 - 9.00-16.00\nAikajakso: 3.1.2027 suljettu\nLoppiainen: 6.1.2027 suljettu\nkiirastorstai: 25.3.2027 - 8.00-10.00 itsepalvelu - 10.00-16.00\npitkäperjantai: 26.3.2027 suljettu\npääsiäislauantai: 27.3.2027 - 9.00-23.59\npääsiäispäivä: 28.3.2027 suljettu\n2. pääsiäispäivä: 29.3.2027 suljettu\nVappu: 1.5.2027 suljettu\nHelatorstai: 6.5.2027 suljettu"
   },
   "v18|aukiolo lähteessä": {
    "id": "v18",
@@ -1238,7 +1455,7 @@
    "name": "Vantaan historian museo",
    "field": "aukiolo lähteessä",
    "current": "28.11.2026 alkaen ti–pe 11–18, la–su 11–16, ma suljettu.",
-   "source": "Aikajakso: 28.11.2026 - 31.8.2036\n– ma suljettu\n– ti-pe 11.00-18.00\n– la-su 11.00-16.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nTapaninpäivä (toinen joulupäivä): 26.12.2026 suljettu\nUudenvuodenaatto: 31.12.2026 suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 suljettu"
+   "source": "Aikajakso: 28.11.2026 - 31.8.2036\n– ma suljettu\n– ti-pe 11.00-18.00\n– la-su 11.00-16.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 suljettu"
   },
   "v1|nettisivu": {
    "id": "v1",
@@ -1246,6 +1463,69 @@
    "field": "nettisivu",
    "current": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/vantaan-historian-museo",
    "source": "https://kaupunginmuseo.vantaa.fi/fi"
+  },
+  "v22|aukiolo lähteessä": {
+   "id": "v22",
+   "name": "Lastenkulttuurikeskus Pessi",
+   "field": "aukiolo lähteessä",
+   "current": "Aukiolo ja tapahtumat Vantaan tapahtumakalenterissa.",
+   "source": "Lastenkulttuurikeskus Pessin aukioloajat ja tapahtumat löytyvät Vantaan tapahtumakalenterista."
+  },
+  "v22|nettisivu": {
+   "id": "v22",
+   "name": "Lastenkulttuurikeskus Pessi",
+   "field": "nettisivu",
+   "current": "https://tapahtumat.vantaa.fi",
+   "source": "https://www.vantaa.fi/vapaa-aika/kulttuuri/lapset_ja_nuoret/lastenkulttuurikeskus_pessi"
+  },
+  "v23|aukiolo lähteessä": {
+   "id": "v23",
+   "name": "Lastenkulttuurikeskus Toteemi",
+   "field": "aukiolo lähteessä",
+   "current": "Aukiolo ja tapahtumat Vantaan tapahtumakalenterissa.",
+   "source": "Lastenkulttuurikeskus Toteemin aukioloajat ja tapahtumat löytyvät Vantaan tapahtumakalenterista."
+  },
+  "v23|nettisivu": {
+   "id": "v23",
+   "name": "Lastenkulttuurikeskus Toteemi",
+   "field": "nettisivu",
+   "current": "https://tapahtumat.vantaa.fi",
+   "source": "https://www.vantaa.fi/vapaa-aika/kulttuuri/lapset_ja_nuoret/lastenkulttuurikeskus_toteemi"
+  },
+  "v24|aukiolo lähteessä": {
+   "id": "v24",
+   "name": "Lastenkulttuurikeskus Pyykkitupa",
+   "field": "aukiolo lähteessä",
+   "current": "Aukiolo ja tapahtumat Vantaan tapahtumakalenterissa.",
+   "source": "Lastenkulttuurikeskus Pyykkituvan aukioloajat ja tapahtumat löytyvät Vantaan tapahtumakalenterista."
+  },
+  "v24|nettisivu": {
+   "id": "v24",
+   "name": "Lastenkulttuurikeskus Pyykkitupa",
+   "field": "nettisivu",
+   "current": "https://tapahtumat.vantaa.fi",
+   "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/lastenkulttuurikeskus-pyykkitupa#tab-introduction"
+  },
+  "v25|nettisivu": {
+   "id": "v25",
+   "name": "Monitoimikeskus Lumo",
+   "field": "nettisivu",
+   "current": "https://tapahtumat.vantaa.fi",
+   "source": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/monitoimikeskus-lumo"
+  },
+  "v26|aukiolo lähteessä": {
+   "id": "v26",
+   "name": "Kaupunkikulttuurikeskus Mosaiikki",
+   "field": "aukiolo lähteessä",
+   "current": "Kirjasto ma–to 10–20, pe 10–16, la 9–16, su itsepalvelu 9–18. Mosaiikkisali on auki tapahtumien aikana.",
+   "source": "Mosaiikkisalin ja monitoimitilan varattavat tilat:\n– ma-to 8.00-20.00 ajanvarauksella\n– pe-la 8.00-16.00 ajanvarauksella / Mosaiikkisali on avoinna siellä järjestettävien tapahtumien aikana. Mosaiikkisalia ja monitoimitiloja voi varata omaan käyttöön aukioloaikojen puitteissa. \n\nLisätietoja Mosaiikkisalin ja monitoimitilojen varaamisesta Kaupunkikulttuurikeskus Mosaiikin nettisivulta. Katso inkki alapuolella olevasta listasta. / Lisätietoja Kauppakeskus Kivikestä ja sen aukioloajat / Kivistön nuorisotilan aukioloajat / Lisätietoja Mosaiikkisalista ja monitoimitiloista / Lisätietoja tilojen varaamisesta"
+  },
+  "v26|nettisivu": {
+   "id": "v26",
+   "name": "Kaupunkikulttuurikeskus Mosaiikki",
+   "field": "nettisivu",
+   "current": "https://tapahtumat.vantaa.fi",
+   "source": "https://www.vantaa.fi/fi/kaupunkikulttuurikeskus-mosaiikki"
   },
   "v2|aukiolo lähteessä": {
    "id": "v2",
@@ -1280,13 +1560,6 @@
    "name": "Leikkipaikka Åvik",
    "field": "nettisivu",
    "current": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/leikkipaikka-aviktikkurilanranta",
-   "source": "https://www.vantaa.fi/fi/palveluhakemisto/palvelu/puistoleikkipaikat"
-  },
-  "v8|nettisivu": {
-   "id": "v8",
-   "name": "Leikkipaikka Illenpuisto",
-   "field": "nettisivu",
-   "current": "https://www.vantaa.fi/fi/palveluhakemisto/toimipiste/leikkipaikka-illenpuisto",
    "source": "https://www.vantaa.fi/fi/palveluhakemisto/palvelu/puistoleikkipaikat"
   },
   "x10|aukiolo lähteessä": {
@@ -1379,6 +1652,13 @@
    "field": "nettisivu",
    "current": "https://teurastamo.com/aukioloajat/",
    "source": "http://teurastamo.com/"
+  },
+  "x23|nettisivu": {
+   "id": "x23",
+   "name": "Sisä-Hattu",
+   "field": "nettisivu",
+   "current": "https://palvelukartta.hel.fi/fi/unit/50894",
+   "source": "https://www.hel.fi/helsinki/fi/kulttuuri-ja-vapaa-aika/ulkoilu/saaristossa/muiden-hallinnoimat"
   },
   "x23|osoite": {
    "id": "x23",
@@ -1476,7 +1756,7 @@
    "name": "Ratikkamuseo",
    "field": "aukiolo lähteessä",
    "current": "(ei aukioloa)",
-   "source": "Voimassa toistaiseksi:\n– ma-su 11.00-17.00\nJouluaatto: 24.12.2026 suljettu\nJoulupäivä: 25.12.2026 suljettu\nUudenvuodenpäivä: 1.1.2027 suljettu"
+   "source": "Voimassa toistaiseksi:\n– ma-su 11.00-17.00\nUudenvuodenpäivä: 1.1.2027 suljettu\nLoppiainen: 6.1.2027 - 11.00-17.00\nPitkäperjantai: 26.3.2027 suljettu\nPääsiäislauantai: 27.3.2027 suljettu\nPääsiäispäivä: 28.3.2027 suljettu\n2. pääsiäispäivä: 29.3.2027 suljettu\nVappu: 1.5.2027 suljettu\nJuhannusaatto: 25.6.2027 suljettu\nJuhannuspäivä: 26.6.2027 suljettu\nItsenäisyyspäivä: 6.12.2027 suljettu"
   },
   "x5|nettisivu": {
    "id": "x5",
